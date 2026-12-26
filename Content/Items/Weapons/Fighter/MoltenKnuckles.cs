@@ -101,8 +101,8 @@ namespace Eternia.Content.Items.Weapons.Fighter
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.HellstoneBar, 12)
-                .AddIngredient(ItemID.Wood, 5)
+                .AddIngredient<IronKnuckles>(1)
+                .AddIngredient(ItemID.HellstoneBar, 10)
                 .AddTile(TileID.Anvils)
                 .Register();
         }

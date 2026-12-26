@@ -192,8 +192,9 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.ChlorophyteBar, 16)
-                .AddIngredient<PlasmaCore>(10)
+                .AddIngredient<IonRifle>(1)
+                .AddIngredient(ItemID.ChlorophyteBar, 12)
+                .AddIngredient<PlasmaCore>(8)
                 .AddIngredient<AncientBattery>(4)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

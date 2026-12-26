@@ -136,10 +136,11 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.FragmentSolar, 6)
-                .AddIngredient(ItemID.FragmentVortex, 6)
-                .AddIngredient(ItemID.FragmentNebula, 6)
-                .AddIngredient(ItemID.FragmentStardust, 6)
+                .AddIngredient<MythrilPrecisionBow>(1)
+                .AddIngredient(ItemID.FragmentSolar, 5)
+                .AddIngredient(ItemID.FragmentVortex, 5)
+                .AddIngredient(ItemID.FragmentNebula, 5)
+                .AddIngredient(ItemID.FragmentStardust, 5)
                 .AddTile(TileID.LunarCraftingStation)
                 .Register();
         }

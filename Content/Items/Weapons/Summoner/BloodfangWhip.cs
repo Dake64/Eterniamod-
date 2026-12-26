@@ -29,7 +29,8 @@ namespace Eternia.Content.Items.Weapons.Summoner
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddRecipeGroup("EterniaEvilBar", 10)
+                .AddIngredient<LeatherLash>(1)
+                .AddRecipeGroup("EterniaEvilBar", 8)
                 .AddRecipeGroup("EterniaEvilScale", 6)
                 .AddTile(TileID.Anvils)
                 .Register();

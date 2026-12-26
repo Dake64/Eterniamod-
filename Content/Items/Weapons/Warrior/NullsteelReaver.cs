@@ -100,6 +100,6 @@ namespace Eternia.Content.Items.Weapons.Warrior
         }
 
         public override void AddRecipes() =>
-            CreateRecipe().AddIngredient<NullsteelBar>(14).AddTile(TileID.MythrilAnvil).Register();
+            CreateRecipe().AddIngredient<ReveniteCleaver>(1).AddIngredient<NullsteelBar>(10).AddTile(TileID.MythrilAnvil).Register();
     }
 }

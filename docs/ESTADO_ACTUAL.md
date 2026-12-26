@@ -1,14 +1,45 @@
 # Estado actual
 
-Última actualización: **2026-12-25**. Se reescribe al final de cada sesión.
+Última actualización: **2026-12-26**. Se reescribe al final de cada sesión.
 
-## Lo último: los minerales dibujados otra vez (2026-12-25, D-082), sin commit
+## Lo último: la versión 0.12 y las guías en imágenes (2026-12-26, D-085), con commit y sin publicar
 
-Compila, 232/232 pruebas; **sin probar en el juego**. Los seis minerales (bloque, mena y lingote), más Soul Alloy, Energy Crystal y
-Energetic Fragment. Cada mineral crece a su manera y la veta tiene contorno; el polvo y el mapa ya son de su color. Se dibujan con
-`node tools/gen_ores.js` (NO correr `gen_ores.ps1`). Qué mirar: `PENDIENTES_Y_RIESGOS.md`. Falta el sí del dueño para el commit.
+El dueño: "metelo como 0.12 y prepara todo de discord con las nuevas cosas y tambien mejora las guias". Todo el código en curso es la
+**0.12**; la 0.11.2 ya no hace falta (la 0.12 lleva el icono del Eterno y las invocaciones). Compila, 234/234 pruebas y el `.tmod`
+carga en un servidor aislado; **sin probar en el juego**.
 
-**Siguiente, en el orden del dueño (2026-12-25):** recetas que partan de objetos anteriores, "que no todo sea puro item nuevo".
+- **Guías:** 8 mensajes por subclase, una imagen en cada uno: mecánica, camino antes del Muro, camino en hardmode, armas (2), armaduras,
+  accesorios y la guía completa como archivo. "Start here", 4. Los datos salen del juego.
+- **Al cambiar un objeto:** `tools\engine-bench.ps1 -Dump tools\guides\items.json`, `node tools/gen_guides.js`, `node tools/gen_guide_tables.js`.
+- **Anuncio, noticia y póster:** `docs/discord-posts/2026-12-26-0.12-*`.
+
+**Siguiente:** 1) el dueño juega un rato con la 0.12 (lo primero, las invocaciones y el Prototype-01); 2) la sube al
+Workshop desde el juego; 3) cuando Steam tenga ese archivo y con su sí, publicar:
+
+    tools\discord.ps1 announce -File docs\discord-posts\2026-12-26-0.12-announcement.md -Yes
+    tools\discord.ps1 guides -Yes
+    tools\discord.ps1 post -To mod-news -File docs\discord-posts\2026-12-26-0.12-mod-news.md -Attach docs\discord-posts\2026-12-26-0.12-poster.png -Yes
+    tools\discord.ps1 tag -Thread 1584631037504262248 -Tag Fixed -Yes
+
+## Antes: las invocaciones arregladas y las recetas (2026-12-26, D-083 y D-084)
+
+Compila, 234/234 pruebas; probado en el motor real con `tools/engine-bench.ps1`; **sin probar en el juego ni en multijugador**.
+
+- **Invocaciones:** legión, drones y criaturas domadas desaparecían un instante después de llamarlas. Ya se quedan y pelean. El fallo
+  es de julio: **está también en la versión pública**; sale arreglado en la 0.12.
+- **Látigos:** el de otra subclase ya no desaparece en el aire: avisa de quién es. Más cinco fallos encontrados de paso
+  (`change-log.md`).
+- **Recetas:** cada arma y armadura se hace con la anterior de su línea. La tabla: `recetas-linajes.md`.
+- **Banco de pruebas nuevo:** `powershell -NoProfile -ExecutionPolicy Bypass -File tools\engine-bench.ps1 "WispLantern|Advanced Summoner|12|400|call"`.
+  Usarlo con toda arma nueva antes de darla por hecha.
+
+Con esto se acaba la lista que dio (armas, Prototype-01, armaduras, rarezas,
+minerales, recetas): toca que juegue lo hecho. Qué mirar: `PENDIENTES_Y_RIESGOS.md`.
+
+## Antes: los minerales dibujados otra vez (2026-12-25, D-082, commit `ab84b1e`)
+
+Compila; **sin probar en el juego**. Los seis minerales (bloque, mena y lingote), más Soul Alloy, Energy Crystal y Energetic Fragment.
+Se dibujan con `node tools/gen_ores.js` (NO correr `gen_ores.ps1`). Qué mirar: `PENDIENTES_Y_RIESGOS.md`.
 
 ## Antes: las rarezas y la llegada de un jefe raro (2026-12-25, D-081, commit `ae61c2f`)
 
@@ -55,7 +86,8 @@ tótems viejos (preguntar al dueño).
 - **EN EL WORKSHOP AHORA: 0.11.1 EQUIVOCADA** (2026-12-23, 20:17). El dueño publicó desde el juego normal, y
   subió el código en curso: `.tmod` de 1 993 986 bytes, 1340 archivos, SHA-256 `0bf58004…`, con las armas,
   armaduras, formas del Prototype-01 y menús sin probar. **No se anunció.**
-- **PREPARADA, SIN SUBIR: 0.11.2** (2026-12-23), la corrección: la 0.11 más el icono del Eterno. En
+- **LISTA PARA SUBIR: 0.12** (2026-12-26): ver "Lo último".
+- **SUSTITUIDA POR LA 0.12, NO SUBIR: 0.11.2** (2026-12-23), la corrección: la 0.11 más el icono del Eterno. En
   `%USERPROFILE%\.eternia\release-0.11.2` (la carpeta de la 0.11.1, renombrada); 985 archivos, 1 441 188
   bytes, SHA-256 `bcc3a0a4…`; 208/208 pruebas y carga en un servidor aislado; no abierta en el cliente. El
   dueño: cerrar Terraria, `Publicar-0.11.2.bat`, Publicar. Ya dio su sí al anuncio y a la etiqueta Fixed

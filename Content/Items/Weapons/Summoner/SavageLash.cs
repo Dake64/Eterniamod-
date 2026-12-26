@@ -37,7 +37,8 @@ namespace Eternia.Content.Items.Weapons.Summoner
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.ChlorophyteBar, 16)
+                .AddIngredient<FeralLash>(1)
+                .AddIngredient(ItemID.ChlorophyteBar, 12)
                 .AddIngredient(ItemID.Ectoplasm, 6)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

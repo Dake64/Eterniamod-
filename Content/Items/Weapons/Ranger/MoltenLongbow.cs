@@ -109,7 +109,8 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.HellstoneBar, 14)
+                .AddRecipeGroup("EterniaHunterBow", 1)
+                .AddIngredient(ItemID.HellstoneBar, 10)
                 .AddTile(TileID.Anvils)
                 .Register();
         }

@@ -43,7 +43,7 @@ namespace Eternia.Content.Items.Armor
         {
             player.setBonus =
                 "+10 max Combo and a 2s longer window. " +
-                "Your gates stay open 25% longer and burn 25% stronger; the Gancho hits 50% harder and reaches 4 tiles further";
+                "Your gates stay open 25% longer and burn 25% stronger; the Hook hits 50% harder and reaches 4 tiles further";
 
             var fighter = player.GetModPlayer<FighterPlayer>();
             fighter.AccBonusMaxCombo += 10;
@@ -64,8 +64,9 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.BeetleHusk, 6)
-                .AddIngredient<NullsteelBar>(8)
+                .AddIngredient<IronchainHelm>(1)
+                .AddIngredient(ItemID.BeetleHusk, 4)
+                .AddIngredient<NullsteelBar>(6)
                 .AddIngredient(ItemID.SoulofMight, 6)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
@@ -90,8 +91,9 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.BeetleHusk, 8)
-                .AddIngredient<NullsteelBar>(12)
+                .AddIngredient<IronchainChest>(1)
+                .AddIngredient(ItemID.BeetleHusk, 6)
+                .AddIngredient<NullsteelBar>(8)
                 .AddIngredient(ItemID.SoulofMight, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
@@ -116,8 +118,9 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.BeetleHusk, 6)
-                .AddIngredient<NullsteelBar>(10)
+                .AddIngredient<IronchainGreaves>(1)
+                .AddIngredient(ItemID.BeetleHusk, 4)
+                .AddIngredient<NullsteelBar>(7)
                 .AddIngredient(ItemID.SoulofMight, 6)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

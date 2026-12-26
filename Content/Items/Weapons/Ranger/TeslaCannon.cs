@@ -86,8 +86,9 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.HallowedBar, 12)
-                .AddIngredient<EnergyCrystal>(14)
+                .AddIngredient<TeslaRepeater>(1)
+                .AddIngredient(ItemID.HallowedBar, 10)
+                .AddIngredient<EnergyCrystal>(10)
                 .AddIngredient(ItemID.SoulofNight, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

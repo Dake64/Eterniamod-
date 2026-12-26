@@ -16,7 +16,10 @@ namespace Eternia.Content.Players
         // Legion minions alive as of last frame -- what the swarm bonus reads.
         public int LegionCount;
 
-        public bool LegionMinionActive;
+        // Is any out? LAST tick's answer: the engine updates a player's buffs (UpdateBuffs) right after ResetEffects and
+        // BEFORE the creatures move and report, so a flag wiped in ResetEffects always read "none" there, and the buff
+        // took itself off, and every summon with it, one tick after being called (2026-12-25).
+        public bool LegionMinionActive => LegionCount > 0;
 
         private int counter;
 
@@ -44,8 +47,6 @@ namespace Eternia.Content.Players
             // Snapshot last frame's tally, then start counting this frame afresh.
             LegionCount = counter;
             counter = 0;
-
-            LegionMinionActive = false;
 
             ranks.Turn();
         }
@@ -111,7 +112,6 @@ namespace Eternia.Content.Players
         public int ReportLegionMinion(Projectile minion)
         {
             counter++;
-            LegionMinionActive = true;
             return ranks.Report(minion);
         }
     }

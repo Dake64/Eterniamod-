@@ -172,44 +172,54 @@ All of them sit between **0.85x and 1x** the vanilla bow of their stage, countin
 what their signature adds on one foe (the Tsunami with its five arrows, the Phantasm with its
 four). Everything else -- the hunt, the tree, the gear -- goes on top.
 
-| Bow | Where | Damage / time | Signature |
-|---|---|---|---|
-| **Hunter's Branch** | 12 wood + 4 gel, work bench | 5 / 23 t | its arrows fly a little faster |
-| **Woodland Longbow** | The Merchant, after the Eye of Cthulhu | 9 / 24 t | up to +20% damage with distance: from 15 tiles, in full at 40 |
-| **Falcon Bow** | 8 evil bars + 10 wood, anvil | 10 / 24 t | every third arrow hits 30% harder, with +15% crit |
-| **Wind Whisper** | Sky island chests | 9 / 20 t | its arrows pierce one more and accelerate |
-| **Jungle Stinger** | 8 stingers + 6 spores + 3 vines, anvil | 8 / 22 t | poisons, and hits a poisoned foe 15% harder |
-| **Corrupt Hunter** | 12 demonite + 8 shadow scales | 15 / 18 t | Ichor: lowers their defense |
-| **Crimson Hunter** | 12 crimtane + 8 tissue samples | 15 / 18 t | crits heal you 3 life |
-| **Molten Longbow** | 14 hellstone, anvil | 24 / 20 t | burns; a Perfect Shot bursts and burns the foes around for half the hit |
-| **Longbow** | On promotion | 36 / 26 t | -- |
-| **Mythril Precision Bow** | 12 mythril/orichalcum + 6 souls of light | 25 / 16 t | a Perfect Shot ignores 20 defense |
-| **Frostpiercer** | Ice Mimic (1 in 3) | 32 / 16 t | chills and frostburns; a Perfect Shot freezes normal foes |
-| **Chlorophyte Sniper Bow** | 14 chlorophyte | 58 / 13 t | its arrows correct their course toward nearby foes |
-| **Eclipse Recurve** | Mothron (1 in 5) | 145 / 13 t | pierces four more, and hits 15% harder for every foe it already passed |
-| **Temple Judgement** | Golem (1 in 3) | 174 / 15 t | a Perfect Shot pierces everything and releases a shockwave: half the hit to the foes around |
-| **Dragonbone Bow** | Duke Fishron (1 in 4) | 107 / 15 t | every arrow looses a dragon that strikes each foe in its path once, for 60% |
-| **Celestial Horizon** | 6 fragments of each pillar, Ancient Manipulator | 144 / 14 t | every 8th Perfect Shot calls a rain of five stars on the target, 40% each |
-| **Eternal Horizon** | 16 luminite + 10 solar + 10 stardust | 147 / 14 t | every 3rd Perfect Shot looses a Constellation Arrow: it strikes each foe once, ignores half their defense and hits up to twice as hard with distance |
+(The numbers, the recipes and what each one does come out of the game, as of 0.12. **Left** and
+**right** are the clicks; **hold** is keeping the button down.)
 
-(Up to 0.8 the bows ran from 0.5x -- the Temple Judgement -- to 2.4x -- the Falcon Bow -- their
-stage: the early ones were fast bows at full damage, and the arrow, counted on every shot, doubled
-them.)
+| When | Weapon | Damage | What it does | How to get it |
+|---|---|---|---|---|
+| From the start | **Hunter's Branch** | 5 | **Left:** Faster on the run, straighter standing still. **Right:** Spring back loosing 2 arrows | 12 Wood + 4 Gel |
+| From the start | **Wind Whisper** | 9 | **Left:** Arrows gather speed as they fly. **Hold left:** They follow your cursor | Chests of the sky islands |
+| From the start | **Training Bow** | 9 | **Hold left:** And let go right as the string clicks: 135% | 10 Wood |
+| The evil biome, the jungle, the Underworld | **Jungle Stinger** | 7 | The arrow stays as a hive; the next ones shake out wasps | 8 Stinger + 6 Jungle Spores + 3 Vine |
+| The evil biome, the jungle, the Underworld | **Woodland Longbow** | 9 | **Left:** Harder the farther the foe. **Right:** Shoot at the sky: it falls on the cursor, over any wall | Sold by the Merchant once the Eye of Cthulhu is down |
+| The evil biome, the jungle, the Underworld | **Falcon Bow** | 10 | **Left:** Every third arrow is a falcon that stays with you. **Right:** Whistle: they all stoop | **Hunter's Branch** + 8 Demonite/Crimtane Bar |
+| The evil biome, the jungle, the Underworld | **Corrupt Hunter** | 15 | Ichor; an arrow in the ground leaps out under the nearest foe | **Training Bow** + 10 Demonite Bar + 8 Shadow Scale |
+| The evil biome, the jungle, the Underworld | **Crimson Hunter** | 15 | **Left:** Arrows stay in the foe on threads of blood. **Right:** Tear them out and drink | **Training Bow** + 10 Crimtane Bar + 8 Tissue Sample |
+| The evil biome, the jungle, the Underworld | **Revenite Longbow** | 19 | **Left:** A heavy arrow. **Hold left:** A stake that nails the foe to the wall | 13 Revenite Bar |
+| The evil biome, the jungle, the Underworld | **Molten Longbow** | 24 | An arrow in the ground raises a curtain of fire: shoot through it | **Corrupt Hunter** + 10 Hellstone Bar |
+| Early hardmode | **Mythril Precision Bow** | 25 | Hit the ring where your arrow is stuck: the fifth goes through | **Falcon Bow** + 10 Mythril/Orichalcum Bar + 6 Soul of Light |
+| Early hardmode | **Frostpiercer** | 26 | 4 arrows close a foe in ice; the next one breaks it | Dropped by Ice Mimic (33.3%) |
+| Early hardmode | **Longbow** | 36 | **Hold left** standing still: 3 breaths, up to 360% | Your gift when you awaken |
+| After the mechanical bosses | **Nullsteel Repeater** | 46 | **Left:** A fast repeater. **Right:** A bolt with a cable: it takes you, or brings the foe | **Revenite Longbow** + 10 Nullsteel Bar |
+| After the mechanical bosses | **Chlorophyte Sniper Bow** | 58 | **Left:** Arrows plant roots; hit one rooted foe and you hit them all. **Right:** Pull the roots tight | **Jungle Stinger** + 10 Chlorophyte Bar |
+| After Plantera | **Eclipse Recurve** | 145 | **Left:** Suns; a sun and a moon together make an eclipse. **Right:** Loose moons, that pass through 4 foes | Dropped by Mothron (20%) |
+| After Golem | **Temple Judgement** | 174 | **Left:** Arrows in the ground are pillars with sunbeams between. **Right:** Stand a pillar in the air | Dropped by Golem (33.3%) |
+| After Golem | **Dragonbone Bow** | 107 | **Left:** A ghost dragon with every arrow. **Hold left:** Two dragons, 280% each, through walls | Dropped by Duke Fishron (25%) |
+| After Golem | **Celestial Horizon** | 144 | **Left:** Your arrows go up and fall as stars. **Right:** Open the ring of stars at the cursor | **Mythril Precision Bow** + 5 Solar Fragment + 5 Vortex Fragment + 5 Nebula Fragment + 5 Stardust Fragment |
+| After the Moon Lord | **Eternal Horizon** | 147 | **Left:** Every third Perfect Shot is a Constellation Arrow. **Hold left:** One shot cuts the sky, 1000% | **Celestial Horizon** + 12 Luminite Bar + 8 Solar Fragment + 8 Stardust Fragment |
 
 ## 10. Armour and accessories
 
-**Armour:** a ladder, each rung one part of the hunt (the set bonus only works as an Archer; the
-pieces give damage and crit to any Ranger):
+**Armour:** a ladder: each of your sets **is made from the one before**. The pieces serve any
+Ranger; the bonus of all three, from the second set on, only works as an Archer. The six made of the
+mod's metals (Soulstone, Animite, Revenite, Wraithite, Aetherium and Nullsteel) serve **any class**:
 
-| Set | Stage | Set bonus |
-|---|---|---|
-| **Hunter's Garb** | Pre-hardmode (bones and cobwebs) | Concentration fills 30% faster (any Ranger) |
-| **Stalker** | Adamantite / titanium + souls of night | **THE PREY:** your arrows hit it 10% harder, and every one that strikes it fills 50% more |
-| **Hawkeye Garb** | Chlorophyte + souls of sight | **THE RHYTHM:** Concentration fills 40% faster, and the key rests 2 s less after the Eye |
-| **Sunhawk** | Shroomite + Nullsteel + souls of flight (after Golem) | **THE EYE:** it lasts 1 s longer, its Perfect Shots hit 15% harder, and it leaves you 30 Concentration as it closes |
+| When | Set | Defense | The pieces | With all three | Made of |
+|---|---|---|---|---|---|
+| From the start | **Soulstone** | 10 | +2% critical chance / +2% damage / +5% movement speed | +6% damage for your Soul's class | 33 Soulstone Bar |
+| From the start | **Animite** | 16 | +4% critical chance / +4% damage / +8% movement speed | +10% damage for your Soul's class, and +2 defense | the Soulstone set + 27 Animite Bar |
+| The evil biome, the jungle, the Underworld | **Revenite** | 22 | +6% critical chance / +6% damage / +10% movement speed | +14% damage and +5% crit for your Soul's class, and +4 defense | the Animite set + 33 Revenite Bar |
+| After Skeletron | **Hunter's** | 17 | +6% ranged critical strike chance / +8% ranged damage / +6% ranged speed and +8% movement speed | Concentration charges 30% faster | 105 Bone + 90 Cobweb |
+| Early hardmode | **Stalker's** | 27 | +6% ranged damage and +4% ranged critical strike chance / +8% ranged damage and +4% ranged critical strike chance / +4% ranged critical strike chance and +8% movement speed | Your arrows hit your prey 10% harder, and every arrow that strikes it fills 50% more Concentration | the Hunter's set + 25 Adamantite/Titanium Bar + 20 Soul of Night |
+| Early hardmode | **Wraithite** | 36 | +6% critical chance / +7% damage / +3% crit and +10% movement speed | +16% damage for your Soul's class, and +4 defense | 48 Wraithite Bar |
+| Early hardmode | **Aetherium** | 46 | +8% critical chance / +9% damage / +4% damage and +12% movement speed | +22% damage and +6% crit for your Soul's class, and +6 defense | the Wraithite set + 33 Aetherium Bar |
+| After the mechanical bosses | **Hawkeye** | 39 | +12% ranged critical strike chance / +14% ranged damage / +6% ranged critical strike chance and +8% movement speed | Concentration fills 40% faster, and after your Hawk's Eye closes the key rests 2 seconds less | the Stalker's set + 31 Chlorophyte Bar + 26 Soul of Sight |
+| After the mechanical bosses | **Nullsteel** | 58 | +10% critical chance / +12% damage / +5% damage and +14% movement speed | +30% damage and +10% crit for your Soul's class, and +8 defense | the Aetherium set + 40 Nullsteel Bar |
+| After Plantera | **Sunhawk** | 43 | +12% ranged damage and +6% ranged critical strike chance / +14% ranged damage and 20% chance not to consume ammo / +8% ranged critical strike chance and +10% movement speed | Your Hawk's Eye lasts 1 second longer and its Perfect Shots hit 15% harder; when it closes, 30 Concentration stays | the Hawkeye set + 21 Shroomite Bar + 21 Nullsteel Bar + 20 Soul of Flight |
 
-**Accessories -- the hunt family:** they fuse, and a fused piece gives what its parts gave in **a
-single slot** plus its own gift (and will not be worn beside what it absorbed):
+**Accessories -- the hunt family:** they fuse, and a fused piece gives what its parts gave in **one
+slot** plus a gift of its own (and is not worn beside what it absorbed). The table ends with the
+ones that serve your whole class:
 
 ```
 Hunter's Lens -+- Falcon Eye ----+
@@ -217,14 +227,16 @@ Hunter's Lens -+- Falcon Eye ----+
 Eternal Sight ------------------------------------------+- Covenant of the Hunt
 ```
 
-| Accessory | Recipe | What it gives |
+| Accessory | What it does | Made of |
 |---|---|---|
-| **Hunter's Lens** | Aglet + 8 leather + 10 feathers, anvil | Concentration 25% faster, +4% crit (any Ranger) |
-| **Falcon Eye** | Lens + Magic Quiver + Ranger Emblem | the Lens's share, +6% damage; the Eye lasts 1 s longer and its Perfect Shots hit 15% harder |
-| **Steady Nerve** | Lens + Cross Necklace + 8 hallowed bars | the Lens's share, +4% damage and +5 defense; a blow takes 65% less and your prey fills 25% more |
-| **Huntmaster's Scope** | Falcon Eye + Steady Nerve + 10 shroomite | both in one slot, and the key rests 1 s less after the Eye |
-| **Eternal Sight** | Soul of the Hunt + Avenger Emblem + 12 luminite | the Ranger's capstone: it feeds all three Ranger mechanics |
-| **Covenant of the Hunt** | Scope + Eternal Sight + 8 luminite | the whole family and the Eternal Sight in one slot, and your arrows hit your prey 10% harder |
+| **Hunter's Lens** | Concentration fills 25% faster. +4% ranged critical strike chance | 1 Aglet + 8 Leather + 10 Feather |
+| **Falcon Eye** | +6% ranged damage and +4% ranged critical strike chance; Concentration fills 25% faster. Archer: your Hawk's Eye lasts 1 second longer and its Perfect Shots hit 15% harder | **Hunter's Lens** + 1 Magic Quiver + 1 Ranger Emblem |
+| **Steady Nerve** | +4% ranged damage, +4% ranged critical strike chance and +5 defense; Concentration fills 25% faster. Archer: a blow rattles your Concentration 65% less, and every arrow that strikes your prey fills 25% more | **Hunter's Lens** + 1 Cross Necklace + 8 Hallowed Bar |
+| **Huntmaster's Scope** | +10% ranged damage, +4% ranged critical strike chance and +5 defense; Concentration fills 25% faster. Archer: your Hawk's Eye lasts 1 second longer and its Perfect Shots hit 15% harder; a blow rattles your Concentration 65% less, and every arrow that strikes your prey fills 25% more. After your Hawk's Eye closes, the key rests 1 second less | **Falcon Eye** + **Steady Nerve** + 10 Shroomite Bar |
+| **Covenant of the Hunt** | +24% ranged damage, +12% ranged critical strike chance and +5 defense; Concentration fills 62.5% faster. Archer: your Hawk's Eye lasts 1 second longer and its Perfect Shots hit 30% harder; a blow rattles your Concentration 65% less; every arrow that strikes your prey fills 25% more and hits it 10% harder; after the eye closes the key rests 1 second less | **Huntmaster's Scope** + **Eternal Sight** + 8 Luminite Bar |
+| **Soul of the Hunt** | For any Ranger. +6% ranged damage, +3% crit, +5% move speed | 8 Leather + 12 Feather + 8 Iron/Lead Bar, or sold by the Eternal |
+| **Chainstring** | For any Ranger. +6% ranged damage, +4% ranged crit. When you are hit, it pulls taut: your next shot within 3 seconds deals 50% more damage, and an arrow or bullet pierces every enemy | Dropped by Prototype-01 (always) |
+| **Eternal Sight** | The Ranger's capstone. +14% ranged damage and +8% ranged critical strike chance. It feeds all three Ranger mechanics at once:. Energy Gunner: your energy shots heat 15% less, and the Discharge pays 10% more. Archer: Concentration fills 30% faster, and Perfect Shots hit 15% harder. Gunslinger: weak points look 15% bigger to your bullets, and every verb lasts 10% longer | **Soul of the Hunt** + 1 Avenger Emblem + 12 Luminite Bar |
 
 ## 11. 🔁 The combat loop
 
@@ -276,20 +288,26 @@ what it lasts, and the bar does not fill while it runs.
 > and every shot spends 10) and **the mod's bows are already yours**. Your pre-HM goal: **raise Bow
 > affinity** to come out an Archer.
 
-| Boss | Bow | Armour | Accessories |
-|---|---|---|---|
-| **King Slime** | **Hunter's Branch** (wood + gel) | Vanilla / the mod's ore | Hermes Boots, Cloud in a Bottle |
-| **Eye of Cthulhu** | Hunter's Branch -> **Falcon Bow** (evil bars) or **Wind Whisper** (sky islands) | Vanilla | **Hunter's Lens** (Aglet + leather + feathers) |
-| **Eater / Brain** | **Woodland Longbow** (the Merchant, after the Eye) / Falcon Bow | Vanilla / **Hunter's Garb** | Hunter's Lens |
-| **Queen Bee** | **Jungle Stinger** (stingers + spores + vines) | Hunter's Garb | Hunter's Lens |
-| **Skeletron** | **Corrupt / Crimson Hunter** (their bars + scales or tissue) | Hunter's Garb | Hunter's Lens, Obsidian Skull |
-| **Deerclops** | Corrupt / Crimson Hunter | Hunter's Garb | Hunter's Lens |
-| **Prototype-01** (the mod's boss) | **Molten Longbow** (hellstone) | Hunter's Garb | Hunter's Lens, boots + balloon |
-| **Wall of Flesh** | Molten Longbow: the best bow for the Wall | Hunter's Garb | Hunter's Lens, Archery potions |
+| Boss | Weapons | Armour | Accessories | How |
+|---|---|---|---|---|
+| **King Slime** | Hunter's Branch (5), Training Bow (9) | Soulstone (10) | Hunter's Lens, Soul of the Hunt, Hermes Boots, Cloud in a Bottle | Stand on a platform above it and shoot down |
+| **Eye of Cthulhu** | Wind Whisper (9), Hunter's Branch (5) | Animite (16) | Hunter's Lens, Soul of the Hunt, Shark Tooth Necklace | Shoot while it hovers, run sideways when it charges |
+| **Eater / Brain** | Falcon Bow (10), Jungle Stinger (7) | Animite (16) | Hunter's Lens, Soul of the Hunt, Shark Tooth Necklace, Band of Regeneration | Eater: shoot along its body. Brain: the Creepers first |
+| **Queen Bee** | Crimson Hunter (15), Woodland Longbow (9) | Revenite (22) | Hunter's Lens, Soul of the Hunt, Shark Tooth Necklace | Dodge her charges up and down, shoot while she hovers |
+| **Skeletron** | Molten Longbow (24), Revenite Longbow (19) | Revenite (22) | Hunter's Lens, Soul of the Hunt, Obsidian Skull | The hands first, then the head. Finish before dawn |
+| **Deerclops** | Molten Longbow (24), Revenite Longbow (19) | Hunter's (17) | Hunter's Lens, Soul of the Hunt, Obsidian Shield | Do not run far: away from everyone it cannot be hurt |
+| **Prototype-01** | Molten Longbow (24), Revenite Longbow (19) | Hunter's (17) | Hunter's Lens, Soul of the Hunt, Obsidian Shield, Lightning Boots | It copies YOUR class. Its attacks come in order, then it rests with the core bare: shoot then |
+| **Wall of Flesh** | Molten Longbow (24) | Hunter's (17) | Hunter's Lens, Chainstring, Archery Potion, Shark Tooth Necklace | A long bridge across the Underworld; aim at the eyes |
 
-**How to summon Prototype-01:** the **Corrupted Soul Core** -- buy it from the Eternal for 3 gold as
-soon as you carry a class Soul, or craft it at an anvil from 2 Ancient Battery + 6 Energy Crystal +
-10 Damaged Circuit. It closes pre-hardmode.
+**How to call Prototype-01:** with the **Corrupted Soul Core**. The Eternal sells it for 3 gold once
+you carry a class Soul, or it is made at an anvil (2 Ancient Battery + 6 Energy Crystal + 10 Damaged
+Circuit). It is **four bosses in one**: it takes the form of YOUR Soul, so to you it comes with a
+bow, like a Ranger. Its attacks always come **in the same order**, and at the end it rests **with
+its core bare**: that is your moment.
+
+**What it drops:** Prototype Cores, Soul Alloy, the Soulforged Sabre, the accessory of its form (for
+you, the **Chainstring**) and the **Prototype Learning Module**, which gives **+5% experience
+forever** (one per character).
 
 > ✨ **Killing the Wall at level 20 makes you an Archer** and you receive the **Longbow (36 / 26 t)** and 250
 > wooden arrows. Here the prey, the Hawk's Eye and the other half of the nodes begin.
@@ -302,24 +320,23 @@ soon as you carry a class Soul, or craft it at an anvil from 2 Ancient Battery +
 > mechanic's unlocks: **Deep on killing Plantera** (the Eye lasts 6 s and hits harder), **Perfect
 > on killing the Moon Lord** (7 s). **Golden rule:** mark, hunt, and open the Eye where it counts.
 
-| Boss | Bow | Armour | Key accessories |
-|---|---|---|---|
-| **Queen Slime** | Longbow -> **Mythril Precision Bow** (mythril + souls of light) | **Stalker** (adamantite / titanium + souls of night): your prey fills more | Hunter's Lens -> **Falcon Eye** (Lens + Magic Quiver + Ranger Emblem) |
-| **The Twins** | Mythril Precision Bow; mark them one at a time | Stalker | Falcon Eye |
-| **The Destroyer** | **Frostpiercer** (Ice Mimic) or Mythril; Piercing Shot pierces its segments | Stalker | Falcon Eye, **Steady Nerve** (Lens + Cross Necklace + hallowed bars) |
-| **Skeletron Prime** | Frostpiercer / Mythril Precision Bow; mark him, not the arms | Stalker | Falcon Eye + Steady Nerve |
-| **Prototype-02** (the mod's boss) | **Chlorophyte Sniper Bow** (chlorophyte) | **Hawkeye Garb** (chlorophyte + souls of sight): the Eye comes back sooner | Falcon Eye + Steady Nerve |
-| **Plantera** 🔓 Deep | Chlorophyte Sniper Bow: it corrects its course toward her | Hawkeye Garb | With shroomite, **Huntmaster's Scope** (Falcon Eye + Steady Nerve): both in one slot |
-| **Golem** | **Eclipse Recurve** (Mothron) -> after it, **Temple Judgement** (1 in 3) | Hawkeye Garb -> **Sunhawk** (shroomite + Nullsteel + souls of flight): the Eye longer and stronger | Huntmaster's Scope |
-| **Duke Fishron** | Temple Judgement -> after it, **Dragonbone Bow** (1 in 4) or the Tsunami | Sunhawk | Scope |
-| **Empress of Light** | Dragonbone Bow / Tsunami | Sunhawk | Scope, Avenger Emblem |
-| **Lunatic Cultist** | Dragonbone Bow | Sunhawk | Scope |
-| **Pillars** | **Celestial Horizon** (six fragments of each pillar) | Sunhawk | Scope |
-| **Moon Lord** 🔓 Perfect | Celestial Horizon -> after it, **Eternal Horizon** or the Phantasm | Sunhawk | **Eternal Sight** -> with the Scope and 8 luminite bars, **Covenant of the Hunt**: the whole family in one slot |
+| Boss | Weapons | Armour | Accessories | How |
+|---|---|---|---|---|
+| **Queen Slime** | Longbow (36), Mythril Precision Bow (25) | Stalker's (27) | Falcon Eye, Wings, Ranger Emblem | Keep a platform over her; at half life she flies |
+| **The Twins** | Mythril Precision Bow (25), Longbow (36) | Stalker's (27) | Falcon Eye, Wings, Ranger Emblem | One at a time: Retinazer first, it never stops shooting |
+| **The Destroyer** | Frostpiercer (26), Mythril Precision Bow (25) | Stalker's (27) | Falcon Eye, Wings, Cross Necklace | Whatever pierces hits many segments. Its probes drop hearts |
+| **Skeletron Prime** | Frostpiercer (26), Mythril Precision Bow (25) | Stalker's (27) | Falcon Eye, Steady Nerve, Wings, Ranger Emblem | Go for the head, the arms can wait. Only at night |
+| **Prototype-02** | Chlorophyte Sniper Bow (58), Nullsteel Repeater (46) | Hawkeye (39) | Falcon Eye, Steady Nerve, Avenger Emblem | Woken with the Awakened Soul Core, once the 3 mechanical bosses are down |
+| **Plantera** | Chlorophyte Sniper Bow (58), Nullsteel Repeater (46) | Hawkeye (39) | Falcon Eye, Steady Nerve, Avenger Emblem, Charm of Myths | Dig a wide arena in the underground jungle before you break the bulb |
+| **Golem** | Eclipse Recurve (145), Chlorophyte Sniper Bow (58) | Sunhawk (43) | Huntmaster's Scope, Sniper Scope, Ankh Shield | It barely moves: keep your distance from its fists |
+| **Duke Fishron / Empress of Light** | Temple Judgement (174), Eclipse Recurve (145) | Sunhawk (43) | Huntmaster's Scope, Destroyer Emblem, Master Ninja Gear | Duke: on the beach, run in circles. Empress: only at night |
+| **Lunatic Cultist + Pillars** | Dragonbone Bow (107), Temple Judgement (174) | Sunhawk (43) | Huntmaster's Scope, Celestial Shell, Sniper Scope | Never hit his copies. Then the 4 Pillars: kill their armies to drop the shields |
+| **Moon Lord** | Celestial Horizon (144), Dragonbone Bow (107) | Sunhawk (43) | Huntmaster's Scope, Celestial Shell, Ankh Shield | Hit each eye while it is open: the hands, the head, then the core |
+| **After the Moon Lord** | Eternal Horizon (147) | Sunhawk (43) | Eternal Sight, Covenant of the Hunt | Luminite and the Pillars' fragments make your last pieces |
 
-**How to summon Prototype-02:** the **Awakened Soul Core** -- 6 Prototype Core (from Prototype-01) +
-3 Souls of Might + 3 of Sight + 3 of Fright, at a Mythril/Orichalcum anvil. After the three
-mechanical bosses.
+**How to call Prototype-02:** with the **Awakened Soul Core**. In hardmode the Eternal sells it for
+12 gold, or it is made from 6 Prototype Core + 3 Soul of Might + 3 Soul of Sight + 3 Soul of Fright.
+It drops the Refined Prototype Core and the Soulforged Greatsaber.
 
 > ✨ **Against multi-part bosses (the Twins, the Destroyer, the Moon Lord):** mark the part you are
 > shooting; when it falls, the mark jumps to the next, and the Eye bends your arrows toward it.

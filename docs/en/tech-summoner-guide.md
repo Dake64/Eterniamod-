@@ -181,17 +181,27 @@ Each Tech Summoner milestone gives **+2 summon armor penetration** and **+2% sum
 
 ## 10. Armour and accessories
 
-**Armour:** a ladder, each rung one part of the craft (the set bonus only works as a Tech
-Summoner; the pieces give slots and damage to any Summoner):
+**Armour:** a ladder: each of your sets **is made from the one before**. The pieces serve any
+Summoner; the bonus of all three, from the second set on, only works as a Tech Summoner. The six
+made of the mod's metals (Soulstone, Animite, Revenite, Wraithite, Aetherium and Nullsteel) serve
+**any class**:
 
-| Set | Stage | Pieces | Set bonus |
-|---|---|---|---|
-| **Salvager** (welder's mask) | Adamantite / titanium + Damaged Circuit + souls of night | +2 slots, +14% damage, +6% whip speed | **THE SCRAP:** the bar fills 25% faster and scrap flies to you from 50% farther |
-| **Exoframe** | Chlorophyte + drone parts | +2 slots, +22% damage, +10% whip speed | **THE SUIT:** plates 20% thicker and the suit holds 2 s longer |
-| **Dreadnought** (machine head) | Beetle husk + Nullsteel + souls of fright (after Golem) | +2 slots, +34% damage | **THE ARSENAL:** +2 slots, and the suit's weapon and its turrets hit 10% harder |
+| When | Set | Defense | The pieces | With all three | Made of |
+|---|---|---|---|---|---|
+| From the start | **Soulstone** | 10 | +2% critical chance / +2% damage / +5% movement speed | +6% damage for your Soul's class | 33 Soulstone Bar |
+| From the start | **Animite** | 16 | +4% critical chance / +4% damage / +8% movement speed | +10% damage for your Soul's class, and +2 defense | the Soulstone set + 27 Animite Bar |
+| The evil biome, the jungle, the Underworld | **Revenite** | 22 | +6% critical chance / +6% damage / +10% movement speed | +14% damage and +5% crit for your Soul's class, and +4 defense | the Animite set + 33 Revenite Bar |
+| The evil biome, the jungle, the Underworld | **Packmaster's** | 14 | +1 minion / +10% summon damage / +5% summon damage and +8% movement speed | +2 minions, and your whip tags bite deeper | 36 Bee Wax + 20 Leather |
+| Early hardmode | **Salvager's** | 22 | +1 minion and +6% summon damage / +1 minion and +8% summon damage / +6% whip speed and +8% movement speed | Scrap fills the bar 25% faster, and it flies to you from 50% farther | the Packmaster's set + 25 Adamantite/Titanium Bar + 30 Damaged Circuit + 20 Soul of Night |
+| Early hardmode | **Wraithite** | 36 | +6% critical chance / +7% damage / +3% crit and +10% movement speed | +16% damage for your Soul's class, and +4 defense | 48 Wraithite Bar |
+| Early hardmode | **Aetherium** | 46 | +8% critical chance / +9% damage / +4% damage and +12% movement speed | +22% damage and +6% crit for your Soul's class, and +6 defense | the Wraithite set + 33 Aetherium Bar |
+| After the mechanical bosses | **Exoframe** | 34 | +1 minion and +8% summon damage / +1 minion and +14% summon damage / +10% whip speed and +8% movement speed | The suit's plates are 20% thicker, and it lasts 2 seconds longer | the Salvager's set + 26 Chlorophyte Bar + 8 Drone Chassis + 7 Command Chip + 9 Servo Core |
+| After the mechanical bosses | **Nullsteel** | 58 | +10% critical chance / +12% damage / +5% damage and +14% movement speed | +30% damage and +10% crit for your Soul's class, and +8 defense | the Aetherium set + 40 Nullsteel Bar |
+| After Golem | **Dreadnought** | 37 | +1 minion and +12% summon damage / +1 minion and +14% summon damage / +8% summon damage and +10% movement speed | +2 minion slots, and the suit's weapon and its turrets hit 10% harder | the Exoframe set + 14 Beetle Husk + 20 Nullsteel Bar + 20 Soul of Fright |
 
-**Accessories — the Machine family:** they merge, and the merged piece gives what its parts did
-in **a single slot** plus its own gift (and can't be worn with what it absorbed):
+**Accessories -- the Machine family:** they fuse, and a fused piece gives what its parts gave in
+**one slot** plus a gift of its own (and is not worn beside what it absorbed). The table ends with
+the ones that serve your whole class:
 
 ```
 Capacitor Bank ─┬─ Fusion Capacitor ──┐
@@ -199,14 +209,16 @@ Capacitor Bank ─┬─ Fusion Capacitor ──┐
 Eternal Crown ──────────────────────────────────────────┴─ Covenant of the Machine
 ```
 
-| Accessory | Recipe | Any Summoner | The Tech Summoner |
-|---|---|---|---|
-| **Capacitor Bank** | 8 Energy Crystal + 10 Damaged Circuit, anvil (before the Wall) | +5% damage | scrap fills 30% more |
-| **Fusion Capacitor** | Bank + Summoner Emblem + 10 Ancient Battery, mythril anvil | +1 slot, +5% | the Bank's and the suit 2 s longer |
-| **Reactive Plating** | Bank + 6 Plasma Core + 8 souls of light, mythril anvil | +1 slot, +5% | the Bank's and plates 10% thicker |
-| **Assembly Core** | Fusion Capacitor + Reactive Plating + 10 ectoplasm (after Plantera) | +2 slots, +5% | all of the above and the Q rests 2 s less |
-| **Eternal Crown** | Soul of the Pack + Avenger Emblem + 12 luminite | +2 slots, +14% | scrap 30% more and plates 10% thicker (and its own for the other two Summoners) |
-| **Covenant of the Machine** | Assembly Core + Eternal Crown + 8 luminite | +4 slots, +19% | all of the above (scrap 69% more, suit 2 s longer, plates 20% thicker, Q 2 s less) and the weapon and its turrets hit 10% harder |
+| Accessory | What it does | Made of |
+|---|---|---|
+| **Capacitor Bank** | +5% summon damage. Tech Summoner: scrap fills the bar 30% faster | 8 Energy Crystal + 10 Damaged Circuit |
+| **Fusion Capacitor** | +5% summon damage and +1 minion. Tech Summoner: scrap fills the bar 30% faster, and the suit lasts 2 seconds longer | **Capacitor Bank** + 1 Summoner Emblem + 10 Ancient Battery |
+| **Reactive Plating** | +5% summon damage and +1 minion. Tech Summoner: scrap fills the bar 30% faster, and the suit's plates are 10% thicker | **Capacitor Bank** + 6 Plasma Core + 8 Soul of Light |
+| **Assembly Core** | The Capacitor and the Plating, built into one. +5% summon damage and +2 minions. Tech Summoner: scrap fills the bar 30% faster; the suit lasts 2 seconds longer and its plates are 10% thicker, and after it the key rests 2 seconds less | **Fusion Capacitor** + **Reactive Plating** + 10 Ectoplasm |
+| **Covenant of the Machine** | +19% summon damage and +4 minions. Tech Summoner: scrap fills the bar 69% faster; the suit lasts 2 seconds longer, its plates are 20% thicker and its weapon and turrets hit 10% harder; after it, the key rests 2 seconds less | **Assembly Core** + **Eternal Crown** + 8 Luminite Bar |
+| **Soul of the Pack** | For any Summoner. +6% summon damage, +1 minion | 8 Leather + 20 Bone + 2 Vine, or sold by the Eternal |
+| **Whipclaw** | For any Summoner. +6% summon damage. When you are hit, it spurs your pack: for 3 seconds your minions, sentries and whips deal 50% more damage | Dropped by Prototype-01 (always) |
+| **Eternal Crown** | The Summoner's capstone: +14% summon damage and +2 minions. Beast Tamer: Ferocity fills 30% faster, and the Primal Form hits 12% harder. Tech Summoner: scrap fills the bar 30% faster, and the suit's plates are 10% thicker. Advanced Summoner: Command fills 30% faster, and the Ascension's echoes carry 5% more of the hit | **Soul of the Pack** + 1 Avenger Emblem + 12 Luminite Bar |
 
 > The three Summoner covenants (the Host's, the Wild's and the Machine's) share the Eternal Crown:
 > none can be worn with another or with the Crown.
@@ -227,23 +239,33 @@ Skull), Damaged Circuit and sometimes an Ancient Battery; the **Martian invasion
 Crystal, Plasma Core and Ancient Battery. There are batteries in chests too.
 
 **The kits.** Each drone takes **one slot**. Per slot, each drone hits between **0.90x and 0.96x**
-the vanilla summon of its stage. Each fires its own way (the Tesla electrifies, the Plasma burns,
-the Rail pierces, the Missile seeks and explodes):
+the vanilla summon of its stage. Since 0.12 **each model flies and fights in its own way**.
 
-| Kit (drone) | Damage / a shot every | Recipe (besides the parts) | Stage |
-|---|---|---|---|
-| **Scout** | 35 / 48 ticks | 1 chassis, 1 servo, 1 chip; anvil | the Dungeon |
-| **Repeater** | 20 / 26 | 2, 2, 1 + 15 Energetic Fragment | the Dungeon |
-| **Tesla** | 39 / 38 | 2, 2, 2 + 4 Plasma Core | the end of pre-Hardmode |
-| **Plasma** | 63 / 40 | 3, 3, 2 + 8 Plasma Core + 8 mythril/orichalcum; mythril anvil | early Hardmode |
-| **Rail** | 125 / 62 | 4, 3, 3 + 6 Ancient Battery + 10 hallowed bars | after the mechs |
-| **Missile** | 258 / 52 | 5, 4, 4 + 10 Ancient Battery + 8 chlorophyte + 6 ectoplasm | after Plantera |
-| **Omega** | 143 / 24 | 6, 5, 5 + 15 Ancient Battery + 10 luminite; Ancient Manipulator | after the Moon Lord |
+**The whips** are the Tech Summoner's only. Outside the suit they **mark**: your drones attack the
+marked foe and hit it harder.
 
-**The whips** (Tech Summoner only): the **Tech Whip** (on promotion; 32 / 24 ticks, +12 to its
-target), the **Circuit Lash** (37 / 26; 8 mythril/orichalcum + 10 Damaged Circuit; +12) and the
-**Omega Lash** (108 / 20; 12 luminite + 8 Ancient Battery; +24). Outside the suit they **mark**:
-your drones attack the marked foe and hit it harder.
+(The numbers, the recipes and what each one does come out of the game, as of 0.12. **Left** and
+**right** are the clicks; **hold** is keeping the button down.)
+
+| When | Weapon | Damage | What it does | How to get it |
+|---|---|---|---|---|
+| From the start | **Training Whip** | 8 | Only the tip cracks: 160% there | 10 Wood |
+| From the start | **Leather Lash** | 15 | **Left:** Tags foes, and weakens beasts to tame. **Right:** The lasso: drags a small foe to your feet | **Training Whip** + 6 Leather + 6 Iron/Lead Bar |
+| The evil biome, the jungle, the Underworld | **Thorn Lash** | 23 | **Left:** Poison; barbs that miss take root. **Right:** A volley of 5 poison barbs | 8 Stinger + 4 Vine + 6 Jungle Spores |
+| The evil biome, the jungle, the Underworld | **Revenite Lash** | 16 | A cord to your nearest creature, that flies into the foe | 13 Revenite Bar |
+| The evil biome, the jungle, the Underworld | **Bloodfang Whip** | 25 | Bites going and tears coming back; tagged foes bleed | **Leather Lash** + 8 Demonite/Crimtane Bar + 6 Shadow Scale/Tissue Sample |
+| The evil biome, the jungle, the Underworld | **Molten Lash** | 40 | **Left:** Sets tagged foes ablaze. **Hold left:** A ring of fire that grows; let go and it lashes | **Leather Lash** + 10 Hellstone Bar |
+| After Skeletron | **Repeater Drone Kit** | 20 · 10 mana | REPEATER: flies over the foe firing 5 rounds | **Scout Drone Kit** + 1 Drone Chassis + 1 Servo Core + 1 Command Chip + 10 Energetic Fragment |
+| After Skeletron | **Scout Drone Kit** | 35 · 10 mana | SCOUT: lights the foe, and every drone's shots bend to it | 1 Drone Chassis + 1 Servo Core + 1 Command Chip |
+| After Skeletron | **Tesla Drone Kit** | 39 · 12 mana | TESLA: a fence of lightning between two of them | **Scout Drone Kit** + 1 Drone Chassis + 1 Servo Core + 1 Command Chip + 4 Plasma Core |
+| Early hardmode | **Tech Whip** | 32 | A claw: picks up scrap and hurls it with the next lash | Your gift when you awaken |
+| Early hardmode | **Circuit Lash** | 37 | Stays plugged in: current runs from the foe to your drones | 8 Mythril/Orichalcum Bar + 10 Damaged Circuit |
+| Early hardmode | **Plasma Drone Kit** | 63 · 12 mana | PLASMA: a bomber, two bombs a pass | **Tesla Drone Kit** + 1 Drone Chassis + 1 Servo Core + 1 Command Chip + 4 Plasma Core + 8 Mythril/Orichalcum Bar |
+| After the mechanical bosses | **Rail Drone Kit** | 125 · 14 mana | RAIL: a sniper whose round goes through 3 foes | **Repeater Drone Kit** + 2 Drone Chassis + 1 Servo Core + 1 Command Chip + 6 Ancient Battery + 8 Hallowed Bar |
+| After the mechanical bosses | **Nullsteel Lash** | 40 | Its tip comes out behind the foe, up to 24 tiles away, through walls | **Revenite Lash** + 10 Nullsteel Bar |
+| After Plantera | **Missile Drone Kit** | 258 · 15 mana | MISSILE: three missiles that seek and burst | **Plasma Drone Kit** + 2 Drone Chassis + 1 Servo Core + 2 Command Chip + 10 Ancient Battery + 8 Chlorophyte Bar + 6 Ectoplasm |
+| After the Moon Lord | **Omega Lash** | 108 | **Left:** Marks the foe for the whole fleet. **Hold right:** Draw a route and 5 drones fly it firing | **Circuit Lash** + 10 Luminite Bar + 8 Ancient Battery |
+| After the Moon Lord | **Omega Drone Kit** | 143 · 16 mana | **Left:** OMEGA: a wedge that never stops firing. **Right:** 3 or more join into a WARSHIP for 6 s | **Missile Drone Kit** + 1 Drone Chassis + 1 Servo Core + 1 Command Chip + 8 Ancient Battery + 10 Luminite Bar |
 
 **Vanilla summons fight too**, but they **don't drop scrap and don't join the suit**: the suit is
 made of drones. Fill your slots with drones.
@@ -292,12 +314,26 @@ and the Omega hit several at once, and Scrap Furnace holds the suit longer with 
 > ASSEMBLE. Your pre-HM goal: **raise Tech affinity** (the tree's Tech branch) and build your
 > first drones.
 
-| Stage | What to do |
-|---|---|
-| **Meteorites** | Kill Meteor Heads: Energetic Fragment, Energy Crystal and the odd Plasma Core |
-| **Skeletron** (the Dungeon) | Damaged Circuit from its enemies → the three parts → **Scout** and **Repeater**, and the **Capacitor Bank** |
-| **Before the Wall** | **Tesla** (4 Plasma Core) |
-| **Wall of Flesh** | At level 20 with Tech affinity in the lead |
+| Boss | Weapons | Armour | Accessories | How |
+|---|---|---|---|---|
+| **King Slime** | Training Whip (8), Leather Lash (15) | Soulstone (10) | Soul of the Pack, Hermes Boots, Cloud in a Bottle | Stay on a platform and keep your whip on the King |
+| **Eye of Cthulhu** | Leather Lash (15) | Animite (16) | Soul of the Pack, Band of Regeneration | Run sideways on a long platform and keep the whip on it |
+| **Eater / Brain** | Thorn Lash (23), Leather Lash (15) | Animite (16) | Soul of the Pack, Band of Regeneration, Feral Claws (your whip) | Eater: whip any segment. Brain: the Creepers first |
+| **Queen Bee** | Bloodfang Whip (25), Thorn Lash (23) | Revenite (22) | Soul of the Pack, Feral Claws (your whip) | Fight in the open: clear her nest before you wake her |
+| **Skeletron** | Molten Lash (40), Bloodfang Whip (25) | Packmaster's (14) | Soul of the Pack, Pygmy Necklace (Witch Doctor) | Mark a hand, then the other, then the head. Finish before dawn |
+| **Deerclops** | Repeater Drone Kit (20), Scout Drone Kit (35) | Packmaster's (14) | Capacitor Bank, Soul of the Pack, Pygmy Necklace, Bewitching Table | Do not run far: away from everyone it cannot be hurt |
+| **Prototype-01** | Tesla Drone Kit (39), Scout Drone Kit (35) | Packmaster's (14) | Capacitor Bank, Soul of the Pack, Pygmy Necklace, Lightning Boots | It copies YOUR class. Its attacks come in order, then it rests with the core bare: whip it then |
+| **Wall of Flesh** | Tesla Drone Kit (39), Molten Lash (40) | Packmaster's (14) | Capacitor Bank, Whipclaw, Summoning Potion, Bewitching Table | A long bridge across the Underworld; keep the whip on the mouth |
+
+**How to call Prototype-01:** with the **Corrupted Soul Core**. The Eternal sells it for 3 gold once
+you carry a class Soul, or it is made at an anvil (2 Ancient Battery + 6 Energy Crystal + 10 Damaged
+Circuit). It is **four bosses in one**: it takes the form of YOUR Soul, so to you it comes with a
+whip and its creatures, like a Summoner. Its attacks always come **in the same order**, and at the
+end it rests **with its core bare**: that is your moment.
+
+**What it drops:** Prototype Cores, Soul Alloy, the Soulforged Sabre, the accessory of its form (for
+you, the **Whipclaw**) and the **Prototype Learning Module**, which gives **+5% experience forever**
+(one per character).
 
 > ✨ **Killing the Wall at level 20 makes you a Tech Summoner** and gives you the **Tech Whip**.
 > The scrap and ASSEMBLE start here.
@@ -308,15 +344,20 @@ and the Omega hit several at once, and Scrap Furnace holds the suit longer with 
 > dies** and **the full arsenal when the Moon Lord dies**. **Golden rule:** every slot full of
 > drones, and walk over the scrap.
 
-| Boss | Drones | Armour | Accessories |
-|---|---|---|---|
-| **Queen Slime / The Twins** | **Plasma** + Circuit Lash | **Salvager** | Bank → **Fusion Capacitor** or **Reactive Plating** |
-| **The Destroyer / Skeletron Prime** | Plasma → **Rail** | Salvager | Fusion Capacitor + Reactive Plating |
-| **Prototype-02** (the mod's boss) | Rail | **Exoframe** | Fusion Capacitor + Reactive Plating |
-| **Plantera** 🔓 the turret | Rail → **Missile** (and a few Rails as the turret) | Exoframe | **Assembly Core** |
-| **Golem** | Missile + Rail | Exoframe → **Dreadnought** | Assembly Core |
-| **Duke Fishron / Empress of Light / Lunatic Cultist** | Missile + Rail | Dreadnought | Assembly Core |
-| **Moon Lord** 🔓 the full arsenal | **Omega** + Omega Lash, and a few Missiles and Rails | Dreadnought | Assembly Core + **Eternal Crown** → **Covenant of the Machine** |
+| Boss | Weapons | Armour | Accessories | How |
+|---|---|---|---|---|
+| **Queen Slime** | Tech Whip (32), Plasma Drone Kit (63) | Salvager's (22) | Capacitor Bank, Wings, Summoner Emblem | Mark her, not her slimes. At half life she flies |
+| **The Twins** | Plasma Drone Kit (63), Circuit Lash (37) | Salvager's (22) | Fusion Capacitor, Reactive Plating, Wings, Summoner Emblem | Mark one until it falls, then the other |
+| **The Destroyer** | Rail Drone Kit (125), Circuit Lash (37) | Salvager's (22) | Fusion Capacitor, Reactive Plating, Wings, Pygmy Necklace | Mark any segment and stay high. Its probes drop hearts |
+| **Skeletron Prime** | Rail Drone Kit (125), Circuit Lash (37) | Salvager's (22) | Fusion Capacitor, Reactive Plating, Wings, Summoner Emblem | Mark the head, not the arms. Only at night |
+| **Prototype-02** | Rail Drone Kit (125), Nullsteel Lash (40) | Exoframe (34) | Fusion Capacitor, Reactive Plating, Avenger Emblem | Woken with the Awakened Soul Core, once the 3 mechanical bosses are down |
+| **Plantera** | Rail Drone Kit (125), Nullsteel Lash (40) | Exoframe (34) | Fusion Capacitor, Reactive Plating, Avenger Emblem, Charm of Myths | Dig a wide arena in the underground jungle before you break the bulb |
+| **Golem** | Missile Drone Kit (258), Rail Drone Kit (125) | Exoframe (34) | Assembly Core, Hercules Beetle, Necromantic Scroll | It barely moves: your pack does the work, you jump its fists |
+| **Duke Fishron / Empress of Light** | Missile Drone Kit (258), Rail Drone Kit (125) | Dreadnought (37) | Assembly Core, Papyrus Scarab, Master Ninja Gear | Duke: on the beach, run in circles. Empress: only at night |
+| **Lunatic Cultist + Pillars** | Missile Drone Kit (258), Rail Drone Kit (125) | Dreadnought (37) | Assembly Core, Papyrus Scarab, Celestial Shell | Never mark his copies. Then the 4 Pillars: kill their armies to drop the shields |
+| **Moon Lord** | Missile Drone Kit (258), Rail Drone Kit (125) | Dreadnought (37) | Assembly Core, Papyrus Scarab, Ankh Shield | Mark each eye while it is open: the hands, the head, then the core |
+| **After the Moon Lord** | Omega Drone Kit (143), Omega Lash (108) | Dreadnought (37) | Eternal Crown, Covenant of the Machine | Luminite and the Pillars' fragments make your last pieces |
 
-**How to summon Prototype-02:** the **Awakened Soul Core** — 6 Prototype Core (from
-Prototype-01) + 3 Souls of Might + 3 of Sight + 3 of Fright, at a Mythril/Orichalcum anvil.
+**How to call Prototype-02:** with the **Awakened Soul Core**. In hardmode the Eternal sells it for
+12 gold, or it is made from 6 Prototype Core + 3 Soul of Might + 3 Soul of Sight + 3 Soul of Fright.
+It drops the Refined Prototype Core and the Soulforged Greatsaber.

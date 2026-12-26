@@ -146,7 +146,8 @@ namespace Eternia.Content.Items.Weapons.Fighter
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.LunarBar, 12)
+                .AddIngredient<NightfallGauntlets>(1)
+                .AddIngredient(ItemID.LunarBar, 10)
                 .AddIngredient(ItemID.FragmentSolar, 5)
                 .AddTile(TileID.LunarCraftingStation)
                 .Register();

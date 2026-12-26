@@ -96,7 +96,8 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.HallowedBar, 10)
+                .AddIngredient<MythrilRipper>(1)
+                .AddIngredient(ItemID.HallowedBar, 8)
                 .AddIngredient(ItemID.SoulofNight, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

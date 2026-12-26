@@ -86,7 +86,7 @@ if ($staffBase -match "NewProjectileDirect|useStyle|Item\.shoot|Item\.damage") {
 # The tamed creatures keep the shared pack buff alive, as the old beasts did, and are real
 # summon-damage slot minions.
 $tamed = Read-File "Content\Projectiles\Summoner\TamedCreatureMinion.cs"
-if ($tamed -notmatch "BeastMinionBuff" -or $tamed -notmatch "BeastMinionActive = true") {
+if ($tamed -notmatch "BeastMinionBuff" -or $tamed -notmatch "\.Reported = true") {
     throw "TamedCreatureMinion should stay out through the shared BeastMinionBuff."
 }
 if ($tamed -notmatch "Projectile\.minion\s*=\s*true" -or $tamed -notmatch "minionSlots" -or

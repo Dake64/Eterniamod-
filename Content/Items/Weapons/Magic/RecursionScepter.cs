@@ -79,7 +79,8 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.HallowedBar, 12)
+                .AddIngredient<StarlitWand>(1)
+                .AddIngredient(ItemID.HallowedBar, 10)
                 .AddIngredient(ItemID.SoulofSight, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

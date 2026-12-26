@@ -63,7 +63,8 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddRecipeGroup("EterniaEvilBar", 8)
+                .AddIngredient<InitiatesGrimoire>(1)
+                .AddRecipeGroup("EterniaEvilBar", 6)
                 .AddRecipeGroup("EterniaEvilScale", 6)
                 .AddTile(TileID.Anvils)
                 .Register();

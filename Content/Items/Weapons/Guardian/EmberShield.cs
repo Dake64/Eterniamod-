@@ -99,7 +99,8 @@ namespace Eternia.Content.Items.Weapons.Guardian
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.HellstoneBar, 12)
+                .AddIngredient<IronShield>(1)
+                .AddIngredient(ItemID.HellstoneBar, 10)
                 .AddTile(TileID.Anvils)
                 .Register();
         }

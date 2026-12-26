@@ -15,7 +15,7 @@ namespace Eternia.Content.Items.Weapons.Promotion
 
         public override bool CanUseItem(Player player)
         {
-            return SubclassLockHelper.PlayerHasSubclass(
+            return SubclassLockHelper.Allows(
                 player,
                 RequiredSubclass);
         }

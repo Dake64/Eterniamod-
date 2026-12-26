@@ -43,7 +43,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient<AnimiteBar>(10)
+                .AddIngredient<SoulstoneHelm>(1)
+                .AddIngredient<AnimiteBar>(7)
                 .AddTile(TileID.Anvils)
                 .Register();
     }
@@ -64,7 +65,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient<AnimiteBar>(16)
+                .AddIngredient<SoulstoneChest>(1)
+                .AddIngredient<AnimiteBar>(11)
                 .AddTile(TileID.Anvils)
                 .Register();
     }
@@ -85,7 +87,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient<AnimiteBar>(13)
+                .AddIngredient<SoulstoneGreaves>(1)
+                .AddIngredient<AnimiteBar>(9)
                 .AddTile(TileID.Anvils)
                 .Register();
     }

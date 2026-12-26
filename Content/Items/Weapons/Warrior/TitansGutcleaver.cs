@@ -80,8 +80,9 @@ namespace Eternia.Content.Items.Weapons.Warrior
         public override void AddRecipes()
         {
             CreateRecipe()
+                .AddIngredient<SanguineCleaver>(1)
                 .AddIngredient(ItemID.BeetleHusk, 8)
-                .AddIngredient(ItemID.ChlorophyteBar, 12)
+                .AddIngredient(ItemID.ChlorophyteBar, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
         }

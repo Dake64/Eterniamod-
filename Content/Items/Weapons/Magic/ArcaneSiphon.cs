@@ -55,9 +55,10 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override void AddRecipes()
         {
             CreateRecipe()
+                .AddIngredient<WellspringTome>(1)
                 .AddIngredient(ItemID.SoulofLight, 8)
                 .AddIngredient(ItemID.SoulofNight, 8)
-                .AddIngredient(ItemID.CrystalShard, 12)
+                .AddIngredient(ItemID.CrystalShard, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
         }

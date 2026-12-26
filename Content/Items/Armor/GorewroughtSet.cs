@@ -54,7 +54,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.HallowedBar, 12)
+                .AddIngredient<HemocarnageHelm>(1)
+                .AddIngredient(ItemID.HallowedBar, 8)
                 .AddIngredient(ItemID.SoulofFright, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
@@ -79,7 +80,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.HallowedBar, 18)
+                .AddIngredient<HemocarnageChest>(1)
+                .AddIngredient(ItemID.HallowedBar, 13)
                 .AddIngredient(ItemID.SoulofFright, 10)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
@@ -104,7 +106,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.HallowedBar, 14)
+                .AddIngredient<HemocarnageGreaves>(1)
+                .AddIngredient(ItemID.HallowedBar, 10)
                 .AddIngredient(ItemID.SoulofFright, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

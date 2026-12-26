@@ -15,10 +15,9 @@ Twelve subclasses, each with its own mechanic and arsenal:
 More than progression:
 - The Awakening: a real ceremony when the Wall of Flesh grants your subclass, and your mechanic
   deepens again at Plantera and the Moon Lord.
-- Prototype-01 and Prototype-02: Eternia's own bosses, the Failed Vessel and the Vessel Repaired,
-  made to hold the Eternal's soul -- three phases, and the loot of a vanilla boss.
-- The Boss Codex: a bestiary that tracks your kills, fastest clears, highest rarity faced, and
-  every boss's real drops and drop rates.
+- Prototype-01 and Prototype-02: Eternia's own bosses, made to hold the Eternal's soul. 01 COPIES YOUR
+  CLASS: a Warrior, a Mage, a Ranger and a Summoner each wake a different fight.
+- The Boss Codex: a road of every boss, how to call it, your kills, best times and its real drops.
 - Class potions, mechanic tonics and Soul Ascension, a permanent, respec-proof way to
   strengthen your Soul itself.
 
@@ -34,72 +33,57 @@ FIRST STEPS (new characters)
   until your Soul is active.
 
 GUIDES
-There is no wiki yet. The guides are in English, one post each in the Discord's #guides channel:
-progression, and every finished subclass (Swordsman, Fighter, Guardian, Infinity Mage, Cursed
-Mage, Elementalist, Archer, Gunslinger, Energy Gunner, Advanced Summoner, Beast Tamer) -- link
-below.
+There is no wiki yet. The guides are in English, one post for each of the twelve subclasses in the
+Discord's #guides channel, in pictures: how it plays, what to carry against every boss, and all of
+its weapons, armours and accessories -- link below.
 
 DISCORD
 Join the community -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y
 
-STATE OF THE MOD (0.11.1) -- what works, honestly
+STATE OF THE MOD (0.12) -- what works, honestly
 - READY: TWELVE subclasses: three Warrior, three Mage, three Ranger and three Summoner.
-  The SWORDSMAN (Crimson Trail, the bleed subclass): playtested from a fresh character to the
-  Moon Lord. The FIGHTER (Combo, the gates):
-  thirteen signature fists, the Combo and the five gates it opens, played and shaped live. The
-  GUARDIAN (Defense, the shield): thirteen signature shields, the aura, Guard and the Bastion,
-  played and balanced live. The INFINITY MAGE (the well and the Arcane Overload): eight weapons
-  of pure mana and the drops of its Overload, played and reshaped live. The CURSED MAGE
-  (Corruption and the Cursed Burst): twelve curse weapons with a signature each, the Energy
-  that is its mana and a Burst of power that eats your life. The ELEMENTALIST (one element and
-  its infusion): one element of four chosen by the tree, an infusion that makes every missile
-  your element's, sixteen staves with a missile of their own. The ARCHER (the hunt): mark your
-  prey, fill Concentration hitting it, then the Hawk's Eye -- every arrow a Perfect Shot that
-  seeks it. The GUNSLINGER (the weak points): points only you see on foes and bosses -- shatter,
-  interrupt, cripple, disarm, expose -- and Dead Eye's called shot, five times as hard. The
-  ENERGY GUNNER (the Discharge): every shot stores its damage in the heat, and the skill key lets
-  it all out as a piercing ray -- just before you burn, past the red line after Plantera. The
+  The SWORDSMAN (Crimson Trail, the bleed subclass): make them bleed, then execute them all. The
+  FIGHTER (Combo, the gates): the Combo and the five gates it opens. The GUARDIAN (Defense, the
+  shield): the aura, Guard and the Bastion. The INFINITY MAGE (the well and the Arcane Overload):
+  weapons of pure mana and the drops of its Overload. The CURSED MAGE (Corruption and the Cursed
+  Burst): a Burst of power that eats your life. The ELEMENTALIST (one element and its infusion):
+  one element of four, chosen by the tree. The ARCHER (the hunt): mark your prey, fill
+  Concentration, then the Hawk's Eye. The GUNSLINGER (the weak points): points only you see on foes
+  and bosses, and Dead Eye's called shot, five times as hard. The ENERGY GUNNER (the Discharge):
+  every shot stores its damage in the heat, and the skill key lets it all out as a piercing ray. The
   ADVANCED SUMMONER (the Ascension): the most slots of anyone, and a skill that makes every
-  summon -- vanilla's too -- hit harder and echo its blows. The BEAST TAMER (taming): what you
-  subdue and feed is yours, levelled in your Stable; its blood fills the PRIMAL FORM.
-  The TECH SUMMONER (ASSEMBLE): the skill key sticks your drones to you as a suit, with plates
-  and each kind's own weapon. The last eight reworked and balanced in simulated fights -- tell us what
-  still needs fixing. For the finished experience, bind a
-  Warrior Soul (the Bleed, Combo or Defense branch), a Mage Soul (the Infinity, Curse or
-  Elemental branch), a Ranger Soul (the Bow, Gun or Energy branch) or a Summoner Soul (the
-  Fusion, Beast or Tech branch).
+  summon -- vanilla's too -- echo its blows. The BEAST TAMER (taming): what you subdue and feed is
+  yours, and its blood fills the PRIMAL FORM. The TECH SUMMONER (ASSEMBLE): your drones stick to
+  you as a suit. All balanced in simulated fights: tell us what still needs fixing.
+- NEW IN 0.12, tested in the engine but not yet played by hand: the weapons' new moves and
+  Prototype-01's four forms.
 - IN PROGRESS: more subclasses, for future versions. They are unfinished and not balance-tested,
   so their paths stay closed until they are ready.
-- EXPERIMENTAL: multiplayer. The netcode is in (server-authoritative bleed, EXP split by damage
-  share, a boss damage meter, Codex kill credit, promotions and stances synced) but not yet
-  through a full two-client test.
+- EXPERIMENTAL: multiplayer. The netcode is in, but not yet through a full two-client test.
 - The core loop (Souls, EXP, stats, passives, the promotion at the Wall of Flesh), the Eternal
-  and its shop and the Boss Codex are playtested and work; so were both Prototypes, before 0.11
-  redrew them -- tell us how their new attacks fight.
-- Every sprite is the mod's own, and every weapon moves. Saves migrate across updates. With Boss
-  Checklist loaded, both Prototypes appear in its log (no dependency).
+  and its shop and the Boss Codex are playtested and work.
+- Every sprite is the mod's own. Saves migrate across updates. With Boss Checklist loaded, both
+  Prototypes appear in its log (no dependency).
 
 CHANGELOG
+0.12 (2026-12-26)
+- EVERY WEAPON FIGHTS ITS OWN WAY: each of the 189 weapons of the twelve subclasses has moves of its
+  own, most with a second one on right click, and a new drawing that shows how it fights.
+- PROTOTYPE-01 COPIES YOUR CLASS: four bosses in one. Each form has its own entrance, body, attacks
+  and accessory. Its attacks come in a fixed order and end in a rest with the core bare: hit then.
+- THE 48 ARMOUR SETS REDRAWN, each with its own silhouette; the other accessories and the ores too.
+- RECIPES THAT BUILD ON EACH OTHER: 115 weapons and 40 armour sets are made from the one before.
+- NEW MENUS: the passive tree is a sky, the Codex a road of bosses, your character in the Soul page.
+- RARITIES you tell by their shape, and an arrival of its own for every rare boss.
+- FIXED: the Advanced Summoner's and the Tech Summoner's summons, and tamed creatures, vanished as
+  soon as you called them. A whip of another subclass tells you whose it is. The Eternal has a map
+  icon again, so the house banners are back.
+- 23 weapons changed their damage: the list is in the mod's in-game page.
 0.11.1 (2026-12-23)
-- FIXED: the Eternal had no map icon, so it was missing from the housing menu and the house banners
-  of your other NPCs could vanish.
+- FIXED: the Eternal had no map icon.
 0.11 (2026-12-16)
-- THE PROTOTYPES REBORN: 01 is THE FAILED VESSEL, a chained prisoner of bone and black armour
-  burning violet; 02 is THE VESSEL REPAIRED, mended with gold, crowned, winged with blades. New
-  attacks, a broken look in phase 3, a death each; hit anywhere on the body; a trophy, a mask, a
-  bag in Expert and a relic in Master.
-- EVERY WEAPON REDRAWN AND ANIMATED: all 204, each its own design, moving in hand, slot and on the
-  ground. The Warrior's 17 accessories too; the other accessories and the armours come next.
-- EVERY WEAPON ITS OWN SHOT: the 21 energy guns fire 21 different shots, each with its own flight,
-  trail and burst (a red lance, a ball of lightning, a small sun...). The 25 bullet guns and the 20
-  bows too: some turn any bullet or arrow into their own, others keep your ammo's effect in their
-  own look. Every magic weapon leaves its own trail and ends its own way; every whip cracks, and
-  every fist lands, its own way. Same damage.
-- THE MENU IS A SOUL RELIQUARY: night stone, gold, the Soul crystal on top. A NEW ICON: the E of
-  Eternia, iron cracked by the Soul.
-- Subclasses in progress are closed until they are ready: a character saved in one picks again,
-  and its points come back.
+- THE PROTOTYPES REBORN; EVERY WEAPON REDRAWN, ANIMATED AND WITH ITS OWN SHOT; new menu and icon.
 0.10 (2026-12-10)
 - The ENERGY GUNNER, ADVANCED SUMMONER, BEAST TAMER and TECH SUMMONER finished; 12 dead effects fixed.
 0.9 (2026-12-05)

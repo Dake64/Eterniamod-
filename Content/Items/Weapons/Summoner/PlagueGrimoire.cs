@@ -23,14 +23,14 @@ namespace Eternia.Content.Items.Weapons.Summoner
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.Book, 1)
+                .AddIngredient<WarGrimoire>(1)
                 .AddRecipeGroup("EterniaMythril", 8)
                 .AddIngredient(ItemID.CursedFlame, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
 
             CreateRecipe()
-                .AddIngredient(ItemID.Book, 1)
+                .AddIngredient<WarGrimoire>(1)
                 .AddRecipeGroup("EterniaMythril", 8)
                 .AddIngredient(ItemID.Ichor, 8)
                 .AddTile(TileID.MythrilAnvil)

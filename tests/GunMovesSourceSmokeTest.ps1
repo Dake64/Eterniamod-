@@ -151,4 +151,10 @@ foreach ($n in $arsenal.Keys) {
     $shape[$n] = $mask
 }
 
+# A fast round strikes along the line it has just flown: the Vortex Ripper went past a foe at some distances (2026-12-26).
+$round = Get-Content -Raw (Join-Path $repoRoot "Content\Projectiles\Ranger\Guns\GunRound.cs")
+if ($round -notmatch "override bool\? Colliding" -or $round -notmatch "Projectile\.Center - Projectile\.velocity, Projectile\.Center") {
+    throw "GunRound must strike along the line it has just flown, or a fast round goes past a small foe."
+}
+
 Write-Host "Gun moves source smoke test passed ($($arsenal.Count) guns, $($ownerOf.Count) spells, none shared)."

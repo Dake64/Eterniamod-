@@ -136,17 +136,27 @@ barely helps**: you only pay mana to summon.
 
 ## 9. Armour and accessories
 
-**Armour:** a ladder, each rung one part of the craft (the set bonus only works as an Advanced
-Summoner; the pieces give slots and damage to any Summoner):
+**Armour:** a ladder: each of your sets **is made from the one before**. The pieces serve any
+Summoner; the bonus of all three, from the second set on, only works as an Advanced Summoner. The
+six made of the mod's metals (Soulstone, Animite, Revenite, Wraithite, Aetherium and Nullsteel)
+serve **any class**:
 
-| Set | Stage | Pieces | Set bonus |
-|---|---|---|---|
-| **Herald** (herald's cap) | Adamantite / titanium + silk + souls of light | +2 slots, +14% damage, +6% whip speed | **THE BAR:** it fills 25% faster and the marked foe fills it x3 (x3.5 with Herald's Mark) |
-| **Legion Regalia** | Chlorophyte + souls of light | +2 slots, +22% damage, +10% whip speed | **THE ASCENSION:** it lasts 1 s longer and its echoes carry 10% more of the hit |
-| **Ascendant** (crown of light) | Beetle husk + Nullsteel + souls of sight (after Golem) | +2 slots, +34% damage | **THE ARMY:** +2 slots, and in the Ascension your summons ignore 10 more defense |
+| When | Set | Defense | The pieces | With all three | Made of |
+|---|---|---|---|---|---|
+| From the start | **Soulstone** | 10 | +2% critical chance / +2% damage / +5% movement speed | +6% damage for your Soul's class | 33 Soulstone Bar |
+| From the start | **Animite** | 16 | +4% critical chance / +4% damage / +8% movement speed | +10% damage for your Soul's class, and +2 defense | the Soulstone set + 27 Animite Bar |
+| The evil biome, the jungle, the Underworld | **Revenite** | 22 | +6% critical chance / +6% damage / +10% movement speed | +14% damage and +5% crit for your Soul's class, and +4 defense | the Animite set + 33 Revenite Bar |
+| The evil biome, the jungle, the Underworld | **Packmaster's** | 14 | +1 minion / +10% summon damage / +5% summon damage and +8% movement speed | +2 minions, and your whip tags bite deeper | 36 Bee Wax + 20 Leather |
+| Early hardmode | **Herald** | 22 | +1 minion and +6% summon damage / +1 minion and +8% summon damage / +6% summon speed and +8% movement speed | Command fills 25% faster, and the foe you mark fills it one time more (x3, not x2) | the Packmaster's set + 25 Adamantite/Titanium Bar + 30 Silk + 20 Soul of Light |
+| Early hardmode | **Wraithite** | 36 | +6% critical chance / +7% damage / +3% crit and +10% movement speed | +16% damage for your Soul's class, and +4 defense | 48 Wraithite Bar |
+| Early hardmode | **Aetherium** | 46 | +8% critical chance / +9% damage / +4% damage and +12% movement speed | +22% damage and +6% crit for your Soul's class, and +6 defense | the Wraithite set + 33 Aetherium Bar |
+| After the mechanical bosses | **Legion** | 34 | +1 minion and +8% summon damage / +1 minion and +14% summon damage / +10% summon speed and +8% movement speed | Your Ascension lasts 1 second longer, and its echoes carry 10% more of the hit | the Herald set + 26 Chlorophyte Bar + 30 Soul of Light |
+| After the mechanical bosses | **Nullsteel** | 58 | +10% critical chance / +12% damage / +5% damage and +14% movement speed | +30% damage and +10% crit for your Soul's class, and +8 defense | the Aetherium set + 40 Nullsteel Bar |
+| After Golem | **Ascendant** | 37 | +1 minion and +12% summon damage / +1 minion and +14% summon damage / +8% summon damage and +10% movement speed | +2 minion slots, and during the Ascension your summons ignore 10 more defense | the Legion set + 14 Beetle Husk + 21 Nullsteel Bar + 20 Soul of Sight |
 
-**Accessories -- the Host family:** they fuse, and the fused piece gives what its parts give in **a
-single slot** plus a gift of its own (and it is not worn together with what it absorbed):
+**Accessories -- the Host family:** they fuse, and a fused piece gives what its parts gave in **one
+slot** plus a gift of its own (and is not worn beside what it absorbed). The table ends with the
+ones that serve your whole class:
 
 ```
 Commander's Sigil ─┬─ Legion Standard ──┐
@@ -154,14 +164,16 @@ Commander's Sigil ─┬─ Legion Standard ──┐
 Eternal Crown ───────────────────────────────────────────────┴─ Covenant of the Host
 ```
 
-| Accessory | Recipe | Any Summoner | The Advanced Summoner |
-|---|---|---|---|
-| **Commander's Sigil** | Shackle + 25 bones + 8 silver/tungsten, anvil (before the Wall) | +5% damage | the bar 30% faster |
-| **Legion Standard** | Sigil + Necromantic Scroll + 8 souls of night | +1 slot, +5% | the Sigil's, and the echo 10% more |
-| **Herald's Horn** | Sigil + Papyrus Scarab + 10 souls of sight | +1 slot, +5% | the Sigil's, and the Ascension 1 s longer |
-| **Warlord's Banner** | Standard + Horn + 10 ectoplasm (after Plantera) | +2 slots, +5% | all of the above, and the key rests 2 s less (never under 3 s) |
-| **Eternal Crown** | Pack Soul + Avenger Emblem + 12 luminite | +2 slots, +14% | the bar 30% faster and the echo 5% more (and its own for the Beast Tamer and the Tech Summoner) |
-| **Covenant of the Host** | Banner + Eternal Crown + 8 luminite | +4 slots, +19% | all of the above (the bar 69% faster, the echo 15% more) and the Ascension hits 10% harder |
+| Accessory | What it does | Made of |
+|---|---|---|
+| **Commander's Sigil** | +5% summon damage. Advanced Summoner: Command fills 30% faster | 1 Shackle + 25 Bone + 8 Silver/Tungsten Bar |
+| **Legion Standard** | +1 minion and +5% summon damage. Advanced Summoner: Command fills 30% faster, and the Ascension's echoes carry 10% more of the hit | **Commander's Sigil** + 1 Necromantic Scroll + 8 Soul of Night |
+| **Herald's Horn** | +1 minion and +5% summon damage. Advanced Summoner: Command fills 30% faster, and the Ascension lasts 1 second longer | **Commander's Sigil** + 1 Papyrus Scarab + 10 Soul of Sight |
+| **Warlord's Banner** | +2 minions and +5% summon damage. Advanced Summoner: Command fills 30% faster; the Ascension lasts 1 second longer and its echoes carry 10% more of the hit. After the Ascension, the key rests 2 seconds less | **Legion Standard** + **Herald's Horn** + 10 Ectoplasm |
+| **Covenant of the Host** | +19% summon damage and +4 minions. Advanced Summoner: Command fills 69% faster; the Ascension lasts 1 second longer, its summons hit 10% harder and its echoes carry 15% more of the hit; after it, the key rests 2 seconds less | **Warlord's Banner** + **Eternal Crown** + 8 Luminite Bar |
+| **Soul of the Pack** | For any Summoner. +6% summon damage, +1 minion | 8 Leather + 20 Bone + 2 Vine, or sold by the Eternal |
+| **Whipclaw** | For any Summoner. +6% summon damage. When you are hit, it spurs your pack: for 3 seconds your minions, sentries and whips deal 50% more damage | Dropped by Prototype-01 (always) |
+| **Eternal Crown** | The Summoner's capstone: +14% summon damage and +2 minions. Beast Tamer: Ferocity fills 30% faster, and the Primal Form hits 12% harder. Tech Summoner: scrap fills the bar 30% faster, and the suit's plates are 10% thicker. Advanced Summoner: Command fills 30% faster, and the Ascension's echoes carry 5% more of the hit | **Soul of the Pack** + 1 Avenger Emblem + 12 Luminite Bar |
 
 > The Legion Standard and the Herald's Horn can be worn together (two slots); the Warlord's Banner
 > joins them into one. The Herald's Horn used to be called the Overclock Governor: if you had it, you
@@ -170,28 +182,37 @@ Eternal Crown ──────────────────────
 ## 10. Weapons by stage -- the legion
 
 **The staves.** Each creature takes **half a slot** (two per slot) and **hits harder the more of
-them are alive**: **5% per other one**, up to **+30%** (seven creatures). **It attacks in lunges:** it
-circles its foe and throws itself at it every so often; **it only deals damage in the lunge**. Per
-slot, each staff hits between **0.90x and 0.95x** the vanilla summon of its stage (with the synergy
-maxed). The strong ones **are fused** from the ones you already have, which are spent:
+them are alive**: **5% per other one**, up to **+30%** (seven creatures). Since 0.12 **each one
+fights in its own way**: the wisps come from every side, the soldiers make a wall, the golem holds,
+the sentinel strings threads. Per slot, each staff hits between **0.90x and 0.95x** the vanilla
+summon of its stage (with the synergy maxed). The strong ones **are fused** from the ones you
+already have, which are spent.
 
-| Staff (creature) | Damage / lunge every | Recipe (stage) | Signature |
-|---|---|---|---|
-| **Wisp Lantern** (Wisp) | 5 / 30 ticks | 12 wood + 6 torches, work bench (the start) | **SPARK:** sets on fire for 2 s |
-| **Spirit Banner** (Spirit Soldier) | 10 / 36 | 2 Wisp Lanterns + 15 bones, anvil (after Skeletron) | **VANGUARD:** its first strike on a foe it has not hit lately hits twice as hard |
-| **Construct Core** (Arcane Construct) | 14 / 36 | Spirit Banner + Wisp Lantern + 10 hellstone bars, anvil | **BALLAST:** truly slows for 2 s (40% less movement; 15% on a boss) |
-| **Fusion Matrix** (Fusion Golem) | 26 / 42 | Construct + Spirit + 10 mythril/orichalcum + 6 souls of light | **ARMORBREAKER:** ignores 25% of defense |
-| **Sentinel Beacon** (Arc Sentinel) | 28 / 36 | Matrix + Construct + 12 hallowed + 8 souls of sight | **DISCHARGE:** electrifies: -8 defense on every hit, 4 s |
-| **Phantom Reliquary** (Phantom Lancer) | 60 / 30 | Beacon + Matrix + 10 spectre (after Plantera) | **LANCE:** waits farther out and its lunge is long: it pierces a whole line |
-| **Singularity Core** (Singularity Wraith) | 72 / 30 | Reliquary + Beacon + 12 luminite + 8 nebula | **VOID:** ignores 50% of defense and burns with Shadowflame for 3 s |
-
-From the Fusion Matrix on, they are all fused at a mythril/orichalcum anvil (the Singularity Core,
-at the Ancient Manipulator).
-
-**The whips** (Advanced Summoner only): the **Fusion Whip** (on promotion; 26 / 20 ticks, +12 on the
-target), the **Fusion Lash** (52 / 26; 8 mythril/orichalcum + 6 souls of light; +12) and the
-**Legion Lash** (100 / 20; 12 luminite + 6 nebula; +24). They are for **marking**: your summons attack
+**The whips** are the Advanced Summoner's only, and they are for **marking**: your summons attack
 the marked foe and the bar fills twice as fast on it.
+
+(The numbers, the recipes and what each one does come out of the game, as of 0.12. **Left** and
+**right** are the clicks; **hold** is keeping the button down.)
+
+| When | Weapon | Damage | What it does | How to get it |
+|---|---|---|---|---|
+| From the start | **Wisp Lantern** | 5 · 10 mana | **Left:** WISP: a swarm that bites from every side. **Right:** One great flame, thrown at the cursor | 12 Wood + 6 Torch |
+| From the start | **Training Whip** | 8 | Only the tip cracks: 160% there | 10 Wood |
+| From the start | **Leather Lash** | 15 | **Left:** Tags foes, and weakens beasts to tame. **Right:** The lasso: drags a small foe to your feet | **Training Whip** + 6 Leather + 6 Iron/Lead Bar |
+| The evil biome, the jungle, the Underworld | **Thorn Lash** | 23 | **Left:** Poison; barbs that miss take root. **Right:** A volley of 5 poison barbs | 8 Stinger + 4 Vine + 6 Jungle Spores |
+| The evil biome, the jungle, the Underworld | **Revenite Lash** | 16 | A cord to your nearest creature, that flies into the foe | 13 Revenite Bar |
+| The evil biome, the jungle, the Underworld | **Bloodfang Whip** | 25 | Bites going and tears coming back; tagged foes bleed | **Leather Lash** + 8 Demonite/Crimtane Bar + 6 Shadow Scale/Tissue Sample |
+| The evil biome, the jungle, the Underworld | **Molten Lash** | 40 | **Left:** Sets tagged foes ablaze. **Hold left:** A ring of fire that grows; let go and it lashes | **Leather Lash** + 10 Hellstone Bar |
+| After Skeletron | **Spirit Banner** | 10 · 10 mana | SOLDIER: a wall of shields that stops shots | **Wisp Lantern** + 15 Bone |
+| After Skeletron | **Construct Core** | 14 · 12 mana | CONSTRUCT: rises over the foe and falls on it | **Spirit Banner** + **Wisp Lantern** + 10 Hellstone Bar |
+| Early hardmode | **Fusion Matrix** | 26 · 12 mana | GOLEM: holds the foe and squeezes, ignoring armour | **Construct Core** + **Spirit Banner** + 10 Mythril/Orichalcum Bar + 6 Soul of Light |
+| Early hardmode | **Fusion Whip** | 26 | Two summons strike together for a moment | Your gift when you awaken |
+| Early hardmode | **Fusion Lash** | 38 | **Left:** Every lash gathers a soul, up to 5. **Right:** Bring the ball of souls down | **Molten Lash** + 6 Mythril/Orichalcum Bar + 6 Soul of Light |
+| After the mechanical bosses | **Sentinel Beacon** | 28 · 14 mana | SENTINEL: a ring of threads that shocks what is inside | **Fusion Matrix** + **Construct Core** + 12 Hallowed Bar + 8 Soul of Sight |
+| After the mechanical bosses | **Nullsteel Lash** | 40 | Its tip comes out behind the foe, up to 24 tiles away, through walls | **Revenite Lash** + 10 Nullsteel Bar |
+| After Plantera | **Phantom Reliquary** | 60 · 14 mana | **Left:** LANCER: two lines cross in the foe. **Right:** Mark one: they all charge it for 200% | **Sentinel Beacon** + **Fusion Matrix** + 10 Spectre Bar |
+| After the Moon Lord | **Singularity Core** | 72 · 16 mana | WRAITH: comes out of the foe's own shadow | **Phantom Reliquary** + **Sentinel Beacon** + 12 Luminite Bar + 8 Nebula Fragment |
+| After the Moon Lord | **Legion Lash** | 100 | A ghost rider with every lash; every 4th, a row of 5 | **Fusion Lash** + 10 Luminite Bar + 6 Nebula Fragment |
 
 **Vanilla summons work too:** the bar fills with their hits and the Ascension makes them shine, hit
 harder and throw echoes. Mix whatever you like: what counts is having **every slot filled**.
@@ -230,12 +251,26 @@ the Ascension with every foe you kill.
 > Ascension. Your pre-hardmode goal: **raise Fusion affinity** (the tree's Fusion branch) and start
 > the legion.
 
-| Stage | What to do |
-|---|---|
-| **The start** | Craft the **Wisp Lantern** (wood and torches) |
-| **Skeletron** (bones) | **Spirit Banner** (2 Wisp Lanterns + bones) and the **Commander's Sigil** (Shackle + bones + silver) |
-| **The Underworld** | **Construct Core** (hellstone bars) |
-| **Wall of Flesh** | At level 20, with the Fusion affinity in front |
+| Boss | Weapons | Armour | Accessories | How |
+|---|---|---|---|---|
+| **King Slime** | Wisp Lantern (5), Leather Lash (15) | Soulstone (10) | Soul of the Pack, Hermes Boots, Cloud in a Bottle | Stay on a platform and keep your whip on the King |
+| **Eye of Cthulhu** | Wisp Lantern (5), Leather Lash (15) | Animite (16) | Soul of the Pack, Band of Regeneration | Run sideways on a long platform and keep the whip on it |
+| **Eater / Brain** | Wisp Lantern (5), Thorn Lash (23) | Animite (16) | Soul of the Pack, Band of Regeneration, Feral Claws (your whip) | Eater: whip any segment. Brain: the Creepers first |
+| **Queen Bee** | Wisp Lantern (5), Bloodfang Whip (25) | Revenite (22) | Soul of the Pack, Feral Claws (your whip) | Fight in the open: clear her nest before you wake her |
+| **Skeletron** | Wisp Lantern (5), Molten Lash (40) | Packmaster's (14) | Soul of the Pack, Pygmy Necklace (Witch Doctor) | Mark a hand, then the other, then the head. Finish before dawn |
+| **Deerclops** | Spirit Banner (10), Molten Lash (40) | Packmaster's (14) | Commander's Sigil, Soul of the Pack, Pygmy Necklace, Bewitching Table | Do not run far: away from everyone it cannot be hurt |
+| **Prototype-01** | Construct Core (14), Molten Lash (40) | Packmaster's (14) | Commander's Sigil, Soul of the Pack, Pygmy Necklace, Lightning Boots | It copies YOUR class. Its attacks come in order, then it rests with the core bare: whip it then |
+| **Wall of Flesh** | Construct Core (14), Molten Lash (40) | Packmaster's (14) | Commander's Sigil, Whipclaw, Summoning Potion, Bewitching Table | A long bridge across the Underworld; keep the whip on the mouth |
+
+**How to call Prototype-01:** with the **Corrupted Soul Core**. The Eternal sells it for 3 gold once
+you carry a class Soul, or it is made at an anvil (2 Ancient Battery + 6 Energy Crystal + 10 Damaged
+Circuit). It is **four bosses in one**: it takes the form of YOUR Soul, so to you it comes with a
+whip and its creatures, like a Summoner. Its attacks always come **in the same order**, and at the
+end it rests **with its core bare**: that is your moment.
+
+**What it drops:** Prototype Cores, Soul Alloy, the Soulforged Sabre, the accessory of its form (for
+you, the **Whipclaw**) and the **Prototype Learning Module**, which gives **+5% experience forever**
+(one per character).
 
 > ✨ **Killing the Wall at level 20 makes you an Advanced Summoner** and gives you the **Fusion
 > Whip**. The bar and the Ascension start here.
@@ -246,15 +281,20 @@ the Ascension with every foe you kill.
 > Plantera dies**, **the Last Light when the Moon Lord dies**. **Golden rule:** every slot filled and
 > the boss marked.
 
-| Boss | Staff | Armour | Accessories |
-|---|---|---|---|
-| **Queen Slime / The Twins** | **Fusion Matrix** + Fusion Lash | **Herald** | Sigil -> **Legion Standard** |
-| **The Destroyer / Skeletron Prime** | **Sentinel Beacon** | Herald | Standard + **Herald's Horn** |
-| **Prototype-02** (mod boss) | Sentinel Beacon | **Legion Regalia** | Standard + Horn |
-| **Plantera** 🔓 the echo leaps to two | Sentinel -> **Phantom Reliquary** | Legion Regalia | **Warlord's Banner** |
-| **Golem** | Phantom Reliquary | Legion Regalia -> **Ascendant** | Warlord's Banner |
-| **Duke Fishron / Empress of Light / Lunatic Cultist** | Phantom Reliquary | Ascendant | Warlord's Banner |
-| **Moon Lord** 🔓 the Last Light | Phantom Reliquary -> **Singularity Core** + **Legion Lash** | Ascendant | Banner + **Eternal Crown** -> **Covenant of the Host** |
+| Boss | Weapons | Armour | Accessories | How |
+|---|---|---|---|---|
+| **Queen Slime** | Fusion Matrix (26), Fusion Whip (26) | Herald (22) | Commander's Sigil, Wings, Summoner Emblem | Mark her, not her slimes. At half life she flies |
+| **The Twins** | Fusion Matrix (26), Fusion Lash (38) | Herald (22) | Commander's Sigil, Wings, Summoner Emblem | Mark one until it falls, then the other |
+| **The Destroyer** | Sentinel Beacon (28), Fusion Lash (38) | Herald (22) | Commander's Sigil, Wings, Pygmy Necklace | Mark any segment and stay high. Its probes drop hearts |
+| **Skeletron Prime** | Sentinel Beacon (28), Fusion Lash (38) | Herald (22) | Commander's Sigil, Wings, Summoner Emblem | Mark the head, not the arms. Only at night |
+| **Prototype-02** | Sentinel Beacon (28), Nullsteel Lash (40) | Legion (34) | Commander's Sigil, Avenger Emblem | Woken with the Awakened Soul Core, once the 3 mechanical bosses are down |
+| **Plantera** | Sentinel Beacon (28), Nullsteel Lash (40) | Legion (34) | Commander's Sigil, Avenger Emblem, Charm of Myths | Dig a wide arena in the underground jungle before you break the bulb |
+| **Golem** | Phantom Reliquary (60), Nullsteel Lash (40) | Legion (34) | Warlord's Banner, Hercules Beetle, Necromantic Scroll | It barely moves: your pack does the work, you jump its fists |
+| **Duke Fishron / Empress of Light** | Phantom Reliquary (60), Nullsteel Lash (40) | Ascendant (37) | Warlord's Banner, Papyrus Scarab, Master Ninja Gear | Duke: on the beach, run in circles. Empress: only at night |
+| **Lunatic Cultist + Pillars** | Phantom Reliquary (60), Nullsteel Lash (40) | Ascendant (37) | Warlord's Banner, Papyrus Scarab, Celestial Shell | Never mark his copies. Then the 4 Pillars: kill their armies to drop the shields |
+| **Moon Lord** | Phantom Reliquary (60), Nullsteel Lash (40) | Ascendant (37) | Warlord's Banner, Papyrus Scarab, Ankh Shield | Mark each eye while it is open: the hands, the head, then the core |
+| **After the Moon Lord** | Singularity Core (72), Legion Lash (100) | Ascendant (37) | Eternal Crown, Covenant of the Host | Luminite and the Pillars' fragments make your last pieces |
 
-**How to summon Prototype-02:** the **Awakened Soul Core** -- 6 Prototype Cores (from Prototype-01)
-+ 3 Souls of Might + 3 of Sight + 3 of Fright, at a Mythril/Orichalcum Anvil.
+**How to call Prototype-02:** with the **Awakened Soul Core**. In hardmode the Eternal sells it for
+12 gold, or it is made from 6 Prototype Core + 3 Soul of Might + 3 Soul of Sight + 3 Soul of Fright.
+It drops the Refined Prototype Core and the Soulforged Greatsaber.

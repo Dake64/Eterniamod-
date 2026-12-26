@@ -37,11 +37,12 @@ namespace Eternia.Content.Projectiles.Ranger.EnergyMoves
         {
             Lighting.AddLight(Projectile.Center, 0.6f, 0.4f, 0.2f);
 
-            // (it leans to whoever is nearest)
+            // It turns to whoever is nearest, tighter and tighter, and never slower: leaning by a share of the way, it lost its
+            // speed in the turn, and a hole opened on top of a foe struck nothing (until 2026-12-26).
             if (Age > 5 && Nearest(Projectile.Center, 260f) is NPC foe)
             {
-                Vector2 to = (foe.Center - Projectile.Center).SafeNormalize(Vector2.Zero) * Projectile.velocity.Length();
-                Projectile.velocity = Vector2.Lerp(Projectile.velocity, to, 0.07f);
+                float turn = Projectile.velocity.ToRotation().AngleTowards((foe.Center - Projectile.Center).ToRotation(), Math.Min(0.35f, 0.04f + Age * 0.01f));
+                Projectile.velocity = turn.ToRotationVector2() * Projectile.velocity.Length();
             }
         }
 

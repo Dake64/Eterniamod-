@@ -139,11 +139,12 @@ namespace Eternia.Content.Items.Weapons.Guardian
         public override void AddRecipes()
         {
             CreateRecipe()
+                .AddIngredient<PlaguebringerWall>(1)
                 .AddIngredient<LuminiteBarrier>(1)
-                .AddIngredient(ItemID.FragmentSolar, 6)
-                .AddIngredient(ItemID.FragmentVortex, 6)
-                .AddIngredient(ItemID.FragmentNebula, 6)
-                .AddIngredient(ItemID.FragmentStardust, 6)
+                .AddIngredient(ItemID.FragmentSolar, 4)
+                .AddIngredient(ItemID.FragmentVortex, 4)
+                .AddIngredient(ItemID.FragmentNebula, 4)
+                .AddIngredient(ItemID.FragmentStardust, 4)
                 .AddTile(TileID.LunarCraftingStation)
                 .Register();
         }

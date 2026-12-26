@@ -7,11 +7,18 @@ namespace Eternia.Content.Players
     // BeastMinionBuff, and reset every frame here.
     public class BeastMinionPlayer : ModPlayer
     {
+        // Is any out? LAST tick's answer: the engine updates a player's buffs (UpdateBuffs) right after ResetEffects and
+        // BEFORE the creatures move and report, so a flag wiped in ResetEffects always read "none" there, and the buff
+        // took itself off, and every summon with it, one tick after being called (2026-12-25).
         public bool BeastMinionActive;
+
+        // Set by each one that is out, every tick.
+        public bool Reported;
 
         public override void ResetEffects()
         {
-            BeastMinionActive = false;
+            BeastMinionActive = Reported;
+            Reported = false;
         }
     }
 }

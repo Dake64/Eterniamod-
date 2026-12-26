@@ -107,8 +107,8 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public override void AddRecipes()
         {
             CreateRecipe()
+                .AddIngredient<HuntersBranch>(1)
                 .AddRecipeGroup("EterniaEvilBar", 8)
-                .AddIngredient(ItemID.Wood, 10)
                 .AddTile(TileID.Anvils)
                 .Register();
         }

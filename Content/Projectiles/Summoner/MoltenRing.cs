@@ -17,7 +17,8 @@ namespace Eternia.Content.Projectiles.Summoner
     // THE MOLTEN LASH GOES ROUND (D-077): held, the whip spins over its owner's head and draws a ring of
     // fire that widens for a second and a half, burning whatever the ring's disc reaches every
     // HitEvery ticks. Let go -- its owner's client decides -- it leaves as the long lash
-    // (MoltenWhipProjectile, ai[1] = 1) if it had RipeTicks to grow, or just stops.
+    // (MoltenWhipProjectile, ai[1] = 1) if it had RipeTicks to grow, or just stops. Once ripe it also leaves by itself
+    // when nobody is near any more: it goes after them.
     //
     // It holds the use open while it turns, as a held drill does, so nothing else starts meanwhile.
     public class MoltenRing : ModProjectile
@@ -90,7 +91,7 @@ namespace Eternia.Content.Projectiles.Summoner
                 return;
             }
 
-            if (Projectile.owner == Main.myPlayer && (!Owner.channel || Owner.noItems || Owner.CCed))
+            if (Projectile.owner == Main.myPlayer && (!Owner.channel || Owner.noItems || Owner.CCed || (Age >= RipeTicks && !FoeNear(Owner))))
             {
                 Leave();
                 return;
@@ -109,6 +110,23 @@ namespace Eternia.Content.Projectiles.Summoner
             }
 
             Projectile.localAI[0]++;
+        }
+
+        // Is there a foe the ring reaches, or soon will?
+        public static bool FoeNear(Player player)
+        {
+            // the ring at its widest (Colliding), and a step more
+            Vector2 middle = player.MountedCenter + new Vector2(0f, -6f), wide = new Vector2(Widest + 24f, Widest * Flat + 40f);
+
+            foreach (NPC foe in Main.ActiveNPCs)
+            {
+                if (foe.CanBeChasedBy() && ((Vector2.Clamp(middle, foe.TopLeft, foe.BottomRight) - middle) / wide).LengthSquared() <= 1f)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         // Let go: the owner's client.

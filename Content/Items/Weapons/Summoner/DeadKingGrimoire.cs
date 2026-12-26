@@ -24,7 +24,7 @@ namespace Eternia.Content.Items.Weapons.Summoner
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.Book, 1)
+                .AddIngredient<TitanGrimoire>(1)
                 .AddIngredient(ItemID.HallowedBar, 10)
                 .AddIngredient(ItemID.SoulofFright, 8)
                 .AddIngredient(ItemID.SoulofMight, 8)

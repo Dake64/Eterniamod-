@@ -157,7 +157,8 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.ChlorophyteBar, 14)
+                .AddIngredient<JungleStinger>(1)
+                .AddIngredient(ItemID.ChlorophyteBar, 10)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
         }

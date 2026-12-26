@@ -56,7 +56,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddRecipeGroup("EterniaAdamantite", 10)
+                .AddIngredient<PackmasterHood>(1)
+                .AddRecipeGroup("EterniaAdamantite", 7)
                 .AddIngredient<DamagedCircuit>(8)
                 .AddIngredient(ItemID.SoulofNight, 6)
                 .AddTile(TileID.MythrilAnvil)
@@ -82,7 +83,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddRecipeGroup("EterniaAdamantite", 14)
+                .AddIngredient<PackmasterChest>(1)
+                .AddRecipeGroup("EterniaAdamantite", 10)
                 .AddIngredient<DamagedCircuit>(12)
                 .AddIngredient(ItemID.SoulofNight, 8)
                 .AddTile(TileID.MythrilAnvil)
@@ -108,7 +110,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddRecipeGroup("EterniaAdamantite", 12)
+                .AddIngredient<PackmasterLeggings>(1)
+                .AddRecipeGroup("EterniaAdamantite", 8)
                 .AddIngredient<DamagedCircuit>(10)
                 .AddIngredient(ItemID.SoulofNight, 6)
                 .AddTile(TileID.MythrilAnvil)

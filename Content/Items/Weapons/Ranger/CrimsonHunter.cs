@@ -98,7 +98,8 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.CrimtaneBar, 12)
+                .AddIngredient<TrainingBow>(1)
+                .AddIngredient(ItemID.CrimtaneBar, 10)
                 .AddIngredient(ItemID.TissueSample, 8)
                 .AddTile(TileID.Anvils)
                 .Register();

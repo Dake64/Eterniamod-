@@ -433,7 +433,7 @@ namespace Eternia.Content.NPCs
                 if (!NPC.downedMoonlord)
                 {
                     return "The Gate of Bone is yours. When the Moon Lord falls the last gate opens: a fifth " +
-                        "sacrifice, the Gate of Dusk, which closes with a Gancho of its own.";
+                        "sacrifice, the Gate of Dusk, which closes with a Hook of its own.";
                 }
 
                 return "All five gates answer you. Only ascending your Soul carries the chain further.";

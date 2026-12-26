@@ -116,8 +116,8 @@ namespace Eternia.Content.Items.Weapons.Warrior
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddRecipeGroup("EterniaMythril", 12)
-                .AddIngredient(ItemID.Wood, 4)
+                .AddIngredient<SilverlightRapier>(1)
+                .AddRecipeGroup("EterniaMythril", 10)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
         }

@@ -131,8 +131,9 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.ChlorophyteBar, 12)
-                .AddIngredient<EnergyCrystal>(16)
+                .AddIngredient<PulseSMG>(1)
+                .AddIngredient(ItemID.ChlorophyteBar, 10)
+                .AddIngredient<EnergyCrystal>(10)
                 .AddIngredient(ItemID.SoulofFright, 6)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

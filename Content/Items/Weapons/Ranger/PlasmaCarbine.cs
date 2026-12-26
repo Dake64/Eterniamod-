@@ -77,8 +77,9 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public override void AddRecipes()
         {
             CreateRecipe()
+                .AddIngredient<SparkCarbine>(1)
                 .AddRecipeGroup("EterniaMythril", 8)
-                .AddIngredient<EnergyCrystal>(12)
+                .AddIngredient<EnergyCrystal>(8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
         }

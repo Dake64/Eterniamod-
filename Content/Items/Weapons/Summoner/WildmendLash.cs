@@ -45,6 +45,7 @@ namespace Eternia.Content.Items.Weapons.Summoner
         public override void AddRecipes()
         {
             CreateRecipe()
+                .AddIngredient<BeastcallerWhip>(1)
                 .AddIngredient(ItemID.ChlorophyteBar, 14)
                 .AddIngredient(ItemID.LifeFruit, 2)
                 .AddIngredient(ItemID.Ectoplasm, 4)

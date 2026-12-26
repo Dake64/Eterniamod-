@@ -50,7 +50,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.SpectreBar, 12)
+                .AddIngredient<HexbinderHat>(1)
+                .AddIngredient(ItemID.SpectreBar, 8)
                 .AddIngredient(ItemID.SoulofNight, 10)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
@@ -75,7 +76,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.SpectreBar, 18)
+                .AddIngredient<HexbinderRobe>(1)
+                .AddIngredient(ItemID.SpectreBar, 13)
                 .AddIngredient(ItemID.SoulofNight, 12)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
@@ -100,7 +102,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.SpectreBar, 14)
+                .AddIngredient<HexbinderLeggings>(1)
+                .AddIngredient(ItemID.SpectreBar, 10)
                 .AddIngredient(ItemID.SoulofNight, 10)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

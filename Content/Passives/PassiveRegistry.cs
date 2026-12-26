@@ -549,7 +549,7 @@ new List<PassiveNode>()
     ),
     new PassiveNode(
         "Follow-Through",
-        "The Gancho flies 50% further and dazes the foe it launches for 2 seconds (bosses excepted)",
+        "The Hook flies 50% further and dazes the foe it launches for 2 seconds (bosses excepted)",
         4,
         "Combo",
         3,
@@ -654,7 +654,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Shield Training",
-        "+2 defense - Escudero: +20% Shield Aura radius",
+        "+2 defense - Guardian: +20% Shield Aura radius",
         1,
         "Defense",
         3,
@@ -665,7 +665,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Iron Wall",
-        "+4 defense - Escudero: +10% Shield Aura damage and +30% radius",
+        "+4 defense - Guardian: +10% Shield Aura damage and +30% radius",
         1,
         "Defense",
         4,
@@ -676,7 +676,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Fortress Body",
-        "+6% damage reduction - Escudero: +15% Shield Aura damage and +10% radius",
+        "+6% damage reduction - Guardian: +15% Shield Aura damage and +10% radius",
         2,
         "Defense",
         5,
@@ -687,7 +687,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Bulwark",
-        "+5 defense - Escudero: +10% Shield Aura radius",
+        "+5 defense - Guardian: +10% Shield Aura radius",
         2,
         "Defense",
         6,
@@ -698,7 +698,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Unbreakable",
-        "+5% damage reduction - Escudero: Shield Aura pulses 15% faster and reaches 10% further",
+        "+5% damage reduction - Guardian: Shield Aura pulses 15% faster and reaches 10% further",
         3,
         "Defense",
         7,
@@ -709,7 +709,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Aegis",
-        "+5 defense - Escudero: +20% Shield Aura damage and +15% radius",
+        "+5 defense - Guardian: +20% Shield Aura damage and +15% radius",
         3,
         "Defense",
         8,
@@ -720,7 +720,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Stonewall",
-        "+4% damage reduction - Escudero: Shield Aura pulses 15% faster and reaches 10% further",
+        "+4% damage reduction - Guardian: Shield Aura pulses 15% faster and reaches 10% further",
         3,
         "Defense",
         9,
@@ -731,7 +731,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Last Bastion",
-        "+20 max life - Escudero: Shield Aura also heals you each pulse and reaches 10% further",
+        "+20 max life - Guardian: Shield Aura also heals you each pulse and reaches 10% further",
         4,
         "Defense",
         10,
@@ -745,7 +745,7 @@ new List<PassiveNode>()
     // stance's length by percent): a node changes HOW the wall works.
     new PassiveNode(
         "Shield Wall",
-        "Escudero: Guard builds 25% faster; the aura reaches 10% further",
+        "Guardian: Guard builds 25% faster; the aura reaches 10% further",
         4,
         "Defense",
         3,
@@ -755,7 +755,7 @@ new List<PassiveNode>()
     ),
     new PassiveNode(
         "Held Ground",
-        "Escudero: the Bastion holds 1 s longer; the aura reaches 10% further",
+        "Guardian: the Bastion holds 1 s longer; the aura reaches 10% further",
         4,
         "Defense",
         3,
@@ -765,7 +765,7 @@ new List<PassiveNode>()
     ),
     new PassiveNode(
         "Riposte",
-        "Escudero: the reflect reaches half again as far, the aura 10% further",
+        "Guardian: the reflect reaches half again as far, the aura 10% further",
         5,
         "Defense",
         3,
@@ -775,7 +775,7 @@ new List<PassiveNode>()
     ),
     new PassiveNode(
         "Steadfast",
-        "Escudero: Guard never bleeds while the shield is down; the aura reaches 10% further",
+        "Guardian: Guard never bleeds while the shield is down; the aura reaches 10% further",
         5,
         "Defense",
         3,
@@ -785,7 +785,7 @@ new List<PassiveNode>()
     ),
     new PassiveNode(
         "Counterweight",
-        "Escudero: the Retaliation reaches 25% further and throws twice as hard; the aura reaches 10% further",
+        "Guardian: the Retaliation reaches 25% further and throws twice as hard; the aura reaches 10% further",
         5,
         "Defense",
         3,
@@ -795,7 +795,7 @@ new List<PassiveNode>()
     ),
     new PassiveNode(
         "Iron Resolve",
-        "Escudero: planted, you take a further 10% less; the aura reaches 10% further",
+        "Guardian: planted, you take a further 10% less; the aura reaches 10% further",
         6,
         "Defense",
         4,
@@ -805,7 +805,7 @@ new List<PassiveNode>()
     ),
     new PassiveNode(
         "Unyielding",
-        "Escudero: the Retaliation hits 20% harder; the aura reaches 10% further",
+        "Guardian: the Retaliation hits 20% harder; the aura reaches 10% further",
         6,
         "Defense",
         3,
@@ -815,7 +815,7 @@ new List<PassiveNode>()
     ),
     new PassiveNode(
         "Aftershock",
-        "Escudero: a second burst, half as strong, a second after the Retaliation; the aura reaches 10% further",
+        "Guardian: a second burst, half as strong, a second after the Retaliation; the aura reaches 10% further",
         6,
         "Defense",
         3,
@@ -825,7 +825,7 @@ new List<PassiveNode>()
     ),
     new PassiveNode(
         "Phalanx",
-        "Escudero: with the shield up you take a further 10% less; the aura reaches 10% further",
+        "Guardian: with the shield up you take a further 10% less; the aura reaches 10% further",
         6,
         "Defense",
         4,
@@ -835,7 +835,7 @@ new List<PassiveNode>()
     ),
     new PassiveNode(
         "Tremor",
-        "Escudero: planting the shield is a blow -- everything in the reflect's reach takes three times your defense and is thrown back; the aura reaches 10% further",
+        "Guardian: planting the shield is a blow -- everything in the reflect's reach takes three times your defense and is thrown back; the aura reaches 10% further",
         7,
         "Defense",
         4,
@@ -845,7 +845,7 @@ new List<PassiveNode>()
     ),
     new PassiveNode(
         "Anvil",
-        "Escudero: every blow counted while planted weighs half again; the aura reaches 15% further",
+        "Guardian: every blow counted while planted weighs half again; the aura reaches 15% further",
         7,
         "Defense",
         4,

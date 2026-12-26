@@ -178,17 +178,27 @@ invocación**.
 
 ## 10. Armadura y accesorios
 
-**Armaduras:** una escalera, cada peldaño una parte del oficio (el bono de set solo funciona siendo
-Tech Summoner; las piezas dan huecos y daño a cualquier Invocador):
+**Armaduras:** una escalera: cada set tuyo **se hace con el anterior**. Las piezas sirven a
+cualquier Invocador; el bono de las tres, desde el segundo set, solo funciona siendo Tech Summoner.
+Los seis de los metales del mod (Soulstone, Animite, Revenite, Wraithite, Aetherium y Nullsteel)
+sirven a **cualquier clase**:
 
-| Set | Etapa | Piezas | Bono de set |
-|---|---|---|---|
-| **Salvager** (máscara de soldador) | Adamantita / titanio + Damaged Circuit + almas de la noche | +2 huecos, +14 % de daño, +6 % de velocidad de látigo | **LA CHATARRA:** la barra se llena un 25 % más rápido y la chatarra vuela hacia ti desde un 50 % más lejos |
-| **Exoframe** | Clorofita + piezas de dron | +2 huecos, +22 % de daño, +10 % de velocidad de látigo | **EL TRAJE:** placas un 20 % más gruesas y el traje dura 2 s más |
-| **Dreadnought** (cabeza de máquina) | Caparazón de escarabajo + Nullsteel + almas del miedo (tras Golem) | +2 huecos, +34 % de daño | **EL ARSENAL:** +2 huecos, y el arma del traje y sus torretas pegan un 10 % más |
+| Cuándo | Set | Defensa | Las piezas | Con las tres | De qué se hace |
+|---|---|---|---|---|---|
+| Desde el principio | **Soulstone** | 10 | +2% de crítico / +2% de daño / +5% de velocidad al moverte | +6% de daño para la clase de tu Alma | 33 Soulstone Bar |
+| Desde el principio | **Animite** | 16 | +4% de crítico / +4% de daño / +8% de velocidad al moverte | +10% de daño para la clase de tu Alma y +2 de defensa | el set Soulstone + 27 Animite Bar |
+| Bioma maligno, jungla e Inframundo | **Revenite** | 22 | +6% de crítico / +6% de daño / +10% de velocidad al moverte | +14% de daño y +5% de crítico para la clase de tu Alma, y +4 de defensa | el set Animite + 33 Revenite Bar |
+| Bioma maligno, jungla e Inframundo | **Packmaster's** | 14 | +1 invocación / +10% de daño de invocación / +5% de daño de invocación y +8% de velocidad al moverte | +2 invocaciones, y las marcas de tu látigo muerden más | 36 Bee Wax + 20 Leather |
+| Inicio del hardmode | **Salvager's** | 22 | +1 invocación y +6% de daño de invocación / +1 invocación y +8% de daño de invocación / +6% de velocidad de látigo y +8% de velocidad al moverte | La chatarra llena la barra un 25% más rápido, y vuela hacia ti desde un 50% más lejos | el set Packmaster's + 25 Adamantite/Titanium Bar + 30 Damaged Circuit + 20 Soul of Night |
+| Inicio del hardmode | **Wraithite** | 36 | +6% de crítico / +7% de daño / +3% de crítico y +10% de velocidad al moverte | +16% de daño para la clase de tu Alma y +4 de defensa | 48 Wraithite Bar |
+| Inicio del hardmode | **Aetherium** | 46 | +8% de crítico / +9% de daño / +4% de daño y +12% de velocidad al moverte | +22% de daño y +6% de crítico para la clase de tu Alma, y +6 de defensa | el set Wraithite + 33 Aetherium Bar |
+| Tras los jefes mecánicos | **Exoframe** | 34 | +1 invocación y +8% de daño de invocación / +1 invocación y +14% de daño de invocación / +10% de velocidad de látigo y +8% de velocidad al moverte | Las placas del traje son un 20% más gruesas, y dura 2 s más | el set Salvager's + 26 Chlorophyte Bar + 8 Drone Chassis + 7 Command Chip + 9 Servo Core |
+| Tras los jefes mecánicos | **Nullsteel** | 58 | +10% de crítico / +12% de daño / +5% de daño y +14% de velocidad al moverte | +30% de daño y +10% de crítico para la clase de tu Alma, y +8 de defensa | el set Aetherium + 40 Nullsteel Bar |
+| Tras Golem | **Dreadnought** | 37 | +1 invocación y +12% de daño de invocación / +1 invocación y +14% de daño de invocación / +8% de daño de invocación y +10% de velocidad al moverte | +2 huecos de invocación, y el arma y las torretas del traje pegan un 10% más | el set Exoframe + 14 Beetle Husk + 20 Nullsteel Bar + 20 Soul of Fright |
 
-**Accesorios — la familia de la Máquina:** se funden, y la pieza fundida da lo de sus partes en
-**un solo hueco** más su propio regalo (y no se lleva junto a lo que absorbió):
+**Accesorios — la familia de la Máquina:** se funden, y la pieza fundida da lo de sus partes en **un
+solo hueco** más su propio regalo (y no se lleva junto a lo que absorbió). La tabla acaba con los
+que sirven a toda tu clase:
 
 ```
 Capacitor Bank ─┬─ Fusion Capacitor ──┐
@@ -196,14 +206,16 @@ Capacitor Bank ─┬─ Fusion Capacitor ──┐
 Eternal Crown ──────────────────────────────────────────┴─ Covenant of the Machine
 ```
 
-| Accesorio | Receta | Cualquier Invocador | El Tech Summoner |
-|---|---|---|---|
-| **Capacitor Bank** | 8 Energy Crystal + 10 Damaged Circuit, yunque (antes del Muro) | +5 % de daño | la chatarra llena un 30 % más |
-| **Fusion Capacitor** | Bank + Emblema de Invocador + 10 Ancient Battery, yunque de mitrilo | +1 hueco, +5 % | lo del Bank y el traje 2 s más |
-| **Reactive Plating** | Bank + 6 Plasma Core + 8 almas de luz, yunque de mitrilo | +1 hueco, +5 % | lo del Bank y placas un 10 % más gruesas |
-| **Assembly Core** | Fusion Capacitor + Reactive Plating + 10 de ectoplasma (tras Plantera) | +2 huecos, +5 % | todo lo anterior y la Q descansa 2 s menos |
-| **Eternal Crown** | Alma de la Manada + Emblema del Vengador + 12 de luminita | +2 huecos, +14 % | la chatarra un 30 % más y placas un 10 % más (y lo suyo para los otros dos Invocadores) |
-| **Covenant of the Machine** | Assembly Core + Eternal Crown + 8 de luminita | +4 huecos, +19 % | todo lo anterior (chatarra un 69 % más, traje 2 s más, placas un 20 % más, Q 2 s menos) y el arma y sus torretas pegan un 10 % más |
+| Accesorio | Qué hace | De qué se hace |
+|---|---|---|
+| **Capacitor Bank** | +5% de daño de invocación. Tech Summoner: la chatarra llena la barra un 30% más rápido | 8 Energy Crystal + 10 Damaged Circuit |
+| **Fusion Capacitor** | +5% de daño de invocación y +1 invocación. Tech Summoner: la chatarra llena la barra un 30% más rápido, y el traje dura 2 s más | **Capacitor Bank** + 1 Summoner Emblem + 10 Ancient Battery |
+| **Reactive Plating** | +5% de daño de invocación y +1 invocación. Tech Summoner: la chatarra llena la barra un 30% más rápido, y las placas del traje son un 10% más gruesas | **Capacitor Bank** + 6 Plasma Core + 8 Soul of Light |
+| **Assembly Core** | +5% de daño de invocación y +2 invocaciones. Tech Summoner: la chatarra llena la barra un 30% más rápido; el traje dura 2 s más y sus placas son un 10% más gruesas, y después la tecla descansa 2 s menos | **Fusion Capacitor** + **Reactive Plating** + 10 Ectoplasm |
+| **Covenant of the Machine** | +19% de daño de invocación y +4 invocaciones. Tech Summoner: la chatarra llena la barra un 69% más rápido; el traje dura 2 s más, sus placas son un 20% más gruesas y su arma y sus torretas pegan un 10% más; después, la tecla descansa 2 s menos | **Assembly Core** + **Eternal Crown** + 8 Luminite Bar |
+| **Soul of the Pack** | Para cualquier Invocador. +6% de daño de invocación, +1 invocación | 8 Leather + 20 Bone + 2 Vine, o lo vende el Eterno |
+| **Whipclaw** | Para cualquier Invocador. +6% de daño de invocación. Cuando te golpean, espolea a tu manada: durante 3 s tus invocaciones, centinelas y látigos hacen un 50% más de daño | Cae de Prototype-01 (siempre) |
+| **Eternal Crown** | La pieza final del Invocador: +14% de daño de invocación y +2 invocaciones. Beast Tamer: la Ferocidad sube un 30% más rápido y la PRIMAL FORM pega un 12% más. Tech Summoner: la chatarra llena la barra un 30% más rápido y las placas del traje son un 10% más gruesas. Advanced Summoner: el Mando sube un 30% más rápido y los ecos de la Ascensión llevan un 5% más del golpe | **Soul of the Pack** + 1 Avenger Emblem + 12 Luminite Bar |
 
 > Los tres pactos de Invocador (el del Host, el de lo Salvaje y el de la Máquina) comparten la
 > Eternal Crown: ninguno se lleva con otro ni con la Corona.
@@ -224,23 +236,33 @@ Dark Caster, Cursed Skull), Damaged Circuit y a veces una Ancient Battery; la **
 Energy Crystal, Plasma Core y Ancient Battery. También hay baterías en cofres.
 
 **Los kits.** Cada dron ocupa **un hueco**. Por hueco, cada dron pega entre **0,90x y 0,96x** la
-invocación de vanilla de su etapa. Cada uno dispara a su manera (el Tesla electrifica, el Plasma
-quema, el Rail atraviesa, el Missile persigue y explota):
+invocación de vanilla de su etapa. Desde la 0.12 **cada modelo vuela y pelea a su manera**.
 
-| Kit (dron) | Daño / disparo cada | Receta (además de las piezas) | Etapa |
-|---|---|---|---|
-| **Scout** | 35 / 48 ticks | 1 chasis, 1 servo, 1 chip; yunque | la Mazmorra |
-| **Repeater** | 20 / 26 | 2, 2, 1 + 15 Energetic Fragment | la Mazmorra |
-| **Tesla** | 39 / 38 | 2, 2, 2 + 4 Plasma Core | el fin de pre-hardmode |
-| **Plasma** | 63 / 40 | 3, 3, 2 + 8 Plasma Core + 8 de mitrilo/oricalco; yunque de mitrilo | inicio de hardmode |
-| **Rail** | 125 / 62 | 4, 3, 3 + 6 Ancient Battery + 10 barras sagradas | tras los mecánicos |
-| **Missile** | 258 / 52 | 5, 4, 4 + 10 Ancient Battery + 8 de clorofita + 6 de ectoplasma | tras Plantera |
-| **Omega** | 143 / 24 | 6, 5, 5 + 15 Ancient Battery + 10 de luminita; Manipulador Antiguo | tras Moon Lord |
+**Los látigos** son solo del Tech Summoner. Fuera del traje **marcan**: tus drones atacan al marcado
+y le pegan más.
 
-**Los látigos** (solo para el Tech Summoner): el **Tech Whip** (al promover; 32 / 24 ticks, +12 al
-blanco), el **Circuit Lash** (37 / 26; 8 de mitrilo/oricalco + 10 Damaged Circuit; +12) y el
-**Omega Lash** (108 / 20; 12 de luminita + 8 Ancient Battery; +24). Fuera del traje sirven para
-**marcar**: tus drones atacan al marcado y le pegan más.
+(Los números, las recetas y lo que hace cada una salen del juego, de la 0.12. **Izquierdo** y
+**derecho** son los clics; **mantén**, dejar el clic apretado.)
+
+| Cuándo | Arma | Daño | Qué hace | Cómo se consigue |
+|---|---|---|---|---|
+| Desde el principio | **Training Whip** | 8 | Solo la punta restalla: 160% ahí | 10 Wood |
+| Desde el principio | **Leather Lash** | 15 | **Izquierdo:** Marca enemigos y debilita a las bestias por domar. **Derecho:** El lazo: arrastra a un enemigo pequeño hasta tus pies | **Training Whip** + 6 Leather + 6 Iron/Lead Bar |
+| Bioma maligno, jungla e Inframundo | **Thorn Lash** | 23 | **Izquierdo:** Veneno; las púas que fallan echan raíz. **Derecho:** Una ráfaga de 5 púas venenosas | 8 Stinger + 4 Vine + 6 Jungle Spores |
+| Bioma maligno, jungla e Inframundo | **Revenite Lash** | 16 | Una cuerda a tu criatura más cercana, que vuela contra el enemigo | 13 Revenite Bar |
+| Bioma maligno, jungla e Inframundo | **Bloodfang Whip** | 25 | Muerde al ir y desgarra al volver; los marcados sangran | **Leather Lash** + 8 Demonite/Crimtane Bar + 6 Shadow Scale/Tissue Sample |
+| Bioma maligno, jungla e Inframundo | **Molten Lash** | 40 | **Izquierdo:** Prende a los marcados. **Mantén el izquierdo:** Un anillo de fuego que crece; suelta y azota | **Leather Lash** + 10 Hellstone Bar |
+| Tras Skeletron | **Repeater Drone Kit** | 20 · 10 de maná | REPEATER: pasa sobre el enemigo disparando 5 tiros | **Scout Drone Kit** + 1 Drone Chassis + 1 Servo Core + 1 Command Chip + 10 Energetic Fragment |
+| Tras Skeletron | **Scout Drone Kit** | 35 · 10 de maná | SCOUT: ilumina al enemigo y los tiros de todos los drones se curvan hacia él | 1 Drone Chassis + 1 Servo Core + 1 Command Chip |
+| Tras Skeletron | **Tesla Drone Kit** | 39 · 12 de maná | TESLA: una valla de rayos entre dos de ellos | **Scout Drone Kit** + 1 Drone Chassis + 1 Servo Core + 1 Command Chip + 4 Plasma Core |
+| Inicio del hardmode | **Tech Whip** | 32 | Una garra: recoge chatarra y la lanza con el siguiente latigazo | Tu regalo al despertar |
+| Inicio del hardmode | **Circuit Lash** | 37 | Se queda enchufado: la corriente va del enemigo a tus drones | 8 Mythril/Orichalcum Bar + 10 Damaged Circuit |
+| Inicio del hardmode | **Plasma Drone Kit** | 63 · 12 de maná | PLASMA: un bombardero, dos bombas por pasada | **Tesla Drone Kit** + 1 Drone Chassis + 1 Servo Core + 1 Command Chip + 4 Plasma Core + 8 Mythril/Orichalcum Bar |
+| Tras los jefes mecánicos | **Rail Drone Kit** | 125 · 14 de maná | RAIL: un francotirador cuyo tiro atraviesa a 3 enemigos | **Repeater Drone Kit** + 2 Drone Chassis + 1 Servo Core + 1 Command Chip + 6 Ancient Battery + 8 Hallowed Bar |
+| Tras los jefes mecánicos | **Nullsteel Lash** | 40 | Su punta sale detrás del enemigo, hasta a 24 casillas, a través de los muros | **Revenite Lash** + 10 Nullsteel Bar |
+| Tras Plantera | **Missile Drone Kit** | 258 · 15 de maná | MISSILE: tres misiles que buscan y estallan | **Plasma Drone Kit** + 2 Drone Chassis + 1 Servo Core + 2 Command Chip + 10 Ancient Battery + 8 Chlorophyte Bar + 6 Ectoplasm |
+| Tras el Moon Lord | **Omega Lash** | 108 | **Izquierdo:** Marca al enemigo para toda la flota. **Mantén el derecho:** Dibuja una ruta y 5 drones la vuelan disparando | **Circuit Lash** + 10 Luminite Bar + 8 Ancient Battery |
+| Tras el Moon Lord | **Omega Drone Kit** | 143 · 16 de maná | **Izquierdo:** OMEGA: una cuña que nunca deja de disparar. **Derecho:** 3 o más se unen en una NAVE DE GUERRA durante 6 s | **Missile Drone Kit** + 1 Drone Chassis + 1 Servo Core + 1 Command Chip + 8 Ancient Battery + 10 Luminite Bar |
 
 **Las invocaciones de vanilla también pelean**, pero **no sueltan chatarra ni se pegan al traje**:
 el traje es de drones. Llena tus huecos con drones.
@@ -289,12 +311,26 @@ muerte.
 > ⚠️ **Antes del Muro NO eres Tech Summoner** — eres un Invocador base, sin barra ni ASSEMBLE.
 > Tu objetivo pre-HM: **subir afinidad Tech** (rama Tech del árbol) y montar tus primeros drones.
 
-| Etapa | Qué hacer |
-|---|---|
-| **Los meteoritos** | Mata Meteor Heads: Energetic Fragment, Energy Crystal y algún Plasma Core |
-| **Skeletron** (la Mazmorra) | Damaged Circuit de sus enemigos → las tres piezas → **Scout** y **Repeater**, y el **Capacitor Bank** |
-| **Antes del Muro** | **Tesla** (4 Plasma Core) |
-| **Wall of Flesh** | Con nivel 20 y la afinidad Tech por delante |
+| Jefe | Armas | Armadura | Accesorios | Cómo |
+|---|---|---|---|---|
+| **King Slime** | Training Whip (8), Leather Lash (15) | Soulstone (10) | Soul of the Pack, Hermes Boots, Cloud in a Bottle | Quédate en una plataforma y no le quites el látigo al Rey |
+| **Eye of Cthulhu** | Leather Lash (15) | Animite (16) | Soul of the Pack, Band of Regeneration | Corre de lado por una plataforma larga y no le quites el látigo |
+| **Eater / Brain** | Thorn Lash (23), Leather Lash (15) | Animite (16) | Soul of the Pack, Band of Regeneration, Feral Claws (your whip) | Devorador: dale a cualquier segmento. Cerebro: primero los Creepers |
+| **Queen Bee** | Bloodfang Whip (25), Thorn Lash (23) | Revenite (22) | Soul of the Pack, Feral Claws (your whip) | Pelea a cielo abierto: limpia su colmena antes de despertarla |
+| **Skeletron** | Molten Lash (40), Bloodfang Whip (25) | Packmaster's (14) | Soul of the Pack, Pygmy Necklace (Witch Doctor) | Marca una mano, luego la otra, luego la cabeza. Acaba antes del amanecer |
+| **Deerclops** | Repeater Drone Kit (20), Scout Drone Kit (35) | Packmaster's (14) | Capacitor Bank, Soul of the Pack, Pygmy Necklace, Bewitching Table | No corras lejos: lejos de todos no se le puede hacer daño |
+| **Prototype-01** | Tesla Drone Kit (39), Scout Drone Kit (35) | Packmaster's (14) | Capacitor Bank, Soul of the Pack, Pygmy Necklace, Lightning Boots | Copia TU clase. Sus ataques van en orden y luego descansa con el núcleo al aire: azótalo ahí |
+| **Wall of Flesh** | Tesla Drone Kit (39), Molten Lash (40) | Packmaster's (14) | Capacitor Bank, Whipclaw, Summoning Potion, Bewitching Table | Un puente largo por el Inframundo; no le quites el látigo a la boca |
+
+**Cómo llamar a Prototype-01:** con el **Corrupted Soul Core**. Lo vende el Eterno por 3 de oro en
+cuanto llevas un Alma de clase, o se fabrica en un yunque (2 Ancient Battery + 6 Energy Crystal + 10
+Damaged Circuit). Es **cuatro jefes en uno**: toma la forma de TU Alma, así que a ti te sale con un
+látigo y sus criaturas, como un Invocador. Sus ataques van siempre **en el mismo orden** y al final
+descansa **con el núcleo al aire**: ese es tu momento.
+
+**Lo que suelta:** Prototype Core, Soul Alloy, el Soulforged Sabre, el accesorio de su forma (para
+ti, **Whipclaw**) y el **Prototype Learning Module**, que da **+5 % de experiencia para siempre**
+(uno por personaje).
 
 > ✨ **Al matar el Muro con nivel 20 te conviertes en Tech Summoner** y recibes el **Tech Whip**.
 > Aquí empiezan la chatarra y ASSEMBLE.
@@ -305,15 +341,20 @@ muerte.
 > Plantera** y **todo el arsenal al matar Moon Lord**. **Regla de oro:** todos los huecos llenos
 > de drones y pasar por encima de la chatarra.
 
-| Jefe | Drones | Armadura | Accesorios |
-|---|---|---|---|
-| **Queen Slime / Los Gemelos** | **Plasma** + Circuit Lash | **Salvager** | Bank → **Fusion Capacitor** o **Reactive Plating** |
-| **The Destroyer / Skeletron Prime** | Plasma → **Rail** | Salvager | Fusion Capacitor + Reactive Plating |
-| **Prototype-02** (jefe del mod) | Rail | **Exoframe** | Fusion Capacitor + Reactive Plating |
-| **Plantera** 🔓 la torreta | Rail → **Missile** (y unos Rail como torreta) | Exoframe | **Assembly Core** |
-| **Golem** | Missile + Rail | Exoframe → **Dreadnought** | Assembly Core |
-| **Duke Fishron / Empress of Light / Lunatic Cultist** | Missile + Rail | Dreadnought | Assembly Core |
-| **Moon Lord** 🔓 todo el arsenal | **Omega** + Omega Lash, y unos Missile y Rail | Dreadnought | Assembly Core + **Eternal Crown** → **Covenant of the Machine** |
+| Jefe | Armas | Armadura | Accesorios | Cómo |
+|---|---|---|---|---|
+| **Queen Slime** | Tech Whip (32), Plasma Drone Kit (63) | Salvager's (22) | Capacitor Bank, Wings, Summoner Emblem | Márcala a ella, no a sus slimes. A media vida vuela |
+| **The Twins** | Plasma Drone Kit (63), Circuit Lash (37) | Salvager's (22) | Fusion Capacitor, Reactive Plating, Wings, Summoner Emblem | Marca a uno hasta que caiga, luego al otro |
+| **The Destroyer** | Rail Drone Kit (125), Circuit Lash (37) | Salvager's (22) | Fusion Capacitor, Reactive Plating, Wings, Pygmy Necklace | Marca cualquier segmento y quédate arriba. Sus sondas sueltan corazones |
+| **Skeletron Prime** | Rail Drone Kit (125), Circuit Lash (37) | Salvager's (22) | Fusion Capacitor, Reactive Plating, Wings, Summoner Emblem | Marca la cabeza, no los brazos. Solo de noche |
+| **Prototype-02** | Rail Drone Kit (125), Nullsteel Lash (40) | Exoframe (34) | Fusion Capacitor, Reactive Plating, Avenger Emblem | Se despierta con el Awakened Soul Core, cuando han caído los 3 jefes mecánicos |
+| **Plantera** | Rail Drone Kit (125), Nullsteel Lash (40) | Exoframe (34) | Fusion Capacitor, Reactive Plating, Avenger Emblem, Charm of Myths | Cava una arena ancha en la jungla subterránea antes de romper el bulbo |
+| **Golem** | Missile Drone Kit (258), Rail Drone Kit (125) | Exoframe (34) | Assembly Core, Hercules Beetle, Necromantic Scroll | Casi no se mueve: tu manada trabaja y tú saltas sus puños |
+| **Duke Fishron / Empress of Light** | Missile Drone Kit (258), Rail Drone Kit (125) | Dreadnought (37) | Assembly Core, Papyrus Scarab, Master Ninja Gear | Duque: en la playa, corre en círculos. Emperatriz: solo de noche |
+| **Lunatic Cultist + Pillars** | Missile Drone Kit (258), Rail Drone Kit (125) | Dreadnought (37) | Assembly Core, Papyrus Scarab, Celestial Shell | Nunca marques a sus copias. Luego los 4 Pilares: mata a sus ejércitos para bajar los escudos |
+| **Moon Lord** | Missile Drone Kit (258), Rail Drone Kit (125) | Dreadnought (37) | Assembly Core, Papyrus Scarab, Ankh Shield | Marca cada ojo mientras está abierto: las manos, la cabeza y luego el núcleo |
+| **After the Moon Lord** | Omega Drone Kit (143), Omega Lash (108) | Dreadnought (37) | Eternal Crown, Covenant of the Machine | La Luminite y los fragmentos de los Pilares hacen tus últimas piezas |
 
-**Cómo invocar a Prototype-02:** el **Awakened Soul Core** — 6 Prototype Core (de Prototype-01) +
-3 Almas de Poder + 3 de Vista + 3 de Miedo, en un yunque de Mithril/Oricalco.
+**Cómo llamar a Prototype-02:** con el **Awakened Soul Core**. En hardmode lo vende el Eterno por 12
+de oro, o se fabrica con 6 Prototype Core + 3 Soul of Might + 3 Soul of Sight + 3 Soul of Fright.
+Suelta el Refined Prototype Core y el Soulforged Greatsaber.

@@ -24,11 +24,12 @@ namespace Eternia.Content.Items.Weapons.Summoner
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient<DroneChassis>(4)
-                .AddIngredient<ServoCore>(3)
-                .AddIngredient<CommandChip>(3)
+                .AddIngredient<RepeaterDroneKit>(1)
+                .AddIngredient<DroneChassis>(2)
+                .AddIngredient<ServoCore>(1)
+                .AddIngredient<CommandChip>(1)
                 .AddIngredient<AncientBattery>(6)
-                .AddIngredient(ItemID.HallowedBar, 10)
+                .AddIngredient(ItemID.HallowedBar, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
         }

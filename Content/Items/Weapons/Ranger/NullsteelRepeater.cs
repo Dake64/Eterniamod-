@@ -93,6 +93,6 @@ namespace Eternia.Content.Items.Weapons.Ranger
         }
 
         public override void AddRecipes() =>
-            CreateRecipe().AddIngredient<NullsteelBar>(13).AddTile(TileID.MythrilAnvil).Register();
+            CreateRecipe().AddIngredient<ReveniteLongbow>(1).AddIngredient<NullsteelBar>(10).AddTile(TileID.MythrilAnvil).Register();
     }
 }

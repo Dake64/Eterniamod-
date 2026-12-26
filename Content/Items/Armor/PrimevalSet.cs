@@ -55,7 +55,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.BeetleHusk, 6)
+                .AddIngredient<AlphahideHood>(1)
+                .AddIngredient(ItemID.BeetleHusk, 4)
                 .AddIngredient<HydraScale>(1)
                 .AddIngredient(ItemID.SoulofMight, 6)
                 .AddTile(TileID.MythrilAnvil)
@@ -81,7 +82,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.BeetleHusk, 8)
+                .AddIngredient<AlphahideChest>(1)
+                .AddIngredient(ItemID.BeetleHusk, 6)
                 .AddIngredient<HydraScale>(2)
                 .AddIngredient(ItemID.SoulofMight, 8)
                 .AddTile(TileID.MythrilAnvil)
@@ -107,7 +109,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.BeetleHusk, 6)
+                .AddIngredient<AlphahideGreaves>(1)
+                .AddIngredient(ItemID.BeetleHusk, 4)
                 .AddIngredient<HydraScale>(1)
                 .AddIngredient(ItemID.SoulofMight, 6)
                 .AddTile(TileID.MythrilAnvil)

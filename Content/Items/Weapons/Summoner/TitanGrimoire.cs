@@ -24,7 +24,7 @@ namespace Eternia.Content.Items.Weapons.Summoner
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.Book, 1)
+                .AddIngredient<CommanderGrimoire>(1)
                 .AddRecipeGroup("EterniaAdamantite", 8)
                 .AddIngredient(ItemID.SoulofMight, 10)
                 .AddTile(TileID.MythrilAnvil)

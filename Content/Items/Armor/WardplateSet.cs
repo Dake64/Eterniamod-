@@ -39,7 +39,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddRecipeGroup("EterniaAdamantite", 12)
+                .AddIngredient<SteelboundHelm>(1)
+                .AddRecipeGroup("EterniaAdamantite", 8)
                 .AddIngredient(ItemID.SoulofNight, 6)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
@@ -64,7 +65,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddRecipeGroup("EterniaAdamantite", 18)
+                .AddIngredient<SteelboundChest>(1)
+                .AddRecipeGroup("EterniaAdamantite", 13)
                 .AddIngredient(ItemID.SoulofNight, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
@@ -86,7 +88,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddRecipeGroup("EterniaAdamantite", 14)
+                .AddIngredient<SteelboundGreaves>(1)
+                .AddRecipeGroup("EterniaAdamantite", 10)
                 .AddIngredient(ItemID.SoulofNight, 6)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

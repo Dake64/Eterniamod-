@@ -90,8 +90,8 @@ namespace Eternia.Content.Items.Weapons.Fighter
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddRecipeGroup("EterniaMythril", 12)
-                .AddIngredient(ItemID.Wood, 5)
+                .AddIngredient<MoltenKnuckles>(1)
+                .AddRecipeGroup("EterniaMythril", 10)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
         }

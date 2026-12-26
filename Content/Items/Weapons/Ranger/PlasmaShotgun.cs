@@ -72,8 +72,9 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddRecipeGroup("EterniaAdamantite", 12)
-                .AddIngredient<PlasmaCore>(8)
+                .AddIngredient<ExperimentalPlasmaShotgun>(1)
+                .AddRecipeGroup("EterniaAdamantite", 10)
+                .AddIngredient<PlasmaCore>(4)
                 .AddIngredient(ItemID.SoulofMight, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

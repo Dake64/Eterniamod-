@@ -141,17 +141,27 @@ and **Vitality** (overheating burns). **Focus does nothing for you**: it is mana
 
 ## 9. Armour and accessories
 
-**Armour:** a ladder, each rung one part of the craft (the set bonus only works as an Energy Gunner;
-the pieces give damage and crit to any Ranger):
+**Armour:** a ladder: each of your sets **is made from the one before**. The pieces serve any
+Ranger; the bonus of all three, from the second set on, only works as an Energy Gunner. The six made
+of the mod's metals (Soulstone, Animite, Revenite, Wraithite, Aetherium and Nullsteel) serve **any
+class**:
 
-| Set | Stage | Set bonus |
-|---|---|---|
-| **Coilwright** (a cap with copper goggles and a cyan lens) | Adamantite / titanium + Energy Crystal + Souls of Light | **THE CYCLE:** the Discharge is ready with 10% less heat (20%; 15% with Capacitor), and what the heat stored cools half as fast |
-| **Reactor Suit** | Chlorophyte + Plasma Core + Ancient Battery | **THE DISCHARGE:** your shots heat 15% less (more of them fit) and the Discharge pays 20% more |
-| **Fusion Exo** (a white helmet with an orange visor) | Shroomite + Nullsteel + Plasma Core (after Golem) | **THE RED LINE:** it starts 10% lower (80%; 75% with Red Zone) and the Overload multiplies by 0.25 more (x1.75; x2 with Overload Coil) |
+| When | Set | Defense | The pieces | With all three | Made of |
+|---|---|---|---|---|---|
+| From the start | **Soulstone** | 10 | +2% critical chance / +2% damage / +5% movement speed | +6% damage for your Soul's class | 33 Soulstone Bar |
+| From the start | **Animite** | 16 | +4% critical chance / +4% damage / +8% movement speed | +10% damage for your Soul's class, and +2 defense | the Soulstone set + 27 Animite Bar |
+| The evil biome, the jungle, the Underworld | **Revenite** | 22 | +6% critical chance / +6% damage / +10% movement speed | +14% damage and +5% crit for your Soul's class, and +4 defense | the Animite set + 33 Revenite Bar |
+| After Skeletron | **Hunter's** | 17 | +6% ranged critical strike chance / +8% ranged damage / +6% ranged speed and +8% movement speed | Concentration charges 30% faster | 105 Bone + 90 Cobweb |
+| Early hardmode | **Coilwright** | 27 | +6% ranged damage and +4% ranged critical strike chance / +8% ranged damage and +4% ranged critical strike chance / +4% ranged critical strike chance and +8% movement speed | The Discharge is ready with 10% less heat, and as your heat cools, what it stored cools half as fast | the Hunter's set + 25 Adamantite/Titanium Bar + 15 Energy Crystal + 20 Soul of Light |
+| Early hardmode | **Wraithite** | 36 | +6% critical chance / +7% damage / +3% crit and +10% movement speed | +16% damage for your Soul's class, and +4 defense | 48 Wraithite Bar |
+| Early hardmode | **Aetherium** | 46 | +8% critical chance / +9% damage / +4% damage and +12% movement speed | +22% damage and +6% crit for your Soul's class, and +6 defense | the Wraithite set + 33 Aetherium Bar |
+| After the mechanical bosses | **Reactor** | 39 | +10% ranged critical strike chance / +14% ranged damage / +6% ranged speed and +8% movement speed | Your energy shots heat 15% less, so more of them fit in the heat, and the Discharge pays 20% more | the Coilwright set + 26 Chlorophyte Bar + 30 Plasma Core + 19 Ancient Battery |
+| After the mechanical bosses | **Nullsteel** | 58 | +10% critical chance / +12% damage / +5% damage and +14% movement speed | +30% damage and +10% crit for your Soul's class, and +8 defense | the Aetherium set + 40 Nullsteel Bar |
+| After Plantera | **Fusion Exo** | 43 | +12% ranged damage and +6% ranged critical strike chance / +14% ranged damage and +4% ranged critical strike chance / +8% ranged critical strike chance and +10% movement speed | The red line starts 10% lower, and an OVERLOAD multiplies by 0.25 more | the Reactor set + 21 Shroomite Bar + 21 Nullsteel Bar + 15 Plasma Core |
 
-**Accessories -- the reactor family:** they fuse, and the fused piece gives what its parts did in
-**one slot** plus a gift of its own (and cannot be worn with what it absorbed):
+**Accessories -- the reactor family:** they fuse, and a fused piece gives what its parts gave in
+**one slot** plus a gift of its own (and is not worn beside what it absorbed). The table ends with
+the ones that serve your whole class:
 
 ```
 Coolant Rig ─┬─ Heat Sink Array ─────┐
@@ -159,14 +169,16 @@ Coolant Rig ─┬─ Heat Sink Array ─────┐
 Eternal Sight ─────────────────────────────────────────┴─ Covenant of the Reactor
 ```
 
-| Accessory | Recipe | What it gives |
+| Accessory | What it does | Made of |
 |---|---|---|
-| **Coolant Rig** | 12 Energetic Fragment + 8 Damaged Circuit + Shackle, anvil | shots 10% cooler, +4% crit |
-| **Heat Sink Array** | Rig + Ranger Emblem + 8 Ancient Battery | the Rig's, what the heat stored cools 25% slower, +6% crit |
-| **Refractory Plating** | Rig + Obsidian Shield + 6 Hallowed Bars | the Rig's, an overheat burns half, +6 defense |
-| **Arc Condenser** | Array + Plating + 10 Shroomite Bars | both in one slot, and the Discharge pays 15% more |
-| **Eternal Sight** | Soul of the Hunt + Avenger Emblem + 12 Luminite | the Ranger's capstone: for you, shots 15% cooler and the Discharge 10% stronger |
-| **Covenant of the Reactor** | Condenser + Eternal Sight + 8 Luminite | the whole family and the Sight in one slot, and the Discharge pays 20% more (45% in all) |
+| **Coolant Rig** | +4% ranged critical strike chance. Energy Gunner: your energy shots heat 10% less, so more of them fit before the red | 12 Energetic Fragment + 8 Damaged Circuit + 1 Shackle |
+| **Heat Sink Array** | +10% ranged critical strike chance. Energy Gunner: your energy shots heat 10% less, and as your heat cools, what it stored cools 25% slower | **Coolant Rig** + 1 Ranger Emblem + 8 Ancient Battery |
+| **Refractory Plating** | +4% ranged critical strike chance and +6 defense. Energy Gunner: your energy shots heat 10% less, and an overheat burns half as much | **Coolant Rig** + 1 Obsidian Shield + 6 Hallowed Bar |
+| **Arc Condenser** | +10% ranged critical strike chance and +6 defense. Energy Gunner: your energy shots heat 10% less; as your heat cools, what it stored cools 25% slower; an overheat burns half as much. The Discharge pays 15% more | **Heat Sink Array** + **Refractory Plating** + 10 Shroomite Bar |
+| **Covenant of the Reactor** | +14% ranged damage, +18% ranged critical strike chance and +6 defense. Energy Gunner: your energy shots heat 23.5% less; as your heat cools, what it stored cools 25% slower; an overheat burns half as much; the Discharge pays 45% more | **Arc Condenser** + **Eternal Sight** + 8 Luminite Bar |
+| **Soul of the Hunt** | For any Ranger. +6% ranged damage, +3% crit, +5% move speed | 8 Leather + 12 Feather + 8 Iron/Lead Bar, or sold by the Eternal |
+| **Chainstring** | For any Ranger. +6% ranged damage, +4% ranged crit. When you are hit, it pulls taut: your next shot within 3 seconds deals 50% more damage, and an arrow or bullet pierces every enemy | Dropped by Prototype-01 (always) |
+| **Eternal Sight** | The Ranger's capstone. +14% ranged damage and +8% ranged critical strike chance. It feeds all three Ranger mechanics at once:. Energy Gunner: your energy shots heat 15% less, and the Discharge pays 10% more. Archer: Concentration fills 30% faster, and Perfect Shots hit 15% harder. Gunslinger: weak points look 15% bigger to your bullets, and every verb lasts 10% longer | **Soul of the Hunt** + 1 Avenger Emblem + 12 Luminite Bar |
 
 **Tonic:** the **Coolant Draught** cools faster, heats 15% less and halves an overheat's burn (it no
 longer cancels it: filling to 100% for free would not be a decision).
@@ -174,39 +186,51 @@ longer cancels it: filling to 100% for free would not be a decision).
 ## 10. Weapons by stage -- the arsenal
 
 Every weapon sits between **0.92x and 1.00x** the vanilla bullet gun of its stage (counting what its
-signature adds on a single foe), and each has its **signature**. The "heat" column is what one shot
-heats (out of 100):
+signature adds on a single foe). The quick ones heat little with each shot (the Pulse SMG, 2 of 100)
+and the slow ones a lot (the Railgun Mk II, 13). **The lab prototypes**, the ones before the Wall,
+take bullets and do not heat: they are any Ranger's.
 
-| Weapon | Damage / ticks | Heat | Stage / recipe | Signature |
+(The numbers, the recipes and what each one does come out of the game, as of 0.12. **Left** and
+**right** are the clicks; **hold** is keeping the button down.)
+
+| When | Weapon | Damage | What it does | How to get it |
 |---|---|---|---|---|
-| **Energy Sidearm** | 32 / 20 | 6.7 | on promotion | pings and says **READY** the moment you can Discharge |
-| **Pulse SMG** | 26 / 6 | 2 | 8 Mythril/Orichalcum + 14 Energy Crystal | **Cold burst:** after 1 s of steady fire, every shot heats half |
-| **Plasma Carbine** | 30 / 7 | 2.3 | 8 Mythril + 12 Energy Crystal | **Hot rounds:** from 40%, its bolts set foes on fire for 2 s |
-| **Laser Rifle** | 43 / 10 | 3.3 | 8 Mythril + 10 Energy Crystal + 6 Souls of Light | **Steady line:** its heat never changes; its Discharge lasts a third longer (a third more strikes) |
-| **Beam Pistol** | 52 / 12 | 4 | 10 Mythril + 4 Plasma Core + 8 Souls of Light | **Spearhead:** every foe it pierces gives you +1 heat and stores its damage |
-| **Railgun Mk II** | 130 / 30 | 13 | 14 Adamantite/Titanium + 8 Plasma Core + 3 Ancient Battery | **Dead weight:** runs hot; from 60%, it knocks back and pierces twice as much |
-| **Plasma Shotgun** | 21 / 26 x5 | 8.7 | 12 Adamantite + 8 Plasma Core + 8 Souls of Might | **Point-blank:** within 6 tiles, the pellets burst on the target too (+25%) |
-| **Tesla Cannon** | 44 / 9 | 3 | 12 Hallowed + 14 Energy Crystal + 8 Souls of Night | **Extra arc:** from 70%, it leaps to one more foe |
-| **Ion Rifle** | 55 / 12 | 4 | 12 Hallowed + 6 Plasma Core + 8 Souls of Sight | **Ion charge:** every hit charges the foe: your energy shots hit it 3% harder a charge (5 at most, 4 s) |
-| **Photon Blaster** | 54 / 11 | 3.7 | 14 Chlorophyte + 10 Plasma Core + 5 Ancient Battery (or the Martian Saucer, 1 in 4) | **Photon push:** its knockback grows with the heat, twice as hard at full |
-| **Hyper Beam** | 34 / 7 | 2.3 | 16 Chlorophyte + 14 Plasma Core + 6 Ancient Battery | **Held beam:** its Discharge follows your cursor even before the Moon Lord |
-| **Pulse Accelerator** | 25 / 6 | 2 | 12 Chlorophyte + 16 Energy Crystal + 6 Souls of Fright | **Accelerates:** +2% fire rate for every shot in a row, +20% at most; a pause or a Discharge resets it |
-| **Quantum Rifle** | 49 / 12 | 4 | 16 Chlorophyte + 10 Plasma Core + 4 Ancient Battery | **Quantum leap:** one shot in five fires twice |
-| **Arc Cannon** | 69 / 14 | 4.7 | 14 Chlorophyte + 8 Plasma Core + 8 Souls of Fright | **Electrified:** its arcs take 8 defense off for 4 s |
-| **Fusion Rifle** | 60 / 11 | 4.8 | 14 Spectre + 10 Plasma Core + 5 Ancient Battery | **Runs hot:** it heats 30% more, but past the red line it hits 25% harder |
-| **Neutron Launcher** | 121 / 18 | 6 | 12 Spectre + 8 Ancient Battery + 10 Plasma Core | **Gravity:** its orb pulls nearby foes in a little (never a boss, never through walls) |
-| **Nova Cannon** | 81 / 16 | 5.3 | 12 Spectre + 12 Plasma Core + 6 Ancient Battery | **Nova:** its blast strikes the target too, for a third |
-| **Celestial Beam** | 94 / 6 | 2 | 14 Luminite + 18 Nebula + 8 Ancient Battery | **Starfall:** every 8th shot calls a star down on the foe it strikes (twice the damage) |
-| **Antimatter Cannon** | 254 / 13 | 4.3 | 12 Luminite + 15 Vortex + 8 Ancient Battery | **Annihilation:** its blast grows with the heat, twice as wide at full |
-| **Eternia Reactor Cannon** | 117 / 12 x2 | 4 | 18 Luminite + 20 Stardust + 15 Ancient Battery (or the Moon Lord, rare) | **Twin reactor:** its Discharge fires two rays, each half as strong: on a boss the same, on a crowd twice the ground |
-| **Singularity Rifle** | 362 / 20 | 6.7 | 14 Luminite + 18 Vortex + 10 Ancient Battery | **Singularity:** every 5th shot opens a well that pulls foes in for 1 s and strikes them |
-| **Stellar Railgun** | 443 / 34 | 11.3 | 18 Luminite + 20 Solar + 12 Ancient Battery | **Stellar trail:** every foe it strikes is struck again, for half |
+| The evil biome, the jungle, the Underworld | **Experimental Plasma Shotgun** | 9 | **Left:** Five blobs of plasma. **Right:** Pump it, up to 3 times: 5 more blobs each | 15 Energetic Fragment + 6 Plasma Core + 10 Energy Crystal |
+| The evil biome, the jungle, the Underworld | **Pulse Launcher** | 12 | **Left:** Charges that stick, up to 10. **Right:** Set them all off | 12 Energetic Fragment + 8 Energy Crystal + 3 Plasma Core |
+| The evil biome, the jungle, the Underworld | **Experimental Photon Rifle** | 28 | **Left:** Light that bounces off walls and leaves threads. **Right:** Light every thread as a beam | 14 Energy Crystal + 5 Plasma Core |
+| After Skeletron | **Spark Carbine** | 11 | **Left:** Moving charges it: charged shots leap. **Right:** Let the charge go as thunder, up to 600% | 8 Energetic Fragment + 6 Damaged Circuit + 8 Iron/Lead Bar |
+| After Skeletron | **Tesla Repeater** | 15 | **Left:** A stream of charged beads. **Right:** Nodes in the air that throw the beads as lightning | 12 Energetic Fragment + 8 Damaged Circuit + 4 Energy Crystal |
+| After Skeletron | **Coil Pistol** | 20 | **Left:** Shoot a coin out of the air: up to 500%. **Right:** Flip a coin, 3 in the air | 8 Energetic Fragment + 5 Damaged Circuit + 10 Iron/Lead Bar |
+| After Skeletron | **Electromagnetic Rifle** | 38 | **Left:** Darts make foes north or south, and the two crash. **Right:** Turn the magnets round | 12 Energetic Fragment + 6 Energy Crystal + 10 Damaged Circuit |
+| After Skeletron | **Unstable Plasma Cannon** | 68 | **Hold left** to charge, 500% in the red; past it, it goes off in your hands | 12 Energy Crystal + 6 Plasma Core + 10 Damaged Circuit |
+| After Skeletron | **Railgun Prototype** | 78 | **Left:** Slow and exact. **Right:** Plant it: 500% through everything | 8 Plasma Core + 12 Energy Crystal + 12 Damaged Circuit |
+| Early hardmode | **Pulse SMG** | 26 | **Left:** A small gun with a big boiler. **Right:** Vent the steam: up to 700%, and 20 heat less | 8 Mythril/Orichalcum Bar + 14 Energy Crystal |
+| Early hardmode | **Plasma Carbine** | 30 | Sticky drops: the 10th sets them all off for 250% | **Spark Carbine** + 8 Mythril/Orichalcum Bar + 8 Energy Crystal |
+| Early hardmode | **Energy Sidearm** | 32 | Every 8th shot the clip flies up: shoot as it lands for 200% | Your gift when you awaken |
+| Early hardmode | **Laser Rifle** | 43 | Every 3rd shot draws a line on the floor that goes up | 8 Mythril/Orichalcum Bar + 10 Energy Crystal + 6 Soul of Light |
+| Early hardmode | **Beam Pistol** | 52 | Up close the beam is a sabre: 160% to all of them | **Coil Pistol** + 8 Mythril/Orichalcum Bar + 4 Plasma Core + 8 Soul of Light |
+| Early hardmode | **Railgun Mk II** | 130 | **Left:** Steel rods that stay stuck, up to 6. **Right:** The magnet: they all come home through the foes | **Railgun Prototype** + 10 Adamantite/Titanium Bar + 2 Plasma Core + 3 Ancient Battery |
+| After the mechanical bosses | **Tesla Cannon** | 44 | **Left:** Lightning that leaps to two more foes. **Right:** A slow ball of thunder | **Tesla Repeater** + 10 Hallowed Bar + 10 Energy Crystal + 8 Soul of Night |
+| After the mechanical bosses | **Ion Rifle** | 55 | **Left:** Bolts that curve into foes. **Right:** After 8 hits: a ray from the satellite | **Electromagnetic Rifle** + 10 Hallowed Bar + 5 Plasma Core + 8 Soul of Sight |
+| After the mechanical bosses | **Plasma Shotgun** | 21 | Its flash eats the shots in front of you and gives them back | **Experimental Plasma Shotgun** + 10 Adamantite/Titanium Bar + 4 Plasma Core + 8 Soul of Might |
+| After the mechanical bosses | **Pulse Accelerator** | 25 | **Left:** Faster with every shot in a row. **Right:** Change gear while the needle is in the green | **Pulse SMG** + 10 Chlorophyte Bar + 10 Energy Crystal + 6 Soul of Fright |
+| After the mechanical bosses | **Hyper Beam** | 34 | **Left:** A fast, piercing beam. **Hold right** up to 12 shots and loose them as one wave | **Laser Rifle** + 12 Chlorophyte Bar + 12 Plasma Core + 6 Ancient Battery |
+| After the mechanical bosses | **Quantum Rifle** | 49 | **Left:** Guided bolts that leave a door where they end. **Right:** Step through the nearest door | **Ion Rifle** + 12 Chlorophyte Bar + 8 Plasma Core + 4 Ancient Battery |
+| After the mechanical bosses | **Photon Blaster** | 54 | **Hold left** in three steps: 260%, 560%, 1040% | **Experimental Photon Rifle** + 10 Chlorophyte Bar + 6 Plasma Core + 5 Ancient Battery, or dropped by Martian Saucer (25%) |
+| After the mechanical bosses | **Arc Cannon** | 69 | **Hold left** on a foe: one stream that bites harder and harder | **Tesla Cannon** + 10 Chlorophyte Bar + 8 Plasma Core + 8 Soul of Fright |
+| After Plantera | **Fusion Rifle** | 60 | **Left:** Runs hot, and pays past the red line. **Hold left:** 7 cells leave together | **Beam Pistol** + 10 Spectre Bar + 8 Plasma Core + 5 Ancient Battery |
+| After Plantera | **Nova Cannon** | 81 | **Left:** Every shot is a star that dies on impact. **Right:** A small sun that grows: shoot it | **Unstable Plasma Cannon** + 10 Spectre Bar + 8 Plasma Core + 6 Ancient Battery |
+| After Plantera | **Neutron Launcher** | 121 | **Left:** Guided stars that pull foes in. **Right:** A heavy star: feed it 6 and it caves in | **Pulse Launcher** + 10 Spectre Bar + 8 Ancient Battery + 8 Plasma Core |
+| After the Moon Lord | **Celestial Beam** | 94 | **Left:** Every eighth shot calls a star down. **Right:** A prism: your rays come out in seven colours | **Hyper Beam** + 10 Luminite Bar + 14 Nebula Fragment + 8 Ancient Battery |
+| After the Moon Lord | **Eternia Reactor Cannon** | 117 | Keep firing and two cannons unfold over your shoulders | **Fusion Rifle** + 14 Luminite Bar + 16 Stardust Fragment + 12 Ancient Battery, or dropped by Moon Lord (11.1%) |
+| After the Moon Lord | **Antimatter Cannon** | 254 | **Left:** Antimatter: the blast grows with your heat. **Right:** Matter: where the two meet, 300% | **Nova Cannon** + 10 Luminite Bar + 12 Vortex Fragment + 8 Ancient Battery |
+| After the Moon Lord | **Singularity Rifle** | 362 | **Left:** A bolt through everything; every fifth opens a well. **Right:** A hole that swallows shots and spits back | **Quantum Rifle** + 10 Luminite Bar + 14 Vortex Fragment + 10 Ancient Battery |
+| After the Moon Lord | **Stellar Railgun** | 443 | **Left:** Every foe it strikes is struck again. **Right:** Gather 4 shots into one: 760% | **Railgun Mk II** + 14 Luminite Bar + 16 Solar Fragment + 12 Ancient Battery |
 
-All are crafted at a Mythril/Orichalcum Anvil (the Luminite ones at the Ancient Manipulator).
 **The materials:** the **Energy Crystal** and the **Plasma Core** drop from **Meteor Heads** (1 in 4
 and 1 in 15) and from the Martians; the **Ancient Battery** from **Dungeon** enemies (1 in 20), the
-Martians and some chests. The **Energetic Fragment** (Meteor Heads) and the **Damaged Circuit**
-(Dungeon) are for the Coolant Rig.
+Martians and some chests; the **Energetic Fragment** from Meteor Heads, and the **Damaged Circuit**
+from the Dungeon.
 
 ## 11. 🔁 The combat loop
 
@@ -246,11 +270,26 @@ a free Overload fires by itself (but it burns all the same).
 > Discharge. Your pre-hardmode goal: **raise Energy affinity** (the tree's Energy branch) and gather
 > materials.
 
-| Stage | What to do |
-|---|---|
-| **Meteorite** | Kill **Meteor Heads**: Energetic Fragments, Energy Crystals and the odd Plasma Core |
-| **Dungeon** (after Skeletron) | Damaged Circuits and the odd Ancient Battery. Craft the **Coolant Rig** (fragments + circuits + Shackle) |
-| **Wall of Flesh** | At level 20, with the Energy affinity in front |
+| Boss | Weapons | Armour | Accessories | How |
+|---|---|---|---|---|
+| **King Slime** | Scrap Pistol (9), Hunter's Branch (5) | Soulstone (10) | Soul of the Hunt, Hermes Boots, Cloud in a Bottle | Stand on a platform above it and shoot down |
+| **Eye of Cthulhu** | Rattler SMG (5), Wind Whisper (9) | Animite (16) | Soul of the Hunt, Shark Tooth Necklace | Shoot while it hovers, run sideways when it charges |
+| **Eater / Brain** | Chatterbox (9), Rattler SMG (5) | Animite (16) | Soul of the Hunt, Shark Tooth Necklace, Band of Regeneration | Eater: shoot along its body. Brain: the Creepers first |
+| **Queen Bee** | Experimental Photon Rifle (28), Pulse Launcher (12) | Revenite (22) | Soul of the Hunt, Shark Tooth Necklace | Dodge her charges up and down, shoot while she hovers |
+| **Skeletron** | Experimental Photon Rifle (28), Experimental Plasma Shotgun (9) | Revenite (22) | Soul of the Hunt, Obsidian Skull | The hands first, then the head. Finish before dawn |
+| **Deerclops** | Coil Pistol (20), Spark Carbine (11) | Hunter's (17) | Soul of the Hunt, Obsidian Shield | Do not run far: away from everyone it cannot be hurt |
+| **Prototype-01** | Electromagnetic Rifle (38), Tesla Repeater (15) | Hunter's (17) | Soul of the Hunt, Obsidian Shield, Lightning Boots | It copies YOUR class. Its attacks come in order, then it rests with the core bare: shoot then |
+| **Wall of Flesh** | Unstable Plasma Cannon (68), Railgun Prototype (78) | Hunter's (17) | Soul of the Hunt, Chainstring, Archery Potion, Shark Tooth Necklace | A long bridge across the Underworld; aim at the eyes |
+
+**How to call Prototype-01:** with the **Corrupted Soul Core**. The Eternal sells it for 3 gold once
+you carry a class Soul, or it is made at an anvil (2 Ancient Battery + 6 Energy Crystal + 10 Damaged
+Circuit). It is **four bosses in one**: it takes the form of YOUR Soul, so to you it comes with a
+bow, like a Ranger. Its attacks always come **in the same order**, and at the end it rests **with
+its core bare**: that is your moment.
+
+**What it drops:** Prototype Cores, Soul Alloy, the Soulforged Sabre, the accessory of its form (for
+you, the **Chainstring**) and the **Prototype Learning Module**, which gives **+5% experience
+forever** (one per character).
 
 > ✨ **Killing the Wall at level 20 makes you an Energy Gunner** and gives you the **Energy Sidearm**.
 > The heat and the Discharge start here.
@@ -260,17 +299,20 @@ a free Overload fires by itself (but it burns all the same).
 > Now you ARE an Energy Gunner. Your mechanic's unlocks: **the red line when Plantera dies**, **the
 > sweeping ray when the Moon Lord dies**. **Golden rule:** don't sit on the heat; spend it.
 
-| Boss | Weapon | Armour | Accessories |
-|---|---|---|---|
-| **Queen Slime / The Twins** | **Laser Rifle** / **Pulse SMG** / **Beam Pistol** | **Coilwright** | Coolant Rig |
-| **The Destroyer** | **Railgun Mk II** / **Plasma Shotgun** | Coilwright | Coolant Rig |
-| **Skeletron Prime** | **Tesla Cannon** / **Ion Rifle** | Coilwright | **Heat Sink Array** or **Refractory Plating** |
-| **Prototype-02** (mod boss) | **Arc Cannon** / **Pulse Accelerator** | **Reactor Suit** | Heat Sink Array |
-| **Plantera** 🔓 red line | Arc Cannon / **Hyper Beam** | Reactor Suit | Array or Plating |
-| **Golem** | **Nova Cannon** / **Fusion Rifle** | Reactor Suit -> **Fusion Exo** | **Arc Condenser** |
-| **Duke Fishron / Empress of Light** | Fusion Rifle / **Neutron Launcher** | Fusion Exo | Arc Condenser |
-| **Lunatic Cultist** | Nova Cannon | Fusion Exo | Arc Condenser |
-| **Moon Lord** 🔓 sweeping ray | Fusion Rifle -> **Celestial Beam** / **Stellar Railgun** | Fusion Exo | Arc Condenser -> **Covenant of the Reactor** |
+| Boss | Weapons | Armour | Accessories | How |
+|---|---|---|---|---|
+| **Queen Slime** | Energy Sidearm (32), Laser Rifle (43) | Coilwright (27) | Coolant Rig, Wings, Ranger Emblem | Keep a platform over her; at half life she flies |
+| **The Twins** | Pulse SMG (26), Beam Pistol (52) | Coilwright (27) | Heat Sink Array, Wings, Ranger Emblem | One at a time: Retinazer first, it never stops shooting |
+| **The Destroyer** | Railgun Mk II (130), Plasma Carbine (30) | Coilwright (27) | Heat Sink Array, Wings, Cross Necklace | Whatever pierces hits many segments. Its probes drop hearts |
+| **Skeletron Prime** | Tesla Cannon (44), Ion Rifle (55) | Coilwright (27) | Heat Sink Array, Wings, Ranger Emblem | Go for the head, the arms can wait. Only at night |
+| **Prototype-02** | Arc Cannon (69), Pulse Accelerator (25) | Reactor (39) | Heat Sink Array, Refractory Plating, Avenger Emblem | Woken with the Awakened Soul Core, once the 3 mechanical bosses are down |
+| **Plantera** | Hyper Beam (34), Quantum Rifle (49) | Reactor (39) | Heat Sink Array, Refractory Plating, Avenger Emblem, Charm of Myths | Dig a wide arena in the underground jungle before you break the bulb |
+| **Golem** | Fusion Rifle (60), Nova Cannon (81) | Fusion Exo (43) | Arc Condenser, Sniper Scope, Ankh Shield | It barely moves: keep your distance from its fists |
+| **Duke Fishron / Empress of Light** | Neutron Launcher (121), Fusion Rifle (60) | Fusion Exo (43) | Arc Condenser, Destroyer Emblem, Master Ninja Gear | Duke: on the beach, run in circles. Empress: only at night |
+| **Lunatic Cultist + Pillars** | Nova Cannon (81), Fusion Rifle (60) | Fusion Exo (43) | Arc Condenser, Celestial Shell, Sniper Scope | Never hit his copies. Then the 4 Pillars: kill their armies to drop the shields |
+| **Moon Lord** | Fusion Rifle (60), Neutron Launcher (121) | Fusion Exo (43) | Arc Condenser, Celestial Shell, Ankh Shield | Hit each eye while it is open: the hands, the head, then the core |
+| **After the Moon Lord** | Celestial Beam (94), Stellar Railgun (443) | Fusion Exo (43) | Eternal Sight, Covenant of the Reactor | Luminite and the Pillars' fragments make your last pieces |
 
-**How to summon Prototype-02:** the **Awakened Soul Core** -- 6 Prototype Cores (from Prototype-01)
-+ 3 Souls of Might + 3 of Sight + 3 of Fright, at a Mythril/Orichalcum Anvil.
+**How to call Prototype-02:** with the **Awakened Soul Core**. In hardmode the Eternal sells it for
+12 gold, or it is made from 6 Prototype Core + 3 Soul of Might + 3 Soul of Sight + 3 Soul of Fright.
+It drops the Refined Prototype Core and the Soulforged Greatsaber.

@@ -52,7 +52,8 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.HellstoneBar, 15)
+                .AddIngredient<EmberSpark>(1)
+                .AddIngredient(ItemID.HellstoneBar, 12)
                 .AddIngredient(ItemID.Obsidian, 10)
                 .AddTile(TileID.Anvils)
                 .Register();

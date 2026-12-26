@@ -65,7 +65,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddRecipeGroup("EterniaAdamantite", 10)
+                .AddIngredient<PackmasterHood>(1)
+                .AddRecipeGroup("EterniaAdamantite", 7)
                 .AddIngredient(ItemID.Silk, 8)
                 .AddIngredient(ItemID.SoulofLight, 6)
                 .AddTile(TileID.MythrilAnvil)
@@ -91,7 +92,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddRecipeGroup("EterniaAdamantite", 14)
+                .AddIngredient<PackmasterChest>(1)
+                .AddRecipeGroup("EterniaAdamantite", 10)
                 .AddIngredient(ItemID.Silk, 12)
                 .AddIngredient(ItemID.SoulofLight, 8)
                 .AddTile(TileID.MythrilAnvil)
@@ -117,7 +119,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddRecipeGroup("EterniaAdamantite", 12)
+                .AddIngredient<PackmasterLeggings>(1)
+                .AddRecipeGroup("EterniaAdamantite", 8)
                 .AddIngredient(ItemID.Silk, 10)
                 .AddIngredient(ItemID.SoulofLight, 6)
                 .AddTile(TileID.MythrilAnvil)

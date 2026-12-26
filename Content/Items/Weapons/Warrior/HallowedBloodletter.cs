@@ -90,7 +90,8 @@ namespace Eternia.Content.Items.Weapons.Warrior
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.HallowedBar, 14)
+                .AddIngredient<QuicksilverFang>(1)
+                .AddIngredient(ItemID.HallowedBar, 10)
                 .AddIngredient(ItemID.SoulofMight, 5)
                 .AddIngredient(ItemID.SoulofSight, 5)
                 .AddIngredient(ItemID.SoulofFright, 5)

@@ -83,8 +83,8 @@ namespace Eternia.Content.Items.Weapons.Warrior
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddRecipeGroup("EterniaAdamantite", 14)
-                .AddIngredient(ItemID.Wood, 6)
+                .AddIngredient<MoltenGutripper>(1)
+                .AddRecipeGroup("EterniaAdamantite", 10)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
         }

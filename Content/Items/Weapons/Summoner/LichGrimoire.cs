@@ -23,7 +23,7 @@ namespace Eternia.Content.Items.Weapons.Summoner
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.Book, 1)
+                .AddIngredient<GrimoireOfDeath>(1)
                 .AddRecipeGroup("EterniaMythril", 8)
                 .AddIngredient(ItemID.SoulofNight, 10)
                 .AddTile(TileID.MythrilAnvil)

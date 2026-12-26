@@ -174,26 +174,29 @@ Cualquier escudo sirve a cualquier clase (no viola las reglas del Alma); el Trai
 único que solo puede usar un Guardián. Como el aura pega **el número que ves en el arma** y pulsa
 a un ritmo fijo, **elige por daño y por firma**.
 
-| Etapa | Escudo (cómo se consigue) | Daño / pulso | Radio | Firma |
-|---|---|---|---|---|
-| Inicio | Wooden Shield (25 madera, mesa de trabajo) | 9 / 20 t | 8,1 bl | **SPLINTERS:** cada tercer pulso acertado lanza 3 astillas a los enemigos a 2× el radio |
-| Hierro | Iron Shield (12 hierro/plomo) | 12 / 20 t | 8,75 bl | **TEMPER:** +1 def por pulso acertado con el escudo en alto, tope 8 |
-| Mal del mundo | Corrupt Shield (**drop**: Brain 1/2, Eater al morir) | 15 / 18 t | 9,4 bl | **ROT:** cada pulso quita 4 de armadura (5 pilas) para TODOS los golpes que reciba, de quien sea |
-| Hielo | Glacial Shield (50 hielo + 8 plata/tungsteno; también en cofres subterráneos) | 17 / 18 t | 10 bl | **FROST:** ralentiza y frostburn; cada tercer pulso seguido sobre un enemigo lo **congela** |
-| Infierno | Ember Shield (12 hellstone) | 20 / 16 t | 10,5 bl | **ERUPTION:** On Fire; cada cuarto pulso acertado lanza 5 ascuas que caen ardiendo a tu alrededor |
-| Pre-Muro | Holy Shield (12 oro/platino + 10 estrellas caídas) | 24 / 16 t | 11,7 bl | **SANCTUARY:** tú y los aliados dentro del aura recibís Ironskin (+8 def) y una cura ligera |
-| Promoción | **Training Shield** (recompensa del Muro; el Eternal lo vende por 2 de oro) | 30 / 15 t | 10 bl | **DISCIPLINE:** la Guardia sube un 25 % más rápido (solo Guardián) |
-| Mitrilo | Mythril Bulwark (14 mitrilo/oricalco) | 33 / 16 t | 9,7 bl | **RESONANCE:** cada pulso acertado seguido hace el siguiente un 5 % más fuerte (tope +40 %); uno fallido rompe la racha |
-| Sagrado | Hallowed Bulwark (14 sagrado + 8 almas de luz; drop 1/4 de los mecánicos) | 41 / 16 t | 10 bl | **RADIANCE:** Cursed Inferno; cada pulso acertado dispara una estrella al enemigo **más lejano** a 2× el radio |
-| Eclipse | Nightfall Barrier (Broken Hero Sword + 12 sagrado; drop 1/4 de Mothron) | 48 / 15 t | 10,4 bl | **ECLIPSE:** Ichor; de noche el aura llega un 25 % más lejos y pega un 20 % más |
-| Plantera / Golem | Plaguebringer Wall (14 clorofita + 6 beetle husk; drop 1/3 de Plantera) | 57 / 15 t | 10,8 bl | **PLAGUE:** Venom + Cursed Inferno; cada pulso apila Plaga (+4 % de daño recibido de quien sea, 5 pilas) |
-| Moon Lord | Luminite Barrier (14 lunar + 6 fragmentos solares) | 70 / 14 t | 11,25 bl (respira) | **LUNAR TIDE:** Ichor + cura; el aura respira entre 85 % y 135 % de su radio cada 4 s, y en la cresta pega un 20 % más |
-| Cima | **Eternal Aegis** (Luminite Barrier + 6 de cada fragmento, Manipulador Antiguo) | 86 / 14 t | 13 bl | **AEGIS:** Shadowflame + Ichor + cura; la Represalia devuelve lo absorbido **una vez más** y llega el **doble** |
+(Los números, las recetas y lo que hace cada una salen del juego, de la 0.12. **Izquierdo** y
+**derecho** son los clics; **mantén**, dejar el clic apretado.)
 
-Los tiempos son ticks entre pulsos (60 = 1 s): un escudo de 16 t pulsa casi 4 veces por segundo,
-y el árbol, el Resonating Ward y el Bastión lo aceleran. El daño de la tabla es el **base**: tu
-defensa, el árbol, los accesorios y los sets lo suben (§1) y lo ves en el arma. Las firmas que
-lanzan cosas (astillas, ascuas, estrella) son proyectiles del juego pintados como daño Genérico.
+| Cuándo | Arma | Daño | Qué hace | Cómo se consigue |
+|---|---|---|---|---|
+| Desde el principio | **Wooden Shield** | 9 | **Izquierdo:** Cada tercer pulso lanza astillas. **Derecho:** Empuja a quien tengas delante | 25 Wood |
+| Desde el principio | **Iron Shield** | 12 | **Izquierdo:** Cada pulso que acierta suma 1 de defensa, 8 como máximo. **Derecho:** Lánzalo: rebota entre 3 enemigos | **Wooden Shield** + 10 Iron/Lead Bar |
+| Desde el principio | **Glacial Shield** | 17 | **Izquierdo:** Frena, escarcha y congela. **Derecho:** Móntalo como un trineo y embiste | 50 Ice Block + 8 Silver/Tungsten Bar, o cofres bajo tierra |
+| Desde el principio | **Holy Shield** | 24 | **Izquierdo:** Te cura a ti y a tu equipo dentro del aura. **Derecho:** Plántalo: una cúpula de luz durante 8 s | **Iron Shield** + 10 Gold/Platinum Bar + 10 Fallen Star |
+| Bioma maligno, jungla e Inframundo | **Corrupt Shield** | 15 | **Izquierdo:** Cada pulso quita 4 de armadura, hasta cinco veces. **Cuando te golpean:** Sus fauces atrapan a quien te golpeó | Cae de Eater / Brain (50%) |
+| Bioma maligno, jungla e Inframundo | **Ember Shield** | 20 | **Izquierdo:** Prende a los enemigos; cada cuarto pulso lanza brasas. **Derecho:** Golpéalo contra el suelo: un anillo de fuego | **Iron Shield** + 10 Hellstone Bar |
+| Inicio del hardmode | **Training Shield** | 30 | **Izquierdo:** La Guardia sube un 25% más rápido. **Derecho, una parada** justo antes del golpe: vuelve multiplicado por 4 | Tu regalo al despertar (el Eterno también vende uno) |
+| Inicio del hardmode | **Mythril Bulwark** | 33 | **Izquierdo:** Escarcha; los pulsos seguidos pegan cada vez más. **Derecho:** Suelta en una ola los golpes que aguantó | **Ember Shield** + 10 Mythril/Orichalcum Bar |
+| Tras los jefes mecánicos | **Hallowed Bulwark** | 41 | **Izquierdo:** Infierno maldito, y una estrella al enemigo más lejano. **En alto:** Los disparos pequeños vuelven como luz | **Holy Shield** + 10 Hallowed Bar + 8 Soul of Light, o cae de cualquier jefe mecánico (25%) |
+| Tras Plantera | **Nightfall Barrier** | 48 | **Izquierdo:** Ichor; de noche llega más lejos y pega más. **Derecho:** Pasas por lo oscuro hasta la espalda del enemigo | **Hallowed Bulwark** + 1 Broken Hero Sword + 6 Hallowed Bar, o cae de Mothron (25%) |
+| Tras Plantera | **Plaguebringer Wall** | 57 | **Izquierdo:** Ponzoña, y una Plaga con la que reciben más daño. **Derecho:** Hace crecer un muro vivo durante 6 s | **Mythril Bulwark** + 10 Chlorophyte Bar + 6 Beetle Husk, o cae de Plantera (33.3%) |
+| Tras el Moon Lord | **Luminite Barrier** | 70 | **Izquierdo:** Ichor; el aura respira como la marea. **Al bajarlo** en la cresta: lanza una luna llena | **Nightfall Barrier** + 10 Luminite Bar + 6 Solar Fragment |
+| Tras el Moon Lord | **Eternal Aegis** | 86 | **Izquierdo:** El aura más grande: la Represalia devuelve más, al doble de distancia. **Derecho:** Cuatro pétalos que ningún disparo pasa | **Plaguebringer Wall** + **Luminite Barrier** + 4 Solar Fragment + 4 Vortex Fragment + 4 Nebula Fragment + 4 Stardust Fragment |
+
+Cada escudo **pulsa** a su ritmo (de tres a cuatro veces por segundo), y el árbol, el Resonating
+Ward y el Bastión lo aceleran. El daño de la tabla es el **base**: tu defensa, el árbol, los
+accesorios y los sets lo suben (§1) y lo ves en el arma. Desde la 0.12 cada escudo tiene además **un
+segundo movimiento** en el clic derecho.
 
 > **Contra qué jefe rinde cada escudo lo dice el Códice:** en la pestaña **BY RARITY** de cada
 > jefe, la columna **TIME** es cuánto tardaría el escudo que llevas en la mano en matarlo en esa
@@ -201,51 +204,54 @@ lanzan cosas (astillas, ascuas, estrella) son proyectiles del juego pintados com
 
 ## 10. Armadura y accesorios
 
-- **Pre-HM:** no hay set de Guerrero orientado al escudo (Steelbound potencia Combo, otra rama).
-  Usa mineral del mod (Soulstone → Animite → Revenite) o armadura vanilla: **lo que importa es la
-  defensa total**, porque cada punto es daño del aura.
-- **Hardmode — la escalera del Guardián (tres sets):**
-  1. **Wardplate** (12/18/12 Adamantita/Titanio + 6/8/6 Almas de Noche; 64 def, rareza
-     rosa-violeta) — *el aura*: **+25 % de daño y +20 % de radio**; el peto +5 % de reducción.
-     Desde que entras a Hardmode.
-  2. **Aegis Bulwark** (12/18/14 Hallowed + 8/10/8 Almas de Poder; 74 def, rareza lima) — *el
-     muro*: **+35 % de daño y +20 % de radio, +6 % de reducción**; peto +4 % de reducción, grebas
-     +3 de regen. Desde los mecánicos.
-  3. **Rampart** (6/8/6 Beetle Husk + 8/12/10 barras de Nullsteel + 6/8/6 Almas de Poder; 93
-     def, rareza cian) — *el Bastión*, **la definitiva pre-Moon Lord**: **el Bastión dura un
-     25 % más, la Represalia llega un 25 % más lejos y la Guardia sube un 20 % más rápido**;
-     casco +10 % de aura, peto +6 % de reducción, grebas +4 de regen y +6 % de velocidad. Un
-     yelmo de cubo en hierro oscuro con el visor en cruz encendido. Desde Golem: te lleva por
-     Fishron, la Emperatriz, el Cultista, los Pilares y es lo que llevas contra Moon Lord.
-- **Accesorios — la familia del escudo (se funde en uno):**
+**Armaduras:** una escalera: cada set tuyo **se hace con el anterior**. Las piezas sirven a
+cualquier Guerrero; el bono de las tres, desde el segundo set, solo funciona siendo Guardián. Los
+seis de los metales del mod (Soulstone, Animite, Revenite, Wraithite, Aetherium y Nullsteel) sirven
+a **cualquier clase**:
 
-  ```
-  Bulwark Charm ─┬─ Aegis Core ───────┐
-                 └─ Resonating Ward ──┴─ Wardstone ─┐
-  Eternal Bulwark ───────────────────────────────────┴─ Adamant Covenant
-  ```
+| Cuándo | Set | Defensa | Las piezas | Con las tres | De qué se hace |
+|---|---|---|---|---|---|
+| Desde el principio | **Soulstone** | 10 | +2% de crítico / +2% de daño / +5% de velocidad al moverte | +6% de daño para la clase de tu Alma | 33 Soulstone Bar |
+| Desde el principio | **Animite** | 16 | +4% de crítico / +4% de daño / +8% de velocidad al moverte | +10% de daño para la clase de tu Alma y +2 de defensa | el set Soulstone + 27 Animite Bar |
+| Bioma maligno, jungla e Inframundo | **Steelbound** | 23 | +5% de crítico cuerpo a cuerpo / +7% de daño cuerpo a cuerpo / +6% de velocidad cuerpo a cuerpo y al moverte | +3 de Combo máximo, y la ventana del Combo dura 1 s más | 50 Hellstone Bar + 20 Leather |
+| Bioma maligno, jungla e Inframundo | **Revenite** | 22 | +6% de crítico / +6% de daño / +10% de velocidad al moverte | +14% de daño y +5% de crítico para la clase de tu Alma, y +4 de defensa | el set Animite + 33 Revenite Bar |
+| Inicio del hardmode | **Wardplate** | 50 | +4 de defensa / +6 de defensa y +5% de reducción de daño / +4 de defensa | Tu aura pega un 25% más y llega más lejos | el set Steelbound + 31 Adamantite/Titanium Bar + 20 Soul of Night |
+| Inicio del hardmode | **Wraithite** | 36 | +6% de crítico / +7% de daño / +3% de crítico y +10% de velocidad al moverte | +16% de daño para la clase de tu Alma y +4 de defensa | 48 Wraithite Bar |
+| Inicio del hardmode | **Aetherium** | 46 | +8% de crítico / +9% de daño / +4% de daño y +12% de velocidad al moverte | +22% de daño y +6% de crítico para la clase de tu Alma, y +6 de defensa | el set Wraithite + 33 Aetherium Bar |
+| Tras los jefes mecánicos | **Aegis Bulwark** | 60 | +4 de defensa / +6 de defensa y +4% de reducción de daño / +4 de defensa y la vida vuelve más rápido | +35% de daño y +20% de radio del aura. El aura crece con la Defensa | el set Wardplate + 31 Hallowed Bar + 26 Soul of Might |
+| Tras los jefes mecánicos | **Nullsteel** | 58 | +10% de crítico / +12% de daño / +5% de daño y +14% de velocidad al moverte | +30% de daño y +10% de crítico para la clase de tu Alma, y +8 de defensa | el set Aetherium + 40 Nullsteel Bar |
+| Tras Golem | **Rampart** | 79 | +4 de defensa y +10% de daño del aura / +6 de defensa y +6% de reducción de daño / +4 de defensa, la vida vuelve más rápido y +6% de velocidad al moverte | Tu Bastión dura un 25% más y la Represalia llega un 25% más lejos; la Guardia sube un 20% más rápido | el set Aegis Bulwark + 14 Beetle Husk + 21 Nullsteel Bar + 20 Soul of Might |
 
-  - **Bulwark Charm** (Shackle + 14 hierro): aura +12 % radio, +4 def. **Funciona pre-HM.**
-  - **Aegis Core** (Charm + Warrior Emblem + 12 Hallowed): aura +30 % daño, +8 def.
-  - **Resonating Ward** (Charm + Obsidian Shield + 10 Almas de Poder): el aura pulsa un 30 % más
-    rápido y llega un 25 % más lejos, +5 def.
-  - **Wardstone** (Core + Ward + 10 clorofita, yunque de Mithril; post-Plantera): **los dos en un
-    solo hueco** — +30 % daño, ×0,7 ritmo, +25 % radio, +13 def, **y la Guardia sube un 15 % más
-    rápido**. El premio es el hueco que libera.
-  - **Eternal Bulwark** (Soul of Steel + Avenger Emblem + 12 barras lunares; post-Moon Lord): aura
-    +20 % daño y +15 % radio, +12 % melee, +12 def (y regalos al Peleador y al Espadachín).
-  - **Adamant Covenant** (Wardstone + Eternal Bulwark + 8 barras lunares, Manipulador Antiguo):
-    **toda la familia y la capstone del Guerrero en un dedo** — +50 % aura, ×0,7 ritmo, +40 %
-    radio, +25 def, Guardia ×1,15 **y la Represalia pega un 25 % más**. Tres huecos → uno.
-  - **Regla:** una pieza combinada **no se puede equipar junto a las piezas que absorbió** (el
-    juego lo impide al arrastrarla), y los tres covenants (Sanguine, del Peleador y Adamant) se
-    rechazan entre sí porque los tres llevan el Bulwark.
-- **Qué accesorios vanilla cuentan y cuáles no.** El aura hereda los bonus de **todo el daño**:
-  Avenger Emblem, Destroyer Emblem, Celestial Stone / Shell, la poción de Wrath y el stat Power
-  **sí** la suben. Los de **melee** — Warrior Emblem, Fire Gauntlet, Feral Claws, la velocidad de
-  ataque — **no** (no es melee ni es un arma que se balancee), y el crit — Rage, Precision —
-  tampoco (el aura no hace críticos). Lo que siempre vale: **defensa** (Ironskin, Obsidian /
-  Ankh Shield) y **reducción** (Endurance, Frozen Turtle Shell, Worm Scarf).
+Lo que cuenta es la **defensa total**: cada punto es daño del aura. El bono del Steelbound es para
+el Combo, pero tu primer set de hardmode se hace con él.
+
+**Accesorios — la familia del escudo:** se funden, y la pieza fundida da lo de sus partes en **un
+solo hueco** más su propio regalo (y no se lleva junto a lo que absorbió). La tabla acaba con los
+que sirven a toda tu clase:
+
+```
+Bulwark Charm ─┬─ Aegis Core ───────┐
+               └─ Resonating Ward ──┴─ Wardstone ─┐
+Eternal Bulwark ───────────────────────────────────┴─ Adamant Covenant
+```
+
+| Accesorio | Qué hace | De qué se hace |
+|---|---|---|
+| **Bulwark Charm** | Tu aura llega un 12% más lejos. +4 de defensa | 1 Shackle + 14 Iron/Lead Bar |
+| **Aegis Core** | +30% de daño del aura. El aura ya crece con la Defensa, así que la que da esta pieza cuenta dos veces | **Bulwark Charm** + 1 Warrior Emblem + 12 Hallowed Bar |
+| **Resonating Ward** | El aura late un 30% más rápido y llega un 25% más lejos | **Bulwark Charm** + 1 Obsidian Shield + 10 Soul of Might |
+| **Wardstone** | Tu aura pega un 30% más, late un 30% más rápido y llega un 25% más lejos; +13 de defensa. La Guardia sube un 15% más rápido | **Aegis Core** + **Resonating Ward** + 10 Chlorophyte Bar |
+| **Adamant Covenant** | Tu aura pega un 50% más, late un 30% más rápido y llega un 40% más lejos; la Guardia sube un 15% más rápido; +12% de daño cuerpo a cuerpo, +25 de defensa. La Represalia pega un 25% más; +5 de Combo máximo y 1,5 s más; el Crimson Trail sube un 30% más rápido | **Wardstone** + **Eternal Bulwark** + 8 Luminite Bar |
+| **Soul of Steel** | Para cualquier Guerrero. +6% de daño cuerpo a cuerpo, +3% de crítico, +4 de defensa | 12 Iron/Lead Bar + 6 Leather, o lo vende el Eterno |
+| **Chainbound Pauldron** | Para cualquier Guerrero. +6% de daño cuerpo a cuerpo, +5 de defensa. Cuando te golpean, sus cadenas responden: tu siguiente golpe o pulso de escudo en 3 s hace un 50% más de daño | Cae de Prototype-01 (siempre) |
+| **Eternal Bulwark** | La pieza final del Guerrero: sirve a TODAS sus mecánicas a la vez (Combo, Crimson Trail y aura), así que encaja con cualquier subclase | **Soul of Steel** + 1 Avenger Emblem + 12 Luminite Bar |
+
+**Qué accesorios vanilla cuentan y cuáles no.** El aura hereda los bonus de **todo el daño**:
+Avenger Emblem, Destroyer Emblem, Celestial Stone / Shell, la poción de Wrath y el stat Power
+**sí** la suben. Los de **melee** — Warrior Emblem, Fire Gauntlet, Feral Claws, la velocidad de
+ataque — **no** (no es melee ni es un arma que se balancee), y el crit — Rage, Precision —
+tampoco (el aura no hace críticos). Lo que siempre vale: **defensa** (Ironskin, Obsidian /
+Ankh Shield) y **reducción** (Endurance, Frozen Turtle Shell, Worm Scarf).
 
 ## 11. 🔁 El bucle de combate
 
@@ -311,27 +317,26 @@ si el jefe está a punto de irse, mejor guardarla.
 superficie/subsuelo) → **Animite** (T2) → **Revenite** (T3, cavernas profundas). Cada uno tiene
 set de armadura y barra propios.
 
-| Jefe | Escudo (cómo se consigue) | Armadura | Accesorios (vanilla) |
-|---|---|---|---|
-| **King Slime** | Wooden Shield (25 madera) → Iron Shield (12 hierro) | Soulstone (8/14 barras) o vanilla | Hermes Boots, Cloud in a Bottle, Shackle (+1 def) |
-| **Eye of Cthulhu** | Iron Shield (TEMPER: +1 def por pulso, tope 8) | Soulstone / Animite | + Band of Regeneration, **Bulwark Charm** (Shackle + 14 hierro: +4 def, aura +12 % radio) |
-| **Eater / Brain** | Glacial Shield (50 hielo + 8 plata; o cofres subterráneos) — te dropean el **Corrupt Shield** (Brain 1/2, Eater al morir) | Animite (10/16 barras) | + Worm Scarf / Brain of Confusion si juegas en Experto |
-| **Queen Bee** | Corrupt Shield (ROT: −4 de armadura por pila, 5 pilas, para todo el grupo) o Ember Shield (12 hellstone) | Animite / Revenite | + Honey Comb (suelta abejas cada vez que te pegan — y te van a pegar mucho) |
-| **Skeletron** | Ember Shield (ERUPTION) → Holy Shield (12 oro + 10 estrellas caídas) | Revenite (12/20 barras) | + Cobalt Shield (mazmorra) → **Obsidian Shield**: sin retroceso fuera del Bastión |
-| **Deerclops** | Holy Shield (SANCTUARY: Ironskin y cura para ti y el grupo) | Revenite | + Obsidian Shield, Band of Regeneration |
-| **Prototype-01** (jefe del mod) | Holy Shield | **Revenite** (tope pre-HM del mod) o Steelbound (hellstone; su bonus es de Combo, no del escudo, pero es la mejor defensa pre-HM) | Obsidian Shield, Cross Necklace (aquí sí: pre-HM no hay Guardia que perder), botas + globo |
-| **Wall of Flesh** | Holy Shield (24 de base, ~35 con tu defensa y nodos) — pulsa casi 4 veces por segundo en área: contra la boca y los ojos a la vez rinde como una espada de 40 | Steelbound / Revenite | Wings o botas, Obsidian Shield, pociones de Ironskin / Endurance / Regeneration |
+| Jefe | Armas | Armadura | Accesorios | Cómo |
+|---|---|---|---|---|
+| **King Slime** | Wooden Shield (9), Iron Shield (12) | Soulstone (10) | Bulwark Charm, Soul of Steel, Hermes Boots, Cloud in a Bottle | Se queda quieto entre salto y salto: pégale ahí, y limpia los slimes pequeños |
+| **Eye of Cthulhu** | Iron Shield (12), Glacial Shield (17) | Animite (16) | Bulwark Charm, Soul of Steel, Band of Regeneration, Shackle | Viene hacia ti: pégale en el giro tras cada embestida |
+| **Eater / Brain** | Holy Shield (24), Glacial Shield (17) | Animite (16) | Bulwark Charm, Soul of Steel, Feral Claws | Devorador: ponte por donde pasa su cuerpo. Cerebro: primero los Creepers |
+| **Queen Bee** | Holy Shield (24), Corrupt Shield (15) | Revenite (22) | Bulwark Charm, Soul of Steel, Feral Claws, Shark Tooth Necklace | Embiste en línea recta: salta y pégale cuando pasa |
+| **Skeletron** | Holy Shield (24), Ember Shield (20) | Revenite (22) | Bulwark Charm, Soul of Steel, Feral Claws, Obsidian Skull | Primero las manos, luego la cabeza. Acaba antes del amanecer |
+| **Deerclops** | Holy Shield (24), Ember Shield (20) | Steelbound (23) | Bulwark Charm, Soul of Steel, Obsidian Shield | Quédate cerca: lejos de todos no se le puede hacer daño. Sal de las púas de hielo |
+| **Prototype-01** | Holy Shield (24), Ember Shield (20) | Steelbound (23) | Bulwark Charm, Soul of Steel, Obsidian Shield, Lightning Boots | Copia TU clase. Sus ataques van en orden y luego descansa con el núcleo al aire: pégale ahí |
+| **Wall of Flesh** | Holy Shield (24), Ember Shield (20) | Steelbound (23) | Bulwark Charm, Chainbound Pauldron, Rage and Ironskin Potions | Un puente largo por el Inframundo, y nunca dejes de caminar |
 
-**Cómo invocar a Prototype-01:** el **Corrupted Soul Core** — se lo compras al Eternal por 3 de oro
-en cuanto llevas un Soul de clase, o lo crafteas en un yunque con 2 Ancient Battery (1/20 de los
-enemigos de la Mazmorra) + 6 Energy Crystal (1/4 de las Cabezas de Meteorito) + 10 Damaged Circuit
-(1/2 de la Mazmorra). Todo pre-hardmode. Es el cierre de pre-hardmode: ve con el kit del Muro.
-Aguanta sus módulos con el escudo en alto y deja que el aura los pele.
+**Cómo llamar a Prototype-01:** con el **Corrupted Soul Core**. Lo vende el Eterno por 3 de oro en
+cuanto llevas un Alma de clase, o se fabrica en un yunque (2 Ancient Battery + 6 Energy Crystal + 10
+Damaged Circuit). Es **cuatro jefes en uno**: toma la forma de TU Alma, así que a ti te sale con una
+espada en la mano, como un Guerrero. Sus ataques van siempre **en el mismo orden** y al final
+descansa **con el núcleo al aire**: ese es tu momento.
 
-**Lo que suelta Prototype-01:** 8-15 Prototype Core, 2-4 Soul Alloy, el Soulforged Sabre (30, una
-espada: no te sirve) y el **Prototype Learning Module**: un consumible que se alza sobre la cabeza
-como un Cristal de Vida y te da **+5 % de experiencia para siempre**. Es **uno por personaje**: la
-segunda copia no se puede usar y solo sirve para otro jugador o para venderla.
+**Lo que suelta:** Prototype Core, Soul Alloy, el Soulforged Sabre, el accesorio de su forma (para
+ti, **Chainbound Pauldron**) y el **Prototype Learning Module**, que da **+5 % de experiencia para
+siempre** (uno por personaje).
 
 **El Muro:** camina hacia atrás con el escudo en alto pegado a la boca; los Hungry mueren solos
 dentro del aura y cada uno que entra alimenta las astillas, ascuas o estrellas de tu firma.
@@ -354,32 +359,25 @@ dentro del aura y cada uno que entra alimenta las astillas, ascuas o estrellas d
 **Aetherium** (cavernas profundas) → **Nullsteel** (cerca del inframundo). Los tres tienen set y
 barra; Nullsteel además es la barra de **Rampart**.
 
-| Jefe | Escudo | Armadura | Accesorios clave |
-|---|---|---|---|
-| **Queen Slime** | Training Shield (DISCIPLINE: Guardia ×1,25) | Wraithite → **Wardplate** en cuanto tengas Adamantita/Titanio (12/18/12 barras + Almas de Noche): aura +25 % daño, +20 % radio | Bulwark Charm, wings, Obsidian Shield. Aterriza sobre ti: clava el Bastión en su aterrizaje y suelta después del pisotón |
-| **Los Gemelos** | Mythril Bulwark (14 mitrilo/oricalco; RESONANCE) | Wardplate | **Resonating Ward** (Charm + Obsidian Shield + 10 Almas de Poder: ritmo ×0,7, +25 % radio). Bastión cuando Spazmatism embiste: sus embestidas atraviesan el aura doble |
-| **The Destroyer** | Mythril Bulwark — sus segmentos alimentan la racha de Resonance pulso tras pulso | Wardplate | Resonating Ward, Charm of Myths. Es el jefe soñado: se enrosca en tu aura y cada segmento que te toca es +12 de Guardia |
-| **Skeletron Prime** | Mythril Bulwark → con los tres mecánicos muertos, **Hallowed Bulwark (41)** (14 Hallowed + 8 Almas de Luz; o drop 1/4) | Wardplate → al caer Prime, **Aegis Bulwark** (12/18/14 Hallowed + 8/10/8 Almas de Poder): aura +35 %, +6 % reducción | **Aegis Core** (Charm + Warrior Emblem + 12 Hallowed: aura +30 %, +8 def), Frozen Turtle Shell (25 % menos daño bajo media vida: más golpes aguantados). Aguanta los brazos con el escudo en alto y devuélvelos |
-| **Prototype-02** (jefe del mod) | Hallowed Bulwark (RADIANCE) | Aegis Bulwark | Aegis Core + Resonating Ward, Ankh Shield en progreso |
-| **Plantera** 🔓 Profunda | Hallowed Bulwark / **Nightfall Barrier (48)** de noche (Broken Hero Sword + 12 Hallowed; o drop 1/4 de Mothron) | Aegis Bulwark | Con clorofita, **Wardstone** (Core + Ward + 10 clorofita): los dos en un hueco y Guardia ×1,15. Sus ganchos y semillas llenan la Guardia rápido; clava el Bastión pegado a su bulbo. Te dropea el **Plaguebringer Wall** (1/3) |
-| **Golem** | **Plaguebringer Wall (57)** (14 clorofita + 6 Beetle Husk; o el drop de Plantera) | Aegis Bulwark → con sus Beetle Husk, **Rampart** (6/8/6 Husk + 8/12/10 Nullsteel + 6/8/6 Almas de Poder): la definitiva pre-Moon Lord | Wardstone, **Paladin's Shield** (mazmorra post-Plantera: absorbe el 25 % del daño de tus aliados cercanos — en cooperativo es Guardia gratis y es exactamente tu trabajo), Celestial Stone (+10 % de todo el daño: cuenta). Estático y a puñetazos: cinco pilas de Plaga en segundos |
-| **Duke Fishron** | Plaguebringer Wall | Rampart | Wardstone, Ankh Shield, wings imprescindibles, Celestial Shell. Sus embestidas atraviesan el aura: Bastión con la Guardia llena antes de la tercera, y suelta al pasar |
-| **Empress of Light** | Plaguebringer / Nightfall (de noche) | Rampart | Ankh Shield, Celestial Shell. **De día no la abraces**: es la única a la que no. De noche, sí |
-| **Lunatic Cultist** | Plaguebringer / Nightfall | Rampart | Pégate a él entre teleports; el reflejo devuelve entero cada bola |
-| **Pilares** | Plaguebringer Wall | Rampart | Las hordas son la cena del aura: **Tremor** al clavar y **Aftershock** después limpian pantallas |
-| **Moon Lord** 🔓 Perfecta | **Luminite Barrier (70)** (14 lunar + 6 solar) → tras los Pilares, **Eternal Aegis (86)** (Luminite Barrier + 6 de cada fragmento) | Rampart (Bastión ×1,25, Represalia +25 % de alcance, Guardia ×1,2) | **Eternal Bulwark** (Soul of Steel + Avenger Emblem + 12 barras lunares) → con el Wardstone y 8 barras lunares, **Adamant Covenant**: toda la familia en un hueco (+50 % aura, +25 def, Represalia +25 %). Destroyer Emblem, Celestial Shell. Sus rayos y las bolas fantasma llenan la Guardia sola; con el Aegis la Represalia devuelve ×3 (×4 con la keystone) a 34 bloques (42 con Rampart), y desde aquí **te cura** el 10 % de lo que devuelve |
+| Jefe | Armas | Armadura | Accesorios | Cómo |
+|---|---|---|---|---|
+| **Queen Slime** | Training Shield (30), Mythril Bulwark (33) | Wardplate (50) | Bulwark Charm, Wings, Warrior Emblem | Aterriza entre salto y salto: ese es tu momento. A media vida vuela |
+| **The Twins** | Mythril Bulwark (33) | Wardplate (50) | Bulwark Charm, Wings, Cross Necklace | De uno en uno: Spazmatism se acerca solo |
+| **The Destroyer** | Hallowed Bulwark (41), Mythril Bulwark (33) | Wardplate (50) | Bulwark Charm, Wings, Power Glove | Cada segmento que pasa es un golpe. Sus sondas sueltan corazones |
+| **Skeletron Prime** | Hallowed Bulwark (41) | Aegis Bulwark (60) | Aegis Core, Wings, Warrior Emblem | Ve a la cabeza, los brazos pueden esperar. Solo de noche |
+| **Prototype-02** | Hallowed Bulwark (41) | Aegis Bulwark (60) | Aegis Core, Resonating Ward, Avenger Emblem, Mechanical Glove | Se despierta con el Awakened Soul Core, cuando han caído los 3 jefes mecánicos |
+| **Plantera** | Hallowed Bulwark (41) | Aegis Bulwark (60) | Wardstone, Mechanical Glove, Charm of Myths | Cava una arena ancha en la jungla subterránea antes de romper el bulbo |
+| **Golem** | Nightfall Barrier (48), Plaguebringer Wall (57) | Aegis Bulwark (60) | Wardstone, Fire Gauntlet, Ankh Shield | Casi no se mueve: quédate encima y salta sus puños |
+| **Duke Fishron / Empress of Light** | Plaguebringer Wall (57), Nightfall Barrier (48) | Rampart (79) | Wardstone, Celestial Stone, Master Ninja Gear | Duque: en la playa, pégale cuando embiste. Emperatriz: solo de noche |
+| **Lunatic Cultist + Pillars** | Plaguebringer Wall (57), Nightfall Barrier (48) | Rampart (79) | Wardstone, Celestial Shell, Ankh Shield | Nunca golpees a sus copias. Luego los 4 Pilares: mata a sus ejércitos para bajar los escudos |
+| **Moon Lord** | Plaguebringer Wall (57) | Rampart (79) | Wardstone, Celestial Shell, Ankh Shield | Pega a cada ojo mientras está abierto: las manos, la cabeza y luego el núcleo |
+| **After the Moon Lord** | Luminite Barrier (70), Eternal Aegis (86) | Rampart (79) | Eternal Bulwark, Adamant Covenant | La Luminite y los fragmentos de los Pilares hacen tus últimas piezas |
 
-**Cómo invocar a Prototype-02:** el **Awakened Soul Core** — 6 Prototype Core (de Prototype-01) +
-3 Almas de Poder + 3 de Vista + 3 de Miedo, en un yunque de Mithril/Oricalco. Es decir, después de
-los tres mecánicos. Dropea el **Soulforged Greatsaber (70, melee, no es escudo)** y 10-18 Refined
-Prototype Core. Aguanta sus módulos con el escudo en alto, como con el primero, y clava el Bastión
-cuando su fase rápida te tenga encima.
+**Cómo llamar a Prototype-02:** con el **Awakened Soul Core**. En hardmode lo vende el Eterno por 12
+de oro, o se fabrica con 6 Prototype Core + 3 Soul of Might + 3 Soul of Sight + 3 Soul of Fright.
+Suelta el Refined Prototype Core y el Soulforged Greatsaber.
 
 > 🛡️ **Contra jefes multi-parte (Gemelos, Destructor, Moon Lord):** cada parte que te toca con el
 > escudo en alto es +12 de Guardia y cada parte dentro del aura es un pulso que acierta (+1 por
 > enemigo extra). Es el mejor escenario de tu mecánica: la Guardia se llena en segundos y la
 > Represalia, con su radio doble, las alcanza todas.
-
-> **Nota de armadura:** no hay set de Guerrero pre-HM orientado al escudo (Steelbound potencia
-> Combo). Hasta Wardplate, mineral del mod o vanilla — lo que importa pre-HM es la afinidad y la
-> defensa total.

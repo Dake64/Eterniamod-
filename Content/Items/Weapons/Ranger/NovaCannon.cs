@@ -81,8 +81,9 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.SpectreBar, 12)
-                .AddIngredient<PlasmaCore>(12)
+                .AddIngredient<UnstablePlasmaCannon>(1)
+                .AddIngredient(ItemID.SpectreBar, 10)
+                .AddIngredient<PlasmaCore>(8)
                 .AddIngredient<AncientBattery>(6)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

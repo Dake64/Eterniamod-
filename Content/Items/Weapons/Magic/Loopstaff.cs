@@ -86,7 +86,8 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.ChlorophyteBar, 14)
+                .AddIngredient<RecursionScepter>(1)
+                .AddIngredient(ItemID.ChlorophyteBar, 10)
                 .AddIngredient(ItemID.Ectoplasm, 6)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

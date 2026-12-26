@@ -79,8 +79,9 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.LunarBar, 12)
-                .AddIngredient(ItemID.FragmentVortex, 15)
+                .AddIngredient<NovaCannon>(1)
+                .AddIngredient(ItemID.LunarBar, 10)
+                .AddIngredient(ItemID.FragmentVortex, 12)
                 .AddIngredient<AncientBattery>(8)
                 .AddTile(TileID.LunarCraftingStation)
                 .Register();

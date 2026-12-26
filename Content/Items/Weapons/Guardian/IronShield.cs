@@ -84,7 +84,8 @@ namespace Eternia.Content.Items.Weapons.Guardian
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddRecipeGroup("IronBar", 12)
+                .AddIngredient<WoodenShield>(1)
+                .AddRecipeGroup("IronBar", 10)
                 .AddTile(TileID.Anvils)
                 .Register();
         }

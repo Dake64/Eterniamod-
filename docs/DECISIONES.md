@@ -693,6 +693,16 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   un bloque entero". El polvo y el color del mapa son los del metal. La paleta sigue siendo la de la armadura del mismo nombre.
   *Por qué:* el dueño: "tambien sprites ed los minerales"; antes las vetas parecían baldosas y las seis menas eran el mismo
   dibujo en seis colores.
+- **D-083** · 2026-12-26 · **Un arma nueva se hace con la que ya llevas.** Cada familia son unas pocas líneas: la anterior se gasta
+  y ocupa el lugar de la madera o de un tercio de los lingotes. La anterior siempre se puede volver a hacer (nunca un premio de
+  promoción ni un recuerdo), es de una etapa igual o más temprana y nada da la vuelta. En las armaduras, cada pieza sale de la misma
+  pieza del conjunto anterior. La última arma de una familia junta sus dos líneas; por eso Eternal Fury y Eternal Aegis piden ahora la
+  de Luminita (eran más fuertes que ella y se podían hacer antes). El Battle Tonic son los cuatro brebajes de clase. La tabla:
+  `recetas-linajes.md` (se genera). *Por qué:* el dueño: "mete crafteos, que no todo sea puro item nuevo si no que dependan de otro".
+- **D-084** · 2026-12-26 · **Un arma que no puedes usar lo dice.** Un látigo de otra subclase ya no se agita para desaparecer en el
+  aire: no se usa, su descripción dice de quién es y sale "Needs the ..." sobre el personaje. También las armas de promoción. *Por
+  qué:* el dueño: "los latigos deplano no funcionan bien"; llevaba el Omega Lash (Tech Summoner) sin subclase. De quién es cada
+  látigo no cambia.
 
 ## Técnica
 
@@ -724,7 +734,16 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   *Por qué:* lo publicado no se puede retirar del todo.
 - **D-046** · 2026-10-06 · Nada de enlaces a GitHub para los jugadores; la puerta es el Discord.
   *Por qué:* pedido del dueño, para que los jugadores entren a la comunidad.
-- **D-066** · 2026-12-13 · **Una guía en #guides son dos mensajes con imágenes**, no un muro de
+- **D-085** · 2026-12-26 · **Una guía en #guides enseña TODO lo de su subclase, en imágenes, una por mensaje**: (1) el texto corto con
+  CÓMO SE JUEGA (la mecánica, como en D-066); (2) y (3) el camino jefe por jefe, antes del Muro y en hardmode; (4) y (5) todas las
+  armas, con su daño, qué hace cada clic y cómo se consiguen; (6) todas las armaduras, puestas; (7) todos los accesorios; (8) la guía
+  completa como archivo. "Start here" lleva su propio camino (cómo se llama a cada jefe y cuánto sube el tope). Van de una en una porque
+  Discord recorta dos imágenes juntas. Los números, las recetas y los textos salen del juego (`tools/guides/items.json`, con
+  `engine-bench.ps1 -Dump`): las imágenes con `node tools/gen_guides.js` y las tablas de las 24 guías con `node
+  tools/gen_guide_tables.js`; `DiscordGuideCardsSourceSmokeTest` falla si la guía y el juego no dicen lo mismo. Sin texturas de vanilla
+  (sus objetos van con palabras). *Por qué:* el dueño: "muestra todas las armas, accesorios, armaduras de cada subclase y sigue
+  manteniendo la explicacion de la mecanica [...] que todo se vea visual".
+- **D-066** · 2026-12-13 · (los dos mensajes, sustituidos por D-085; el texto corto y su imagen siguen) **Una guía en #guides son dos mensajes con imágenes**, no un muro de
   texto: (1) un texto corto (`docs/discord-guides/<carta>.md`, máximo 1500 caracteres) con la
   imagen CÓMO SE JUEGA (cómo se consigue, sus tres pasos, cómo crece); (2) la imagen TU EQUIPO
   (arma por etapa, los tres sets puestos, la familia de accesorios) con la guía completa

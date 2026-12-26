@@ -53,7 +53,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.ChlorophyteBar, 10)
+                .AddIngredient<CoilwrightGoggles>(1)
+                .AddIngredient(ItemID.ChlorophyteBar, 7)
                 .AddIngredient<PlasmaCore>(8)
                 .AddIngredient<AncientBattery>(5)
                 .AddTile(TileID.MythrilAnvil)
@@ -76,7 +77,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.ChlorophyteBar, 16)
+                .AddIngredient<CoilwrightHarness>(1)
+                .AddIngredient(ItemID.ChlorophyteBar, 11)
                 .AddIngredient<PlasmaCore>(12)
                 .AddIngredient<AncientBattery>(8)
                 .AddTile(TileID.MythrilAnvil)
@@ -104,7 +106,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.ChlorophyteBar, 12)
+                .AddIngredient<CoilwrightBoots>(1)
+                .AddIngredient(ItemID.ChlorophyteBar, 8)
                 .AddIngredient<PlasmaCore>(10)
                 .AddIngredient<AncientBattery>(6)
                 .AddTile(TileID.MythrilAnvil)

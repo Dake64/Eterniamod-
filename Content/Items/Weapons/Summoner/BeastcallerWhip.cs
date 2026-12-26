@@ -45,8 +45,9 @@ namespace Eternia.Content.Items.Weapons.Summoner
         public override void AddRecipes()
         {
             CreateRecipe()
+                .AddIngredient<LeatherLash>(1)
                 .AddRecipeGroup("EterniaMythril", 8)
-                .AddIngredient(ItemID.Leather, 6)
+                .AddIngredient(ItemID.Leather, 4)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
         }

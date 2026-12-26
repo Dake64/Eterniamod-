@@ -27,12 +27,13 @@ COMMANDS
                                    forum, one post per guide), #dev-log (read-only, with a webhook for
                                    GitHub pushes, copied to the clipboard)
   guides [-Yes]                    the player guides, in English, posted to #guides, one post each of
-                                   TWO messages (D-066): the short text (docs\discord-guides\<card>.md)
-                                   with the HOW IT PLAYS picture, then the YOUR GEAR picture with the
-                                   full guide (docs\progression-guide.md, docs\en\*-guide.md) as a
-                                   file. The pictures come from tools\gen_guide_cards.ps1. A guide
-                                   posted before is EDITED in place; its old messages past the second
-                                   are emptied (the tool never deletes). The forum's text and READ FIRST's guides line are kept in step. The dry
+                                   A PICTURE A MESSAGE (D-085): the short text
+                                   (docs\discord-guides\<card>.md) with HOW IT PLAYS, the road before
+                                   the Wall and in hardmode, every weapon, armour and accessory, and
+                                   last the full guide (docs\progression-guide.md, docs\en\*-guide.md)
+                                   as a file. The pictures come from tools\gen_guide_cards.ps1 and
+                                   tools\gen_guides.js. A guide posted before is EDITED in place; old
+                                   messages it no longer needs are emptied (the tool never deletes). The forum's text and READ FIRST's guides line are kept in step. The dry
                                    run writes each post to %USERPROFILE%\.eternia\guides-preview\
   community [-Yes]                 the COMMUNITY category: #general (with a pinned welcome), #showcase,
                                    #builds and #suggestions (forums), #multiplayer, a hidden
@@ -973,11 +974,23 @@ switch ($Command) {
             if ($other -and $other.threadId) { $links[[IO.Path]::GetFileNameWithoutExtension($g.File)] = "https://discord.com/channels/$guildId/$($other.threadId)" }
         }
 
-        # The plan (D-066; owner, 2026-12-13: "que no sea tanto texto porque abruma leer tanto"): a
-        # guide is TWO messages -- its short text with the HOW IT PLAYS picture, then the YOUR GEAR
-        # picture with the full guide as a file to open. docs/discord-guides/<card>.md is the short
-        # text; tools/gen_guide_cards.ps1 draws the pictures. Signed with its date only: no link to
+        # The plan (D-085; owner, 2026-12-26: "muestra todas las armas, accesorios, armaduras de cada subclase ... que todo se vea
+        # visual"): a guide is its short text with the HOW IT PLAYS picture, then ONE PICTURE A MESSAGE -- Discord crops and shrinks
+        # two that share one -- and last the full guide as a file. docs/discord-guides/<card>.md is the short text;
+        # tools/gen_guide_cards.ps1 draws HOW IT PLAYS and tools/gen_guides.js the rest. Signed with its date only: no link to
         # GitHub (2026-10-06, the players' door is the Discord).
+        $views = @(
+            @{ Name = 'pre';          Icon = 0x1F332; Title = 'The road, before the Wall';        Text = 'What to carry against each boss, and how to fight it.' }
+            @{ Name = 'hard';         Icon = 0x1F525; Title = 'The road, in hardmode';            Text = 'What to carry against each boss, and what your mechanic gains on the way.' }
+            @{ Name = 'weapons-pre';  Icon = 0x1F5E1; Title = 'Every weapon, before the Wall';    Text = 'The number is the damage; the mouse says what each click does.' }
+            @{ Name = 'weapons-hard'; Icon = 0x1F5E1; Title = 'Every weapon, in hardmode';        Text = 'Most are made from an earlier one: look at what it can become before you sell it.' }
+            @{ Name = 'armour';       Icon = 0x1F6E1; Title = 'Every armour';                     Text = 'Your sets grow one from another. The soul metals below are for any class.' }
+            @{ Name = 'accessories';  Icon = 0x1F48D; Title = 'Every accessory';                  Text = 'They fuse until the whole family fits in one slot.' }
+        )
+        $startViews = @(
+            @{ Name = 'pre';          Icon = 0x1F332; Title = 'The road, before the Wall';        Text = 'How to call each boss, how far it raises your level cap and what it opens.' }
+            @{ Name = 'hard';         Icon = 0x1F525; Title = 'The road, in hardmode';            Text = 'From the Wall of Flesh to the Moon Lord.' }
+        )
         $cardsDir = Join-Path $RepoRoot "docs\discord-guides"
         $signed = "-# Updated $((Get-Date).ToString('yyyy-MM-dd'))"
         $plan = @()
@@ -985,15 +998,20 @@ switch ($Command) {
             $key = [IO.Path]::GetFileNameWithoutExtension($guide.File)
             $shortFile = Join-Path $cardsDir "$($guide.Card).md"
             $playPng = Join-Path $cardsDir "$($guide.Card)-play.png"
-            $gearPng = Join-Path $cardsDir "$($guide.Card)-gear.png"
             $fullGuide = Join-Path $RepoRoot $guide.File
-            foreach ($f in @($shortFile, $playPng, $gearPng, $fullGuide)) {
-                if (-not (Test-Path $f)) { throw "$f is missing (the pictures: tools\gen_guide_cards.ps1 -Name all)." }
+            $isStart = $guide.Card -eq 'start'
+            $mine = if ($isStart) { $startViews } else { $views }
+            $pictures = @($mine | ForEach-Object { Join-Path $cardsDir "$($guide.Card)-$($_.Name).png" })
+            foreach ($f in @($shortFile, $playPng, $fullGuide) + $pictures) {
+                if (-not (Test-Path $f)) { throw "$f is missing (the pictures: tools\gen_guide_cards.ps1 -Name all, and node tools\gen_guides.js)." }
             }
-            $first = Get-Plain (Get-Content -Raw -Encoding UTF8 $shortFile)
-            if ($guide.Card -eq 'start') {
+            $messages = @([pscustomobject]@{ Content = (Get-Plain (Get-Content -Raw -Encoding UTF8 $shortFile)); Files = @($playPng) })
+            for ($k = 0; $k -lt $mine.Count; $k++) {
+                $messages += [pscustomobject]@{ Content = "## $(Get-Emoji $mine[$k].Icon) $($mine[$k].Title)`n$($mine[$k].Text)"; Files = @($pictures[$k]) }
+            }
+            if ($isStart) {
                 # "Start here" points at every subclass guide's post, class by class.
-                $second = "**The twelve subclasses** are in the picture, and **the full guide** is the file below: open it to read it all."
+                $last = "## $(Get-Emoji 0x2728) The twelve subclasses`nEach has its own post here, with its road, its weapons, its armour and its accessories in pictures. **The full guide** to all of this is the file below."
                 $byClass = [ordered]@{}
                 foreach ($g in $Guides) {
                     $other = [IO.Path]::GetFileNameWithoutExtension($g.File)
@@ -1002,15 +1020,13 @@ switch ($Command) {
                     if (-not $byClass.Contains($cls)) { $byClass[$cls] = @() }
                     $byClass[$cls] += "[$($g.Title -replace ' guide$', '')]($($links[$other]))"
                 }
-                foreach ($cls in $byClass.Keys) { $second += "`n**$cls**: " + ($byClass[$cls] -join ' | ') }
+                foreach ($cls in $byClass.Keys) { $last += "`n**$cls**: " + ($byClass[$cls] -join ' | ') }
+                $lastFiles = @((Join-Path $cardsDir "start-gear.png"), $fullGuide)
             } else {
-                $second = "**Your gear, stage by stage**, is in the picture. **The full guide** (every number, every boss) is the file below: open it to read it all."
+                $last = "## $(Get-Emoji 0x1F4D6) The full guide`nEvery number, the passive tree, the combat loop and the mistakes to avoid: open the file below to read it all."
+                $lastFiles = @($fullGuide)
             }
-            $second += "`n$signed"
-            $messages = @(
-                [pscustomobject]@{ Content = $first; Files = @($playPng) }
-                [pscustomobject]@{ Content = $second; Files = @($gearPng, $fullGuide) }
-            )
+            $messages += [pscustomobject]@{ Content = "$last`n$signed"; Files = $lastFiles }
             foreach ($m in $messages) { if ($m.Content.Length -gt 2000) { throw "$($guide.Title): a message is $($m.Content.Length) characters; Discord takes 2000." } }
             $previewFile = Join-Path $previewDir "$key.txt"
             (@($messages | ForEach-Object { $_.Content + "`n[files: " + ((@($_.Files) | ForEach-Object { [IO.Path]::GetFileName($_) }) -join ', ') + "]" }) -join "`n`n=============== [next message] ===============`n`n") | Set-Content -Encoding UTF8 $previewFile
@@ -1018,7 +1034,7 @@ switch ($Command) {
             $entry = $posted.$key
             $leftover = if ($entry) { [Math]::Max(0, @($entry.messageIds).Count - $messages.Count) } else { 0 }
             $what = if (-not $entry) { "a new post" } elseif ($leftover) { "EDITED in place (post $($entry.threadId)); its other $leftover messages are emptied" } else { "EDITED in place (post $($entry.threadId))" }
-            "$($guide.Title): text + HOW IT PLAYS, then YOUR GEAR + the full guide as a file; tags $(@($guide.Tags) -join ', ') -- $what (preview: $previewFile)"
+            "$($guide.Title): $($messages.Count) messages, a picture each, the full guide as a file; tags $(@($guide.Tags) -join ', ') -- $what (preview: $previewFile)"
             $plan += [pscustomobject]@{ Guide = $guide; Key = $key; Messages = $messages; TagIds = $tagList }
         }
         # What else speaks of the guides: the forum's own text and READ FIRST's guides line (both

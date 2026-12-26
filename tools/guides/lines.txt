@@ -1,0 +1,204 @@
+# One weapon a row, for the "ALL THE WEAPONS" pictures: Key | what it does | what the right click (or holding) does.
+# Short and in a player's words; the exact numbers live in the item's own text in the game (tools/guides/items.json).
+
+TrainingBlade | Two cuts, then a third that goes where you aim: up lifts, down pins |
+SerratedIronBlade | | HOLD to saw inside the foe, let go to tear the wound open
+SilverlightRapier | Quick stitches, and a lunge after every three | Pass through the foe untouched
+HuntersWarblade | A folding blade: short and quick, or long and heavy | Change it; the change strikes too
+DreadReaver | Every cut drags foes in; the third is the harvest, double on the dying |
+CorruptorsRipper | Low backhand cuts and a stab that spits cursed flame | Leave its jaws in the ground as a trap
+ReveniteCleaver | A heart beats in it: cut on the beat for a far heavier blow |
+MoltenGutripper | | HOLD to heat it; let go white-hot to split the ground
+Thornrender | Every cut plants a thorn, up to 6 | They all bloom at once
+BonewardenSabre | Its spine lashes out 15 tiles and bends round walls | HOLD to keep it stretched
+SoulforgedSabre | Cuts enemy shots back at them; each one charges a chain of soul | A guard that turns every shot
+BloodletterBlade | Two cuts, then a dash through the foe | Give it 5% of your life: it grows for 8 s
+QuicksilverFang | Dagger, sword or spear: it takes the shape the distance asks for |
+SanguineCleaver | Wide, heavy cuts | HOLD through three steps: the last throws the guillotine
+HallowedBloodletter | Three souls: wide cuts, long thrusts or two spinning blades | Pass to the next soul
+NullsteelReaver | Up close a sword; far away it cuts through a rift where you point |
+ChlorophyteHemoblade | | HOLD: thrown, it saws where your cursor is and sheds hunting petals
+SoulforgedGreatsaber | Heavy cuts; four that land load a soul cell, 3 at most | Pull the trigger as it bites
+CrimsonRequiem | Two cuts and a toll; the fifth mark on a foe goes off | HOLD: petals of blood follow your cursor
+TitansGutcleaver | A chop that breaks the ground and a heave that throws foes up | Leap and fall blade first
+Exsanguinator | Every thrust draws blood into the barrel | Inject it all: the foe bursts from inside
+
+PaddedFists | Fist, elbow, flying knee; every third punch throws a free jab |
+IronKnuckles | The punch goes through one foe into the next | HOLD standing still: up to 3 breaths, one huge punch
+ProspectorsGauntlets | Foes drop more coins | Toss a coin; punch near it and the blow leaps coin to coin
+ThornfistGauntlets | Poison; every fourth punch on it bursts spores | Leap onto a foe and climb it
+MoltenKnuckles | Fire; punching a burning foe heats the knuckles | HOLD to rain blows, let go for the uppercut
+BloodfeastGauntlets | Some hits sip life, and every hit does below half health | Grab a foe, chew it and throw it
+TrainingGauntlet | Every punch quickens you | Slip back untouched; the next punch is a counter
+MythrilBrawlers | Frostburn, and icicles that fall on the frozen | Punch the ground: a row of ice runs ahead
+HallowedKnuckles | Crits burst into light; click as the fist glints for an exact flash |
+NightfallGauntlets | Ichor; your shadow stands behind the foe and throws every punch again |
+PlaguebringerFists | Venom; touch five points and the figure bursts for 390% |
+LuminiteKnuckles | The punch pulls foes in | The punch pushes: do both to one foe and the two collide
+EternalFury | Shadowflame; every punch stacks Fury, and at ten you have six more arms |
+
+WoodenShield | Every third pulse throws splinters | Shove away whoever is in front
+IronShield | Every pulse that lands adds 1 defense, 8 at most | Throw it: bounces between 3 foes
+GlacialShield | Slows, frostburns and freezes | Ride it like a sled and ram
+HolyShield | Heals you and your team inside the aura | Plant it: a dome of light for 8 s
+CorruptShield | Every pulse strips 4 armour, five times over | STRUCK: its jaws catch whoever hit you
+EmberShield | Sets foes on fire; every fourth pulse throws embers | Slam it: a ring of fire
+TrainingShield | Guard builds 25% faster | PARRY just before the blow: it goes back x4
+MythrilBulwark | Frostburn; pulses in a row hit harder and harder | Let out the blows it took in one wave
+HallowedBulwark | Cursed Inferno, and a star at the farthest foe | RAISED: small shots go back as light
+NightfallBarrier | Ichor; at night it reaches further and hits harder | Step through the dark behind the foe
+PlaguebringerWall | Venom, and a Plague that makes foes take more damage | Grow a living wall for 6 s
+LuminiteBarrier | Ichor; the aura breathes like a tide | LOWER IT at the crest: throws a full moon
+EternalAegis | The largest aura: the Retaliation returns more, twice as far | Four petals no shot can pass
+
+ManaSpark | Every cast leaves a light over your head, 4 at most | Throw them for free; all 4 fly as one star
+StarlitWand | Stars hang where you point, joined by a line that cuts; the 5th flares |
+ReveniteScepter | Nails, 4 at most, with lightning running between them | Tear them all out
+WellspringTome | Its cup fills while you do not cast; the next cast pours it all |
+InfinityTome | Talismans stick to the foe, 6 at most | Burn them all; the 6th closes a seal
+ArcaneSiphon | | HOLD: up to 3 foes on threads that drink mana for you
+RecursionScepter | Seeking crystals | Split every crystal in the air in two, up to 3 times
+NullsteelScepter | | HOLD: a ball of soul-metal swings from your cursor
+Loopstaff | A ring that strikes going and coming; catch it and it hits harder |
+BoundlessOrb | | HOLD: a hole that drags foes in and grows; let go and it bursts
+CodexOfTheInfinite | | HOLD: gates open behind you, 9 at most; let go and they rain
+
+InitiatesGrimoire | Nails that stay in the foe and hex it, up to 5 | A hammer sinks them all
+EclipseStaff | A black sun over you throws rays and grows with each | The sun falls where you point
+VoidRod | Pierces 3 foes and drags them along | Open a mouth of the void: in by one, out by the other
+ForbiddenTome | | HOLD: a maw opens under the cursor; let go to shut it
+AbyssalCodex | A slow skull that grows as it flies | It bites right where it is
+CursedApprenticeTome | Every cast is a word: STOP, FALL, BREAK | Swallow a word and say the next
+GrimoireOfSin | Leaps between foes and turns the wheel of seven sins | Commit the sin on top
+CursedStaff | Flames stand where you point: draw a circle and it shuts | Shut the circle now
+TomeOfTheAbyss | | HOLD: three tentacles hold the foes and squeeze
+DoomOrb | Looses a chained beast: 3 bites a cast | Haul it home with whatever it has bitten
+BookOfCollapse | Two giant pages clap shut on the foe and pull in the rest |
+ScepterOfTheEnd | An hourglass on every foe: a blade falls at blow number 10 | Every sentence falls at once
+NecronomiconOfEternia | What it kills rises as a hunting wraith | At 100 Corruption: a domain where nothing misses
+
+ApprenticeWand | | HOLD and draw a line in the air: the spell runs along it
+EmberSpark | Fire: click and the dust you hung goes off | Hang up to 4 puffs of ember dust
+GaleScepter | Wind: a blade that bounces and throws YOU the other way |
+BorealStaff | | HOLD: up to 6 lances of ice behind you; let go and they fly. Water
+GraniteCore | Earth: up to 5 stones circle you and stop small shots | Throw them all
+SparkRod | Fire: crackers that bounce and set each other off |
+MagmaTome | Fire: lava in an arc that runs along the ground |
+ElementalSageScepter | Two different elements on one foe REACT | Cast the four at once
+ElementalApprenticeStaff | Your element, as a ball that comes back: bat it, and the third bursts |
+StormOrb | Wind: a cloud throws lightning and charges | One great bolt that leaps
+HurricaneStaff | | HOLD: a tornado walks after your cursor; let go and it bursts. Wind
+PhoenixStaff | | HOLD: a firebird you steer; it leaves an egg and is born again. Fire
+GlacialScepter | Water: a crystal of winter | A wall of ice; break it and it flies on in shards
+GrimoireOfFiveElements | Four seals over your head: their ORDER decides the fifth cast | Turn the page
+SeismicScepter | | HOLD: something burrows to your cursor; let go for a crown of rock. Earth
+CataclysmStaff | | HOLD: a circle opens in the sky; let go and a comet of your element falls
+HeartOfGaia | Your element; every cast makes the tree grow | Plant the World Tree
+
+HuntersBranch | Faster on the run, straighter standing still | Spring back loosing 2 arrows
+WindWhisper | Arrows gather speed as they fly | HOLD: they follow your cursor
+TrainingBow | | HOLD, and let go right as the string clicks: 135%
+JungleStinger | The arrow stays as a hive; the next ones shake out wasps |
+FalconBow | Every third arrow is a falcon that stays with you | Whistle: they all stoop
+WoodlandLongbow | Harder the farther the foe | Shoot at the sky: it falls on the cursor, over any wall
+CorruptHunter | Ichor; an arrow in the ground leaps out under the nearest foe |
+CrimsonHunter | Arrows stay in the foe on threads of blood | Tear them out and drink
+ReveniteLongbow | A heavy arrow | HOLD: a stake that nails the foe to the wall
+MoltenLongbow | An arrow in the ground raises a curtain of fire: shoot through it |
+MythrilPrecisionBow | Hit the ring where your arrow is stuck: the fifth goes through |
+Frostpiercer | 4 arrows close a foe in ice; the next one breaks it |
+Longbow | | HOLD standing still: 3 breaths, up to 360%
+NullsteelRepeater | A fast repeater | A bolt with a cable: it takes you, or brings the foe
+ChlorophyteSniperBow | Arrows plant roots; hit one rooted foe and you hit them all | Pull the roots tight
+EclipseRecurve | Suns; a sun and a moon together make an eclipse | Loose moons, that pass through 4 foes
+DragonboneBow | A ghost dragon with every arrow | HOLD: two dragons, 280% each, through walls
+TempleJudgement | Arrows in the ground are pillars with sunbeams between | Stand a pillar in the air
+CelestialHorizon | Your arrows go up and fall as stars | Open the ring of stars at the cursor
+EternalHorizon | Every third Perfect Shot is a Constellation Arrow | HOLD: one shot cuts the sky, 1000%
+
+RattlerSMG | Suppression: one bullet in five poisons | The viper strikes and stays on its foe
+TwinDerringer | Pistols: the left gun. Fire them in turn to speed up | The right gun
+ScrapPistol | Pistol: 8 rounds, and empty it is thrown and bursts | Throw it now
+Chatterbox | Shotgun: whoever is at its mouth is bitten | Both Barrels: 8 pellets
+HellfireRepeater | Rifle: fire on every bullet | Throw the lever: a ring of fire and a stronger shot
+Autoloader | Shotgun: 5 pellets, 7 in the air | The blast throws you the other way, twice
+TrainingPistol | Pistol | Duel: when the watch snaps, DRAW for 600%
+MythrilRipper | Revolver: weak points look 30% bigger | Fan every round at once
+TwinVortexSMG | Suppression: two guns, and one covers your back | Gun kata: every way at once
+FrostSweeper | Shotgun: six pellets of frost | A wall of ice; blast it and it flies on
+Suppressor | Pistol: stop firing and you fade; the shot out of the shadow hits 500% |
+ChlorophyteAutogun | Rifle: weak points burst into spores | Plant a flower that shoots with you
+SpectralShredder | Rifle: bullets pass through walls | Leave your ghost; again to change places
+StormMinigun | Suppression: a storm gathers over you; whole, let go for 1400% | Turn the barrels
+VortexRipper | Rifle: very fast bullets | Stasis: up to 9 stop in the air, then all fly
+SingularityBarrage | Suppression: cannons open in the air behind you, 5 at most | They collapse at the cursor
+
+ExperimentalPlasmaShotgun | Five blobs of plasma | Pump it, up to 3 times: 5 more blobs each
+PulseLauncher | Charges that stick, up to 10 | Set them all off
+ExperimentalPhotonRifle | Light that bounces off walls and leaves threads | Light every thread as a beam
+SparkCarbine | Moving charges it: charged shots leap | Let the charge go as thunder, up to 600%
+TeslaRepeater | A stream of charged beads | Nodes in the air that throw the beads as lightning
+CoilPistol | Shoot a coin out of the air: up to 500% | Flip a coin, 3 in the air
+ElectromagneticRifle | Darts make foes north or south, and the two crash | Turn the magnets round
+UnstablePlasmaCannon | | HOLD to charge, 500% in the red; past it, it goes off in your hands
+RailgunPrototype | Slow and exact | Plant it: 500% through everything
+PulseSMG | A small gun with a big boiler | Vent the steam: up to 700%, and 20 heat less
+PlasmaCarbine | Sticky drops: the 10th sets them all off for 250% |
+EnergySidearm | Every 8th shot the clip flies up: shoot as it lands for 200% |
+LaserRifle | Every 3rd shot draws a line on the floor that goes up |
+BeamPistol | Up close the beam is a sabre: 160% to all of them |
+RailgunMkII | Steel rods that stay stuck, up to 6 | The magnet: they all come home through the foes
+PlasmaShotgun | Its flash eats the shots in front of you and gives them back |
+TeslaCannon | Lightning that leaps to two more foes | A slow ball of thunder
+IonRifle | Bolts that curve into foes | After 8 hits: a ray from the satellite
+PulseAccelerator | Faster with every shot in a row | Change gear while the needle is in the green
+HyperBeam | A fast, piercing beam | HOLD up to 12 shots and loose them as one wave
+QuantumRifle | Guided bolts that leave a door where they end | Step through the nearest door
+PhotonBlaster | | HOLD in three steps: 260%, 560%, 1040%
+ArcCannon | | HOLD on a foe: one stream that bites harder and harder
+FusionRifle | Runs hot, and pays past the red line | HOLD: 7 cells leave together
+NovaCannon | Every shot is a star that dies on impact | A small sun that grows: shoot it
+NeutronLauncher | Guided stars that pull foes in | A heavy star: feed it 6 and it caves in
+CelestialBeam | Every eighth shot calls a star down | A prism: your rays come out in seven colours
+EterniaReactorCannon | Keep firing and two cannons unfold over your shoulders |
+AntimatterCannon | Antimatter: the blast grows with your heat | Matter: where the two meet, 300%
+SingularityRifle | A bolt through everything; every fifth opens a well | A hole that swallows shots and spits back
+StellarRailgun | Every foe it strikes is struck again | Gather 4 shots into one: 760%
+
+WispLantern | WISP: a swarm that bites from every side | One great flame, thrown at the cursor
+SpiritBanner | SOLDIER: a wall of shields that stops shots |
+ConstructCore | CONSTRUCT: rises over the foe and falls on it |
+FusionMatrix | GOLEM: holds the foe and squeezes, ignoring armour |
+SentinelBeacon | SENTINEL: a ring of threads that shocks what is inside |
+PhantomReliquary | LANCER: two lines cross in the foe | Mark one: they all charge it for 200%
+SingularityCore | WRAITH: comes out of the foe's own shadow |
+FusionWhip | Two summons strike together for a moment | 
+FusionLash | Every lash gathers a soul, up to 5 | Bring the ball of souls down
+LegionLash | A ghost rider with every lash; every 4th, a row of 5 |
+
+TrainingWhip | Only the tip cracks: 160% there |
+LeatherLash | Tags foes, and weakens beasts to tame | The lasso: drags a small foe to your feet
+ThornLash | Poison; barbs that miss take root | A volley of 5 poison barbs
+ReveniteLash | A cord to your nearest creature, that flies into the foe |
+BloodfangWhip | Bites going and tears coming back; tagged foes bleed |
+MoltenLash | Sets tagged foes ablaze | HOLD: a ring of fire that grows; let go and it lashes
+NullsteelLash | Its tip comes out behind the foe, up to 24 tiles away, through walls |
+
+TamerWhistle | Calls your pack, the leader first | The Stable. HOLD: they come to your side, unhurt for 3 s
+BeastWhip | Heals your creatures 6%; two of them jump on the foe |
+BeastcallerWhip | Heals 8%. Crack it up, ahead or down: three orders for the pack |
+FeralLash | Two whips; where they cross, a cut for 35% more |
+WildmendLash | Heals 10%, and opens flowers that keep healing |
+SavageLash | Bleeds and poisons | HOLD: it winds round the foe and tightens
+AlphasLash | A ghost wolf: every 3rd lash bites for 140% and the pack leaps |
+
+ScoutDroneKit | SCOUT: lights the foe, and every drone's shots bend to it |
+RepeaterDroneKit | REPEATER: flies over the foe firing 5 rounds |
+TeslaDroneKit | TESLA: a fence of lightning between two of them |
+PlasmaDroneKit | PLASMA: a bomber, two bombs a pass |
+RailDroneKit | RAIL: a sniper whose round goes through 3 foes |
+MissileDroneKit | MISSILE: three missiles that seek and burst |
+OmegaDroneKit | OMEGA: a wedge that never stops firing | 3 or more join into a WARSHIP for 6 s
+TechWhip | A claw: picks up scrap and hurls it with the next lash |
+CircuitLash | Stays plugged in: current runs from the foe to your drones |
+OmegaLash | Marks the foe for the whole fleet | HOLD: draw a route and 5 drones fly it firing

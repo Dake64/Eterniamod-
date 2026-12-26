@@ -68,6 +68,6 @@ namespace Eternia.Content.Items.Weapons.Magic
         }
 
         public override void AddRecipes() =>
-            CreateRecipe().AddIngredient<NullsteelBar>(13).AddTile(TileID.MythrilAnvil).Register();
+            CreateRecipe().AddIngredient<ReveniteScepter>(1).AddIngredient<NullsteelBar>(10).AddTile(TileID.MythrilAnvil).Register();
     }
 }

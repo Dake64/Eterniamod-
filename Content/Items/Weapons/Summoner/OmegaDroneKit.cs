@@ -29,10 +29,11 @@ namespace Eternia.Content.Items.Weapons.Summoner
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient<DroneChassis>(6)
-                .AddIngredient<ServoCore>(5)
-                .AddIngredient<CommandChip>(5)
-                .AddIngredient<AncientBattery>(15)
+                .AddIngredient<MissileDroneKit>(1)
+                .AddIngredient<DroneChassis>(1)
+                .AddIngredient<ServoCore>(1)
+                .AddIngredient<CommandChip>(1)
+                .AddIngredient<AncientBattery>(8)
                 .AddIngredient(ItemID.LunarBar, 10)
                 .AddTile(TileID.LunarCraftingStation)
                 .Register();

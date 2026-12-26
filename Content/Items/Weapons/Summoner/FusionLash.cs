@@ -62,7 +62,8 @@ namespace Eternia.Content.Items.Weapons.Summoner
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddRecipeGroup("EterniaMythril", 8)
+                .AddIngredient<MoltenLash>(1)
+                .AddRecipeGroup("EterniaMythril", 6)
                 .AddIngredient(ItemID.SoulofLight, 6)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

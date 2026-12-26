@@ -112,8 +112,8 @@ namespace Eternia.Content.Items.Weapons.Warrior
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.HellstoneBar, 12)
-                .AddIngredient(ItemID.Wood, 5)
+                .AddIngredient<HuntersWarblade>(1)
+                .AddIngredient(ItemID.HellstoneBar, 10)
                 .AddTile(TileID.Anvils)
                 .Register();
         }

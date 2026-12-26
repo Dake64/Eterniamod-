@@ -46,6 +46,6 @@ namespace Eternia.Content.Items.Weapons.Summoner
         }
 
         public override void AddRecipes() =>
-            CreateRecipe().AddIngredient<NullsteelBar>(13).AddTile(TileID.MythrilAnvil).Register();
+            CreateRecipe().AddIngredient<ReveniteLash>(1).AddIngredient<NullsteelBar>(10).AddTile(TileID.MythrilAnvil).Register();
     }
 }

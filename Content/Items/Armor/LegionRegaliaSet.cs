@@ -53,7 +53,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.ChlorophyteBar, 10)
+                .AddIngredient<HeraldCap>(1)
+                .AddIngredient(ItemID.ChlorophyteBar, 7)
                 .AddIngredient(ItemID.SoulofLight, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
@@ -78,7 +79,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.ChlorophyteBar, 16)
+                .AddIngredient<HeraldMantle>(1)
+                .AddIngredient(ItemID.ChlorophyteBar, 11)
                 .AddIngredient(ItemID.SoulofLight, 12)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
@@ -103,7 +105,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.ChlorophyteBar, 12)
+                .AddIngredient<HeraldBoots>(1)
+                .AddIngredient(ItemID.ChlorophyteBar, 8)
                 .AddIngredient(ItemID.SoulofLight, 10)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

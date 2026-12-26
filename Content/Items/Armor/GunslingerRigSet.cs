@@ -60,7 +60,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.ChlorophyteBar, 12)
+                .AddIngredient<DuelistTricorne>(1)
+                .AddIngredient(ItemID.ChlorophyteBar, 8)
                 .AddIngredient(ItemID.SoulofMight, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
@@ -82,7 +83,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.ChlorophyteBar, 18)
+                .AddIngredient<DuelistCoat>(1)
+                .AddIngredient(ItemID.ChlorophyteBar, 13)
                 .AddIngredient(ItemID.SoulofMight, 10)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
@@ -107,7 +109,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.ChlorophyteBar, 14)
+                .AddIngredient<DuelistBoots>(1)
+                .AddIngredient(ItemID.ChlorophyteBar, 10)
                 .AddIngredient(ItemID.SoulofMight, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

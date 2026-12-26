@@ -190,34 +190,30 @@ morir el pozo se vacía y la Sobrecarga se cierra.
 
 ## 9. Armas por etapa — el arsenal del Infinito
 
-Estas ocho (y el Infinity Tome de la promoción) son **el corazón de tu arsenal** (también lo
-llenan las vanilla): armas de **maná puro**, una por etapa, que cualquiera puede usar,
-con la línea **INFINITY** y una **FIRMA** en su tooltip que rinde más dentro del pozo. Todas
-se craftean.
+El Infinity Tome de la promoción y las otras diez son **el corazón de tu arsenal** (las de vanilla
+también lo llenan): armas de **maná puro** que cualquiera puede usar, con la línea **INFINITY** en
+su tooltip y una **FIRMA** que rinde más dentro del pozo.
 
-| Etapa | Arma (receta) | Daño · maná · ritmo | Firma |
-|---|---|---|---|
-| Inicio | **Mana Spark** (10 madera + 3 estrellas caídas, mesa de trabajo) | 10 · 4 · 20 t | **KINDLE:** cada quinto lanzamiento es gratis |
-| Tras el primer jefe | **Starlit Wand** (8 estrellas caídas + 6 zafiros, yunque) | 16 · 8 · 22 t | **STAR TITHE:** cada muerte te devuelve 16 de maná (y 4 de Overflow al Mago del Infinito) |
-| Infierno | **Wellspring Tome** (12 infernal + 8 obsidiana + 10 estrellas, yunque) | 35 · 16 · 24 t | **OVERFILL:** lanzado con el maná lleno (o con el pozo rebosando), atraviesa dos enemigos más |
-| Promoción | **Infinity Tome** (recompensa del Muro al promover) | 26 · 8 · 18 t | — (páginas de maná: el tomo que enseña el pozo, barato y rápido) |
-| Primeras almas | **Arcane Siphon** (8 almas de luz + 8 de noche + 12 cristal, yunque de mitrilo) | 49 · 16 · 20 t | **SIPHON:** cada golpe devuelve 4 de maná (y 1 de Overflow); golpea a dos |
-| Mecánicos | **Recursion Scepter** (12 Hallowed + 8 almas de vista) | 56 · 20 · 22 t | **RECURSION:** el rayo que mata se parte en dos esquirlas que buscan (tres con el pozo rebosando) |
-| Plantera | **Loopstaff** (14 clorofita + 6 ectoplasma) | 64 · 24 · 24 t | **LOOP:** el rayo va y **vuelve** a tu mano atravesando a los enemigos (golpea en los dos pasos); atrapado, te devuelve la mitad de su maná |
-| Golem | **Boundless Orb** (12 espectral + 8 Nullsteel) | 81 · 28 · 26 t | **SINGULARITY:** cada sexto lanzamiento suelta además una singularidad que arrastra a los enemigos (no a los jefes) y revienta por el **triple** (cada tercero en la Sobrecarga) |
-| Moon Lord | **Codex of the Infinite** (12 luminita + 10 nebulosa, Manipulador Antiguo) | 71 ×3 · 32 · 22 t | **PERPETUAL:** tres rayos en abanico; en la Sobrecarga los rayos de sus gotas llevan el hechizo **entero** |
+(Los números, las recetas y lo que hace cada una salen del juego, de la 0.12. **Izquierdo** y
+**derecho** son los clics; **mantén**, dejar el clic apretado.)
 
-Los tiempos son ticks por lanzamiento (60 = 1 s). Los **rayos de las gotas nunca pagan**: el
-diezmo, el sifón y el reembolso del Loop solo cuentan en tus hechizos.
+| Cuándo | Arma | Daño | Qué hace | Cómo se consigue |
+|---|---|---|---|---|
+| Desde el principio | **Mana Spark** | 10 · 4 de maná | **Izquierdo:** Cada hechizo deja una luz sobre tu cabeza, 4 como máximo. **Derecho:** Lánzalas gratis; las 4 vuelan como una estrella | 10 Wood + 3 Fallen Star |
+| Desde el principio | **Starlit Wand** | 16 · 8 de maná | Las estrellas quedan donde apuntas, unidas por una línea que corta; la 5.ª estalla | **Mana Spark** + 6 Fallen Star + 6 Sapphire |
+| Bioma maligno, jungla e Inframundo | **Revenite Scepter** | 17 · 6 de maná | **Izquierdo:** Clavos, 4 como máximo, con rayos entre ellos. **Derecho:** Arráncalos todos | 13 Revenite Bar |
+| Bioma maligno, jungla e Inframundo | **Wellspring Tome** | 35 · 16 de maná | Su copa se llena mientras no lanzas; el siguiente hechizo la vacía entera | 12 Hellstone Bar + 8 Obsidian + 10 Fallen Star |
+| Inicio del hardmode | **Infinity Tome** | 38 · 8 de maná | **Izquierdo:** Los talismanes se pegan al enemigo, 6 como máximo. **Derecho:** Quémalos todos; con el 6.º se cierra un sello | Tu regalo al despertar |
+| Inicio del hardmode | **Arcane Siphon** | 49 · 16 de maná | **Mantén el izquierdo:** Hasta 3 enemigos en hilos que beben maná para ti | **Wellspring Tome** + 8 Soul of Light + 8 Soul of Night + 8 Crystal Shard |
+| Tras los jefes mecánicos | **Recursion Scepter** | 56 · 20 de maná | **Izquierdo:** Cristales que persiguen. **Derecho:** Parte en dos cada cristal que vuela, hasta 3 veces | **Starlit Wand** + 10 Hallowed Bar + 8 Soul of Sight |
+| Tras los jefes mecánicos | **Nullsteel Scepter** | 44 · 8 de maná | **Mantén el izquierdo:** Una bola de metal del alma se balancea desde tu cursor | **Revenite Scepter** + 10 Nullsteel Bar |
+| Tras Plantera | **Loopstaff** | 64 · 24 de maná | Un anillo que golpea al ir y al volver; atrápalo y pega más | **Recursion Scepter** + 10 Chlorophyte Bar + 6 Ectoplasm |
+| Tras Plantera | **Boundless Orb** | 81 · 28 de maná | **Mantén el izquierdo:** Un agujero que arrastra enemigos y crece; suelta y estalla | **Arcane Siphon** + 10 Spectre Bar + 8 Nullsteel Bar |
+| Tras el Moon Lord | **Codex of the Infinite** | 71 · 32 de maná | **Mantén el izquierdo:** Se abren puertas detrás de ti, 9 como máximo; suelta y llueven | **Loopstaff** + **Boundless Orb** + 10 Luminite Bar + 8 Nebula Fragment |
 
-**Cada arma dispara su propio proyectil**, para que al verla disparar sepas cuál es: la Mana Spark
-una chispa que crepita (el quinto disparo, el gratis, sale más grande), la Starlit Wand una
-estrella dorada que gira (al matar, sus chispas vuelan hacia ti), el Wellspring Tome una gota de
-maná que tiembla (más grande con el maná lleno, y salpica), el Arcane Siphon una garra violeta (al
-golpear, un hilo de luz vuelve a tu mano), el Recursion Scepter un cristal que se rompe en
-esquirlas, el Loopstaff un anillo que va y vuelve, el Boundless Orb un orbe que gira, el Codex tres
-runas distintas y el Infinity Tome una página de maná. En la Sobrecarga, **las gotas que te
-orbitan disparan** con cada uno.
+En la Sobrecarga, **las gotas que te orbitan disparan** con cada una de tus armas. Lo que disparan
+las gotas nunca paga: el sifón y el maná que devuelve una firma solo cuentan en tus propios
+hechizos.
 
 **Las vanilla también son tu arsenal:** llenan el pozo, reciben su bono, en la Sobrecarga lanzan
 gratis y las gotas disparan con ellas (Water Bolt, Demon Scythe, Crystal Storm, Golden Shower,
@@ -232,47 +228,49 @@ mientras las uses el pozo baja.
 
 ## 10. Armadura y accesorios
 
-- **Pre-HM:** el set de Mago del mod es **Emberweave** (esporas de la jungla + aguijones, yunque;
-  −14 % coste de maná y mucha regeneración con el set), o vanilla de mago (Jungle, Meteor).
-- **Hardmode — la escalera del Mago del Infinito (tres sets):** cada uno toca **una mitad
-  distinta del bucle**, y el bonus de set solo funciona si eres Mago del Infinito (las piezas dan
-  poder de Mago a cualquiera).
-  1. **Manaweave** (10/16/12 Adamantita o Titanio + 6/8/6 Almas de Noche; 27 def, rareza rosa)
-     — *el pozo*: se llena un **20 % más rápido** y baja un **20 % más lento**. El **sombrero de
-     mago** morado con su runa dorada: la silueta del Mago de siempre. Desde que entras a
-     Hardmode.
-  2. **Everflow** (12/18/14 Hallowed + 8/10/8 Almas de Luz; 33 def, rareza violeta) — *el
-     borde*: con el pozo **rebosando**, −20 % coste y **+12 % daño**. Desde los mecánicos.
-  3. **Boundless** (8/12/8 barras espectrales + 8/12/10 Nullsteel + 6/8/6 Almas de Poder; 43 def,
-     rareza cian) — *la Sobrecarga*: dura un **25 % más**, pega un **10 % más** y conserva **un
-     cuarto más** del pozo (a nivel Plantera sales de ella con tres cuartos de pozo). La diadema
-     bajo un **halo**, azul-blanco luminoso, con capa. Desde Golem: la definitiva pre-Moon Lord.
-- **Accesorios — la familia del pozo (se funde en uno):**
+**Armaduras:** una escalera: cada set tuyo **se hace con el anterior**. Las piezas sirven a
+cualquier Mago; el bono de las tres, desde el segundo set, solo funciona siendo Mago del Infinito.
+Los seis de los metales del mod (Soulstone, Animite, Revenite, Wraithite, Aetherium y Nullsteel)
+sirven a **cualquier clase**:
 
-  ```
-  Starwell Charm ─┬─ Siphon Ring ────┐
-                  └─ Overload Core ──┴─ Infinity Loop ─┐
-  Eternal Grimoire ─────────────────────────────────────┴─ Boundless Covenant
-  ```
+| Cuándo | Set | Defensa | Las piezas | Con las tres | De qué se hace |
+|---|---|---|---|---|---|
+| Desde el principio | **Soulstone** | 10 | +2% de crítico / +2% de daño / +5% de velocidad al moverte | +6% de daño para la clase de tu Alma | 33 Soulstone Bar |
+| Desde el principio | **Animite** | 16 | +4% de crítico / +4% de daño / +8% de velocidad al moverte | +10% de daño para la clase de tu Alma y +2 de defensa | el set Soulstone + 27 Animite Bar |
+| Bioma maligno, jungla e Inframundo | **Emberweave** | 14 | +6% de crítico mágico y +40 de maná máximo / +8% de daño mágico y +40 de maná máximo / +40 de maná máximo y +8% de velocidad al moverte | -14% de coste de maná, y el maná vuelve mucho más rápido | 36 Jungle Spores + 10 Stinger + 4 Vine |
+| Bioma maligno, jungla e Inframundo | **Revenite** | 22 | +6% de crítico / +6% de daño / +10% de velocidad al moverte | +14% de daño y +5% de crítico para la clase de tu Alma, y +4 de defensa | el set Animite + 33 Revenite Bar |
+| Inicio del hardmode | **Manaweave** | 27 | +6% de daño mágico y +20 de maná máximo / +9% de daño mágico y el maná vuelve más rápido / +10 de maná máximo y +6% de velocidad al moverte | Tu pozo sube un 20% más rápido y baja un 20% más lento | el set Emberweave + 26 Adamantite/Titanium Bar + 20 Soul of Night |
+| Inicio del hardmode | **Wraithite** | 36 | +6% de crítico / +7% de daño / +3% de crítico y +10% de velocidad al moverte | +16% de daño para la clase de tu Alma y +4 de defensa | 48 Wraithite Bar |
+| Inicio del hardmode | **Aetherium** | 46 | +8% de crítico / +9% de daño / +4% de daño y +12% de velocidad al moverte | +22% de daño y +6% de crítico para la clase de tu Alma, y +6 de defensa | el set Wraithite + 33 Aetherium Bar |
+| Tras los jefes mecánicos | **Everflow** | 33 | +8% de daño mágico y +20 de maná máximo / +12% de daño mágico y el maná vuelve más rápido / +6% de crítico mágico y +8% de velocidad al moverte | Con el pozo rebosando: los hechizos cuestan un 20% menos y pegan un 12% más | el set Manaweave + 31 Hallowed Bar + 26 Soul of Light |
+| Tras los jefes mecánicos | **Nullsteel** | 58 | +10% de crítico / +12% de daño / +5% de daño y +14% de velocidad al moverte | +30% de daño y +10% de crítico para la clase de tu Alma, y +8 de defensa | el set Aetherium + 40 Nullsteel Bar |
+| Tras Plantera | **Boundless** | 43 | +12% de daño mágico y +30 de maná máximo / +16% de daño mágico y el maná vuelve mucho más rápido / +8% de crítico mágico y +10% de velocidad al moverte | Tu Sobrecarga dura un 25% más, pega un 10% más y deja un cuarto más del pozo | el set Everflow + 20 Spectre Bar + 21 Nullsteel Bar + 20 Soul of Might |
 
-  - **Starwell Charm** (Cristal de Maná + 10 estrellas caídas, yunque): +10 maná, −5 % coste; el
-    pozo baja un 15 % más lento. **Funciona pre-HM** (el maná es de cualquier Mago).
-  - **Siphon Ring** (Charm + 10 Almas de Luz + 8 cristal): lo del Charm, +10 maná más, y **el
-    pozo se llena un 25 % más rápido**.
-  - **Overload Core** (Charm + Emblema de Hechicero + 10 Almas de Noche): lo del Charm, +6 % daño
-    mágico, **la Sobrecarga dura un 20 % más y su eco lleva un 10 % más**.
-  - **Infinity Loop** (Ring + Core + 10 ectoplasma; post-Plantera): **los dos en un hueco** (el
-    Charm contado una vez) y lo suyo: **un 15 % más del pozo sobrevive a la Sobrecarga**.
-  - **Eternal Grimoire** (capstone del Mago, post-Moon Lord): +14 % magia, +60 maná, y sirve a
-    las cuatro mecánicas del Mago — a ti, el pozo pesa **un 5 % más** sobre cada hechizo.
-  - **Boundless Covenant** (Loop + Eternal Grimoire + 8 barras lunares, Manipulador Antiguo):
-    **toda la familia y el capstone en un dedo** — +20 % magia, +80 maná, todo lo anterior, los
-    regalos del Grimorio a los otros Magos, y lo suyo: **la Sobrecarga pega un 10 % más**.
-  - **Regla:** una pieza combinada **no se puede equipar junto a las piezas que absorbió**.
-- **Vanilla que cuenta:** todo el daño mágico y de "todo" (Sorcerer / Celestial Emblem, Avenger /
-  Destroyer Emblem, Magic Cuffs / Celestial Cuffs, pociones de Magic Power y Mana Regeneration),
-  el crítico mágico y el maná. **Mana Flower / Celestial Cuffs** encajan especialmente: fuera de
-  la Sobrecarga el maná sigue siendo tu límite.
+**Accesorios — la familia del pozo:** se funden, y la pieza fundida da lo de sus partes en **un solo
+hueco** más su propio regalo (y no se lleva junto a lo que absorbió). La tabla acaba con los que
+sirven a toda tu clase:
+
+```
+Starwell Charm ─┬─ Siphon Ring ────┐
+                └─ Overload Core ──┴─ Infinity Loop ─┐
+Eternal Grimoire ─────────────────────────────────────┴─ Boundless Covenant
+```
+
+| Accesorio | Qué hace | De qué se hace |
+|---|---|---|
+| **Starwell Charm** | +10 de maná máximo; los hechizos cuestan un 5% menos. Infinity Mage: tu pozo baja un 15% más lento | 1 Mana Crystal + 10 Fallen Star |
+| **Siphon Ring** | +20 de maná máximo; los hechizos cuestan un 5% menos. Infinity Mage: tu pozo sube un 25% más rápido y baja un 15% más lento | **Starwell Charm** + 10 Soul of Light + 8 Crystal Shard |
+| **Overload Core** | +10 de maná máximo; +6% de daño mágico; los hechizos cuestan un 5% menos. Infinity Mage: la Sobrecarga dura un 20% más y su eco lleva un 10% más; tu pozo baja un 15% más lento | **Starwell Charm** + 1 Sorcerer Emblem + 10 Soul of Night |
+| **Infinity Loop** | +20 de maná máximo; +6% de daño mágico; los hechizos cuestan un 5% menos. Infinity Mage: tu pozo sube un 25% más rápido y baja un 15% más lento; la Sobrecarga dura un 20% más y su eco lleva un 10% más. Un 15% más del pozo sobrevive a la Sobrecarga | **Siphon Ring** + **Overload Core** + 10 Ectoplasm |
+| **Boundless Covenant** | +20% de daño mágico, +80 de maná máximo; los hechizos cuestan un 5% menos. Infinity Mage: el pozo sube un 25% más rápido, baja un 15% más lento y pesa un 5% más en cada hechizo; la Sobrecarga dura un 20% más, pega un 10% más, su eco lleva un 10% más y un 15% más del pozo le sobrevive | **Infinity Loop** + **Eternal Grimoire** + 8 Luminite Bar |
+| **Soul of Ember** | Para cualquier Mago. +6% de daño mágico, +40 de maná, y el maná vuelve más rápido | 12 Fallen Star + 8 Silver/Tungsten Bar, o lo vende el Eterno |
+| **Crown Shard** | Para cualquier Mago. +6% de daño mágico, +4% de crítico mágico. Cuando te golpean, su runa despierta: durante 3 s tus hechizos cuestan la mitad | Cae de Prototype-01 (siempre) |
+| **Eternal Grimoire** | La pieza final del Mago: sirve a todas sus mecánicas a la vez (elementos, Corrupción, el peaje de los no muertos y el pozo, que pesa un 5% más). Con el Infinity Loop, la Ruinstone o el Elemental Nexus forja un pacto | **Soul of Ember** + 1 Avenger Emblem + 12 Luminite Bar |
+
+**Vanilla que cuenta:** todo el daño mágico y de "todo" (Sorcerer / Celestial Emblem, Avenger /
+Destroyer Emblem, Magic Cuffs / Celestial Cuffs, pociones de Magic Power y Mana Regeneration),
+el crítico mágico y el maná. **Mana Flower / Celestial Cuffs** encajan especialmente: fuera de
+la Sobrecarga el maná sigue siendo tu límite.
 
 ## 11. 🔁 El bucle de combate
 
@@ -288,9 +286,9 @@ en cuanto rellenas la otra mitad. **Desde Moon Lord** el pozo no se vacía: Sobr
 descanso, y otra vez. Con **Perpetuum** cada hechizo la alarga y al cerrarse el pozo queda a la
 mitad.
 
-**Contra hordas:** el Boundless Orb (singularidad cada tercer lanzamiento en la Sobrecarga), el
-Recursion Scepter (las muertes se parten en esquirlas que buscan) y el Codex (tres rayos, y los rayos de
-sus gotas con el hechizo entero) son tus limpiadores; el final de las gotas remata a los heridos.
+**Contra hordas:** el Boundless Orb (su agujero los junta y revienta; en la Sobrecarga crece el
+doble de rápido), el Recursion Scepter (cada cristal se parte en dos que buscan, hasta 3 veces) y el
+Codex (nueve puertas a la vez, y los rayos de sus gotas con el hechizo entero) son tus limpiadores; el final de las gotas remata a los heridos.
 
 **Cuándo NO abrirla:** con el jefe invulnerable o fuera de pantalla (la Sobrecarga tiene tiempo:
 no la gastes esperando). Y recuerda: **abrirla gasta el pozo** (entero al principio) y pierdes su
@@ -330,22 +328,28 @@ no la gastes esperando). Y recuerda: **abrirla gasta el pozo** (entero al princi
 > y daño mágico para cualquier Mago, y la afinidad te da maná. Tu único objetivo pre-HM: **subir
 > afinidad de Infinity** para salir Mago del Infinito, y **maná + daño mágico** en el cuerpo.
 
-| Jefe | Arma | Armadura | Accesorios |
-|---|---|---|---|
-| **King Slime** | **Mana Spark** (madera + 3 estrellas) o el Apprentice Wand del Eternal | Vanilla / mineral del mod | Hermes Boots, Cloud in a Bottle, **Starwell Charm** en cuanto tengas un Cristal de Maná |
-| **Eye of Cthulhu** | Mana Spark → **Starlit Wand** tras él (estrellas + zafiros) | Vanilla | Starwell Charm, Band of Starpower / Panic Necklace |
-| **Eater / Brain** | Starlit Wand, Vilethorn / Crimson Rod | Vanilla / Jungle | Starwell Charm, Band of Regeneration |
-| **Queen Bee** | Starlit Wand → **Wellspring Tome** en cuanto piques infernal (12 infernal + 8 obsidiana + 10 estrellas) | **Emberweave** (esporas + aguijones: −14 % coste) | Starwell Charm, Mana Flower |
-| **Skeletron** | Wellspring Tome | Emberweave | Mana Flower, Obsidian Skull |
-| **Deerclops** | Wellspring Tome, **Water Bolt** (la mazmorra ya está abierta) | Emberweave | Mana Flower |
-| **Prototype-01** (jefe del mod) | Wellspring Tome / Demon Scythe | Emberweave | Starwell Charm, Mana Flower, botas + globo |
-| **Wall of Flesh** | Wellspring Tome (con el maná lleno atraviesa a tres: ideal contra la pared) / Demon Scythe | Emberweave | Starwell Charm, Mana Flower, pociones de Magic Power y Mana Regeneration |
+| Jefe | Armas | Armadura | Accesorios | Cómo |
+|---|---|---|---|---|
+| **King Slime** | Apprentice Wand (8), Mana Spark (10) | Soulstone (10) | Starwell Charm, Soul of Ember, Hermes Boots, Cloud in a Bottle | Súbete a una plataforma y dispárale hacia abajo |
+| **Eye of Cthulhu** | Starlit Wand (16), Mana Spark (10) | Animite (16) | Starwell Charm, Soul of Ember, Band of Starpower | Dispara mientras flota y corre de lado cuando embiste |
+| **Eater / Brain** | Starlit Wand (16) | Emberweave (14) | Starwell Charm, Soul of Ember, Band of Regeneration | Devorador: dispara a lo largo de su cuerpo. Cerebro: primero los Creepers |
+| **Queen Bee** | Wellspring Tome (35), Revenite Scepter (17) | Emberweave (14) | Starwell Charm, Soul of Ember, Mana Flower | Esquiva sus embestidas arriba y abajo, y dispara mientras flota |
+| **Skeletron** | Wellspring Tome (35), Revenite Scepter (17) | Emberweave (14) | Starwell Charm, Soul of Ember, Mana Flower, Obsidian Skull | Primero las manos, luego la cabeza. Acaba antes del amanecer |
+| **Deerclops** | Wellspring Tome (35), Revenite Scepter (17) | Emberweave (14) | Starwell Charm, Soul of Ember, Mana Flower, Obsidian Shield | No corras lejos: lejos de todos no se le puede hacer daño |
+| **Prototype-01** | Wellspring Tome (35), Revenite Scepter (17) | Emberweave (14) | Starwell Charm, Soul of Ember, Mana Flower, Lightning Boots | Copia TU clase. Sus ataques van en orden y luego descansa con el núcleo al aire: dispárale ahí |
+| **Wall of Flesh** | Wellspring Tome (35), Revenite Scepter (17) | Emberweave (14) | Starwell Charm, Crown Shard, Magic Power and Mana Regeneration Potions | Un puente largo por el Inframundo; apunta a los ojos |
 
-**Cómo invocar a Prototype-01:** el **Corrupted Soul Core** — se lo compras al Eternal por 3 de oro
-en cuanto llevas un Soul de clase, o lo crafteas en un yunque con 2 Ancient Battery + 6 Energy
-Crystal + 10 Damaged Circuit. Es el cierre de pre-hardmode.
+**Cómo llamar a Prototype-01:** con el **Corrupted Soul Core**. Lo vende el Eterno por 3 de oro en
+cuanto llevas un Alma de clase, o se fabrica en un yunque (2 Ancient Battery + 6 Energy Crystal + 10
+Damaged Circuit). Es **cuatro jefes en uno**: toma la forma de TU Alma, así que a ti te sale con una
+corona y hechizos, como un Mago. Sus ataques van siempre **en el mismo orden** y al final descansa
+**con el núcleo al aire**: ese es tu momento.
 
-> ✨ **Al matar el Muro con nivel 20 te conviertes en Mago del Infinito** y recibes el **Infinity Tome (26 /
+**Lo que suelta:** Prototype Core, Soul Alloy, el Soulforged Sabre, el accesorio de su forma (para
+ti, **Crown Shard**) y el **Prototype Learning Module**, que da **+5 % de experiencia para siempre**
+(uno por personaje).
+
+> ✨ **Al matar el Muro con nivel 20 te conviertes en Mago del Infinito** y recibes el **Infinity Tome (38 /
 > 18 t, 8 de maná)**: barato y rápido, llena el pozo por ritmo. Aquí empiezan el pozo, la Q y la
 > otra mitad de los nodos del fondo de la rama.
 
@@ -359,25 +363,24 @@ Crystal + 10 Damaged Circuit. Es el cierre de pre-hardmode.
 > el pozo lanzando sin parar, ábrela cuando el jefe esté a tiro, y no dejes que el pozo se
 > enfríe entre Sobrecargas.
 
-| Jefe | Arma | Armadura | Accesorios clave |
-|---|---|---|---|
-| **Queen Slime** | Infinity Tome / **Arcane Siphon** (almas + cristal) | **Manaweave** (Adamantita/Titanio + Almas de Noche): el pozo se llena más rápido y baja más lento | Starwell Charm → **Siphon Ring** (Charm + almas de luz + cristal) |
-| **Los Gemelos** | Arcane Siphon (el sifón te mantiene el maná) | Manaweave | Siphon Ring, **Overload Core** (Charm + Emblema de Hechicero + almas de noche) |
-| **The Destroyer** | Arcane Siphon — cada segmento que atraviesa bebe maná y Overflow | Manaweave | Siphon Ring + Overload Core |
-| **Skeletron Prime** | **Recursion Scepter** (Hallowed + almas de vista) con los tres mecánicos | Manaweave → **Everflow** (Hallowed + almas de luz): con el pozo rebosando, −20 % coste y +12 % daño | Siphon Ring, Overload Core, Celestial Cuffs |
-| **Prototype-02** (jefe del mod) | Recursion Scepter | Everflow | Siphon Ring, Overload Core |
-| **Plantera** 🔓 Profunda | Recursion Scepter → **Loopstaff** tras ella (clorofita + ectoplasma) | Everflow | Con ectoplasma, **Infinity Loop** (Ring + Core): los dos en un hueco y +15 % del pozo conservado |
-| **Golem** | Loopstaff (el Loop atraviesa sus puños a la ida y a la vuelta) | Everflow → **Boundless** (espectral + Nullsteel + almas de poder): la Sobrecarga más larga, más fuerte, y más pozo conservado | Infinity Loop, Celestial Emblem |
-| **Duke Fishron** | **Boundless Orb** (espectral + Nullsteel) | Boundless | Infinity Loop. Sus embestidas no dejan quieto a nadie: la singularidad para sus Sharkrons |
-| **Empress of Light** | Boundless Orb / Loopstaff | Boundless | Infinity Loop, Celestial Cuffs |
-| **Lunatic Cultist** | Boundless Orb | Boundless | Infinity Loop |
-| **Pilares** | Boundless Orb — en la Sobrecarga, una singularidad cada tercer lanzamiento limpia las hordas | Boundless | Infinity Loop |
-| **Moon Lord** 🔓 Perfecta | Boundless Orb → tras él, **Codex of the Infinite** (luminita + nebulosa): tres rayos y, en la Sobrecarga, cinco gotas que disparan el hechizo entero | Boundless | **Eternal Grimoire** → con la Infinity Loop y 8 barras lunares, **Boundless Covenant**: toda la familia en un hueco |
+| Jefe | Armas | Armadura | Accesorios | Cómo |
+|---|---|---|---|---|
+| **Queen Slime** | Infinity Tome (38), Arcane Siphon (49) | Manaweave (27) | Siphon Ring, Wings, Sorcerer Emblem | Ten una plataforma por encima de ella; a media vida vuela |
+| **The Twins** | Arcane Siphon (49), Infinity Tome (38) | Manaweave (27) | Siphon Ring, Overload Core, Wings, Sorcerer Emblem | De uno en uno: primero Retinazer, que nunca deja de disparar |
+| **The Destroyer** | Arcane Siphon (49) | Manaweave (27) | Siphon Ring, Overload Core, Celestial Cuffs | Lo que atraviesa le da a muchos segmentos. Sus sondas sueltan corazones |
+| **Skeletron Prime** | Recursion Scepter (56), Arcane Siphon (49) | Everflow (33) | Siphon Ring, Overload Core, Celestial Cuffs, Sorcerer Emblem | Ve a la cabeza, los brazos pueden esperar. Solo de noche |
+| **Prototype-02** | Recursion Scepter (56), Nullsteel Scepter (44) | Everflow (33) | Siphon Ring, Overload Core, Celestial Emblem | Se despierta con el Awakened Soul Core, cuando han caído los 3 jefes mecánicos |
+| **Plantera** | Recursion Scepter (56), Nullsteel Scepter (44) | Everflow (33) | Siphon Ring, Overload Core, Celestial Emblem, Charm of Myths | Cava una arena ancha en la jungla subterránea antes de romper el bulbo |
+| **Golem** | Boundless Orb (81), Loopstaff (64) | Boundless (43) | Infinity Loop, Celestial Emblem, Ankh Shield | Casi no se mueve: aléjate de sus puños |
+| **Duke Fishron / Empress of Light** | Boundless Orb (81), Loopstaff (64) | Boundless (43) | Infinity Loop, Celestial Stone, Master Ninja Gear | Duque: en la playa, corre en círculos. Emperatriz: solo de noche |
+| **Lunatic Cultist + Pillars** | Boundless Orb (81), Loopstaff (64) | Boundless (43) | Infinity Loop, Celestial Shell, Celestial Emblem | Nunca les des a sus copias. Luego los 4 Pilares: mata a sus ejércitos para bajar los escudos |
+| **Moon Lord** | Boundless Orb (81) | Boundless (43) | Infinity Loop, Celestial Shell, Ankh Shield | Dale a cada ojo mientras está abierto: las manos, la cabeza y luego el núcleo |
+| **After the Moon Lord** | Codex of the Infinite (71) | Boundless (43) | Eternal Grimoire, Boundless Covenant | La Luminite y los fragmentos de los Pilares hacen tus últimas piezas |
 
-**Cómo invocar a Prototype-02:** el **Awakened Soul Core** — 6 Prototype Core (de Prototype-01) +
-3 Almas de Poder + 3 de Vista + 3 de Miedo, en un yunque de Mithril/Oricalco. Después de los tres
-mecánicos.
+**Cómo llamar a Prototype-02:** con el **Awakened Soul Core**. En hardmode lo vende el Eterno por 12
+de oro, o se fabrica con 6 Prototype Core + 3 Soul of Might + 3 Soul of Sight + 3 Soul of Fright.
+Suelta el Refined Prototype Core y el Soulforged Greatsaber.
 
-> ✨ **Contra jefes multi-parte (Gemelos, Destructor, Moon Lord):** el Arcane Siphon bebe de cada
-> parte que atraviesa, y el Recursion Scepter parte cada muerte en esquirlas que buscan la
-> siguiente: el pozo se llena solo.
+> ✨ **Contra jefes multi-parte (Gemelos, Destructor, Moon Lord):** el Arcane Siphon engancha
+> hasta tres partes y bebe de todas, y los cristales del Recursion Scepter buscan cada una la suya:
+> el pozo se llena solo.

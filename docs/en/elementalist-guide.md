@@ -230,98 +230,85 @@ damage reduction per point).
 
 ## 9. Weapons by stage — the elemental arsenal
 
-Fifteen staves, one per stage, plus the promotion reward. **Any Mage** can use them. **Each one is
-unique**: it fires **its own missile** — an ember, a spark, a glob of magma, a firebird, a crystal,
-a glacier, an air blade, a storm orb, a whirlwind, a boulder, a spear of rock — and has **its
-SIGNATURE**, what sets it apart. The staves of many elements take **your element's form**: the
-promotion staff fires darts, the Sage orbs, the Grimoire the elements' alchemical glyphs, the
-Cataclysm comets and the Heart of Gaia hearts of the world. Each prints on its tooltip **its
-ELEMENT** — what every hit does, for anyone: Fire burns, Water soaks with Frostburn and a chill,
-Wind pierces one more, Earth bursts a quarter of the hit onto the 3 nearest foes —, **its
-SIGNATURE** and **what it does AWAKENED**: while an Elementalist's infusion runs, every staff
-awakens its own way and its missile glows with a halo of its element. If you're an Elementalist,
-your element comes on top.
+A staff for every stage, plus the promotion reward. **Any Mage** can use them. Each says on its
+tooltip **its ELEMENT** -- what every hit does, for anyone: Fire burns, Water soaks with Frostburn
+and slows, Wind pierces one more, Earth bursts a quarter of the hit onto the 3 nearest foes --,
+**its SIGNATURE** and **what it does AWAKENED**: while an Elementalist's infusion runs, every staff
+awakens in its own way. If you are an Elementalist, your element comes on top.
 
-**The balance (2026-10-01):** every one deals **0.85x to 1x** the damage per second of the vanilla
-weapon of its stage, counting what its signature adds on one foe. They ran from 0.38x (the
-promotion staff) to 1x: up went the promotion staff (28 → 66), the Magma Tome (39 → 46), the
-Phoenix (61 → 75), the Glacial (68 → 82), the Seismic (88 → 136), the Cataclysm (114 → 190) and
-the Heart of Gaia (131 → 156); the Spark Rod went down to 13, because its flare adds 20%.
+(The numbers, the recipes and what each one does come out of the game, as of 0.12. **Left** and
+**right** are the clicks; **hold** is keeping the button down.)
 
-| Stage | Staff (how to get it) | Damage · mana · rhythm | Element | Signature | Awakened |
-|---|---|---|---|---|---|
-| Start | **Ember Spark** (15 torches + 10 wood, work bench) | 12 · 6 · 24 t | Fire | **Cinders**: an ember that sheds burning cinders as it flies, a fifth of the hit each | **3 embers** a cast, 60% each |
-| Ice | **Boreal Staff** (in half the ice chests) | 21 · 6 · 26 t | Water | **Shards**: the crystal breaks into **2 shards** that fly on, a quarter of the hit each | it breaks into **4 icicles**, 30% each |
-| King Slime | **Spark Rod** (1 in 2 King Slimes) | 13 · 7 · 18 t | Fire | **Flashpoint**: a very fast spark; **every third** that strikes flares for 60% more | the spark also **leaps to another foe** |
-| Clouds | **Gale Scepter** (25 clouds + 10 wood, anvil) | 19 · 7 · 22 t | Wind | **Carom**: an air blade that **bounces** off walls and floors, twice | **2 air blades**, 60% each |
-| Granite | **Granite Core** (1 in 12 granite elementals / golems) | 26 · 8 · 30 t | Earth | **Boulder**: a granite stone thrown in an arc that **rolls** along the ground through 3 foes | a stone **twice as big** that rolls through **6** |
-| Underworld | **Magma Tome** (15 hellstone + 10 obsidian, anvil) | 46 · 9 · 28 t | Fire | **Hellfire**: a glob of magma; its fire is Hellfire | its Hellfire **spreads** to every foe within 5 tiles |
-| Skeletron | **Elemental Sage Scepter** (1 in 2 Skeletrons) | 38 · 10 · 24 t | the four, in turn | **Lore**: an orb of your element carrying the signature of that element's **first staff** (the cinders, the shards, the carom or the boulder) | **two elements** at once, yours and the next, 60% each |
-| Promotion | **Elemental Apprentice Staff** (the Wall's reward) | 66 · 8 · 20 t | your element | **Apprentice**: a dart of your element; every one that strikes **fills your Link by 1** (not during the infusion) | **two bolts** at once, 60% each |
-| First bars | **Phoenix Staff** (12 mythril / orichalcum + 10 hellstone) | 75 · 10 · 22 t | Fire | **Phoenix**: a firebird that bursts into flame, a third of the hit to the **5 nearest foes** within 5 tiles | the burst **twice as wide** (10 tiles), for **two thirds** of the hit, onto 8 |
-| Adamantite | **Glacial Scepter** (12 adamantite / titanium + 25 ice blocks) | 82 · 11 · 24 t | Water | **Glacier**: a great crystal; one hit in 5 freezes a lesser foe for 1.5 s | a crystal **twice as great**, and **every hit** freezes a lesser foe |
-| Adamantite | **Storm Orb** (12 adamantite / titanium + 8 souls of light) | 58 · 11 · 16 t | Wind | **Ricochet**: a storm orb that leaps to the next foe, twice | it leaps **five times** |
-| Pirates | **Hurricane Staff** (1 in 3 Pirate Captains / Flying Dutchmen) | 73 · 12 · 20 t | Wind | **Squall**: a whirlwind that pierces five foes and hurls them away | it pierces **ten** and hurls them **twice as far** |
-| Golem | **Seismic Scepter** (1 in 2 Golems) | 136 · 12 · 28 t | Earth | **Aftershock**: a spear of rock; the burst twice as wide (6 tiles), for half the hit, onto the **5 nearest** | the aftershock **9 tiles** wide, for **3/4** of the hit, onto 8 |
-| The five staves | **Grimoire of the Four Elements** (the five hardmode staves, mythril anvil) | 95 · 14 · 22 t | the four | **Fourfold**: your element's glyph; every fourth cast looses all four at once, at 40% | all four elements **every second cast** |
-| Nebula Pillar | **Cataclysm Staff** (1 in 2 Nebula Pillars) | 190 · 14 · 20 t | the four | **Attuned**: a comet of your element carrying the signature of that element's **hardmode staff** | every comet carries that signature **awakened** |
-| Moon Lord | **Heart of Gaia** (the Grimoire + 15 luminite + 8 nebula fragments, Ancient Manipulator) | 156 · 16 · 18 t | the four | **Worldheart**: a heart of the world; attuned, and fourfold with each one's signature | its signatures awakened, and all four elements **every second cast** |
+| When | Weapon | Damage | What it does | How to get it |
+|---|---|---|---|---|
+| From the start | **Apprentice Wand** | 8 · 4 mana | **Hold left** and draw a line in the air: the spell runs along it | 10 Wood |
+| From the start | **Ember Spark** | 12 · 6 mana | **Left:** Fire: click and the dust you hung goes off. **Right:** Hang up to 4 puffs of ember dust | 15 Torch + 10 Wood |
+| From the start | **Gale Scepter** | 19 · 7 mana | Wind: a blade that bounces and throws YOU the other way | 25 Cloud + 10 Wood |
+| From the start | **Boreal Staff** | 21 · 6 mana | **Hold left:** Up to 6 lances of ice behind you; let go and they fly. Water | Chests of the ice caves |
+| From the start | **Granite Core** | 26 · 8 mana | **Left:** Earth: up to 5 stones circle you and stop small shots. **Right:** Throw them all | Dropped by Granite enemies (8.3%) |
+| From the start | **Spark Rod** | 14 · 7 mana | Fire: crackers that bounce and set each other off | Dropped by King Slime (50%) |
+| The evil biome, the jungle, the Underworld | **Magma Tome** | 46 · 9 mana | Fire: lava in an arc that runs along the ground | **Ember Spark** + 12 Hellstone Bar + 10 Obsidian |
+| After Skeletron | **Elemental Sage Scepter** | 31 · 10 mana | **Left:** Two different elements on one foe REACT. **Right:** Cast the four at once | Dropped by Skeletron (50%) |
+| Early hardmode | **Storm Orb** | 58 · 11 mana | **Left:** Wind: a cloud throws lightning and charges. **Right:** One great bolt that leaps | **Gale Scepter** + 10 Adamantite/Titanium Bar + 8 Soul of Light |
+| Early hardmode | **Elemental Apprentice Staff** | 66 · 8 mana | Your element, as a ball that comes back: bat it, and the third bursts | Your gift when you awaken |
+| Early hardmode | **Hurricane Staff** | 73 · 12 mana | **Hold left:** A tornado walks after your cursor; let go and it bursts. Wind | Dropped by Pirate Captain (33.3%) |
+| Early hardmode | **Phoenix Staff** | 75 · 10 mana | **Hold left:** A firebird you steer; it leaves an egg and is born again. Fire | **Magma Tome** + 10 Mythril/Orichalcum Bar |
+| Early hardmode | **Glacial Scepter** | 82 · 11 mana | **Left:** Water: a crystal of winter. **Right:** A wall of ice; break it and it flies on in shards | 12 Adamantite/Titanium Bar + 25 Ice Block |
+| After Golem | **Grimoire of the Four Elements** | 95 · 14 mana | **Left:** Four seals over your head: their ORDER decides the fifth cast. **Right:** Turn the page | **Phoenix Staff** + **Glacial Scepter** + **Storm Orb** + **Hurricane Staff** + **Seismic Scepter** |
+| After Golem | **Seismic Scepter** | 136 · 12 mana | **Hold left:** Something burrows to your cursor; let go for a crown of rock. Earth | Dropped by Golem (50%) |
+| After Golem | **Cataclysm Staff** | 190 · 14 mana | **Hold left:** A circle opens in the sky; let go and a comet of your element falls | Dropped by Nebula Pillar (50%) |
+| After the Moon Lord | **Heart of Gaia** | 156 · 16 mana | **Left:** Your element; every cast makes the tree grow. **Right:** Plant the World Tree | **Grimoire of the Four Elements** + 15 Luminite Bar + 8 Nebula Fragment |
 
-Times are ticks per cast (60 = 1 s). **The staves of many elements** fire your element if you're
-an Elementalist, and each of the four in turn for anyone else. (Until 0.7 the Spark Rod and the
-Storm Orb were Lightning's, the Boreal Staff and the Glacial Scepter Ice's, and the Grimoire was
-"of the Five Elements"; until 2026-10-01 they all fired the same round dot, and seven had no
-signature.)
+**The staves of many elements** (the promotion one, the Sage, the Cataclysm and the Heart of Gaia)
+use your element if you are an Elementalist, and the four in turn for anyone else. All of them deal
+**0.85x to 1x** the damage per second of the vanilla weapon of their stage.
 
 > **Which weapon works against which boss, the Codex tells you:** in each boss's **BY RARITY** tab,
 > the **TIME** column is how long the weapon in your hand would take to kill it.
 
 ## 10. Armour and accessories
 
-- **Pre-HM:** the mod's Mage set is **Emberweave** (−14% mana cost and a lot of regeneration), or
-  vanilla mage gear (Jungle, Meteor).
-- **Hardmode — the Elementalist's ladder (three sets):** each one reaches **a different part of the
-  loop**, and the set bonus only works if you're an Elementalist (the pieces give Mage power to
-  anyone).
-  1. **Attuner** (10/14/12 Adamantite or Titanium + 6/8/6 Souls of Light; 27 def, pink rarity) —
-     *the Link*: every spell fills it **25% more** and it fills **1 a second** on its own. An ivory
-     **turban** with a sky stone at the brow and a feather, over an ochre robe. From the moment you
-     enter Hardmode.
-  2. **Prismatic** (12/18/14 hallowed bars + 8/10/8 Souls of Light; 33 def, light purple rarity) —
-     *the mastery*: your element's mastery grows **twice as fast** and the Surge your infusion
-     leaves lasts **3 s longer**. The wide, pale hood. After a mechanical boss.
-  3. **Quintessence** (8/12/10 spectre bars + 8/12/10 Nullsteel + 6/8/6 Souls of Sight; 43 def, cyan
-     rarity) — *the infusion*: your infused missiles hit **25% harder**, the infusion lasts **15%
-     longer** and it **leaves 20 Link behind**. A **gold crown with four crystals**, one per
-     element, over a sapphire robe and a gold cape. The definitive set before the Moon Lord.
-- **Accessories — the element family (it fuses into one):**
+**Armour:** a ladder: each of your sets **is made from the one before**. The pieces serve any Mage;
+the bonus of all three, from the second set on, only works as an Elementalist. The six made of the
+mod's metals (Soulstone, Animite, Revenite, Wraithite, Aetherium and Nullsteel) serve **any class**:
 
-  ```
-  Attunement Charm ─┬─ Elemental Prism ──────┐
-                    └─ Primal Convergence ───┴─ Elemental Nexus ─┐
-  Eternal Grimoire ──────────────────────────────────────────────┴─ Primordial Covenant
-  ```
+| When | Set | Defense | The pieces | With all three | Made of |
+|---|---|---|---|---|---|
+| From the start | **Soulstone** | 10 | +2% critical chance / +2% damage / +5% movement speed | +6% damage for your Soul's class | 33 Soulstone Bar |
+| From the start | **Animite** | 16 | +4% critical chance / +4% damage / +8% movement speed | +10% damage for your Soul's class, and +2 defense | the Soulstone set + 27 Animite Bar |
+| The evil biome, the jungle, the Underworld | **Emberweave** | 14 | +6% magic critical strike chance and +40 maximum mana / +8% magic damage and +40 maximum mana / +40 maximum mana and +8% movement speed | -14% mana cost, and mana regenerates far faster | 36 Jungle Spores + 10 Stinger + 4 Vine |
+| The evil biome, the jungle, the Underworld | **Revenite** | 22 | +6% critical chance / +6% damage / +10% movement speed | +14% damage and +5% crit for your Soul's class, and +4 defense | the Animite set + 33 Revenite Bar |
+| Early hardmode | **Attuner's** | 27 | +6% magic damage and +20 maximum mana / +8% magic damage and -6% mana cost / +4% magic critical strike chance and +6% movement speed | Every cast fills your Elemental Link 25% more, and the Link fills by 1 a second on its own | the Emberweave set + 25 Adamantite/Titanium Bar + 20 Soul of Light |
+| Early hardmode | **Wraithite** | 36 | +6% critical chance / +7% damage / +3% crit and +10% movement speed | +16% damage for your Soul's class, and +4 defense | 48 Wraithite Bar |
+| Early hardmode | **Aetherium** | 46 | +8% critical chance / +9% damage / +4% damage and +12% movement speed | +22% damage and +6% crit for your Soul's class, and +6 defense | the Wraithite set + 33 Aetherium Bar |
+| After the mechanical bosses | **Prismatic** | 33 | +8% magic critical strike chance and +60 maximum mana / +14% magic damage and +60 maximum mana / -10% mana cost and +8% movement speed | Your element's mastery grows twice as fast, and the Surge your infusion leaves lasts 3 seconds longer | the Attuner's set + 31 Hallowed Bar + 26 Soul of Light |
+| After the mechanical bosses | **Nullsteel** | 58 | +10% critical chance / +12% damage / +5% damage and +14% movement speed | +30% damage and +10% crit for your Soul's class, and +8 defense | the Aetherium set + 40 Nullsteel Bar |
+| After Plantera | **Quintessence** | 43 | +12% magic damage and +6% magic critical strike chance / +14% magic damage and +40 maximum mana / +8% magic critical strike chance and +10% movement speed | Your infused missiles hit 25% harder, the infusion lasts 15% longer, and it leaves 20 Link behind | the Prismatic set + 21 Spectre Bar + 21 Nullsteel Bar + 20 Soul of Sight |
 
-  - **Attunement Charm** (Band of Starpower — or a Panic Necklace in a Crimson world — + 10 fallen
-    stars, anvil): **+5% magic damage** for any Mage; once promoted, every spell fills the Link 10%
-    more. **It works pre-HM.**
-  - **Elemental Prism** (Charm + Sorcerer Emblem + 10 Souls of Light) — *the mastery*: the Charm's
-    share, +9% magic in all, and your mastery grows **half again as fast**.
-  - **Primal Convergence** (Charm + Mana Flower + 10 Souls of Sight) — *the Surge*: the Charm's
-    share, +12% magic in all, +40 mana and **the Surge 4 s longer**.
-  - **Elemental Nexus** (Prism + Convergence + 10 ectoplasm; post-Plantera): **both on one slot**
-    (the Charm counted once) and its own: **the infusion lasts 20% longer**.
-  - **Eternal Grimoire** (the Mage capstone, post-Moon Lord): +14% magic, +60 mana, and it serves
-    the Mage's four mechanics — for you, a mastery 25% faster and 2 s more Surge.
-  - **Primordial Covenant** (Nexus + Eternal Grimoire + 8 luminite bars, Ancient Manipulator): **the
-    whole family and the capstone on one finger** — +30% magic, +100 mana, everything above (the
-    mastery 75% faster), the Grimoire's gifts to the other Mages, and its own: **your infused
-    missiles hit 25% harder**. It can't be worn beside the other two covenants (Boundless Covenant,
-    Covenant of Ruin): all three carry the Grimoire.
-  - **Rule:** a combined piece **can't be equipped next to the pieces it absorbed**.
-- **Vanilla that counts:** all magic and "all" damage (Sorcerer / Celestial Emblem, Avenger /
-  Destroyer Emblem, Magic Power potions), magic crit, and **mana** (Mana Flower, Magic / Celestial
-  Cuffs, Mana Regeneration potions): more mana is more spells, and every spell is Link.
+**Accessories -- the element family:** they fuse, and a fused piece gives what its parts gave in
+**one slot** plus a gift of its own (and is not worn beside what it absorbed). The table ends with
+the ones that serve your whole class:
+
+```
+Attunement Charm ─┬─ Elemental Prism ──────┐
+                  └─ Primal Convergence ───┴─ Elemental Nexus ─┐
+Eternal Grimoire ──────────────────────────────────────────────┴─ Primordial Covenant
+```
+
+| Accessory | What it does | Made of |
+|---|---|---|
+| **Attunement Charm** | +5% magic damage. Elementalist: every cast fills your Elemental Link 10% more | 1 Band of Starpower + 10 Fallen Star |
+| **Elemental Prism** | +9% magic damage. Elementalist: your element's mastery grows half again as fast, and every cast fills your Elemental Link 10% more | **Attunement Charm** + 1 Sorcerer Emblem + 10 Soul of Light |
+| **Primal Convergence** | +12% magic damage and +40 maximum mana. Elementalist: the Surge your infusion leaves lasts 4 seconds longer, and every cast fills your Elemental Link 10% more | **Attunement Charm** + 1 Mana Flower + 10 Soul of Sight |
+| **Elemental Nexus** | +16% magic damage and +40 maximum mana. Elementalist: your element's mastery grows half again as fast and every Surge lasts 4 seconds longer; every cast fills your Elemental Link 10% more. Your infusion lasts 20% longer | **Elemental Prism** + **Primal Convergence** + 10 Ectoplasm |
+| **Primordial Covenant** | +30% magic damage and +100 maximum mana. Elementalist: your element's mastery grows 75% faster and every Surge lasts 6 seconds longer; every cast fills your Elemental Link 10% more; your infusion lasts 20% longer and its missiles hit 25% harder | **Elemental Nexus** + **Eternal Grimoire** + 8 Luminite Bar |
+| **Soul of Ember** | For any Mage. +6% magic damage, +40 mana, faster mana regen | 12 Fallen Star + 8 Silver/Tungsten Bar, or sold by the Eternal |
+| **Crown Shard** | For any Mage. +6% magic damage, +4% magic crit. When you are hit, its rune wakes: for 3 seconds your spells cost half the mana | Dropped by Prototype-01 (always) |
+| **Eternal Grimoire** | The Mage's capstone. Serves every Mage mechanic at once -- attunement, Corruption, the undead's toll, and the Infinity Mage's well (it weighs 5% more) | **Soul of Ember** + 1 Avenger Emblem + 12 Luminite Bar |
+
+**Vanilla that counts:** all magic and "all" damage (Sorcerer / Celestial Emblem, Avenger /
+Destroyer Emblem, Magic Power potions), magic crit, and **mana** (Mana Flower, Magic / Celestial
+Cuffs, Mana Regeneration potions): more mana is more spells, and every spell is Link.
 
 ## 11. 🔁 The combat loop
 
@@ -383,20 +370,26 @@ lasts what it lasts, whether you cast or not, and the Link doesn't fill while it
 > chain you feed decides your element. Your pre-HM goal: **raise Elemental affinity** to come out
 > an Elementalist, starting with your element's chain.
 
-| Boss | Weapon | Armour | Accessories |
-|---|---|---|---|
-| **King Slime** | **Ember Spark** (torches + wood) or the Eternal's Apprentice Wand | Vanilla / the mod's ore | Hermes Boots, Cloud in a Bottle |
-| **Eye of Cthulhu** | Ember Spark → **Spark Rod** (King Slime) or **Gale Scepter** (clouds) | Vanilla | Band of Starpower / Panic Necklace → **Attunement Charm** (+ 10 stars) |
-| **Eater / Brain** | Spark Rod / Gale Scepter; **Boreal Staff** if you open ice chests | Vanilla / Jungle | Attunement Charm |
-| **Queen Bee** | Gale Scepter (it pierces her bees); **Granite Core** if you go down to the granite | **Emberweave** (for the mana) | Attunement Charm, Mana Flower |
-| **Skeletron** | **Magma Tome** (hellstone + obsidian) | Emberweave | Attunement Charm, Obsidian Skull |
-| **Deerclops** | Magma Tome / **Elemental Sage Scepter** (Skeletron, 1 in 2) | Emberweave | Attunement Charm |
-| **Prototype-01** (the mod's boss) | Elemental Sage Scepter | Emberweave | Attunement Charm, Mana Flower, boots + balloon |
-| **Wall of Flesh** | Elemental Sage Scepter (the four in turn) or Magma Tome | Emberweave | Attunement Charm, Magic Power potions |
+| Boss | Weapons | Armour | Accessories | How |
+|---|---|---|---|---|
+| **King Slime** | Apprentice Wand (8), Ember Spark (12) | Soulstone (10) | Soul of Ember, Hermes Boots, Cloud in a Bottle | Stand on a platform above it and shoot down |
+| **Eye of Cthulhu** | Gale Scepter (19), Spark Rod (14) | Animite (16) | Soul of Ember, Band of Starpower | Shoot while it hovers, run sideways when it charges |
+| **Eater / Brain** | Boreal Staff (21), Granite Core (26) | Emberweave (14) | Attunement Charm, Band of Regeneration | Eater: shoot along its body. Brain: the Creepers first |
+| **Queen Bee** | Magma Tome (46), Granite Core (26) | Emberweave (14) | Attunement Charm, Mana Flower | Dodge her charges up and down, shoot while she hovers |
+| **Skeletron** | Magma Tome (46), Granite Core (26) | Emberweave (14) | Attunement Charm, Mana Flower, Obsidian Skull | The hands first, then the head. Finish before dawn |
+| **Deerclops** | Elemental Sage Scepter (31), Magma Tome (46) | Emberweave (14) | Attunement Charm, Mana Flower, Obsidian Shield | Do not run far: away from everyone it cannot be hurt |
+| **Prototype-01** | Elemental Sage Scepter (31), Magma Tome (46) | Emberweave (14) | Attunement Charm, Mana Flower, Lightning Boots | It copies YOUR class. Its attacks come in order, then it rests with the core bare: shoot then |
+| **Wall of Flesh** | Elemental Sage Scepter (31), Magma Tome (46) | Emberweave (14) | Attunement Charm, Crown Shard, Magic Power and Mana Regeneration Potions | A long bridge across the Underworld; aim at the eyes |
 
-**How to summon Prototype-01:** the **Corrupted Soul Core** — buy it from the Eternal for 3 gold as
-soon as you carry a class Soul, or craft it at an anvil from 2 Ancient Battery + 6 Energy Crystal +
-10 Damaged Circuit. It's the close of pre-hardmode.
+**How to call Prototype-01:** with the **Corrupted Soul Core**. The Eternal sells it for 3 gold once
+you carry a class Soul, or it is made at an anvil (2 Ancient Battery + 6 Energy Crystal + 10 Damaged
+Circuit). It is **four bosses in one**: it takes the form of YOUR Soul, so to you it comes with a
+crown and spells, like a Mage. Its attacks always come **in the same order**, and at the end it
+rests **with its core bare**: that is your moment.
+
+**What it drops:** Prototype Cores, Soul Alloy, the Soulforged Sabre, the accessory of its form (for
+you, the **Crown Shard**) and the **Prototype Learning Module**, which gives **+5% experience
+forever** (one per character).
 
 > ✨ **When you kill the Wall at level 20 you become an Elementalist** and receive the **Elemental Apprentice
 > Staff (66 / 20 t, 8 mana)**, which fires your element. Here your element, the Link, the infusion
@@ -411,24 +404,23 @@ soon as you carry a class Soul, or craft it at an anvil from 2 Ancient Battery +
 > **Perfected when the Moon Lord dies** (×2 and 12 s). **Golden rule:** cast in your element, and
 > infuse where it counts.
 
-| Boss | Weapon | Armour | Key accessories |
-|---|---|---|---|
-| **Queen Slime** | Elemental Apprentice Staff → **Phoenix Staff** (mythril + hellstone) | **Attuner** (Adamantite / Titanium + souls of light): the Link fills sooner | Attunement Charm → **Elemental Prism** (Charm + Sorcerer Emblem) |
-| **The Twins** | Phoenix Staff: it bursts between the two | Attuner | Elemental Prism |
-| **The Destroyer** | **Storm Orb** (adamantite + souls of light): it leaps between its segments, five times when infused | Attuner | Elemental Prism |
-| **Skeletron Prime** | **Glacial Scepter** (adamantite + ice): it freezes what it throws | Attuner → **Prismatic** (hallowed + souls of light) | Prism, **Primal Convergence** (Charm + Mana Flower) |
-| **Prototype-02** (the mod's boss) | Storm Orb / Glacial Scepter | Prismatic | Prism / Convergence |
-| **Plantera** 🔓 Deepened | Storm Orb / Phoenix Staff: her hooks and tentacles | Prismatic | With ectoplasm, **Elemental Nexus** (Prism + Convergence): both on one slot and a longer infusion |
-| **Golem** | Glacial / Storm → after it, **Seismic Scepter** (1 in 2) | Prismatic → **Quintessence** (spectre + Nullsteel + souls of sight): the strongest, longest infusion | Elemental Nexus |
-| **Duke Fishron** | Seismic Scepter / **Hurricane Staff** (pirates) | Quintessence | Nexus. The INFERNO against him; the CYCLONE hunts his Sharkrons |
-| **Empress of Light** | **Grimoire of the Four Elements** (the five hardmode staves) | Quintessence | Nexus, Celestial Emblem |
-| **Lunatic Cultist** | Grimoire of the Four Elements | Quintessence | Nexus |
-| **Pillars** | Grimoire → **Cataclysm Staff** (Nebula Pillar, 1 in 2) | Quintessence | Nexus |
-| **Moon Lord** 🔓 Perfected | Cataclysm Staff → after it, **Heart of Gaia** | Quintessence | **Eternal Grimoire** → with the Nexus and 8 luminite bars, **Primordial Covenant**: the whole family on one slot |
+| Boss | Weapons | Armour | Accessories | How |
+|---|---|---|---|---|
+| **Queen Slime** | Elemental Apprentice Staff (66), Storm Orb (58) | Attuner's (27) | Elemental Prism, Wings, Sorcerer Emblem | Keep a platform over her; at half life she flies |
+| **The Twins** | Phoenix Staff (75), Hurricane Staff (73) | Attuner's (27) | Elemental Prism, Wings, Sorcerer Emblem | One at a time: Retinazer first, it never stops shooting |
+| **The Destroyer** | Glacial Scepter (82), Phoenix Staff (75) | Attuner's (27) | Elemental Prism, Celestial Cuffs | Whatever pierces hits many segments. Its probes drop hearts |
+| **Skeletron Prime** | Glacial Scepter (82), Phoenix Staff (75) | Prismatic (33) | Elemental Prism, Primal Convergence, Celestial Cuffs, Sorcerer Emblem | Go for the head, the arms can wait. Only at night |
+| **Prototype-02** | Glacial Scepter (82), Hurricane Staff (73) | Prismatic (33) | Elemental Prism, Primal Convergence, Celestial Emblem | Woken with the Awakened Soul Core, once the 3 mechanical bosses are down |
+| **Plantera** | Phoenix Staff (75), Glacial Scepter (82) | Prismatic (33) | Elemental Prism, Primal Convergence, Celestial Emblem, Charm of Myths | Dig a wide arena in the underground jungle before you break the bulb |
+| **Golem** | Glacial Scepter (82), Phoenix Staff (75) | Quintessence (43) | Elemental Nexus, Celestial Emblem, Ankh Shield | It barely moves: keep your distance from its fists |
+| **Duke Fishron / Empress of Light** | Seismic Scepter (136), Grimoire of the Four Elements (95) | Quintessence (43) | Elemental Nexus, Celestial Stone, Master Ninja Gear | Duke: on the beach, run in circles. Empress: only at night |
+| **Lunatic Cultist + Pillars** | Grimoire of the Four Elements (95), Seismic Scepter (136) | Quintessence (43) | Elemental Nexus, Celestial Shell, Celestial Emblem | Never hit his copies. Then the 4 Pillars: kill their armies to drop the shields |
+| **Moon Lord** | Cataclysm Staff (190), Grimoire of the Four Elements (95) | Quintessence (43) | Elemental Nexus, Celestial Shell, Ankh Shield | Hit each eye while it is open: the hands, the head, then the core |
+| **After the Moon Lord** | Heart of Gaia (156), Cataclysm Staff (190) | Quintessence (43) | Eternal Grimoire, Primordial Covenant | Luminite and the Pillars' fragments make your last pieces |
 
-**How to summon Prototype-02:** the **Awakened Soul Core** — 6 Prototype Core (from Prototype-01) +
-3 Souls of Might + 3 of Sight + 3 of Fright, at a Mythril/Orichalcum anvil. After the three
-mechanical bosses.
+**How to call Prototype-02:** with the **Awakened Soul Core**. In hardmode the Eternal sells it for
+12 gold, or it is made from 6 Prototype Core + 3 Soul of Might + 3 Soul of Sight + 3 Soul of Fright.
+It drops the Refined Prototype Core and the Soulforged Greatsaber.
 
 > ✨ **Against multi-part bosses (Twins, Destroyer, Moon Lord):** the INFERNO's blast and the
 > EARTHQUAKE's shards jump to the parts beside them, and the CYCLONE's missiles hunt them.

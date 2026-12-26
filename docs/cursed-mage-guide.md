@@ -236,37 +236,31 @@ te sirve).
 ## 9. Armas por etapa — el arsenal maldito
 
 Las armas de maldición gastan **Energía Maldita** (tu maná desde Dark Ritual; sin él no se lanzan):
-cada una imprime en su tooltip lo que te cuesta un lanzamiento y lo que devuelve un golpe.
-**Ninguna construye Corrupción** (hasta el 30-09-2026 lo hacían): eso lo hace lo que llevas puesto.
-Todas se craftean (menos la recompensa de promoción). Y **14 armas vanilla con aspecto maldito**
-también son tuyas (la segunda tabla): con tu maná convertido, son las únicas mágicas que se lanzan
-aparte de las del mod.
+cada una dice en su tooltip lo que te cuesta. **Ninguna construye Corrupción**: eso lo hace lo que
+llevas puesto. Y **14 armas vanilla con aspecto maldito** también son tuyas (la segunda tabla): con
+tu maná convertido, son las únicas mágicas que se lanzan aparte de las del mod.
 
-| Etapa | Arma (receta) | Daño · Energía · ritmo | Firma |
-|---|---|---|---|
-| Inicio | **Initiate's Grimoire** (15 madera + 10 telaraña, mesa) | 10 · 3 · 22 t | **Maleficio:** cada golpe maldice al enemigo (hasta 5 marcas): tus maldiciones le pegan un 3 % más por marca; devuelve 2 de Energía por golpe |
-| Mal (barras) | **Void Rod** (8 barras del mal + 15 telaraña, yunque) | 20 · 6 · 24 t | **Vacío:** atraviesa 3 y los arrastra en su camino; devuelve 2 por golpe |
-| Mal (barras) | **Eclipse Staff** (10 barras del mal, yunque) | 7 · 2 · 9 t | **Eclipse:** un chorro rápido; cada 6.º proyectil es un sol negro, el doble de grande y de daño, que atraviesa 2 |
-| Mal (escamas) | **Forbidden Tome** (8 barras + 6 escamas/muestras, yunque) | 16 · 8 · 28 t | **Prohibido:** estalla al golpear (mitad de daño a 6 casillas) y deja un charco maldito que quema 1,5 s; devuelve 2 + 1 por enemigo atrapado |
-| Infierno | **Abyssal Codex** (12 infernal + 8 obsidiana, yunque) | 41 · 18 · 34 t | **Abismo:** una calavera lenta que crece al volar, hasta +40 % a 25 casillas: el golpe grande de pre-HM |
-| Promoción | **Cursed Apprentice Tome** (recompensa del Muro) | 28 · 3 · 20 t | devuelve 2 por golpe |
-| Primeras almas | **Grimoire of Sin** (12 mitrilo/oricalco + 6 almas de noche) | 51 · 6 · 20 t | **Pecado:** salta a 2 enemigos más, cada salto al 60 %; devuelve 3 por golpe |
-| Primeras almas | **Cursed Staff** (12 mitrilo/oricalco + 10 almas de noche) | 57 · 8 · 22 t | **Llama maldita:** Fuego Maldito y un rastro de llamas que queman a quien las toca; +30 % con más de 50 de Corrupción |
-| Adamantita | **Tome of the Abyss** (12 adamantita/titanio + 10 almas de noche) | 64 · 10 · 26 t | **Grieta:** estalla al golpear y la explosión suelta 3 esquirlas que buscan enemigos |
-| Clorofita | **Doom Orb** (12 clorofita + 8 almas de noche) | 32 · 12 · 30 t | **Condena:** un orbe que persigue y golpea hasta 3 veces (golpeaba 10); +0,4 % de daño por punto (+80 % a 200) |
-| Clorofita + terror | **Book of Collapse** (14 clorofita + 8 almas de miedo) | 80 · 14 · 24 t | **Colapso:** implosiona: golpea a los de alrededor y los jala hacia el golpe; +50 % con más de 150 |
-| Moon Lord | **Scepter of the End** (12 luminita + 6 nebulosa, Manipulador Antiguo) | 105 · 16 · 22 t | **Sentencia:** atraviesa 2; 3 s después de su primer golpe, el 30 % de lo que le hizo vuelve a golpear; +0,3 % por punto (+60 % a 200) |
-| Moon Lord | **Necronomicon of Eternia** (Scepter + 15 luminita + 8 nebulosa) | 130 · 18 · 20 t | **Nigromancia:** atraviesa 2; lo que mata se levanta como espectro y caza al más cercano; +0,4 % por punto (+80 %); **en la mano, el poder del Burst +15 %** |
+(Los números, las recetas y lo que hace cada una salen del juego, de la 0.12. **Izquierdo** y
+**derecho** son los clics; **mantén**, dejar el clic apretado.)
 
-Los tiempos son ticks por lanzamiento (60 = 1 s). Las que escalan con la Corrupción (Cursed Staff,
-Doom Orb, Book of Collapse, Scepter, Necronomicon) pegan menos justo después de un Burst.
+| Cuándo | Arma | Daño | Qué hace | Cómo se consigue |
+|---|---|---|---|---|
+| Desde el principio | **Initiate's Grimoire** | 10 · 3 de Energía | **Izquierdo:** Clavos que se quedan en el enemigo y lo maldicen, hasta 5. **Derecho:** Un martillo los hunde todos | 15 Wood + 10 Cobweb |
+| Bioma maligno, jungla e Inframundo | **Eclipse Staff** | 8 · 2 de Energía | **Izquierdo:** Un sol negro sobre ti lanza rayos y crece con cada uno. **Derecho:** El sol cae donde apuntas | 10 Demonite/Crimtane Bar |
+| Bioma maligno, jungla e Inframundo | **Void Rod** | 20 · 6 de Energía | **Izquierdo:** Atraviesa a 3 enemigos y los arrastra. **Derecho:** Abre una boca del vacío: entra por una y sale por la otra | 8 Demonite/Crimtane Bar + 15 Cobweb |
+| Bioma maligno, jungla e Inframundo | **Forbidden Tome** | 16 · 8 de Energía | **Mantén el izquierdo:** Se abren unas fauces bajo el cursor; suelta y se cierran | **Initiate's Grimoire** + 6 Demonite/Crimtane Bar + 6 Shadow Scale/Tissue Sample |
+| Bioma maligno, jungla e Inframundo | **Abyssal Codex** | 41 · 18 de Energía | **Izquierdo:** Un cráneo lento que crece al volar. **Derecho:** Muerde justo donde está | **Forbidden Tome** + 10 Hellstone Bar + 8 Obsidian |
+| Inicio del hardmode | **Cursed Apprentice Tome** | 40 · 3 de Energía | **Izquierdo:** Cada hechizo es una palabra: ALTO, CAE, RÓMPETE. **Derecho:** Trágate una palabra y di la siguiente | Tu regalo al despertar |
+| Inicio del hardmode | **Grimoire of Sin** | 51 · 6 de Energía | **Izquierdo:** Salta entre enemigos y gira la rueda de los siete pecados. **Derecho:** Comete el pecado que está arriba | **Initiate's Grimoire** + 10 Mythril/Orichalcum Bar + 6 Soul of Night |
+| Inicio del hardmode | **Cursed Staff** | 57 · 8 de Energía | **Izquierdo:** Las llamas se quedan donde apuntas: dibuja un círculo y se cierra. **Derecho:** Cierra el círculo ya | **Void Rod** + 10 Mythril/Orichalcum Bar + 10 Soul of Night |
+| Inicio del hardmode | **Tome of the Abyss** | 64 · 10 de Energía | **Mantén el izquierdo:** Tres tentáculos sujetan a los enemigos y aprietan | **Abyssal Codex** + 10 Adamantite/Titanium Bar + 10 Soul of Night |
+| Tras los jefes mecánicos | **Doom Orb** | 32 · 12 de Energía | **Izquierdo:** Suelta una bestia encadenada: 3 mordiscos por hechizo. **Derecho:** Tráela de vuelta con lo que haya mordido | **Eclipse Staff** + 10 Chlorophyte Bar + 8 Soul of Night |
+| Tras los jefes mecánicos | **Book of Collapse** | 80 · 14 de Energía | Dos páginas gigantes se cierran sobre el enemigo y atraen a los demás | **Tome of the Abyss** + 10 Chlorophyte Bar + 8 Soul of Fright |
+| Tras el Moon Lord | **Scepter of the End** | 105 · 16 de Energía | **Izquierdo:** Un reloj de arena sobre cada enemigo: al golpe 10 cae una hoja. **Derecho:** Caen todas las sentencias a la vez | **Cursed Staff** + 10 Luminite Bar + 6 Nebula Fragment |
+| Tras el Moon Lord | **Necronomicon of Eternia** | 130 · 18 de Energía | **Izquierdo:** Lo que mata se levanta como un espectro que caza. **Derecho:** Con 100 de Corrupción: un dominio donde nada falla | **Book of Collapse** + **Scepter of the End** + 12 Luminite Bar + 8 Nebula Fragment |
 
-**Cada una tiene su firma y su propio proyectil** (desde el 30-09-2026: antes 11 de las 12
-disparaban la misma bola morada); su tooltip la nombra (SIGNATURE). Lo que dejan atrás (el charco,
-las llamas, las esquirlas, el espectro) también es maldición: le llegan la Corrupción, el árbol,
-las marcas del Maleficio y la Llama Sombría del Ritualista. Ya no ponen Llama Sombría por sí solas
-(esa es del Ritualista). **Ninguna pasa del arma vanilla de su etapa**, contando lo que su firma
-añade contra un solo enemigo.
+Lo que dejan (el charco, las llamas, los clavos, el espectro) también es maldición: le llegan la
+Corrupción, el árbol, las marcas del Hex y la Llama sombría del Ritualist.
 
 **Las vanilla malditas** gastan su costo de maná en Energía Maldita; su tooltip dice `CURSE` y el
 costo en Energía:
@@ -298,68 +292,59 @@ Energía (Mana Crystal, Focus, Band of Starpower), y una poción de maná la rel
 
 ## 10. Armadura y accesorios
 
-- **Pre-HM — el set Ritualista, la armadura del camino maldito** (30-09-2026): 10/14/12 barras del
-  mal (Demonita o Carmesí) + 6/10/8 Shadow Scales o Tissue Samples, en yunque; 14 def, rareza azul.
-  Se hace en cuanto cae Eater of Worlds o Brain of Cthulhu. Las piezas son las de Emberweave: +6 %
-  de crítico, +8 % de daño mágico, +8 % de velocidad y **+40 de maná máximo cada una, +120 de
-  Energía**. **El bonus de set necesita la Energía (Dark Ritual)**:
-  - **+2 de Energía por segundo** (5 en vez de 3 antes del Muro).
-  - **Tus hechizos de maldición dejan Llama Sombría** (Shadowflame, 3 s): los del mod y los vanilla
-    malditos, y lo que suelten (las espinas de la Vilethorn, la lluvia de la Crimson Rod).
-  - **Sin precio**: las maldiciones son cosa de los accesorios.
+**Armaduras:** una escalera: cada set tuyo **se hace con el anterior**. Las piezas sirven a
+cualquier Mago; el bono de las tres, desde el segundo set, solo funciona siendo Mago Maldito. Los
+seis de los metales del mod (Soulstone, Animite, Revenite, Wraithite, Aetherium y Nullsteel) sirven
+a **cualquier clase**:
 
-  Ya como Mago Maldito, esos +2 solo corren con Corrupción, como toda tu regeneración (§4). Es una
-  capucha gris carbón cuyo velo cae hasta el mentón: solo se le ven los ojos. Antes de Eater/Brain,
-  el set de la Jungla es **Emberweave**: su +maná máximo es más Energía, pero su regeneración no la
-  toca y su −14 % de coste de maná no toca a las armas de maldición del mod.
-- **Hardmode — la escalera del Mago Maldito (tres sets):** cada uno toca **una parte distinta
-  del bucle**, y el bonus de set solo funciona si eres Mago Maldito (las piezas dan poder de Mago
-  a cualquiera).
-  1. **Hexbinder** (10/14/12 Adamantita o Titanio + 6/8/6 Almas de Noche; 27 def, rareza rosa) —
-     *la subida*: tras un Burst tu Corrupción **vuelve un 20 % más rápido**, y **+1 de Energía
-     por segundo**. Un **sombrero de bruja torcido**, violeta profundo con su hebilla encendida.
-     Desde que entras a Hardmode.
-  2. **Blightweave** (12/18/14 barras espectrales + 10/12/10 Almas de Noche; 30 def, rareza
-     amarilla) — *el borde*: **+40 de Corrupción puesta** y la **línea del Collapse 10 puntos más
-     arriba**. La capucha verde rasgada. Desde Plantera.
-  3. **Ruinsworn** (8/12/10 barras espectrales + 8/12/10 Nullsteel + 6/8/6 Almas de Miedo; 43 def,
-     rareza cian) — *el Burst*: su poder **un 15 % más fuerte**, **dura un 15 % más** y devuelve **20
-     de Energía más**. Una capucha negro-carmesí con **cuernos** de hueso y ojos de fuego violeta.
-     La definitiva pre-Moon Lord.
-- **Accesorios — la familia de la maldición (se funde en uno):**
+| Cuándo | Set | Defensa | Las piezas | Con las tres | De qué se hace |
+|---|---|---|---|---|---|
+| Desde el principio | **Soulstone** | 10 | +2% de crítico / +2% de daño / +5% de velocidad al moverte | +6% de daño para la clase de tu Alma | 33 Soulstone Bar |
+| Desde el principio | **Animite** | 16 | +4% de crítico / +4% de daño / +8% de velocidad al moverte | +10% de daño para la clase de tu Alma y +2 de defensa | el set Soulstone + 27 Animite Bar |
+| Bioma maligno, jungla e Inframundo | **Ritualist** | 14 | +6% de crítico mágico y +40 de maná máximo / +8% de daño mágico y +40 de maná máximo / +40 de maná máximo y +8% de velocidad al moverte | Con Energía Maldita: recuperas 2 más por segundo, y tus hechizos de maldición dejan Llama sombría | 36 Demonite/Crimtane Bar + 24 Shadow Scale/Tissue Sample |
+| Bioma maligno, jungla e Inframundo | **Revenite** | 22 | +6% de crítico / +6% de daño / +10% de velocidad al moverte | +14% de daño y +5% de crítico para la clase de tu Alma, y +4 de defensa | el set Animite + 33 Revenite Bar |
+| Inicio del hardmode | **Hexbinder** | 27 | +6% de daño mágico y +4% de crítico mágico / +9% de daño mágico / +5% de crítico mágico y +6% de velocidad al moverte | Tras un Burst tu Corrupción vuelve un 20% más rápido, y recuperas 1 Energía más por segundo | el set Ritualist + 25 Adamantite/Titanium Bar + 20 Soul of Night |
+| Inicio del hardmode | **Wraithite** | 36 | +6% de crítico / +7% de daño / +3% de crítico y +10% de velocidad al moverte | +16% de daño para la clase de tu Alma y +4 de defensa | 48 Wraithite Bar |
+| Inicio del hardmode | **Aetherium** | 46 | +8% de crítico / +9% de daño / +4% de daño y +12% de velocidad al moverte | +22% de daño y +6% de crítico para la clase de tu Alma, y +6 de defensa | el set Wraithite + 33 Aetherium Bar |
+| Tras los jefes mecánicos | **Nullsteel** | 58 | +10% de crítico / +12% de daño / +5% de daño y +14% de velocidad al moverte | +30% de daño y +10% de crítico para la clase de tu Alma, y +8 de defensa | el set Aetherium + 40 Nullsteel Bar |
+| Tras Plantera | **Blightweave** | 30 | +8% de daño mágico y +60 de maná máximo / +16% de daño mágico y +60 de maná máximo / +8% de crítico mágico y +8% de velocidad al moverte | +40 de Corrupción puesta, y el Collapse empieza 10 puntos más arriba | el set Hexbinder + 31 Spectre Bar + 32 Soul of Night |
+| Tras Plantera | **Ruinsworn** | 43 | +12% de daño mágico y +6% de crítico mágico / +14% de daño mágico y +20 de vida máxima / +8% de crítico mágico y +10% de velocidad al moverte | El poder de tu Burst es un 15% más fuerte, dura un 15% más y devuelve 20 Energía más | el set Blightweave + 21 Spectre Bar + 21 Nullsteel Bar + 20 Soul of Fright |
 
-  ```
-  Cursed Talisman ─┬─ Pact Seal ───────┐
-                   └─ Blighted Heart ──┴─ Ruinstone ─┐
-  Eternal Grimoire ──────────────────────────────────┴─ Covenant of Ruin
-  ```
+**El Ritualist es la armadura del camino maldito antes del Muro**, y su bono pide la Energía (Dark
+Ritual). Ya como Mago Maldito, esos +2 solo corren con Corrupción, como toda tu regeneración (§4).
+
+**Accesorios — la familia de la maldición:** se funden, y la pieza fundida da lo de sus partes en
+**un solo hueco** más su propio regalo (y no se lleva junto a lo que absorbió). La tabla acaba con
+los que sirven a toda tu clase:
+
+```
+Cursed Talisman ─┬─ Pact Seal ───────┐
+                 └─ Blighted Heart ──┴─ Ruinstone ─┐
+Eternal Grimoire ──────────────────────────────────┴─ Covenant of Ruin
+```
+
+| Accesorio | Qué hace | De qué se hace |
+|---|---|---|
+| **Weak Curse** | Solo ata a un Cursed Mage. +20 de Corrupción puesta. Maldición: -2 de defensa | 5 Rotten Chunk + 1 Fallen Star |
+| **Blood Curse** | Solo ata a un Cursed Mage. +45 de Corrupción puesta. Maldición: -20 de vida máxima | 5 Vertebra + 3 Fallen Star |
+| **Cursed Talisman** | Solo ata a un Cursed Mage. +25 de Corrupción puesta. Maldición: -10% de velocidad al moverte | 1 Shackle + 8 Demonite/Crimtane Bar + 6 Rotten Chunk |
+| **Pact Seal** | Solo ata a un Cursed Mage. +60 de Corrupción puesta. Maldiciones: -10% de velocidad al moverte; las pociones de vida curan un 25% menos | **Cursed Talisman** + 1 Sorcerer Emblem + 12 Soul of Night |
+| **Blighted Heart** | Solo ata a un Cursed Mage. +60 de Corrupción puesta. Maldiciones: -10% de velocidad al moverte; -30 de vida máxima | **Cursed Talisman** + 1 Philosopher's Stone + 12 Soul of Fright |
+| **Ruinstone** | Solo ata a un Cursed Mage. +95 de Corrupción puesta. Maldiciones: -10% de velocidad al moverte; las pociones de vida curan un 25% menos; -30 de vida máxima | **Pact Seal** + **Blighted Heart** + 10 Ectoplasm |
+| **Covenant of Ruin** | +14% de daño mágico, +60 de maná máximo. Cursed Mage: +130 de Corrupción puesta. Maldiciones (solo del Cursed Mage): -10% de velocidad al moverte; las pociones de vida curan un 25% menos; -30 de vida máxima | **Ruinstone** + **Eternal Grimoire** + 8 Luminite Bar |
+| **Soul of Ember** | Para cualquier Mago. +6% de daño mágico, +40 de maná, y el maná vuelve más rápido | 12 Fallen Star + 8 Silver/Tungsten Bar, o lo vende el Eterno |
+| **Crown Shard** | Para cualquier Mago. +6% de daño mágico, +4% de crítico mágico. Cuando te golpean, su runa despierta: durante 3 s tus hechizos cuestan la mitad | Cae de Prototype-01 (siempre) |
+| **Eternal Grimoire** | La pieza final del Mago: sirve a todas sus mecánicas a la vez (elementos, Corrupción, el peaje de los no muertos y el pozo, que pesa un 5% más). Con el Infinity Loop, la Ruinstone o el Elemental Nexus forja un pacto | **Soul of Ember** + 1 Avenger Emblem + 12 Luminite Bar |
 
   **Cada uno da Corrupción y una maldición, nada más** (desde el 30-09-2026; antes daban Energía,
   daño y bonos del Burst). **Las dos cosas solo afectan al Mago Maldito**: antes del Muro no hacen
   nada, ni bien ni mal.
 
-  - **Cursed Talisman** (Grillete + 8 barras del mal + 6 trozos, yunque): **25 de Corrupción**;
-    maldición: **−10 % de velocidad** (es un grillete).
-  - **Pact Seal** (Talismán + Emblema de Hechicero + 12 Almas de Noche): lo del Talismán y **35
-    más (60)**; maldición: **las pociones de curación curan un 25 % menos**.
-  - **Blighted Heart** (Talismán + Piedra Filosofal + 12 Almas de Miedo): lo del Talismán y **35
-    más (60)**; maldición: **−30 de vida**.
-  - **Ruinstone** (Seal + Heart + 10 ectoplasma; post-Plantera): **los dos en un hueco** (el
-    Talismán contado una vez): **95 de Corrupción** y las tres maldiciones.
-  - **Eternal Grimoire** (capstone del Mago, post-Moon Lord): +14 % magia, +60 maná, y sirve a las
-    cuatro mecánicas del Mago — a ti, 35 de Corrupción.
-  - **Covenant of Ruin** (Ruinstone + Eternal Grimoire + 8 barras lunares, Manipulador Antiguo):
-    **toda la familia y el capstone en un dedo** — **130 de Corrupción**, las tres maldiciones,
-    +14 % magia, +60 maná y los regalos del Grimorio a los otros Magos. No se pone junto al
-    Boundless Covenant (los dos llevan el Grimorio).
-  - **Regla:** una pieza combinada **no se puede equipar junto a las piezas que absorbió**.
-  - **Sueltas** (se hacen antes del Muro, en cualquier mundo): **Weak Curse** (5 trozos del mal +
-    1 estrella; **20 de Corrupción**, maldición **−2 de defensa**) y **Blood Curse** (5 trozos + 3
-    estrellas; **45 de Corrupción**, maldición **−20 de vida**).
-- **Cuenta hasta 200:** pasado 175 entras en el Collapse (§5). Tú eliges cuántas maldiciones llevas.
-- **Vanilla que cuenta:** todo el daño mágico y de "todo" (Sorcerer / Celestial Emblem, Avenger /
-  Destroyer Emblem, pociones de Magic Power), el crítico mágico, y **vida y defensa** (Worm
-  Scarf, Frozen Turtle Shell, pociones de Ironskin / Endurance): la Corrupción te las quita.
+**Cuenta hasta 200:** pasado 175 entras en el Collapse (§5). Tú eliges cuántas maldiciones llevas.
+
+**Vanilla que cuenta:** todo el daño mágico y de "todo" (Sorcerer / Celestial Emblem, Avenger /
+Destroyer Emblem, pociones de Magic Power), el crítico mágico, y **vida y defensa** (Worm
+Scarf, Frozen Turtle Shell, pociones de Ironskin / Endurance): la Corrupción te las quita.
 
 ## 11. 🔁 El bucle de combate
 
@@ -375,8 +360,8 @@ y 5 s. Con **Pact of Ruin**, lleva equipo que pase la línea: tus hechizos pegan
 el Collapse te drena, y el Burst desatado desde ahí es un 15 % más fuerte.
 
 **Contra hordas:** el Burst hace más fuertes todos tus hechizos, y los de área los reparten: el
-Forbidden Tome y el Tome of the Abyss estallan al golpear, el Grimoire of Sin salta de uno a otro y
-el Book of Collapse los junta; el Doom Orb persigue solo.
+Forbidden Tome abre sus fauces bajo el grupo, el Tome of the Abyss sujeta a tres, el Grimoire of Sin
+salta de uno a otro y el Book of Collapse los junta; la bestia del Doom Orb te los trae a rastras.
 
 **Cuándo NO desatarlo:** con el jefe invulnerable o lejos, con poca vida (el Burst te come vida:
 con 200 de Corrupción, hasta 80 en 8 s) o sin Energía para aprovecharlo. Lo gasta todo: pierdes la
@@ -423,22 +408,28 @@ Corrupción, su velocidad y su Energía los 10 s que tarda en volver.
 > hazlos y guárdalos. **El set Ritualista sí trabaja ya**: su bonus corre desde Dark Ritual. Tu
 > único objetivo pre-HM: **subir afinidad de Curse** para salir Mago Maldito.
 
-| Jefe | Arma | Armadura | Accesorios |
-|---|---|---|---|
-| **King Slime** | **Initiate's Grimoire** (madera + telaraña), o **Vilethorn** / **Crimson Rod** de los orbes y corazones | Vanilla / mineral del mod | Hermes Boots, Cloud in a Bottle |
-| **Eye of Cthulhu** | Initiate's Grimoire; Mana Crystals (más maná es más Energía) | Vanilla | Band of Starpower |
-| **Eater / Brain** | **Void Rod** / **Eclipse Staff** con sus barras | **Ritualista** (barras + escamas que sueltan): +2 de Energía por segundo y Llama Sombría en tus maldiciones | Hazte el **Cursed Talisman** (Grillete + barras + trozos) y la **Weak Curse** para el Muro |
-| **Queen Bee** | **Forbidden Tome** (barras + escamas): estalla contra sus abejas | Ritualista | Hazte la **Blood Curse** para el Muro |
-| **Skeletron** | Forbidden Tome | Ritualista | Obsidian Skull |
-| **Deerclops** | Forbidden Tome, **Book of Skulls** (Skeletron) | Ritualista | Band of Starpower |
-| **Prototype-01** (jefe del mod) | Forbidden Tome / Demon Scythe | Ritualista | Mana Flower, botas + globo |
-| **Wall of Flesh** | **Abyssal Codex** (infernal + obsidiana) para el golpe grande, **Demon Scythe** entre cargas | Ritualista | Pociones de Magic Power; al caer, ponte el Talismán y las Curses |
+| Jefe | Armas | Armadura | Accesorios | Cómo |
+|---|---|---|---|---|
+| **King Slime** | Initiate's Grimoire (10) | Soulstone (10) | Soul of Ember, Hermes Boots, Cloud in a Bottle | Súbete a una plataforma y dispárale hacia abajo |
+| **Eye of Cthulhu** | Initiate's Grimoire (10) | Animite (16) | Soul of Ember, Band of Starpower | Dispara mientras flota y corre de lado cuando embiste |
+| **Eater / Brain** | Void Rod (20), Eclipse Staff (8) | Animite (16) | Soul of Ember, Band of Regeneration | Devorador: dispara a lo largo de su cuerpo. Cerebro: primero los Creepers |
+| **Queen Bee** | Forbidden Tome (16), Void Rod (20) | Ritualist (14) | Soul of Ember, Mana Flower | Esquiva sus embestidas arriba y abajo, y dispara mientras flota |
+| **Skeletron** | Abyssal Codex (41), Forbidden Tome (16) | Ritualist (14) | Soul of Ember, Mana Flower, Obsidian Skull | Primero las manos, luego la cabeza. Acaba antes del amanecer |
+| **Deerclops** | Abyssal Codex (41), Forbidden Tome (16) | Ritualist (14) | Soul of Ember, Mana Flower, Obsidian Shield | No corras lejos: lejos de todos no se le puede hacer daño |
+| **Prototype-01** | Abyssal Codex (41), Forbidden Tome (16) | Ritualist (14) | Soul of Ember, Mana Flower, Lightning Boots | Copia TU clase. Sus ataques van en orden y luego descansa con el núcleo al aire: dispárale ahí |
+| **Wall of Flesh** | Abyssal Codex (41), Forbidden Tome (16) | Ritualist (14) | Soul of Ember, Crown Shard, Magic Power and Mana Regeneration Potions | Un puente largo por el Inframundo; apunta a los ojos |
 
-**Cómo invocar a Prototype-01:** el **Corrupted Soul Core** — se lo compras al Eternal por 3 de oro
-en cuanto llevas un Soul de clase, o lo crafteas en un yunque con 2 Ancient Battery + 6 Energy
-Crystal + 10 Damaged Circuit. Es el cierre de pre-hardmode.
+**Cómo llamar a Prototype-01:** con el **Corrupted Soul Core**. Lo vende el Eterno por 3 de oro en
+cuanto llevas un Alma de clase, o se fabrica en un yunque (2 Ancient Battery + 6 Energy Crystal + 10
+Damaged Circuit). Es **cuatro jefes en uno**: toma la forma de TU Alma, así que a ti te sale con una
+corona y hechizos, como un Mago. Sus ataques van siempre **en el mismo orden** y al final descansa
+**con el núcleo al aire**: ese es tu momento.
 
-> ✨ **Al matar el Muro con nivel 20 te conviertes en Mago Maldito** y recibes el **Cursed Apprentice Tome (28
+**Lo que suelta:** Prototype Core, Soul Alloy, el Soulforged Sabre, el accesorio de su forma (para
+ti, **Crown Shard**) y el **Prototype Learning Module**, que da **+5 % de experiencia para siempre**
+(uno por personaje).
+
+> ✨ **Al matar el Muro con nivel 20 te conviertes en Mago Maldito** y recibes el **Cursed Apprentice Tome (40
 > / 20 t, 3 de Energía)**. Aquí empiezan la Corrupción (tus accesorios malditos despiertan), el
 > Burst y la otra mitad de los nodos.
 
@@ -452,25 +443,24 @@ Crystal + 10 Damaged Circuit. Es el cierre de pre-hardmode.
 > zona), desata el Burst cuando vayas a pegar de verdad, y si tu equipo pasa la línea, desátalo
 > antes de que te drene (o, con Pact of Ruin, vive ahí).
 
-| Jefe | Arma | Armadura | Accesorios clave |
-|---|---|---|---|
-| **Queen Slime** | Cursed Apprentice Tome → **Grimoire of Sin** (mitrilo + almas de noche) | **Hexbinder** (Adamantita/Titanio + almas de noche): la Corrupción vuelve más rápido tras el Burst | Cursed Talisman, Weak y Blood Curse → **Pact Seal** (Talismán + Emblema de Hechicero) |
-| **Los Gemelos** | Grimoire of Sin / **Cursed Staff** (+30 % pasado 50), o **Cursed Flames** / **Golden Shower** | Hexbinder | Pact Seal |
-| **The Destroyer** | **Tome of the Abyss** (adamantita): estalla entre sus segmentos; con el Burst, tus hechizos los parten | Hexbinder | Pact Seal |
-| **Skeletron Prime** | Tome of the Abyss / Cursed Staff | Hexbinder | Pact Seal, **Blighted Heart** si tienes la Piedra Filosofal |
-| **Prototype-02** (jefe del mod) | Tome of the Abyss | Hexbinder | Pact Seal / Blighted Heart |
-| **Plantera** 🔓 Profunda | **Doom Orb** (clorofita + almas de noche): persigue mientras esquivas | Hexbinder → **Blightweave** tras ella (espectral + almas de noche) | Con ectoplasma, **Ruinstone** (Seal + Heart): los dos en un hueco, 95 de Corrupción |
-| **Golem** | **Book of Collapse** (clorofita + almas de miedo): lleva más de 150 de Corrupción; **Shadowbeam Staff** / **Inferno Fork** de la mazmorra | Blightweave → **Ruinsworn** (espectral + Nullsteel + almas de miedo): el Burst más fuerte | Ruinstone |
-| **Duke Fishron** | Book of Collapse / Doom Orb | Ruinsworn | Ruinstone. Sus embestidas no dejan quieto a nadie: guarda el Burst para cuando se detiene entre una y otra |
-| **Empress of Light** | Book of Collapse | Ruinsworn | Ruinstone, Celestial Emblem |
-| **Lunatic Cultist** | Book of Collapse | Ruinsworn | Ruinstone |
-| **Pilares** | Book of Collapse — y el Burst cuando cae el escudo | Ruinsworn | Ruinstone |
-| **Moon Lord** 🔓 Perfecta | Book of Collapse → tras él, **Scepter of the End** y el **Necronomicon** (luminita + nebulosa): con él en la mano, el poder del Burst +15 % | Ruinsworn | **Eternal Grimoire** → con el Ruinstone y 8 barras lunares, **Covenant of Ruin**: toda la familia en un hueco |
+| Jefe | Armas | Armadura | Accesorios | Cómo |
+|---|---|---|---|---|
+| **Queen Slime** | Cursed Apprentice Tome (40), Grimoire of Sin (51) | Hexbinder (27) | Cursed Talisman, Blood Curse, Wings, Sorcerer Emblem | Ten una plataforma por encima de ella; a media vida vuela |
+| **The Twins** | Cursed Staff (57), Grimoire of Sin (51) | Hexbinder (27) | Pact Seal, Blood Curse, Wings, Sorcerer Emblem | De uno en uno: primero Retinazer, que nunca deja de disparar |
+| **The Destroyer** | Tome of the Abyss (64), Cursed Staff (57) | Hexbinder (27) | Pact Seal, Blood Curse, Celestial Cuffs | Lo que atraviesa le da a muchos segmentos. Sus sondas sueltan corazones |
+| **Skeletron Prime** | Tome of the Abyss (64), Cursed Staff (57) | Hexbinder (27) | Pact Seal, Blood Curse, Celestial Cuffs, Sorcerer Emblem | Ve a la cabeza, los brazos pueden esperar. Solo de noche |
+| **Prototype-02** | Book of Collapse (80), Doom Orb (32) | Hexbinder (27) | Pact Seal, Blighted Heart, Celestial Emblem | Se despierta con el Awakened Soul Core, cuando han caído los 3 jefes mecánicos |
+| **Plantera** | Book of Collapse (80), Doom Orb (32) | Hexbinder (27) | Pact Seal, Blighted Heart, Celestial Emblem, Charm of Myths | Cava una arena ancha en la jungla subterránea antes de romper el bulbo |
+| **Golem** | Book of Collapse (80), Doom Orb (32) | Blightweave (30) | Ruinstone, Celestial Emblem, Ankh Shield | Casi no se mueve: aléjate de sus puños |
+| **Duke Fishron / Empress of Light** | Book of Collapse (80), Doom Orb (32) | Ruinsworn (43) | Ruinstone, Celestial Stone, Master Ninja Gear | Duque: en la playa, corre en círculos. Emperatriz: solo de noche |
+| **Lunatic Cultist + Pillars** | Book of Collapse (80), Doom Orb (32) | Ruinsworn (43) | Ruinstone, Celestial Shell, Celestial Emblem | Nunca les des a sus copias. Luego los 4 Pilares: mata a sus ejércitos para bajar los escudos |
+| **Moon Lord** | Book of Collapse (80) | Ruinsworn (43) | Ruinstone, Celestial Shell, Ankh Shield | Dale a cada ojo mientras está abierto: las manos, la cabeza y luego el núcleo |
+| **After the Moon Lord** | Scepter of the End (105), Necronomicon of Eternia (130) | Ruinsworn (43) | Eternal Grimoire, Covenant of Ruin | La Luminite y los fragmentos de los Pilares hacen tus últimas piezas |
 
-**Cómo invocar a Prototype-02:** el **Awakened Soul Core** — 6 Prototype Core (de Prototype-01) +
-3 Almas de Poder + 3 de Vista + 3 de Miedo, en un yunque de Mithril/Oricalco. Después de los tres
-mecánicos.
+**Cómo llamar a Prototype-02:** con el **Awakened Soul Core**. En hardmode lo vende el Eterno por 12
+de oro, o se fabrica con 6 Prototype Core + 3 Soul of Might + 3 Soul of Sight + 3 Soul of Fright.
+Suelta el Refined Prototype Core y el Soulforged Greatsaber.
 
 > ✨ **Contra jefes multi-parte (Gemelos, Destructor, Moon Lord):** desata el Burst cuando tengas
-> varias partes a tiro: sus 8 s de poder valen para todos tus hechizos, y el Tome of the Abyss o el
+> varias partes a tiro: sus 8 s de poder valen para todos tus hechizos, y el Grimoire of Sin o el
 > Book of Collapse los reparten.

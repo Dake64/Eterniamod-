@@ -25,10 +25,11 @@ namespace Eternia.Content.Items.Weapons.Summoner
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient<DroneChassis>(3)
-                .AddIngredient<ServoCore>(3)
-                .AddIngredient<CommandChip>(2)
-                .AddIngredient<PlasmaCore>(8)
+                .AddIngredient<TeslaDroneKit>(1)
+                .AddIngredient<DroneChassis>(1)
+                .AddIngredient<ServoCore>(1)
+                .AddIngredient<CommandChip>(1)
+                .AddIngredient<PlasmaCore>(4)
                 .AddRecipeGroup("EterniaMythril", 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

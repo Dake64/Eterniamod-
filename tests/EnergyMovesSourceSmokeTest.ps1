@@ -150,4 +150,10 @@ foreach ($n in $guns.Keys) {
     $shape[$n] = $mask
 }
 
+# What the Singularity Rifle spits turns without losing its speed: leaning, it struck nothing (2026-12-26).
+$spat = Get-Content -Raw (Join-Path $repoRoot "Content\Projectiles\Ranger\EnergyMoves\SpatMatter.cs")
+if ($spat -notmatch "AngleTowards" -or $spat -match "Vector2\.Lerp\(Projectile\.velocity") {
+    throw "SpatMatter must turn to its foe and keep its speed."
+}
+
 Write-Host "Energy moves source smoke test passed ($($guns.Count) guns, $($ownerOf.Count) moves, none shared)."

@@ -54,7 +54,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.Leather, 8)
+                .AddIngredient<PackmasterHood>(1)
+                .AddIngredient(ItemID.Leather, 6)
                 .AddIngredient(ItemID.SoulofNight, 6)
                 .AddIngredient<GriffinFeather>(2)
                 .AddTile(TileID.MythrilAnvil)
@@ -80,7 +81,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.Leather, 12)
+                .AddIngredient<PackmasterChest>(1)
+                .AddIngredient(ItemID.Leather, 8)
                 .AddIngredient(ItemID.SoulofNight, 8)
                 .AddIngredient<GriffinFeather>(3)
                 .AddTile(TileID.MythrilAnvil)
@@ -106,7 +108,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.Leather, 10)
+                .AddIngredient<PackmasterLeggings>(1)
+                .AddIngredient(ItemID.Leather, 7)
                 .AddIngredient(ItemID.SoulofNight, 6)
                 .AddIngredient<GriffinFeather>(2)
                 .AddTile(TileID.MythrilAnvil)

@@ -145,7 +145,7 @@ namespace Eternia.Content.Projectiles.Summoner
             if (player.HasBuff(ModContent.BuffType<BeastMinionBuff>()))
             {
                 Projectile.timeLeft = 2;
-                player.GetModPlayer<BeastMinionPlayer>().BeastMinionActive = true;
+                player.GetModPlayer<BeastMinionPlayer>().Reported = true;
             }
 
             if (Projectile.owner == Main.myPlayer && !Vitals(player))
@@ -669,6 +669,9 @@ namespace Eternia.Content.Projectiles.Summoner
             SoundEngine.PlaySound((count > 1 ? SoundID.Item45 : SoundID.Item17) with { Volume = 0.6f }, Projectile.Center);
         }
 
+        // A hop at prey: up at 7.5 and down again at 0.4 a tick.
+        private const float HopTicks = 36f;
+
         private void WalkerAI(Player player, TameSpecies species, NPC target, bool landed, bool blocked)
         {
             float toPlayer = Vector2.Distance(Projectile.Center, player.Center);
@@ -719,6 +722,10 @@ namespace Eternia.Content.Projectiles.Summoner
 
             float speed = species.Speed * Pace;
 
+            // It strikes by touch: near enough is well inside its prey, not beside it. (A fixed 20 pixels left a fast one
+            // standing a step short of a small foe, and it never struck again, until 2026-12-26.)
+            float near = target != null ? Math.Max(4f, (target.width + Projectile.width) * 0.5f - 8f) : 20f;
+
             // POUNCE (a walker in its PRIMAL FORM): it lands from its leap in a shockwave...
             if (landed && pouncing)
             {
@@ -745,22 +752,24 @@ namespace Eternia.Content.Projectiles.Summoner
             }
             else if (species.Hops)
             {
-                // A slime only moves by hopping: it waits on the ground, then springs.
+                // A slime only moves by hopping: it waits on the ground, then springs. On prey the hop is measured to come
+                // down on it (HopTicks in the air): always a full one, it flew over a foe that stood still, back and forth
+                // for ever (2026-12-26).
                 if (landed)
                 {
                     Projectile.velocity.X *= 0.8f;
 
-                    if (++hopTimer >= (target != null ? 18 : 36) && Math.Abs(dx) > 16f)
+                    if (++hopTimer >= (target != null ? 18 : 36) && Math.Abs(dx) > (target != null ? near : 16f))
                     {
                         hopTimer = 0;
                         Projectile.velocity.Y = target != null ? -7.5f : -5.5f;
-                        Projectile.velocity.X = Math.Sign(dx) * speed;
+                        Projectile.velocity.X = target != null ? MathHelper.Clamp(dx / HopTicks, -speed, speed) : Math.Sign(dx) * speed;
                     }
                 }
             }
             else
             {
-                if (Math.Abs(dx) > 20f)
+                if (Math.Abs(dx) > near)
                 {
                     float want = Math.Sign(dx) * speed;
                     Projectile.velocity.X += Math.Clamp(want - Projectile.velocity.X, -0.35f, 0.35f);

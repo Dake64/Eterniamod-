@@ -133,6 +133,14 @@ entra: va a `PENDIENTES_Y_RIESGOS.md` como duda.
   `client.log`). Además el NPC no llega solo a una casa libre (`NPCLoader.CanTownNPCSpawn` pide una
   cabeza) y su casa no viaja por la red (`NetMessage.SendNPCHousesAndTravelShop`).
 
+- **Orden de un tick del jugador (2026-12-26, leído en `tModLoader.dll` y comprobado en el motor):** `ResetEffects` → efectos
+  (`UpdateBuffs`) → … → uso del arma (`ItemCheck`); los proyectiles se mueven DESPUÉS de todos los jugadores. Así, un efecto que
+  pregunta "¿hay alguna invocación fuera?" lee siempre una respuesta recién borrada si la borra `ResetEffects`: hay que guardar la del
+  tick anterior (`BeastMinionPlayer`, `DroneMinionPlayer`, `LegionMinionPlayer`). Las pruebas que leen el código no lo ven.
+- **Proyectil más rápido que su tamaño:** el motor solo mira dónde está en cada paso, no por dónde pasó. Si el paso es más largo que el
+  proyectil y el enemigo juntos, se lo salta a ciertas distancias. Se arregla en `Colliding` con la línea recorrida (`GunRound`).
+- **Usar un arma en el motor real sin abrir el juego:** `tools/engine-bench.ps1` (la cabecera explica los casos).
+
 ## Workshop
 
 - **Qué sube el botón Publicar (2026-12-23, leído en `tModLoader.dll`):** el `.tmod` ya armado, sin

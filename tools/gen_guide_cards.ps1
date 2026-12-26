@@ -3,17 +3,20 @@
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tools\gen_guide_cards.ps1 -Name swordsman
 #
 # The owner, 2026-12-13: "a las guias de discord las hagas mas visuales y mas de entender y que no
-# sea tanto texto porque abruma leer tanto". A guide in #guides is now a short text
-# (docs/discord-guides/<name>.md), two pictures and the full guide as a file. The pictures:
+# sea tanto texto porque abruma leer tanto". A guide in #guides is a short text
+# (docs/discord-guides/<name>.md), pictures and the full guide as a file. This script draws:
 #
 #   <name>-play.png  HOW IT PLAYS: how you get the subclass, its three steps, how it grows.
-#   <name>-gear.png  YOUR GEAR: the weapon at each stage, the armour sets worn, the accessories.
+#   start-gear.png   the map of the twelve subclasses, the second picture of "Start here".
+#
+# Since D-085 (0.12) the gear of a subclass -- its road boss by boss and every weapon, armour and
+# accessory -- is drawn by tools/gen_guides.js. -Gear draws the old one-page <name>-gear.png.
 #
 # Both go to docs/discord-guides/. The look is the #mod-news posters' (tools/gen_poster.ps1: the
 # worn armour over vanilla's player skin decoded into %TEMP%, never into the repo), tinted with
 # the subclass's colour. Add a subclass by adding an entry to $cards; every line on a card is a
 # player's line, short, in English, and true to the code (the numbers come from the guide).
-param([Parameter(Mandatory)][string]$Name)
+param([Parameter(Mandatory)][string]$Name, [switch]$Gear)
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.Drawing
 
@@ -33,7 +36,7 @@ $cards = [ordered]@{
     Title='THE SWORDSMAN'; Line='The master of bleeding: make them bleed, then execute them all'; Accent=@(220,50,64)
     Soul='WarriorSoul'; Branch='BLEED'; Who='SWORDSMAN'; Gift='BloodletterBlade'
     Steps=@(
-      @{ Icon='SanguineCleaver'; Head='MAKE THEM BLEED'; Text='Every hit of your sword opens a wound. Your swords also throw a bleeding slash: use it on flying bosses.' }
+      @{ Icon='SanguineCleaver'; Head='MAKE THEM BLEED'; Text='Every hit of your sword opens a wound. Most of your swords also throw a bleeding slash: use it on flying bosses.' }
       @{ Gauge=0.7; Head='FILL THE CRIMSON TRAIL'; Text='Hit an enemy that is ALREADY bleeding: +3. Every enemy bleeding from your wound: +1 a second.' }
       @{ Icon='Wide'; Head='Q: CRIMSON EXECUTION'; Text='Past the line at 70 the gauge pulses. Press Q: every bleeding enemy near you is hit at once.' }
     )
@@ -378,7 +381,7 @@ $cards = [ordered]@{
     FamilyNote="Bank $([char]0x2192) Fusion Capacitor and Reactive Plating $([char]0x2192) Assembly Core (both in one slot) $([char]0x2192) with the Eternal Crown, the Covenant of the Machine."
   }
 }
-if ($Name -eq 'all') { foreach ($k in @($cards.Keys)) { & $PSCommandPath -Name $k; if ($LASTEXITCODE) { exit 1 } }; return }
+if ($Name -eq 'all') { foreach ($k in @($cards.Keys)) { & $PSCommandPath -Name $k -Gear:$Gear; if ($LASTEXITCODE) { exit 1 } }; return }
 if (-not $cards.Contains($Name)) { throw "No guide card called '$Name' (have: $($cards.Keys -join ', '))." }
 $C = $cards[$Name]
 $accent = [System.Drawing.Color]::FromArgb(255, $C.Accent[0], $C.Accent[1], $C.Accent[2])
@@ -608,8 +611,8 @@ if ($C.Kind -eq 'start') {
   }
   Footer $H2
   $script:g.Dispose()
-  $gear = Join-Path $outDir "$Name-gear.png"; $bmp.Save($gear,[System.Drawing.Imaging.ImageFormat]::Png); $bmp.Dispose()
-  Write-Host "guide cards -> $play, $gear"
+  $gearPng = Join-Path $outDir "$Name-gear.png"; $bmp.Save($gearPng,[System.Drawing.Imaging.ImageFormat]::Png); $bmp.Dispose()
+  Write-Host "guide cards -> $play, $gearPng"
   return
 }
 
@@ -671,6 +674,7 @@ TextC "TIP: $($C.Tip)" (F 12.5 'Bold') $white ($W/2) 814 ($W-120)
 Footer $H1
 $script:g.Dispose()
 $play = Join-Path $outDir "$Name-play.png"; $bmp.Save($play,[System.Drawing.Imaging.ImageFormat]::Png); $bmp.Dispose()
+if (-not $Gear) { Write-Host "guide card -> $play"; return }
 
 # === picture 2: your gear =====================================================================
 $H2 = 1010
@@ -720,6 +724,6 @@ for ($i=0;$i -lt $nf;$i++){
 TextC $C.FamilyNote (F 11.5) $soft ($W/2) 940 1200
 Footer $H2
 $script:g.Dispose()
-$gear = Join-Path $outDir "$Name-gear.png"; $bmp.Save($gear,[System.Drawing.Imaging.ImageFormat]::Png); $bmp.Dispose()
+$gearPng = Join-Path $outDir "$Name-gear.png"; $bmp.Save($gearPng,[System.Drawing.Imaging.ImageFormat]::Png); $bmp.Dispose()
 
-Write-Host "guide cards -> $play, $gear"
+Write-Host "guide cards -> $play, $gearPng"

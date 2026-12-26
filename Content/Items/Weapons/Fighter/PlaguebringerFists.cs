@@ -98,7 +98,8 @@ namespace Eternia.Content.Items.Weapons.Fighter
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.ChlorophyteBar, 12)
+                .AddIngredient<ThornfistGauntlets>(1)
+                .AddIngredient(ItemID.ChlorophyteBar, 8)
                 .AddIngredient(ItemID.BeetleHusk, 6)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

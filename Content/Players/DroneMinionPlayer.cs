@@ -13,7 +13,12 @@ namespace Eternia.Content.Players
     // fleet flying. Set by each living drone's AI, read by DroneMinionBuff, reset every frame.
     public class DroneMinionPlayer : ModPlayer
     {
+        // Is any out? LAST tick's answer: the engine updates a player's buffs (UpdateBuffs) right after ResetEffects and
+        // BEFORE the creatures move and report, so a flag wiped in ResetEffects always read "none" there, and the buff
+        // took itself off, and every summon with it, one tick after being called (2026-12-25).
         public bool DroneActive;
+
+        private bool reported;
 
         // THE FLEET FLIES TOGETHER (D-077, 2026-12-25): each drone's place among its own kind.
         private readonly SummonRanks ranks = new();
@@ -31,11 +36,17 @@ namespace Eternia.Content.Players
 
         public override void ResetEffects()
         {
-            DroneActive = false;
+            DroneActive = reported;
+            reported = false;
             ranks.Turn();
         }
 
-        public int Report(Projectile drone) => ranks.Report(drone);
+        // Called by every drone out, every tick; the answer is its rank among its own kind.
+        public int Report(Projectile drone)
+        {
+            reported = true;
+            return ranks.Report(drone);
+        }
 
         public int CountOf(int type) => ranks.CountOf(type);
 

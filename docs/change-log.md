@@ -17,6 +17,55 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-26 - La versión 0.12 y las guías en imágenes (D-085)
+
+- **Objetivo:** el dueño: "metelo como 0.12 y prepara todo de discord con las nuevas cosas y tambien mejora las guias, muestra todas
+  las armas, accesorios, armaduras de cada subclase [...] que todo se vea visual".
+- **Versión:** `build.txt`, `changelog.txt`, `description.txt` y `description_workshop.txt` en 0.12.
+- **Imágenes:** 74 nuevas en `docs/discord-guides` (6 por subclase y 2 de "Start here"), con `node tools/gen_guides.js`; el póster de
+  #mod-news, con `node tools/gen_guides.js news`.
+- **Guías completas:** las tablas de armas, armaduras, accesorios y jefes de las 24 las escribe `node tools/gen_guide_tables.js` con los
+  datos del juego; los párrafos de esas secciones, a mano. `progression-guide.md` al día (Prototype-01, metales, menús, topes).
+- **Discord:** `tools/discord.ps1 guides` manda una imagen por mensaje (8 por subclase, 4 "Start here"). Anuncio, noticia y póster en
+  `docs/discord-posts/2026-12-26-0.12-*`. Las tres simulaciones pasan; **nada publicado**.
+- **Prueba cambiada:** `DiscordGuideCardsSourceSmokeTest` pide las imágenes nuevas y comprueba las guías contra el juego (cambió la regla).
+- **Textos del juego:** 27 palabras en español dentro de frases en inglés (Gancho, Escudero, Remate) pasan a Hook, Guardian y sacrifice.
+  `FighterComboSourceSmokeTest` busca ahora "Hook" en la frase del Eterno.
+- **`tools/mp-server-smoke.ps1` arreglado:** activaba "Eternia" y el mod se llama "ETERNIA" desde la 0.5, así que el servidor arrancaba sin él.
+- **Verificación:** compila; 234/234 pruebas; el `.tmod` de la 0.12 carga en un servidor aislado. **No probado en el juego.**
+
+## 2026-12-26 - Recetas que parten de lo que ya llevas (D-083)
+
+- **Objetivo:** el dueño: "guarda el commit y sigue con las recetas".
+- **Archivos principales:** los `AddRecipes()` de 115 armas y 40 sets (120 piezas), `BattleTonic.cs`, `EterniaRecipeGroups.cs` (grupo
+  nuevo: Corrupt Hunter o Crimson Hunter), `tools/gen_recipe_lines.js` y `docs/recetas-linajes.md` (nuevos).
+- **Cambios:** 244 de 313 armas y piezas con receta salen de una anterior; la línea más larga tiene 7 pasos. Cada receta pide menos
+  lingotes que antes (el arma vieja ocupa su lugar).
+- **Sin cambios:** estaciones, daño, precios, botines y premios de promoción.
+- **Pruebas:** nueva `RecipeLinesSourceSmokeTest` (todo sale de algo anterior que se puede volver a hacer, sin vueltas ni saltos).
+- **Verificación:** compila; 234/234 pruebas. **No probado en el juego.**
+
+## 2026-12-26 - Las invocaciones no se quedaban, y otros fallos que ninguna prueba veía (D-084)
+
+- **Objetivo:** el dueño: "checas las armas de invocador, porque me meti quise invocar las nuevas invocaciones pero no salian y los
+  latigos deplano no funcionan bien".
+- **Causa de las invocaciones:** legión, drones y criaturas domadas duraban UN tick. Su efecto pregunta "¿hay alguna fuera?" y la
+  respuesta se borraba en `ResetEffects`; el motor revisa los efectos justo después, antes de que las invocaciones se muevan y digan
+  que están. Ahora se guarda la respuesta del tick anterior. **El fallo es del 2026-07-14: también está en la 0.11 publicada y en la
+  0.11.2 preparada** (comprobado ejecutando ese código).
+- **Causa de los látigos:** el de otra subclase moría en el aire sin avisar (D-084).
+- **Otros fallos encontrados con el banco y arreglados:** el Molten Lash, con el botón apretado, giraba su anillo de fuego sin nadie
+  cerca (ahora solo con un enemigo cerca, y si se aleja sale detrás de él); el Slime domado saltaba por encima de un enemigo quieto sin
+  darle nunca y el Unicornio se paraba a un paso; la bala del Vortex Ripper se saltaba al enemigo a ciertas distancias (las balas
+  golpean ya la línea que recorren); lo que escupe el agujero del Singularity Rifle no daba a quien tenía encima.
+- **Herramienta nueva:** `tools/engine-bench.ps1` usa un arma en el motor real, sin abrir el juego, y dice qué daño hace, a qué
+  distancia y qué se queda fuera. No toca la carpeta Mods ni las partidas.
+- **Comprobado con él:** 14 invocaciones, 19 látigos, 23 criaturas domadas y todas las armas de las otras nueve subclases terminadas, con
+  los dos botones: ninguna da errores. Las armas de las seis subclases sin terminar no se
+  pueden usar todavía (D-061), tampoco los grimorios: esas no se probaron.
+- **Pruebas:** nueva `SummonStaysSourceSmokeTest`; `BeastTamer` pedía la forma antigua de avisar (la regla cambió).
+- **Verificación:** compila; 234/234 pruebas. **No probado en el juego ni en multijugador.**
+
 ## 2026-12-25 - Los minerales dibujados otra vez (D-082)
 
 - **Objetivo:** el dueño: "guarda el commit y sigue con los minerales".

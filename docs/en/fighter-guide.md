@@ -188,62 +188,71 @@ Every fist has **a signature**: the one thing only it does. None of them touch C
 subclass's job) and none repeats another fist's. The punch you throw is **that fist's hand** (each
 with its own shape) and leaves its signature's trail.
 
-| Stage | Fist | Damage | Signature | How |
-|---|---|---|---|---|
-| Start | Padded Fists | 8 | **Flurry:** every third punch that lands throws a free jab (½ damage) | 12 wood |
-| Start | Iron Knuckles | 11 | **Pierce:** the punch goes through the first enemy and hits a second | 8 iron + 5 wood |
-| Underground | Prospector's Gauntlets | 15 | **Gold Rush:** Midas for 5 s (they drop more coins when they die) | only in underground chests |
-| Jungle | Thornfist Gauntlets | 17 | **Bramble:** Poison 6 s; every 4th punch on a poisoned enemy bursts into spores (70 px, ½ damage, poison) | 12 stingers + 6 spores + 2 vines (or Queen Bee) |
-| Hellstone | Molten Knuckles | 20 | **Heat:** On Fire 4 s; every punch on a burning enemy heats the knuckles, +5% damage per charge up to +25% (they cool 2 s after the last hit) | 12 hellstone + 5 wood |
-| Pre-HM close | Bloodfeast Gauntlets | 24 | **Feast:** 1 in 3 hits steals 2 life; under half the enemy's life, all of them; a kill heals 10 | drop only: Brain of Cthulhu (1/2) / Eater of Worlds |
-| Promotion | Training Gauntlet | 34 (slow) | **Footwork:** every punch that lands gives Swiftness for 1.5 s | a gift when you become a Fighter |
-| Early HM | Mythril Brawlers | 42 | **Icicles:** Frostburn 4 s; a punch on an enemy with Frostburn drops an icicle on it (1 in 2, 60% damage) | 12 mythril/orichalcum + 5 wood |
-| Post-mechs | Hallowed Knuckles | 54 | **Radiance:** +12% crit; a critical punch bursts into light (100 px, 60% damage to everything around the enemy; since 2026-10-03 not to the enemy itself, which it hit twice) | 12 Hallowed + 8 Souls of Light |
-| Post-Plantera (Eclipse) | Nightfall Gauntlets | 64 | **Eclipse:** Ichor 5 s; the punch's shadow jumps to the next enemy within 240 px (60% damage) | Broken Hero Sword (Mothron, post-Plantera Eclipse) + 12 Hallowed |
-| Post-Golem | Plaguebringer Fists | 78 | **Contagion:** Venom 5 s; a venomed enemy that dies to punches infects everything within 120 px (40% damage, Venom) | 12 Chlorophyte + 6 Beetle Husk |
-| Post-Moon Lord | Luminite Knuckles | 98 | **Gravity:** the knockback goes TOWARD you: every hit drags the enemy point-blank; once there, it barely moves | 12 Luminite bars + 5 solar fragments |
-| Endgame | Eternal Fury | 116 | **Fury:** Shadowflame 4 s; every punch that lands stacks Fury (max 10): +3% attack speed per stack; it fades 1.5 s after the last hit | Luminite Knuckles + 6 of each fragment |
+(The numbers, the recipes and what each one does come out of the game, as of 0.12. **Left** and
+**right** are the clicks; **hold** is keeping the button down.)
 
-No fist touches Combo: the subclass does that. Pick by damage and by signature.
+| When | Weapon | Damage | What it does | How to get it |
+|---|---|---|---|---|
+| From the start | **Padded Fists** | 8 | Fist, elbow, flying knee; every third punch throws a free jab | 12 Wood |
+| From the start | **Iron Knuckles** | 11 | **Left:** The punch goes through one foe into the next. **Hold left** standing still: up to 3 breaths, one huge punch | **Padded Fists** + 8 Iron/Lead Bar |
+| From the start | **Prospector's Gauntlets** | 15 | **Left:** Foes drop more coins. **Right:** Toss a coin; punch near it and the blow leaps coin to coin | Chests underground, or dropped by Undead Miner (12.5%) |
+| The evil biome, the jungle, the Underworld | **Thornfist Gauntlets** | 17 | **Left:** Poison; every fourth punch on it bursts spores. **Right:** Leap onto a foe and climb it | 12 Stinger + 6 Jungle Spores + 2 Vine, or dropped by Queen Bee (33.3%) |
+| The evil biome, the jungle, the Underworld | **Molten Knuckles** | 20 | **Left:** Fire; punching a burning foe heats the knuckles. **Hold left** to rain blows, let go for the uppercut | **Iron Knuckles** + 10 Hellstone Bar |
+| The evil biome, the jungle, the Underworld | **Bloodfeast Gauntlets** | 24 | **Left:** Some hits sip life, and every hit does below half health. **Right:** Grab a foe, chew it and throw it | Dropped by Eater / Brain (50%) |
+| Early hardmode | **Training Gauntlet** | 34 | **Left:** Every punch quickens you. **Right:** Slip back untouched; the next punch is a counter | Your gift when you awaken (the Eternal sells one too) |
+| Early hardmode | **Mythril Brawlers** | 42 | **Left:** Frostburn, and icicles that fall on the frozen. **Right:** Punch the ground: a row of ice runs ahead | **Molten Knuckles** + 10 Mythril/Orichalcum Bar |
+| After the mechanical bosses | **Hallowed Knuckles** | 54 | Crits burst into light; click as the fist glints for an exact flash | **Mythril Brawlers** + 10 Hallowed Bar + 8 Soul of Light |
+| After Plantera | **Nightfall Gauntlets** | 64 | Ichor; your shadow stands behind the foe and throws every punch again | **Hallowed Knuckles** + 1 Broken Hero Sword + 6 Hallowed Bar, or dropped by Mothron (25%) |
+| After Plantera | **Plaguebringer Fists** | 78 | Venom; touch five points and the figure bursts for 390% | **Thornfist Gauntlets** + 8 Chlorophyte Bar + 6 Beetle Husk, or dropped by Plantera (33.3%) |
+| After the Moon Lord | **Luminite Knuckles** | 98 | **Left:** The punch pulls foes in. **Right:** The punch pushes: do both to one foe and the two collide | **Nightfall Gauntlets** + 10 Luminite Bar + 5 Solar Fragment |
+| After the Moon Lord | **Eternal Fury** | 116 | Shadowflame; every punch stacks Fury, and at ten you have six more arms | **Plaguebringer Fists** + **Luminite Knuckles** + 4 Solar Fragment + 4 Vortex Fragment + 4 Nebula Fragment + 4 Stardust Fragment |
 
 ## 6. Armour — the Fighter's ladder (three sets, three identities)
 
-And three **looks** (since 2026-09-17; before, the three hardmode sets were grey suits with
-Steelbound's silhouette): **Ironknuckle** is the boxer — bare head with a two-tailed orange band,
-a ribbed steel-blue chestplate, iron gauntlets and wrapped legs; **Ironchain** is the mail — a coif
-and dark-iron mail with rust and a crimson spur; **Titanfist** is the titan — a violet Nullsteel
-helm with the eyes bare, a gold guard over the jaw and a crest of three gold flames (the Gates
-burning), pauldrons, a champion's belt in gold and greaves with a gold stripe. The accents follow
-the Gates: orange (Breath), crimson (Blood), gold (Dusk).
+**Armour:** a ladder: each of your sets **is made from the one before**. The pieces serve any
+Warrior; the bonus of all three, from the second set on, only works as a Fighter. The six made of
+the mod's metals (Soulstone, Animite, Revenite, Wraithite, Aetherium and Nullsteel) serve **any
+class**:
 
-1. **Steelbound** (pre-HM: 14/20 hellstone + leather; 23 def): +3 top and +1 s. Good for any
-   Warrior.
-2. **Ironknuckle** (Adamantite/Titanium + Souls of Night; 40 def) — *the chain*: +8 top and +2 s of
-   window. More to build. From the moment you enter hardmode.
-3. **Ironchain** (12/18/14 Hallowed + 8/10/8 Souls of Might; 53 def, lime rarity) — *the chain
-   holds*: +6 top, **a hit taken costs you a quarter of your Combo instead of half**, and opening
-   a Gate **gives you back a quarter** of what it spends. From Skeletron Prime (until 2026-09-13
-   it was a second Adamantite set almost identical to Ironknuckle).
-4. **Titanfist** (6/8/6 Beetle Husk + 8/12/10 Nullsteel + 6/8/6 Souls of Might; 72 def, cyan
-   rarity) — *the finisher*, **the definitive pre-Moon Lord set**: +10 top, +2 s, **Gates last 25%
-   longer** (since 2026-09-17: the definitive set touches the prize, not just the opening blow)
-   **and burn 25% stronger** (since 2026-10-03), **and the Hook hits 50% harder and flies 4 tiles
-   farther**. Pieces: +12% crit +6% damage / +18%
-   damage +10% speed / +8% crit +12% movement. From Golem.
+| When | Set | Defense | The pieces | With all three | Made of |
+|---|---|---|---|---|---|
+| From the start | **Soulstone** | 10 | +2% critical chance / +2% damage / +5% movement speed | +6% damage for your Soul's class | 33 Soulstone Bar |
+| From the start | **Animite** | 16 | +4% critical chance / +4% damage / +8% movement speed | +10% damage for your Soul's class, and +2 defense | the Soulstone set + 27 Animite Bar |
+| The evil biome, the jungle, the Underworld | **Steelbound** | 23 | +5% melee critical strike chance / +7% melee damage / +6% melee speed and movement speed | +3 max Combo, and the Combo window lasts 1 second longer | 50 Hellstone Bar + 20 Leather |
+| The evil biome, the jungle, the Underworld | **Revenite** | 22 | +6% critical chance / +6% damage / +10% movement speed | +14% damage and +5% crit for your Soul's class, and +4 defense | the Animite set + 33 Revenite Bar |
+| Early hardmode | **Ironknuckle** | 40 | +6% melee speed / +10% melee damage and +6% melee speed / +6% melee critical strike chance and +10% movement speed | Combo caps 8 higher and lasts 2s longer | the Steelbound set + 31 Adamantite/Titanium Bar + 20 Soul of Night |
+| Early hardmode | **Wraithite** | 36 | +6% critical chance / +7% damage / +3% crit and +10% movement speed | +16% damage for your Soul's class, and +4 defense | 48 Wraithite Bar |
+| Early hardmode | **Aetherium** | 46 | +8% critical chance / +9% damage / +4% damage and +12% movement speed | +22% damage and +6% crit for your Soul's class, and +6 defense | the Wraithite set + 33 Aetherium Bar |
+| After the mechanical bosses | **Ironchain** | 53 | +8% melee critical strike chance / +10% melee damage / +10% melee speed and +8% movement speed | +6 max Combo; a hit taken costs a quarter of your Combo instead of half, and a sacrifice gives back a quarter of the Combo it spends | the Ironknuckle set + 31 Hallowed Bar + 26 Soul of Might |
+| After the mechanical bosses | **Nullsteel** | 58 | +10% critical chance / +12% damage / +5% damage and +14% movement speed | +30% damage and +10% crit for your Soul's class, and +8 defense | the Aetherium set + 40 Nullsteel Bar |
+| After Golem | **Titanfist** | 72 | +12% melee critical strike chance and +6% melee damage / +18% melee damage and +10% melee speed / +8% melee critical strike chance and +12% movement speed | +10 max Combo and a 2s longer window. Your gates stay open 25% longer and burn 25% stronger; the Hook hits 50% harder and reaches 4 tiles further | the Ironchain set + 14 Beetle Husk + 21 Nullsteel Bar + 20 Soul of Might |
 
 ## 7. Accessories — the Combo family (it fuses into one)
 
-- **Brawler's Wraps** (10 leather + 8 iron): +3 top, +0.75 s, +5% speed.
-- **Chain Breaker** (Wraps + Warrior Emblem + 10 Hallowed): +8 top, +8% speed.
-- **Endless Rhythm** (Wraps + Power Glove + 8 Souls of Might): +3 top, +3 s of window, +8% damage.
-- **Unbroken Wraps** (Chain Breaker + Endless Rhythm + 8 Souls of Sight, Mythril anvil): **both in
-  one slot** — +11 top, +3 s, +8% speed, +8% damage.
-- **Iron Covenant** (Unbroken Wraps + Eternal Bulwark + 8 Luminite bars, Ancient Manipulator):
-  **the whole family and the Warrior capstone in one hand** — +16 top, +4.5 s, +8% speed, +20%
-  damage, +12 defense, plus what the Bulwark gave the Swordsman and the Guardian.
-- **Rule:** a combined piece can't be equipped next to the ones it absorbed, and the Iron Covenant
-  and the Sanguine Covenant can't be worn together (both contain the Bulwark).
-- **Adrenaline Draught** (water + Daybloom + Blinkroot): +5 top and +2 s while it lasts.
+**Accessories -- the Combo family:** they fuse, and a fused piece gives what its parts gave in **one
+slot** plus a gift of its own (and is not worn beside what it absorbed). The table ends with the
+ones that serve your whole class:
+
+```
+Brawler's Wraps ─┬─ Chain Breaker ───┐
+                 └─ Endless Rhythm ──┴─ Unbroken Wraps ─┐
+Eternal Bulwark ────────────────────────────────────────┴─ Iron Covenant
+```
+
+| Accessory | What it does | Made of |
+|---|---|---|
+| **Brawler's Wraps** | +3 max Combo and a longer window before it drops | 10 Leather + 8 Iron/Lead Bar |
+| **Chain Breaker** | +8 max Combo. A bigger ceiling means a bigger payoff at the top | **Brawler's Wraps** + 1 Warrior Emblem + 10 Hallowed Bar |
+| **Endless Rhythm** | The Combo window runs 3 seconds longer -- reposition and dodge without dropping your chain | **Brawler's Wraps** + 1 Power Glove + 8 Soul of Might |
+| **Unbroken Wraps** | +11 max Combo and a 3s longer Combo window, +8% melee speed, +8% melee damage | **Chain Breaker** + **Endless Rhythm** + 8 Soul of Sight |
+| **Iron Covenant** | +16 max Combo and a 4.5s longer Combo window, +8% melee speed, +20% melee damage, +12 defense. Crimson Trail floods in 30% faster; your aura hits 20% harder and reaches 15% further | **Unbroken Wraps** + **Eternal Bulwark** + 8 Luminite Bar |
+| **Soul of Steel** | For any Warrior. +6% melee damage, +3% crit, +4 defense | 12 Iron/Lead Bar + 6 Leather, or sold by the Eternal |
+| **Chainbound Pauldron** | For any Warrior. +6% melee damage, +5 defense. When you are hit, its chains answer: your next melee or shield strike within 3 seconds deals 50% more damage | Dropped by Prototype-01 (always) |
+| **Eternal Bulwark** | The Warrior's capstone. Shores up EVERY Warrior mechanic at once -- Combo, Crimson Trail and the aura -- so it fits whichever subclass you took | **Soul of Steel** + 1 Avenger Emblem + 12 Luminite Bar |
+
+> The Iron Covenant and the Sanguine Covenant are not worn together: both contain the Bulwark. And
+> the **Adrenaline Draught** (water + Daybloom + Blinkroot) gives +5 max Combo and +2 s while it
+> lasts.
 
 ## 8. Stats — what to raise
 
@@ -259,16 +268,26 @@ After that, **Power** (+0.25% damage per point).
 > depth: **Soulstone** (surface/underground, set 8/14/11 bars) → **Animite** (10/16/13) →
 > **Revenite** (deep caverns, 12/20/16). All three sets are good for any class.
 
-| Boss | Fist | Armour | Accessories | How |
+| Boss | Weapons | Armour | Accessories | How |
 |---|---|---|---|---|
-| **King Slime** | Iron Knuckles (11; 8 iron + 5 wood) | Soulstone or vanilla | Hermes Boots, Cloud in a Bottle, Shackle | It stands still between jumps: hit it **up close** and practise not dropping the chain; the small slimes are good for keeping it |
-| **Eye of Cthulhu** | Prospector's Gauntlets (15; underground chests) or Iron Knuckles | Soulstone / Animite | + Band of Regeneration | It flies and charges: the punch has little reach, hit it on the turn after each charge, not chasing it |
-| **Eater / Brain** | Thornfist Gauntlets (17; 12 stingers + 6 spores + 2 vines, or Queen Bee) | Animite | + Feral Claws | They drop the **Bloodfeast Gauntlets** (24, life steal; Brain 1/2, Eater on death). The Eater passes right by you: punches to the body |
-| **Queen Bee** | Thornfist (17) or Bloodfeast (24) | Animite / Revenite | + Shark Tooth Necklace | When she charges horizontally it's your moment; clear the bees with punches without leaving her side |
-| **Skeletron** | Bloodfeast (24) / Molten Knuckles (20; 12 hellstone + 5 wood) | Revenite | + Obsidian Shield | The hands come to you: hit them; the head only when it spins close. Bloodfeast's life steal makes up for the punishment of fighting up close |
-| **Deerclops** | Bloodfeast / Molten | Revenite | + Fledgling Wings if you have them | Slow and standing: the fist's ideal scenario. Step out of its ice spikes and come back |
-| **Prototype-01** (the mod's boss) | Bloodfeast (24) or Molten (20) | Revenite (the mod's pre-HM top) or **Steelbound** (23 def; its +3 top and +1 s of window already count) | Feral Claws, Cross Necklace, boots + balloon | **Summon:** Corrupted Soul Core — the Eternal sells it for 3 gold, or 2 Ancient Battery + 6 Energy Crystal + 10 Damaged Circuit. Three phases: hit it when it closes in, back off from the core when it pulses. **Loot:** Prototype Core, Soul Alloy, **Soulforged Sabre (30)** and the **Prototype Learning Module** (+5% EXP forever, one per character) |
-| **Wall of Flesh** 🔓 | **Bloodfeast (24)** with the chain at the top (+40% with Combo Instinct and Limit Breaker) hits like the **Soulforged Sabre (30)**, which is a sword and doesn't build Combo; if your chain keeps getting split, the sword | Steelbound or Revenite | Wings, Feral Claws, Rage and Lifeforce potions | Build the bridge. When it dies, if your dominant affinity is Combo and you're level 20: **you become a Fighter**, get the **Training Gauntlet (34)** and your Combo **awakens** |
+| **King Slime** | Padded Fists (8), Iron Knuckles (11) | Soulstone (10) | Brawler's Wraps, Soul of Steel, Hermes Boots, Cloud in a Bottle | It stands still between jumps: hit it then, and clear the small slimes |
+| **Eye of Cthulhu** | Prospector's Gauntlets (15), Iron Knuckles (11) | Animite (16) | Brawler's Wraps, Soul of Steel, Band of Regeneration, Shackle | It comes to you: hit it on the turn after each charge |
+| **Eater / Brain** | Thornfist Gauntlets (17), Prospector's Gauntlets (15) | Animite (16) | Brawler's Wraps, Soul of Steel, Feral Claws | Eater: stand where its body passes. Brain: the Creepers first |
+| **Queen Bee** | Bloodfeast Gauntlets (24), Thornfist Gauntlets (17) | Revenite (22) | Brawler's Wraps, Soul of Steel, Feral Claws, Shark Tooth Necklace | She charges in a straight line: jump, and hit her as she passes |
+| **Skeletron** | Bloodfeast Gauntlets (24), Molten Knuckles (20) | Steelbound (23) | Brawler's Wraps, Soul of Steel, Feral Claws, Obsidian Skull | The hands first, then the head. Finish before dawn |
+| **Deerclops** | Bloodfeast Gauntlets (24), Molten Knuckles (20) | Steelbound (23) | Brawler's Wraps, Soul of Steel, Obsidian Shield | Stay close: far from everyone it cannot be hurt. Step out of the ice spikes |
+| **Prototype-01** | Bloodfeast Gauntlets (24), Molten Knuckles (20) | Steelbound (23) | Brawler's Wraps, Soul of Steel, Obsidian Shield, Lightning Boots | It copies YOUR class. Its attacks come in order, then it rests with the core bare: hit then |
+| **Wall of Flesh** | Bloodfeast Gauntlets (24), Molten Knuckles (20) | Steelbound (23) | Brawler's Wraps, Chainbound Pauldron, Rage and Ironskin Potions | A long bridge across the Underworld, and never stop walking |
+
+**How to call Prototype-01:** with the **Corrupted Soul Core**. The Eternal sells it for 3 gold once
+you carry a class Soul, or it is made at an anvil (2 Ancient Battery + 6 Energy Crystal + 10 Damaged
+Circuit). It is **four bosses in one**: it takes the form of YOUR Soul, so to you it comes with a
+sword in its hand, like a Warrior. Its attacks always come **in the same order**, and at the end it
+rests **with its core bare**: that is your moment.
+
+**What it drops:** Prototype Cores, Soul Alloy, the Soulforged Sabre, the accessory of its form (for
+you, the **Chainbound Pauldron**) and the **Prototype Learning Module**, which gives **+5%
+experience forever** (one per character).
 
 ## 10. Hardmode bosses — boss by boss
 
@@ -279,19 +298,23 @@ After that, **Power** (+0.25% damage per point).
 > as the rest is over. The mod's HM ores: **Wraithite** (caverns) →
 > **Aetherium** → **Nullsteel** (near the underworld), all with a set and a bar.
 
-| Boss | Fist | Armour | Accessories | How |
+| Boss | Weapons | Armour | Accessories | How |
 |---|---|---|---|---|
-| **Queen Slime** | Training Gauntlet (34) → **Mythril Brawlers (42)** (12 mythril/orichalcum + 5 wood) | Wraithite → **Ironknuckle** as soon as you have Adamantite/Titanium (12/18/14 bars + Souls of Night; 40 def, +8 top, +2 s) | **Brawler's Wraps** (10 leather + 8 iron), Wings, boots | Her crystals and minions are free chain. She lands between jumps: open the Gate there with the Hook |
-| **The Twins** | Mythril Brawlers (42) | Ironknuckle | Wraps, Mechanical Glove, Cross Necklace (hits taken split the chain: iframes are worth double) | The Fighter's worst boss: they fly. Hit Spazmatism when it charges (it comes on top of you by itself); leave Retinazer for last. Open the Gate when one passes close, with the Hook aimed at it |
-| **The Destroyer** | Mythril Brawlers | Ironknuckle | Wraps, Ankh Shield in progress | The Fighter's best boss: every segment that passes is a punch, the chain never drops. Take it to the top and **open Gate after Gate with the Hook at the head**; the impact splashes the segments close by |
-| **Skeletron Prime** | Mythril → with Hallowed, **Hallowed Knuckles (54)** (12 Hallowed + 8 Souls of Light) | Ironknuckle → once Prime falls, **Ironchain** (12/18/14 Hallowed + 8/10/8 Souls of Might; 53 def): a hit costs you a quarter of the chain and opening a Gate gives a quarter back | **Chain Breaker** (Wraps + Warrior Emblem + 10 Hallowed) and **Endless Rhythm** (Wraps + Power Glove + 8 Souls of Might) | The arms come to you: they're chain. The head spins close in its spin phase: that's the Gate |
-| **Prototype-02** (the mod's boss) | Hallowed Knuckles (54) | Ironchain | **Unbroken Wraps** (Chain Breaker + Endless Rhythm + 8 Souls of Sight): both in one slot | **Summon:** Awakened Soul Core (6 Prototype Core + 3 Souls of Might, Sight and Fright). It drops the **Soulforged Greatsaber (70)**: a sword without Combo, the highest raw DPS until Plaguebringer — good against flying bosses where Combo doesn't pay |
-| **Plantera** 🔓 | Hallowed Knuckles (54) | Ironchain | Unbroken Wraps, Charm of Myths | A big arena. In phase 1 she follows you at fist pace: top and Gate. In phase 2 her tentacles are chain. When she dies the **Gate of Bone** opens (4th sacrifice), the Gates burn 25% stronger, the window only halves the chain (+3 top, +1 s) and you'll see the **DEEPENED** banner |
-| **Golem** | With the Eclipse (Mothron, post-Plantera), **Nightfall Gauntlets (64)** (Broken Hero Sword + 12 Hallowed) | Ironchain → with its Beetle Husks, **Titanfist** (6/8/6 Husk + 8/12/10 Nullsteel + 6/8/6 Souls of Might; 72 def): Hook ×1.5 and +4 tiles, Gates +25% time and power | Unbroken Wraps, Fire Gauntlet | Standing and slow: the other boss made for you. Punches to the body, a Gate at every top. Its loose fists are extra chain |
-| **Duke Fishron** | **Plaguebringer Fists (78)** (12 Chlorophyte + 6 Beetle Husk) | Titanfist | Wings are a must, Master Ninja Gear (the dash puts you close), Frozen Turtle Shell | Hard: it charges and leaves. Hit it on its charges (it passes over you), open the Gate when it climbs back from below. Rope-a-Dope and Sure Footing pay here |
-| **Empress of Light** | Plaguebringer (78) | Titanfist | Ankh Shield, Master Ninja Gear, Star Veil | By day it's suicide for a brawler; at night, hit her on her horizontal passes and save the Gate for when she stands still casting |
-| **Lunatic Cultist** | Plaguebringer (78) | Titanfist | The full kit | He stands still between attacks: top + Gate. Careful with the clone: don't hit it |
-| **Moon Lord** 🔓 | Plaguebringer (78); **Luminite Knuckles (98)** and **Eternal Fury (116)** are post-ML | Titanfist | **Eternal Bulwark** (Soul of Steel + Avenger Emblem + 12 Luminite bars) → **Iron Covenant** (Unbroken Wraps + Bulwark + 8 Luminite): the whole family in one hand | The hands and the head open their eye at intervals: punches to the open eye, a Gate when it closes and you're close. When he dies the **Gate of Dusk** opens (5th sacrifice), the Gates burn 75% stronger than when you awoke, the window doesn't run at the top and the chain keeps two thirds (+6 top, +2 s), banner **PERFECTED** |
+| **Queen Slime** | Training Gauntlet (34), Mythril Brawlers (42) | Ironknuckle (40) | Brawler's Wraps, Wings, Warrior Emblem | She lands between jumps: that is your moment. At half life she flies |
+| **The Twins** | Mythril Brawlers (42) | Ironknuckle (40) | Brawler's Wraps, Wings, Cross Necklace | One at a time: Spazmatism comes close by itself |
+| **The Destroyer** | Mythril Brawlers (42), Hallowed Knuckles (54) | Ironknuckle (40) | Chain Breaker, Wings, Power Glove | Every segment that passes is a hit. Its probes drop hearts |
+| **Skeletron Prime** | Hallowed Knuckles (54) | Ironchain (53) | Chain Breaker, Endless Rhythm, Wings, Warrior Emblem | Go for the head, the arms can wait. Only at night |
+| **Prototype-02** | Hallowed Knuckles (54) | Ironchain (53) | Unbroken Wraps, Avenger Emblem, Mechanical Glove | Woken with the Awakened Soul Core, once the 3 mechanical bosses are down |
+| **Plantera** | Hallowed Knuckles (54) | Ironchain (53) | Unbroken Wraps, Mechanical Glove, Charm of Myths | Dig a wide arena in the underground jungle before you break the bulb |
+| **Golem** | Nightfall Gauntlets (64), Plaguebringer Fists (78) | Ironchain (53) | Unbroken Wraps, Fire Gauntlet, Ankh Shield | It barely moves: stay on it, and jump its fists |
+| **Duke Fishron / Empress of Light** | Plaguebringer Fists (78), Nightfall Gauntlets (64) | Titanfist (72) | Unbroken Wraps, Celestial Stone, Master Ninja Gear | Duke: on the beach, hit him as he charges. Empress: only at night |
+| **Lunatic Cultist + Pillars** | Plaguebringer Fists (78), Nightfall Gauntlets (64) | Titanfist (72) | Unbroken Wraps, Celestial Shell, Ankh Shield | Never hit his copies. Then the 4 Pillars: kill their armies to drop the shields |
+| **Moon Lord** | Plaguebringer Fists (78) | Titanfist (72) | Unbroken Wraps, Celestial Shell, Ankh Shield | Hit each eye while it is open: the hands, the head, then the core |
+| **After the Moon Lord** | Luminite Knuckles (98), Eternal Fury (116) | Titanfist (72) | Eternal Bulwark, Iron Covenant | Luminite and the Pillars' fragments make your last pieces |
+
+**How to call Prototype-02:** with the **Awakened Soul Core**. In hardmode the Eternal sells it for
+12 gold, or it is made from 6 Prototype Core + 3 Soul of Might + 3 Soul of Sight + 3 Soul of Fright.
+It drops the Refined Prototype Core and the Soulforged Greatsaber.
 
 ## 11. Common mistakes
 

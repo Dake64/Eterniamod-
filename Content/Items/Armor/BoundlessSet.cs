@@ -65,8 +65,9 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.SpectreBar, 8)
-                .AddIngredient<NullsteelBar>(8)
+                .AddIngredient<EverflowCrown>(1)
+                .AddIngredient(ItemID.SpectreBar, 6)
+                .AddIngredient<NullsteelBar>(6)
                 .AddIngredient(ItemID.SoulofMight, 6)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
@@ -91,8 +92,9 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.SpectreBar, 12)
-                .AddIngredient<NullsteelBar>(12)
+                .AddIngredient<EverflowRobe>(1)
+                .AddIngredient(ItemID.SpectreBar, 8)
+                .AddIngredient<NullsteelBar>(8)
                 .AddIngredient(ItemID.SoulofMight, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
@@ -117,8 +119,9 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.SpectreBar, 8)
-                .AddIngredient<NullsteelBar>(10)
+                .AddIngredient<EverflowLeggings>(1)
+                .AddIngredient(ItemID.SpectreBar, 6)
+                .AddIngredient<NullsteelBar>(7)
                 .AddIngredient(ItemID.SoulofMight, 6)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

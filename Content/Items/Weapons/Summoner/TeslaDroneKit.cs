@@ -24,9 +24,10 @@ namespace Eternia.Content.Items.Weapons.Summoner
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient<DroneChassis>(2)
-                .AddIngredient<ServoCore>(2)
-                .AddIngredient<CommandChip>(2)
+                .AddIngredient<ScoutDroneKit>(1)
+                .AddIngredient<DroneChassis>(1)
+                .AddIngredient<ServoCore>(1)
+                .AddIngredient<CommandChip>(1)
                 .AddIngredient<PlasmaCore>(4)
                 .AddTile(TileID.Anvils)
                 .Register();

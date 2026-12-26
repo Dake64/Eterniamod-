@@ -66,6 +66,13 @@ namespace Eternia.Content.Projectiles.Ranger.Guns
             Projectile.extraUpdates = 1;
         }
 
+        // It strikes along the line it has just flown, not only where it is: a fast round's step is longer than itself and a
+        // small foe together, and the Vortex Ripper's (28 pixels) went past one that stood at the wrong distance every
+        // time (2026-12-26, tools/engine-bench.ps1).
+        public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) =>
+            Projectile.velocity.LengthSquared() > 256f && Collision.CheckAABBvLineCollision(targetHitbox.TopLeft(), targetHitbox.Size(),
+                Projectile.Center - Projectile.velocity, Projectile.Center) ? true : null;
+
         // The heavy round: ai[2] on a bullet round (GunnerGun.Shoot), or marked on an arrow, which flies
         // vanilla's arrow AI and keeps its ai free (GunRoundLook.MarkHeavy: a Perfect Shot).
         protected bool Heavy => Projectile.ai[2] > 0f ||

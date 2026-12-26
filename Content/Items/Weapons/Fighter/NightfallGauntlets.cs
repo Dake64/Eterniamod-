@@ -73,8 +73,9 @@ namespace Eternia.Content.Items.Weapons.Fighter
         public override void AddRecipes()
         {
             CreateRecipe()
+                .AddIngredient<HallowedKnuckles>(1)
                 .AddIngredient(ItemID.BrokenHeroSword, 1)
-                .AddIngredient(ItemID.HallowedBar, 12)
+                .AddIngredient(ItemID.HallowedBar, 6)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
         }

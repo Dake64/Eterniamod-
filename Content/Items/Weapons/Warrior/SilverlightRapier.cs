@@ -102,8 +102,8 @@ namespace Eternia.Content.Items.Weapons.Warrior
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddRecipeGroup("EterniaSilver", 10)
-                .AddIngredient(ItemID.Wood, 4)
+                .AddIngredient<TrainingBlade>(1)
+                .AddRecipeGroup("EterniaSilver", 8)
                 .AddTile(TileID.Anvils)
                 .Register();
         }

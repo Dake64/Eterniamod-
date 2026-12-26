@@ -117,52 +117,90 @@ que en cualquier otra cosa.
 
 ## 9. Armas por etapa
 
-Cualquier **arma de filo de sangrado**. Como Espadachín tus golpes **siempre** aplican
-sangrado (te saltas la tirada que hacen los otros Guerreros), así que **elige por DAÑO puro**.
+Cualquier **arma de filo de sangrado**. Como Espadachín tus golpes **siempre** hacen sangrar (te
+saltas la tirada que hacen los otros Guerreros), y desde la 0.12 **cada espada pelea a su manera**:
+una pone trampas, otra es un látigo de hueso, otra late como un corazón. Elige por daño **y por cómo
+te gusta pelear**.
 
-| Etapa | Arma | Daño |
-|---|---|---|
-| Pre-HM | Bloodletter Blade | 30 |
-| Post-Muro | Sanguine Cleaver (14 barras Adamantita/Titanio) | 48 |
-| Jefes mecánicos | Hallowed Bloodletter | 62 |
-| Post-Plantera | Crimson Requiem | 92 |
-| Endgame | Exsanguinator (barras lunares) | 112 |
+(Los números, las recetas y lo que hace cada una salen del juego, de la 0.12. **Izquierdo** y
+**derecho** son los clics; **mantén**, dejar el clic apretado.)
 
-**Bonus:** tus espadas lanzan un **tajo de sangrado a distancia** (25–40 bloques según la
-espada; las tres iniciales, más corto) que también sangra y carga la barra. Úsalo contra jefes
-voladores. **Antes del Muro el tajo hace el 70 % del daño de la espada; en hardmode, el 100 %. Sale como mucho una vez cada medio segundo** (desde el 24-09-2026: en cada golpe, una espada rápida lo lanzaba cuatro veces por segundo y pegaba el doble que una de vanilla de su etapa).
+| Cuándo | Arma | Daño | Qué hace | Cómo se consigue |
+|---|---|---|---|---|
+| Desde el principio | **Training Blade** | 8 | Dos cortes y un tercero que va a donde apuntas: arriba levanta, abajo clava | 10 Wood |
+| Desde el principio | **Serrated Iron Blade** | 9 | **Mantén el izquierdo** para serrar dentro del enemigo y suelta para desgarrar la herida | **Training Blade** + 8 Iron/Lead Bar |
+| Desde el principio | **Silverlight Rapier** | 10 | **Izquierdo:** Puntadas rápidas y una estocada larga cada tres. **Derecho:** Atraviesas al enemigo sin que te toque | **Training Blade** + 8 Silver/Tungsten Bar |
+| Desde el principio | **Hunter's Warblade** | 15 | **Izquierdo:** Hoja plegable: corta y rápida, o larga y pesada. **Derecho:** La cambias; el cambio también golpea | **Serrated Iron Blade** + 10 Gold/Platinum Bar |
+| Bioma maligno, jungla e Inframundo | **Dread Reaver** | 19 | Cada corte arrastra enemigos; el tercero es la siega, doble a los que agonizan | Cae de Eye of Cthulhu (50%) |
+| Bioma maligno, jungla e Inframundo | **Corruptor's Ripper** | 16 | **Izquierdo:** Reveses bajos y una estocada que escupe llama maldita. **Derecho:** Deja sus fauces en el suelo como trampa | **Serrated Iron Blade** + 8 Demonite/Crimtane Bar + 5 Shadow Scale/Tissue Sample |
+| Bioma maligno, jungla e Inframundo | **Revenite Cleaver** | 22 | Late un corazón en ella: corta con el latido y pega mucho más | 14 Revenite Bar |
+| Bioma maligno, jungla e Inframundo | **Molten Gutripper** | 25 | **Mantén el izquierdo** para calentarla; suéltala al rojo blanco y parte el suelo | **Hunter's Warblade** + 10 Hellstone Bar |
+| Bioma maligno, jungla e Inframundo | **Thornrender** | 24 | **Izquierdo:** Cada corte planta una espina, hasta 6. **Derecho:** Florecen todas a la vez | 12 Bee Wax + 8 Stinger + 6 Jungle Spores, o cae de Queen Bee (33.3%) |
+| Tras Skeletron | **Bonewarden Sabre** | 19 | **Izquierdo:** Su espinazo llega a 15 casillas y dobla las esquinas. **Mantén el izquierdo** para dejarla estirada | Cofres de la Mazmorra, o cae de enemigos de la Mazmorra (1.7%) |
+| Tras Skeletron | **Soulforged Sabre** | 30 | **Izquierdo:** Devuelve los disparos enemigos; cada uno carga una cadena de alma. **Derecho:** Una guardia que desvía todo disparo | 10 Prototype Core, o cae de Prototype-01 (siempre) |
+| Inicio del hardmode | **Bloodletter Blade** | 30 | **Izquierdo:** Dos cortes y una embestida a través del enemigo. **Derecho:** Dale el 5% de tu vida: crece durante 8 s | Tu regalo al despertar |
+| Inicio del hardmode | **Quicksilver Fang** | 32 | Daga, espada o lanza: toma la forma que pide la distancia | **Silverlight Rapier** + 10 Mythril/Orichalcum Bar |
+| Inicio del hardmode | **Sanguine Cleaver** | 48 | **Izquierdo:** Cortes anchos y pesados. **Mantén el derecho** en tres pasos: el último lanza la guillotina | **Molten Gutripper** + 10 Adamantite/Titanium Bar |
+| Tras los jefes mecánicos | **Hallowed Bloodletter** | 62 | **Izquierdo:** Tres almas: cortes anchos, estocadas largas o dos hojas que giran. **Derecho:** Pasas a la siguiente alma | **Quicksilver Fang** + 10 Hallowed Bar + 5 Soul of Might + 5 Soul of Sight + 5 Soul of Fright |
+| Tras los jefes mecánicos | **Nullsteel Reaver** | 62 | De cerca es una espada; de lejos corta por una grieta donde apuntas | **Revenite Cleaver** + 10 Nullsteel Bar |
+| Tras los jefes mecánicos | **Chlorophyte Hemoblade** | 64 | **Mantén el izquierdo:** Lanzada, sierra donde está el cursor y suelta pétalos que persiguen | **Thornrender** + 12 Chlorophyte Bar |
+| Tras los jefes mecánicos | **Soulforged Greatsaber** | 70 | **Izquierdo:** Cortes pesados; cuatro que acierten cargan una celda de alma, 3 como máximo. **Derecho:** Aprieta el gatillo cuando muerde | **Soulforged Sabre** + 8 Refined Prototype Core, o cae de Prototype-02 (siempre) |
+| Tras Plantera | **Crimson Requiem** | 92 | **Izquierdo:** Dos cortes y una campanada; la quinta marca del enemigo estalla. **Mantén el derecho:** Pétalos de sangre siguen tu cursor | **Hallowed Bloodletter** + 1 Broken Hero Sword + 6 Hallowed Bar + 8 Chlorophyte Bar, o cae de Mothron (25%) |
+| Tras Golem | **Titan's Gutcleaver** | 84 | **Izquierdo:** Un tajo que rompe el suelo y otro que lanza enemigos al aire. **Derecho:** Salta y cae con la hoja por delante | **Sanguine Cleaver** + 8 Beetle Husk + 8 Chlorophyte Bar |
+| Tras el Moon Lord | **Exsanguinator** | 112 | **Izquierdo:** Cada estocada llena el tanque de sangre. **Derecho:** La inyectas entera: el enemigo revienta por dentro | **Crimson Requiem** + 12 Luminite Bar + 10 Solar Fragment |
+
+**El tajo a distancia:** casi todas tus espadas lanzan además un **tajo de sangrado** que vuela,
+hace sangrar y carga la gota. Úsalo contra jefes voladores. Antes del Muro hace el 70 % del daño de
+la espada; en hardmode, el 100 %. Sale como mucho una vez cada medio segundo. No lo tienen las que
+ya llegan lejos por su cuenta (el Bonewarden Sabre y el Chlorophyte Hemoblade), y las que cambian de
+forma solo en una de ellas (Hunter's Warblade, Quicksilver Fang, Hallowed Bloodletter y Nullsteel
+Reaver).
 
 ## 10. Armadura y accesorios
 
-- **Pre-HM:** no hay set de Guerrero orientado a sangrado (Steelbound potencia Combo, otra
-  rama). Usa mineral genérico (Revenite) o armadura vanilla mientras subes afinidad.
-- **Hardmode — la escalera del Espadachín (tres sets, tres identidades):**
-  1. **Hemocarnage** (Adamantita/Titanio + Almas de Noche; 43 def, rareza rosa-violeta) — *la
-     economía*: Rastro ×1,6. La técnica siempre cargada. Desde que entras a Hardmode.
-  2. **Gorewrought** (Hallowed + Almas de Miedo, 12/18/14 barras + 8/10/8 almas; 53 def, rareza
-     lima) — *la herida*: **+20 % de daño contra enemigos sangrando, tus heridas sangran 3 s
-     más y la Ejecución Carmesí pega ×2**. Piezas: +10 % crit / +14 % daño +6 % velocidad /
-     +8 % crit +10 % movimiento. Renuncia a propósito al Rastro extra de Hemocarnage: es la
-     respuesta "pego más fuerte" a su "ejecuto más veces"; tú eliges. Desde Skeletron Prime.
-  3. **Carnifex** (6/8/6 Beetle Husk + 8/12/10 barras de Nullsteel + 6/8/6 Almas de Miedo;
-     72 def, rareza cian) — *el verdugo*, **la definitiva pre-Moon Lord**: Rastro ×1,3, +25 %
-     contra sangrando, la Ejecución pega ×2,5 **y cada enemigo que mata devuelve 15 de Rastro**
-     (el "peaje": en una horda la Q se encadena sola; contra un jefe no devuelve nada, porque
-     un jefe nunca muere a la ejecución). Piezas: +12 % crit +6 % daño / +18 % daño +10 %
-     velocidad / +8 % crit +12 % movimiento. Desde Golem: te lleva por Fishron, la Emperatriz,
-     el Cultista, los Pilares y es lo que llevas contra Moon Lord.
-- **Accesorios — la familia del Rastro (desde el 13-09-2026 se funde en uno):**
-  - **Bloodletter Band** (Shackle + 8 barras malignas + 6 escamas): ×1,3 y +4 % crit. Pre-HM no hace nada.
-  - **Hemophage Sigil** (Band + Warrior Emblem + 10 Almas de Noche): ×1,35 y +5 % melee.
-  - **Crimson Chalice** (Band + Cross Necklace + 8 Almas de Miedo): ×1,35, +8 % crit, regen y algo de robo de vida.
-  - **Crimson Reliquary** (Sigil + Chalice + 8 Almas de Vista, yunque de Mithril): **los dos en un solo
-    hueco** — ×1,8 al Rastro, +5 % melee, +12 % crit, regen y robo de vida. Da lo mismo que las dos
-    piezas (×1,82); el premio es el hueco que libera.
-  - **Sanguine Covenant** (Reliquary + Eternal Bulwark + 8 barras lunares, Manipulador Antiguo; post-Moon
-    Lord): **toda la familia y la capstone del Guerrero en un dedo** — ×2,3 al Rastro, +17 % melee,
-    +12 % crit, +12 de defensa, regen, y lo que el Bulwark daba a Peleador y Escudero. Tres huecos → uno.
-  - **Regla:** una pieza combinada **no se puede equipar junto a las piezas que absorbió** (el juego lo
-    impide al arrastrarla): los multiplicadores se multiplican y contarían dos veces.
+**Armaduras:** una escalera: cada set tuyo **se hace con el anterior**. Las piezas sirven a
+cualquier Guerrero; el bono de las tres, desde el segundo set, solo funciona siendo Espadachín. Los
+seis de los metales del mod (Soulstone, Animite, Revenite, Wraithite, Aetherium y Nullsteel) sirven
+a **cualquier clase**:
+
+| Cuándo | Set | Defensa | Las piezas | Con las tres | De qué se hace |
+|---|---|---|---|---|---|
+| Desde el principio | **Soulstone** | 10 | +2% de crítico / +2% de daño / +5% de velocidad al moverte | +6% de daño para la clase de tu Alma | 33 Soulstone Bar |
+| Desde el principio | **Animite** | 16 | +4% de crítico / +4% de daño / +8% de velocidad al moverte | +10% de daño para la clase de tu Alma y +2 de defensa | el set Soulstone + 27 Animite Bar |
+| Bioma maligno, jungla e Inframundo | **Steelbound** | 23 | +5% de crítico cuerpo a cuerpo / +7% de daño cuerpo a cuerpo / +6% de velocidad cuerpo a cuerpo y al moverte | +3 de Combo máximo, y la ventana del Combo dura 1 s más | 50 Hellstone Bar + 20 Leather |
+| Bioma maligno, jungla e Inframundo | **Revenite** | 22 | +6% de crítico / +6% de daño / +10% de velocidad al moverte | +14% de daño y +5% de crítico para la clase de tu Alma, y +4 de defensa | el set Animite + 33 Revenite Bar |
+| Inicio del hardmode | **Hemocarnage** | 43 | +10% de crítico cuerpo a cuerpo / +12% de daño cuerpo a cuerpo y un poco de robo de vida / +6% de crítico cuerpo a cuerpo y +8% de velocidad al moverte | El Crimson Trail sube un 60% más rápido | el set Steelbound + 31 Adamantite/Titanium Bar + 20 Soul of Night |
+| Inicio del hardmode | **Wraithite** | 36 | +6% de crítico / +7% de daño / +3% de crítico y +10% de velocidad al moverte | +16% de daño para la clase de tu Alma y +4 de defensa | 48 Wraithite Bar |
+| Inicio del hardmode | **Aetherium** | 46 | +8% de crítico / +9% de daño / +4% de daño y +12% de velocidad al moverte | +22% de daño y +6% de crítico para la clase de tu Alma, y +6 de defensa | el set Wraithite + 33 Aetherium Bar |
+| Tras los jefes mecánicos | **Gorewrought** | 53 | +10% de crítico cuerpo a cuerpo / +14% de daño cuerpo a cuerpo y +6% de velocidad cuerpo a cuerpo / +8% de crítico cuerpo a cuerpo y +10% de velocidad al moverte | +20% de daño a los que sangran, tus heridas duran 3 s más y Crimson Execution pega el doble | el set Hemocarnage + 31 Hallowed Bar + 26 Soul of Fright |
+| Tras los jefes mecánicos | **Nullsteel** | 58 | +10% de crítico / +12% de daño / +5% de daño y +14% de velocidad al moverte | +30% de daño y +10% de crítico para la clase de tu Alma, y +8 de defensa | el set Aetherium + 40 Nullsteel Bar |
+| Tras Golem | **Carnifex** | 72 | +12% de crítico cuerpo a cuerpo y +6% de daño cuerpo a cuerpo / +18% de daño cuerpo a cuerpo y +10% de velocidad cuerpo a cuerpo / +8% de crítico cuerpo a cuerpo y +12% de velocidad al moverte | El Crimson Trail sube un 30% más rápido y haces +25% de daño a los que sangran. Crimson Execution pega un 150% más y cada enemigo que mata devuelve 15 | el set Gorewrought + 14 Beetle Husk + 21 Nullsteel Bar + 20 Soul of Fright |
+
+El bono del Steelbound es para el Combo, no para el sangrado; pero tu primer set de hardmode se hace
+con él, así que no lo tires.
+
+**Accesorios — la familia del Rastro:** se funden, y la pieza fundida da lo de sus partes en **un
+solo hueco** más su propio regalo (y no se lleva junto a lo que absorbió). La tabla acaba con los
+que sirven a toda tu clase:
+
+```
+Bloodletter Band ─┬─ Hemophage Sigil ──┐
+                  └─ Crimson Chalice ──┴─ Crimson Reliquary ─┐
+Eternal Bulwark ─────────────────────────────────────────────┴─ Sanguine Covenant
+```
+
+| Accesorio | Qué hace | De qué se hace |
+|---|---|---|
+| **Bloodletter's Band** | El Crimson Trail sube un 30% más rápido con cada herida | 1 Shackle + 8 Demonite/Crimtane Bar + 6 Shadow Scale/Tissue Sample |
+| **Hemophage Sigil** | El Crimson Trail sube un 35% más rápido; +5% de daño cuerpo a cuerpo | **Bloodletter's Band** + 1 Warrior Emblem + 10 Soul of Night |
+| **Crimson Chalice** | El Crimson Trail sube más rápido, y tus críticos te devuelven vida | **Bloodletter's Band** + 1 Cross Necklace + 8 Soul of Fright |
+| **Crimson Reliquary** | El Crimson Trail sube un 80% más rápido, +5% de daño y +12% de crítico cuerpo a cuerpo. Regenera vida despacio y roba un poco de vida | **Hemophage Sigil** + **Crimson Chalice** + 8 Soul of Sight |
+| **Sanguine Covenant** | El Crimson Trail sube un 130% más rápido, +17% de daño y +12% de crítico cuerpo a cuerpo, +12 de defensa. Regenera vida despacio y roba un poco de vida. +5 de Combo máximo y 1,5 s más; tu aura pega un 20% más y llega un 15% más lejos | **Crimson Reliquary** + **Eternal Bulwark** + 8 Luminite Bar |
+| **Soul of Steel** | Para cualquier Guerrero. +6% de daño cuerpo a cuerpo, +3% de crítico, +4 de defensa | 12 Iron/Lead Bar + 6 Leather, o lo vende el Eterno |
+| **Chainbound Pauldron** | Para cualquier Guerrero. +6% de daño cuerpo a cuerpo, +5 de defensa. Cuando te golpean, sus cadenas responden: tu siguiente golpe o pulso de escudo en 3 s hace un 50% más de daño | Cae de Prototype-01 (siempre) |
+| **Eternal Bulwark** | La pieza final del Guerrero: sirve a TODAS sus mecánicas a la vez (Combo, Crimson Trail y aura), así que encaja con cualquier subclase | **Soul of Steel** + 1 Avenger Emblem + 12 Luminite Bar |
+
+> Los accesorios del Rastro **no hacen nada antes del Muro**: ahí todavía no tienes la gota.
 
 ## 11. 🔁 El bucle de combate
 
@@ -198,26 +236,26 @@ con la siguiente.
 superficie/subsuelo) → **Animite** (T2) → **Revenite** (T3, cavernas profundas). Cada uno tiene
 set de armadura y barra propios.
 
-| Jefe | Espada de sangrado (cómo se consigue) | Armadura | Accesorios (vanilla) |
-|---|---|---|---|
-| **King Slime** | Serrated Iron Blade (9) — 8 barras de hierro/plomo + 5 madera | Soulstone (8/14 barras) o vanilla | Hermes Boots, Cloud in a Bottle, Shackle |
-| **Eye of Cthulhu** | Silverlight Rapier (10, plata/tungsteno) → EoC dropea **Dread Reaver (19)** al 50 % | Soulstone / Animite | + Band of Regeneration |
-| **Eater / Brain** | **Corruptor's Ripper (16)** — 10 barras demonita/crimtane + 5 escamas/tejido; o Hunter's Warblade (15, oro/platino) | Animite (10/16 barras) | + Feral Claws (velocidad melee) |
-| **Queen Bee** | **Thornrender (24)** — lo dropea al 33 %, o 12 cera + 8 aguijón + 6 esporas | Animite / Revenite | + Shark Tooth Necklace |
-| **Skeletron** | Thornrender / **Bonewarden Sabre (19)** — cofres de la mazmorra, o 1/60 de Angry Bones, Dark Caster y Cursed Skull | Revenite (12/20 barras) | + Obsidian Shield |
-| **Deerclops** | Bonewarden Sabre (19) | Revenite | + Fledgling Wings si las tienes |
-| **Prototype-01** (jefe del mod) | **Revenite Cleaver (22)** (14 barras Revenite) o **Molten Gutripper (25)** (12 hellstone + 5 madera) | **Revenite** (tope pre-HM del mod) o Steelbound (hellstone; su bonus es de Combo, no de sangrado) | Feral Claws, Cross Necklace, botas + globo |
-| **Wall of Flesh** | **Soulforged Sabre (30)** — lo dropea Prototype-01; es melee y **no sangra**, pero es con diferencia la mayor DPS pre-HM (30/20 y su media luna). Alternativa que sangra: Molten Gutripper (25) | Revenite o Molten vanilla | Wings, Feral Claws, pociones de Rage/Lifeforce |
+| Jefe | Armas | Armadura | Accesorios | Cómo |
+|---|---|---|---|---|
+| **King Slime** | Serrated Iron Blade (9), Silverlight Rapier (10) | Soulstone (10) | Soul of Steel, Hermes Boots, Cloud in a Bottle | Se queda quieto entre salto y salto: pégale ahí, y limpia los slimes pequeños |
+| **Eye of Cthulhu** | Hunter's Warblade (15), Silverlight Rapier (10) | Animite (16) | Soul of Steel, Band of Regeneration, Shackle | Viene hacia ti: pégale en el giro tras cada embestida |
+| **Eater / Brain** | Dread Reaver (19), Hunter's Warblade (15) | Animite (16) | Soul of Steel, Feral Claws | Devorador: ponte por donde pasa su cuerpo. Cerebro: primero los Creepers |
+| **Queen Bee** | Revenite Cleaver (22), Corruptor's Ripper (16) | Revenite (22) | Soul of Steel, Feral Claws, Shark Tooth Necklace | Embiste en línea recta: salta y pégale cuando pasa |
+| **Skeletron** | Thornrender (24), Revenite Cleaver (22) | Revenite (22) | Soul of Steel, Feral Claws, Obsidian Skull | Primero las manos, luego la cabeza. Acaba antes del amanecer |
+| **Deerclops** | Bonewarden Sabre (19), Thornrender (24) | Revenite (22) | Soul of Steel, Obsidian Shield | Quédate cerca: lejos de todos no se le puede hacer daño. Sal de las púas de hielo |
+| **Prototype-01** | Molten Gutripper (25), Thornrender (24) | Steelbound (23) | Soul of Steel, Obsidian Shield, Lightning Boots | Copia TU clase. Sus ataques van en orden y luego descansa con el núcleo al aire: pégale ahí |
+| **Wall of Flesh** | Soulforged Sabre (30), Molten Gutripper (25) | Steelbound (23) | Soul of Steel, Chainbound Pauldron, Rage and Ironskin Potions | Un puente largo por el Inframundo, y nunca dejes de caminar |
 
-**Cómo invocar a Prototype-01:** el **Corrupted Soul Core** — se lo compras al Eternal por 3 de oro
-en cuanto llevas un Soul de clase, o lo crafteas en un yunque con 2 Ancient Battery (1/20 de los
-enemigos de la Mazmorra) + 6 Energy Crystal (1/4 de las Cabezas de Meteorito) + 10 Damaged Circuit
-(1/2 de la Mazmorra). Todo pre-hardmode. Es el cierre de pre-hardmode: ve con el kit del Muro.
+**Cómo llamar a Prototype-01:** con el **Corrupted Soul Core**. Lo vende el Eterno por 3 de oro en
+cuanto llevas un Alma de clase, o se fabrica en un yunque (2 Ancient Battery + 6 Energy Crystal + 10
+Damaged Circuit). Es **cuatro jefes en uno**: toma la forma de TU Alma, así que a ti te sale con una
+espada en la mano, como un Guerrero. Sus ataques van siempre **en el mismo orden** y al final
+descansa **con el núcleo al aire**: ese es tu momento.
 
-**Lo que suelta Prototype-01:** 8-15 Prototype Core, 2-4 Soul Alloy, el Soulforged Sabre y, desde el
-13-09-2026, el **Prototype Learning Module**: un consumible que se alza sobre la cabeza como un
-Cristal de Vida y te da **+5 % de experiencia para siempre**. Es **uno por personaje**: la segunda
-copia no se puede usar (lo dice su tooltip) y solo sirve para otro jugador o para venderla.
+**Lo que suelta:** Prototype Core, Soul Alloy, el Soulforged Sabre, el accesorio de su forma (para
+ti, **Chainbound Pauldron**) y el **Prototype Learning Module**, que da **+5 % de experiencia para
+siempre** (uno por personaje).
 
 > 🩸 **Al matar el Muro con nivel 20 te conviertes en Espadachín** y recibes la **Bloodletter Blade (30)** — tu
 > arma insignia. Aquí empiezan el Rastro Carmesí y la Q. Desde aquí, una espada que **sangra**
@@ -235,28 +273,24 @@ copia no se puede usar (lo dice su tooltip) y solo sirve para otro jugador o par
 **Aetherium** (cavernas profundas) → **Nullsteel** (cerca del inframundo). Los tres tienen set y
 barra; Nullsteel además hace el **Nullsteel Reaver (62)**.
 
-| Jefe | Espada de sangrado | Armadura | Accesorios clave |
-|---|---|---|---|
-| **Queen Slime** | Bloodletter Blade (30) → **Quicksilver Fang (32)** (12 Mithril/Oricalco + 4 madera) | Wraithite → **Hemocarnage** en cuanto tengas Adamantita/Titanio (12/18 barras + Almas de Noche) | **Hemophage Sigil** (Bloodletter Band + Warrior Emblem + 10 Almas de Noche): ×1,35 al Rastro. Wings, botas |
-| **Los Gemelos** | **Sanguine Cleaver (48)** (14 barras Adamantita/Titanio + 6 madera) — usa el **tajo a distancia** (llega a ~28 tiles; la guillotina cargada, 16-23), vuelan | Hemocarnage (+60 % Rastro) | Hemophage Sigil, Mechanical Glove, wings |
-| **The Destroyer** | Sanguine Cleaver (48) — tu sangrado prende en **todos los segmentos** | Hemocarnage | Hemophage Sigil, Ankh Shield en progreso |
-| **Skeletron Prime** | Sanguine Cleaver (48) → con los tres mecánicos muertos, **Hallowed Bloodletter (62)** (14 Hallowed + 5 Might + 5 Sight + 5 Fright) | Hemocarnage → al caer Prime, **Gorewrought** (12/18/14 Hallowed + 8/10/8 Almas de Miedo): +20 % vs sangrando, +3 s de herida, Q ×2 | + con Almas de Miedo, **Crimson Chalice** (Bloodletter Band + Cross Necklace + 8 Almas de Miedo): ×1,35; con el Sigil, ×1,82 |
-| **Prototype-02** (jefe del mod) | Hallowed Bloodletter (62) / Nullsteel Reaver (62) | Gorewrought | Con los tres mecánicos muertos, **Crimson Reliquary** (Sigil + Chalice + 8 Almas de Vista): los dos en un hueco, ×1,8 |
-| **Plantera** 🔓 | Hallowed Bloodletter / Nullsteel Reaver (62) / **Chlorophyte Hemoblade (64)** (16 barras) | Gorewrought | Crimson Reliquary |
-| **Golem** | Chlorophyte Hemoblade (64) → sus Beetle Husk hacen la siguiente | Gorewrought → con sus Beetle Husk, **Carnifex** (6/8/6 Husk + 8/12/10 Nullsteel + 6/8/6 Almas de Miedo): la definitiva pre-Moon Lord | Fire Gauntlet, Celestial Stone |
-| **Duke Fishron** | **Titan's Gutcleaver (84)** (8 Beetle Husk + 12 Chlorophyte) | Carnifex | Wings imprescindibles, Celestial Shell |
-| **Empress of Light** | Titan's Gutcleaver (84) | Carnifex | Ankh Shield, Master Ninja Gear |
-| **Lunatic Cultist** | **Crimson Requiem (92)** (Broken Hero Sword + 12 Hallowed + 8 Chlorophyte; Mothron lo dropea al 25 %) | Carnifex | kit completo |
-| **Moon Lord** 🔓 | Crimson Requiem (92) → tras los Pilares, **Exsanguinator (112)** (16 barras lunares + 10 fragmentos solares) | Carnifex (Rastro ×1,3, +25 % vs sangrando, Q ×2,5 y 15 de Rastro por muerte) | **Eternal Bulwark** (Soul of Steel + Avenger Emblem + 12 barras lunares): ×1,3 Rastro + 12 % melee → con el Reliquary y 8 barras lunares, **Sanguine Covenant**: toda la familia en un hueco (×2,3, +17 % melee, +12 def) |
+| Jefe | Armas | Armadura | Accesorios | Cómo |
+|---|---|---|---|---|
+| **Queen Slime** | Bloodletter Blade (30), Quicksilver Fang (32) | Hemocarnage (43) | Hemophage Sigil, Wings, Warrior Emblem | Aterriza entre salto y salto: ese es tu momento. A media vida vuela |
+| **The Twins** | Sanguine Cleaver (48), Quicksilver Fang (32) | Hemocarnage (43) | Hemophage Sigil, Wings, Cross Necklace | De uno en uno: Spazmatism se acerca solo |
+| **The Destroyer** | Sanguine Cleaver (48) | Hemocarnage (43) | Hemophage Sigil, Wings, Power Glove | Cada segmento que pasa es un golpe. Sus sondas sueltan corazones |
+| **Skeletron Prime** | Sanguine Cleaver (48) | Hemocarnage (43) | Hemophage Sigil, Wings, Warrior Emblem | Ve a la cabeza, los brazos pueden esperar. Solo de noche |
+| **Prototype-02** | Hallowed Bloodletter (62), Nullsteel Reaver (62) | Gorewrought (53) | Crimson Reliquary, Avenger Emblem, Mechanical Glove | Se despierta con el Awakened Soul Core, cuando han caído los 3 jefes mecánicos |
+| **Plantera** | Chlorophyte Hemoblade (64), Hallowed Bloodletter (62) | Gorewrought (53) | Crimson Reliquary, Mechanical Glove, Charm of Myths | Cava una arena ancha en la jungla subterránea antes de romper el bulbo |
+| **Golem** | Crimson Requiem (92), Chlorophyte Hemoblade (64) | Gorewrought (53) | Crimson Reliquary, Fire Gauntlet, Ankh Shield | Casi no se mueve: quédate encima y salta sus puños |
+| **Duke Fishron / Empress of Light** | Titan's Gutcleaver (84), Crimson Requiem (92) | Carnifex (72) | Crimson Reliquary, Celestial Stone, Master Ninja Gear | Duque: en la playa, pégale cuando embiste. Emperatriz: solo de noche |
+| **Lunatic Cultist + Pillars** | Crimson Requiem (92), Titan's Gutcleaver (84) | Carnifex (72) | Crimson Reliquary, Celestial Shell, Ankh Shield | Nunca golpees a sus copias. Luego los 4 Pilares: mata a sus ejércitos para bajar los escudos |
+| **Moon Lord** | Crimson Requiem (92), Titan's Gutcleaver (84) | Carnifex (72) | Crimson Reliquary, Celestial Shell, Ankh Shield | Pega a cada ojo mientras está abierto: las manos, la cabeza y luego el núcleo |
+| **After the Moon Lord** | Exsanguinator (112) | Carnifex (72) | Eternal Bulwark, Sanguine Covenant | La Luminite y los fragmentos de los Pilares hacen tus últimas piezas |
 
-**Cómo invocar a Prototype-02:** el **Awakened Soul Core** — 6 Prototype Core (de Prototype-01) +
-3 Almas de Poder + 3 de Vista + 3 de Miedo. Es decir, después de los tres mecánicos. Dropea el
-**Soulforged Greatsaber (70, melee, no sangra)**: mucho daño crudo (como una Chlorophyte
-Hemoblade), pero sin Rastro. Buena para Golem/Duke si te falta el Titan's; mala idea si dependes de la Q.
+**Cómo llamar a Prototype-02:** con el **Awakened Soul Core**. En hardmode lo vende el Eterno por 12
+de oro, o se fabrica con 6 Prototype Core + 3 Soul of Might + 3 Soul of Sight + 3 Soul of Fright.
+Suelta el Refined Prototype Core y el Soulforged Greatsaber.
 
 > 🩸 **Contra jefes multi-parte (Gemelos, Destructor, Moon Lord):** desde Plantera, una sola Q
 > hace sangrar TODAS las partes a la vez y cada una te paga ingreso pasivo. Es el mejor
 > escenario de tu mecánica.
-
-> **Nota de armadura:** no hay set de Guerrero pre-HM orientado a sangrado (Steelbound potencia
-> Combo). Hasta Hemocarnage, mineral del mod o vanilla — lo que importa pre-HM es la afinidad.

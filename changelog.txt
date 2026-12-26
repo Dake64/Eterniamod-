@@ -1,10 +1,20 @@
-0.11.1 -- the house banners are back
+0.12 -- every weapon fights its own way
 
-- FIXED (a player's report): the Eternal had no map icon. It was missing from the housing menu, the
-  map and the minimap, its house banner was empty, and the banners of your other NPCs could
-  vanish. All of them show again. Your NPCs and their houses were never touched.
+- EVERY WEAPON FIGHTS ITS OWN WAY: each of the 189 weapons of the twelve subclasses has moves of its
+  own, most with a second one on right click, and a new drawing that shows how it fights.
+- PROTOTYPE-01 COPIES YOUR CLASS: four bosses in one. Each form has its own entrance, body, attacks
+  and accessory. Its attacks come in a fixed order and end in a rest with the core bare: hit then.
+- THE 48 ARMOUR SETS, the other 36 accessories and the six ores redrawn.
+- RECIPES THAT BUILD ON EACH OTHER: 115 weapons and 40 armour sets are made from the one before.
+- NEW MENUS: the passive tree is a sky, the Codex a road of bosses that tells you how to call each
+  one, and your character stands in the Soul page.
+- RARITIES you tell by their shape, and an arrival of its own for every rare boss.
+- FIXED: the Advanced Summoner's and the Tech Summoner's summons, and tamed creatures, vanished as
+  soon as you called them. A whip of another subclass tells you whose it is. The Eternal has a map
+  icon again, so the house banners are back.
+- 23 weapons changed their damage: the list is in the mod's in-game page.
 
-Nothing else changes from 0.11.
+Nobody has fought with all of this yet: tell us what still needs fixing.
 
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

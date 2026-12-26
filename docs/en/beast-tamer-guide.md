@@ -264,17 +264,27 @@ useless**: the whistle costs no mana.
 
 ## 13. Armour and accessories
 
-**Armour:** a ladder, each rung one part of the trade (the set bonus works only as a Beast Tamer;
-the pieces give slots and damage to any Summoner):
+**Armour:** a ladder: each of your sets **is made from the one before**. The pieces serve any
+Summoner; the bonus of all three, from the second set on, only works as a Beast Tamer. The six made
+of the mod's metals (Soulstone, Animite, Revenite, Wraithite, Aetherium and Nullsteel) serve **any
+class**:
 
-| Set | Stage | Pieces | Set bonus |
-|---|---|---|---|
-| **Wildstalker** (wolf hood) | Leather + Souls of Night + griffin feathers (early hardmode) | +2 slots, +14% damage, +6% whip speed, +8% movement | **THE BLOOD:** Ferocity fills 25% faster and every prey that dies bleeding gives 5 more |
-| **Alphahide** | Chlorophyte + manticore spines (after the mechs) | +2 slots, +22% damage, +10% whip speed, +8% movement | **THE PACK:** your creatures have 20% more life and your tamer whips heal 30% more |
-| **Primeval** (antlered skull) | Beetle husk + hydra scales + Souls of Might (after Golem) | +2 slots, +34% damage, +10% movement | **THE FORM:** +2 slots, and PRIMAL FORM hits 20% harder and lasts 2 s longer |
+| When | Set | Defense | The pieces | With all three | Made of |
+|---|---|---|---|---|---|
+| From the start | **Soulstone** | 10 | +2% critical chance / +2% damage / +5% movement speed | +6% damage for your Soul's class | 33 Soulstone Bar |
+| From the start | **Animite** | 16 | +4% critical chance / +4% damage / +8% movement speed | +10% damage for your Soul's class, and +2 defense | the Soulstone set + 27 Animite Bar |
+| The evil biome, the jungle, the Underworld | **Revenite** | 22 | +6% critical chance / +6% damage / +10% movement speed | +14% damage and +5% crit for your Soul's class, and +4 defense | the Animite set + 33 Revenite Bar |
+| The evil biome, the jungle, the Underworld | **Packmaster's** | 14 | +1 minion / +10% summon damage / +5% summon damage and +8% movement speed | +2 minions, and your whip tags bite deeper | 36 Bee Wax + 20 Leather |
+| Early hardmode | **Wildstalker** | 22 | +1 minion and +6% summon damage / +1 minion and +8% summon damage / +6% whip speed and +8% movement speed | Ferocity fills 25% faster, and every prey that dies bleeding gives 5 more | the Packmaster's set + 21 Leather + 20 Soul of Night + 7 Griffin Feather |
+| Early hardmode | **Wraithite** | 36 | +6% critical chance / +7% damage / +3% crit and +10% movement speed | +16% damage for your Soul's class, and +4 defense | 48 Wraithite Bar |
+| Early hardmode | **Aetherium** | 46 | +8% critical chance / +9% damage / +4% damage and +12% movement speed | +22% damage and +6% crit for your Soul's class, and +6 defense | the Wraithite set + 33 Aetherium Bar |
+| After the mechanical bosses | **Alphahide** | 34 | +1 minion and +8% summon damage / +1 minion and +14% summon damage / +10% whip speed and +8% movement speed | Your creatures have 20% more life, and your tamer whips heal 30% more | the Wildstalker set + 26 Chlorophyte Bar + 7 Manticore Spine |
+| After the mechanical bosses | **Nullsteel** | 58 | +10% critical chance / +12% damage / +5% damage and +14% movement speed | +30% damage and +10% crit for your Soul's class, and +8 defense | the Aetherium set + 40 Nullsteel Bar |
+| After Golem | **Primeval** | 37 | +1 minion and +12% summon damage / +1 minion and +14% summon damage / +8% summon damage and +10% movement speed | +2 minion slots, and the Primal Form hits 20% harder and lasts 2 seconds longer | the Alphahide set + 14 Beetle Husk + 4 Hydra Scale + 20 Soul of Might |
 
-**Accessories -- the Pack family:** they fuse, and the fused piece gives what its parts gave in
-**a single slot** plus a gift of its own (and isn't worn alongside what it absorbed):
+**Accessories -- the Pack family:** they fuse, and a fused piece gives what its parts gave in **one
+slot** plus a gift of its own (and is not worn beside what it absorbed). The table ends with the
+ones that serve your whole class:
 
 ```
 Alpha's Fang ─┬─ Beastlord's Collar ──┐
@@ -282,14 +292,16 @@ Alpha's Fang ─┬─ Beastlord's Collar ──┐
 Eternal Crown ─────────────────────────────────────────────┴─ Covenant of the Wild
 ```
 
-| Accessory | Recipe | Any Summoner | The Beast Tamer |
-|---|---|---|---|
-| **Alpha's Fang** | 10 leather + 6 stingers + 3 vines, anvil (before the Wall) | +5% damage | Ferocity 30% faster |
-| **Beastlord's Collar** | Fang + Summoner Emblem + 8 Souls of Night | +1 slot, +5% | the Fang's, and your creatures 10% more life |
-| **Primal Totem** | Fang + 4 griffin feathers + 8 Souls of Light | +1 slot, +5% | the Fang's, and the form hits 10% harder |
-| **Wildheart Mantle** | Collar + Totem + 10 ectoplasm (after Plantera) | +2 slots, +5% | all of the above, and the key rests 2 s less (never under 5 s) |
-| **Eternal Crown** | Soul of the Pack + Avenger Emblem + 12 luminite | +2 slots, +14% | Ferocity 30% faster and the form 12% harder (and its own for the Advanced Summoner and the Tech Summoner) |
-| **Covenant of the Wild** | Mantle + Eternal Crown + 2 Star Dragon scales + 8 luminite | +4 slots, +19% | all of the above (Ferocity 69% faster, the form 22% harder) and the form lasts 2 s longer |
+| Accessory | What it does | Made of |
+|---|---|---|
+| **Alpha's Fang** | +5% summon damage. Beast Tamer: Ferocity fills 30% faster | 10 Leather + 6 Stinger + 3 Vine |
+| **Beastlord's Collar** | +5% summon damage and +1 minion. Beast Tamer: Ferocity fills 30% faster, and your creatures have 10% more life | **Alpha's Fang** + 1 Summoner Emblem + 8 Soul of Night |
+| **Primal Totem** | +5% summon damage and +1 minion. Beast Tamer: Ferocity fills 30% faster, and the Primal Form hits 10% harder | **Alpha's Fang** + 4 Griffin Feather + 8 Soul of Light |
+| **Wildheart Mantle** | The Collar and the Totem, worn as one. +5% summon damage and +2 minions. Beast Tamer: Ferocity fills 30% faster; your creatures have 10% more life; the Primal Form hits 10% harder, and after it the key rests 2 seconds less | **Beastlord's Collar** + **Primal Totem** + 10 Ectoplasm |
+| **Covenant of the Wild** | +19% summon damage and +4 minions. Beast Tamer: Ferocity fills 69% faster; your creatures have 10% more life; the Primal Form hits 22% harder and lasts 2 seconds longer, and after it the key rests 2 seconds less | **Wildheart Mantle** + **Eternal Crown** + 2 Star Dragon Scale + 8 Luminite Bar |
+| **Soul of the Pack** | For any Summoner. +6% summon damage, +1 minion | 8 Leather + 20 Bone + 2 Vine, or sold by the Eternal |
+| **Whipclaw** | For any Summoner. +6% summon damage. When you are hit, it spurs your pack: for 3 seconds your minions, sentries and whips deal 50% more damage | Dropped by Prototype-01 (always) |
+| **Eternal Crown** | The Summoner's capstone: +14% summon damage and +2 minions. Beast Tamer: Ferocity fills 30% faster, and the Primal Form hits 12% harder. Tech Summoner: scrap fills the bar 30% faster, and the suit's plates are 10% thicker. Advanced Summoner: Command fills 30% faster, and the Ascension's echoes carry 5% more of the hit | **Soul of the Pack** + 1 Avenger Emblem + 12 Luminite Bar |
 
 > The Beastlord's Collar and the Primal Totem can be worn together (two slots; that way the Fang's
 > share counts twice); the Wildheart Mantle joins them in one and counts the Fang once. The Covenant
@@ -302,15 +314,25 @@ between 0.85 and 1 times the vanilla whip of their stage. **Tamer** whips heal y
 they pass and hit for less (0.70-0.85): healing is their job. **Mid-fight you choose which one you
 hold.**
 
-| Whip | Family | Damage / ticks | Recipe (stage) | Its own |
+(The numbers, the recipes and what each one does come out of the game, as of 0.12. **Left** and
+**right** are the clicks; **hold** is keeping the button down.)
+
+| When | Weapon | Damage | What it does | How to get it |
 |---|---|---|---|---|
-| **Beast Whip** | tamer | 30 / 26 | on promotion | heals 6%; +12 to the target |
-| **Bloodfang Whip** | combat | 31 / 25 | 10 demonite or crimtane bars + 6 scales, anvil (before the Wall; any Summoner) | opens the wound 5 s; +7 to the target |
-| **Beastcaller Whip** | tamer | 32 / 26 | 8 mythril or orichalcum bars + 6 leather (early hardmode) | heals 8%; +12 to the target |
-| **Feral Lash** | combat | 45 / 24 | 12 hallowed bars + 8 Souls of Might (after the mechs) | opens the wound 6 s; +16 to the target |
-| **Savage Lash** | combat | 80 / 22 | 16 chlorophyte + 6 ectoplasm (after Plantera) | opens the wound 7 s and poisons; +20 to the target |
-| **Wildmend Lash** | tamer | 66 / 24 | 14 chlorophyte + 2 Life Fruit + 4 ectoplasm (after Plantera) | heals 10%; +8 to the target |
-| **Alpha's Lash** | combat | 110 / 20 | 12 luminite + 6 solar fragments (after the Moon Lord) | opens the wound 8 s; +26 to the target |
+| From the start | **Tamer's Whistle** | — | **Left:** Calls your pack, the leader first. **Right:** The Stable. HOLD: they come to your side, unhurt for 3 s | 8 Wood |
+| From the start | **Training Whip** | 8 | Only the tip cracks: 160% there | 10 Wood |
+| From the start | **Leather Lash** | 15 | **Left:** Tags foes, and weakens beasts to tame. **Right:** The lasso: drags a small foe to your feet | **Training Whip** + 6 Leather + 6 Iron/Lead Bar |
+| The evil biome, the jungle, the Underworld | **Thorn Lash** | 23 | **Left:** Poison; barbs that miss take root. **Right:** A volley of 5 poison barbs | 8 Stinger + 4 Vine + 6 Jungle Spores |
+| The evil biome, the jungle, the Underworld | **Revenite Lash** | 16 | A cord to your nearest creature, that flies into the foe | 13 Revenite Bar |
+| The evil biome, the jungle, the Underworld | **Bloodfang Whip** | 25 | Bites going and tears coming back; tagged foes bleed | **Leather Lash** + 8 Demonite/Crimtane Bar + 6 Shadow Scale/Tissue Sample |
+| The evil biome, the jungle, the Underworld | **Molten Lash** | 40 | **Left:** Sets tagged foes ablaze. **Hold left:** A ring of fire that grows; let go and it lashes | **Leather Lash** + 10 Hellstone Bar |
+| Early hardmode | **Beast Whip** | 30 | Heals your creatures 6%; two of them jump on the foe | Your gift when you awaken |
+| Early hardmode | **Beastcaller Whip** | 32 | Heals 8%. Crack it up, ahead or down: three orders for the pack | **Leather Lash** + 8 Mythril/Orichalcum Bar + 4 Leather |
+| After the mechanical bosses | **Feral Lash** | 45 | Two whips; where they cross, a cut for 35% more | **Bloodfang Whip** + 10 Hallowed Bar + 8 Soul of Might |
+| After the mechanical bosses | **Nullsteel Lash** | 40 | Its tip comes out behind the foe, up to 24 tiles away, through walls | **Revenite Lash** + 10 Nullsteel Bar |
+| After Plantera | **Wildmend Lash** | 66 | Heals 10%, and opens flowers that keep healing | **Beastcaller Whip** + 14 Chlorophyte Bar + 2 Life Fruit + 4 Ectoplasm |
+| After Plantera | **Savage Lash** | 80 | **Left:** Bleeds and poisons. **Hold left:** It winds round the foe and tightens | **Feral Lash** + 12 Chlorophyte Bar + 6 Ectoplasm |
+| After the Moon Lord | **Alpha's Lash** | 110 | A ghost wolf: every 3rd lash bites for 140% and the pack leaps | **Savage Lash** + 10 Luminite Bar + 6 Solar Fragment |
 
 The hardmode whips and the Beast Whip are the Beast Tamer's only.
 
@@ -351,14 +373,26 @@ fills the bar at once. With the WILD HUNT, the form repeats once in a row.
 > ⚠️ **Before the Wall you are NOT a Beast Tamer**, but **you already tame**: start the collection.
 > Your pre-HM goal: **raise Beast affinity** (Beast branch of the tree) and fill your Stable.
 
-| Stage | What to do |
-|---|---|
-| **The start** | Any whip and its food: tame a **Slime** (fruit) or a **Demon Eye** (meat: a bunny with the bug net). Craft the **Tamer's Whistle** (8 wood) |
-| **Caves and biomes** | **Wall Creeper**, **Antlion Charger**, **Snow Flinx**, **Ice Bat**, **Hornet**, **Jungle Bat**, **Shark**, **Crab** (carry bait, fruit and fish) |
-| **The jungle** | **Alpha's Fang** (leather, stingers, vines) |
-| **Eater of Worlds / Brain of Cthulhu** | **Bloodfang Whip** (evil bars + scales); **Eater of Souls** or **Crimera** |
-| **The Underworld** | **Hellbat** (with a Lavafly) |
-| **Wall of Flesh** | At level 20 with Beast affinity in the lead |
+| Boss | Weapons | Armour | Accessories | How |
+|---|---|---|---|---|
+| **King Slime** | Tamer's Whistle, Leather Lash (15) | Soulstone (10) | Soul of the Pack, Hermes Boots, Cloud in a Bottle | Stay on a platform and keep your whip on the King. **Tame:** Slime, Cave Bat, Demon Eye |
+| **Eye of Cthulhu** | Leather Lash (15) | Animite (16) | Soul of the Pack, Band of Regeneration | Run sideways on a long platform and keep the whip on it. **Tame:** Crab, Vulture, Snow Flinx |
+| **Eater / Brain** | Thorn Lash (23), Leather Lash (15) | Animite (16) | Alpha's Fang, Band of Regeneration, Feral Claws (your whip) | Eater: whip any segment. Brain: the Creepers first. **Tame:** Hornet, Shark, Wall Creeper |
+| **Queen Bee** | Bloodfang Whip (25), Thorn Lash (23) | Revenite (22) | Alpha's Fang, Feral Claws (your whip) | Fight in the open: clear her nest before you wake her. **Tame:** Eater of Souls or Crimera |
+| **Skeletron** | Molten Lash (40), Bloodfang Whip (25) | Packmaster's (14) | Alpha's Fang, Pygmy Necklace (Witch Doctor) | Mark a hand, then the other, then the head. Finish before dawn. **Tame:** Hellbat (with a Lavafly) |
+| **Deerclops** | Molten Lash (40), Bloodfang Whip (25) | Packmaster's (14) | Alpha's Fang, Pygmy Necklace, Bewitching Table | Do not run far: away from everyone it cannot be hurt |
+| **Prototype-01** | Molten Lash (40), Bloodfang Whip (25) | Packmaster's (14) | Alpha's Fang, Pygmy Necklace, Lightning Boots | It copies YOUR class. Its attacks come in order, then it rests with the core bare: whip it then |
+| **Wall of Flesh** | Molten Lash (40), Bloodfang Whip (25) | Packmaster's (14) | Alpha's Fang, Whipclaw, Summoning Potion, Bewitching Table | A long bridge across the Underworld; keep the whip on the mouth |
+
+**How to call Prototype-01:** with the **Corrupted Soul Core**. The Eternal sells it for 3 gold once
+you carry a class Soul, or it is made at an anvil (2 Ancient Battery + 6 Energy Crystal + 10 Damaged
+Circuit). It is **four bosses in one**: it takes the form of YOUR Soul, so to you it comes with a
+whip and its creatures, like a Summoner. Its attacks always come **in the same order**, and at the
+end it rests **with its core bare**: that is your moment.
+
+**What it drops:** Prototype Cores, Soul Alloy, the Soulforged Sabre, the accessory of its form (for
+you, the **Whipclaw**) and the **Prototype Learning Module**, which gives **+5% experience forever**
+(one per character).
 
 > ✨ **Killing the Wall at level 20 makes you a Beast Tamer** and you receive the **Beast Whip**.
 > Here Ferocity, PRIMAL FORM and your creatures' levels begin.
@@ -369,15 +403,20 @@ fills the bar at once. With the WILD HUNT, the form repeats once in a row.
 > whole pack when the Moon Lord dies**. **Golden rule:** tame what's new at every stage; the old
 > ones stay at their ceiling.
 
-| Boss | Creatures | Whips | Armour | Accessories |
+| Boss | Weapons | Armour | Accessories | How |
 |---|---|---|---|---|
-| **Queen Slime / The Twins** | Unicorn, Pigron, Basilisk, **Griffin** | Bloodfang + **Beastcaller** | **Wildstalker** | Fang → **Collar** + **Totem** |
-| **The Destroyer / Skeletron Prime** | **Manticore** and **Phoenix** (they appear after the first mech) | **Feral Lash** + Beastcaller | Wildstalker → **Alphahide** | Collar + Totem |
-| **Prototype-02** (the mod's boss) | Manticore, Phoenix | Feral + Beastcaller | Alphahide | Collar + Totem |
-| **Plantera** 🔓 two transform | **Hydra** (the jungle's mini-boss) | **Savage** + **Wildmend** | Alphahide | **Wildheart Mantle** |
-| **Golem** | Hydra | Savage + Wildmend | Alphahide → **Primeval** | Wildheart Mantle |
-| **Duke Fishron / Empress of Light / Lunatic Cultist** | Hydra | Savage + Wildmend | Primeval | Wildheart Mantle |
-| **Moon Lord** 🔓 the whole pack | → **Star Dragon** | **Alpha's Lash** + Wildmend | Primeval | Mantle + **Eternal Crown** → **Covenant of the Wild** |
+| **Queen Slime** | Beast Whip (30), Beastcaller Whip (32) | Packmaster's (14) | Beastlord's Collar, Primal Totem, Wings, Summoner Emblem | Mark her, not her slimes. At half life she flies. **Tame:** Unicorn, Pigron, Basilisk |
+| **The Twins** | Beastcaller Whip (32) | Wildstalker (22) | Beastlord's Collar, Primal Totem, Wings, Summoner Emblem | Mark one until it falls, then the other. **Tame:** Griffin |
+| **The Destroyer** | Beastcaller Whip (32) | Wildstalker (22) | Beastlord's Collar, Primal Totem, Wings, Pygmy Necklace | Mark any segment and stay high. Its probes drop hearts. **Tame:** Manticore, Phoenix |
+| **Skeletron Prime** | Feral Lash (45), Beastcaller Whip (32) | Wildstalker (22) | Beastlord's Collar, Primal Totem, Wings, Summoner Emblem | Mark the head, not the arms. Only at night |
+| **Prototype-02** | Feral Lash (45), Nullsteel Lash (40) | Alphahide (34) | Beastlord's Collar, Primal Totem, Avenger Emblem | Woken with the Awakened Soul Core, once the 3 mechanical bosses are down |
+| **Plantera** | Feral Lash (45), Nullsteel Lash (40) | Alphahide (34) | Beastlord's Collar, Primal Totem, Avenger Emblem, Charm of Myths | Dig a wide arena in the underground jungle before you break the bulb |
+| **Golem** | Savage Lash (80), Wildmend Lash (66) | Alphahide (34) | Wildheart Mantle, Hercules Beetle, Necromantic Scroll | It barely moves: your pack does the work, you jump its fists. **Tame:** Hydra |
+| **Duke Fishron / Empress of Light** | Savage Lash (80), Wildmend Lash (66) | Primeval (37) | Wildheart Mantle, Papyrus Scarab, Master Ninja Gear | Duke: on the beach, run in circles. Empress: only at night |
+| **Lunatic Cultist + Pillars** | Savage Lash (80), Wildmend Lash (66) | Primeval (37) | Wildheart Mantle, Papyrus Scarab, Celestial Shell | Never mark his copies. Then the 4 Pillars: kill their armies to drop the shields |
+| **Moon Lord** | Savage Lash (80), Wildmend Lash (66) | Primeval (37) | Wildheart Mantle, Papyrus Scarab, Ankh Shield | Mark each eye while it is open: the hands, the head, then the core |
+| **After the Moon Lord** | Alpha's Lash (110), Wildmend Lash (66) | Primeval (37) | Eternal Crown, Covenant of the Wild | Luminite and the Pillars' fragments make your last pieces. **Tame:** Star Dragon |
 
-**How to summon Prototype-02:** the **Awakened Soul Core** -- 6 Prototype Core (from Prototype-01) +
-3 Souls of Might + 3 of Sight + 3 of Fright, at a Mythril/Orichalcum anvil.
+**How to call Prototype-02:** with the **Awakened Soul Core**. In hardmode the Eternal sells it for
+12 gold, or it is made from 6 Prototype Core + 3 Soul of Might + 3 Soul of Sight + 3 Soul of Fright.
+It drops the Refined Prototype Core and the Soulforged Greatsaber.

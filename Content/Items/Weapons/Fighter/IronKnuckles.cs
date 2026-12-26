@@ -72,8 +72,8 @@ namespace Eternia.Content.Items.Weapons.Fighter
         public override void AddRecipes()
         {
             CreateRecipe()
+                .AddIngredient<PaddedFists>(1)
                 .AddRecipeGroup("IronBar", 8)
-                .AddIngredient(ItemID.Wood, 5)
                 .AddTile(TileID.Anvils)
                 .Register();
         }

@@ -237,37 +237,32 @@ for you).
 
 ## 9. Weapons by stage — the cursed arsenal
 
-Curse weapons spend **Cursed Energy** (your mana from Dark Ritual on; without it they don't cast):
-each one prints on its tooltip what a cast costs you and what a hit gives back. **None builds
-Corruption** (they did until 2026-09-30): what you wear does that. All of them are crafted (except
-the promotion reward). And **14 cursed-looking vanilla weapons** are yours too (the second table):
-with your mana turned, they are the only magic weapons that cast besides the mod's.
+Curse weapons spend **Cursed Energy** (your mana from Dark Ritual on; without it they do not cast):
+each one says on its tooltip what a cast costs you. **None builds Corruption**: what you wear does
+that. And **14 cursed-looking vanilla weapons** are yours too (the second table): with your mana
+turned, they are the only magic weapons that cast besides the mod's.
 
-| Stage | Weapon (recipe) | Damage · Energy · pace | Signature |
-|---|---|---|---|
-| Start | **Initiate's Grimoire** (15 wood + 10 cobweb, work bench) | 10 · 3 · 22 t | **Hex:** every hit hexes the foe (up to 5 hexes): your curse spells hit it 3% harder per hex; gives 2 Energy back per hit |
-| Evil (bars) | **Void Rod** (8 evil bars + 15 cobweb, anvil) | 20 · 6 · 24 t | **Void:** pierces 3 and drags them along its path; gives 2 back per hit |
-| Evil (bars) | **Eclipse Staff** (10 evil bars, anvil) | 7 · 2 · 9 t | **Eclipse:** a rapid stream; every 6th bolt is a black sun, twice the size and damage, piercing 2 |
-| Evil (scales) | **Forbidden Tome** (8 bars + 6 scales/samples, anvil) | 16 · 8 · 28 t | **Forbidden:** bursts on hit (half damage within 6 tiles) and leaves a cursed pool that burns for 1.5 s; gives back 2 + 1 per enemy caught |
-| Underworld | **Abyssal Codex** (12 hellstone + 8 obsidian, anvil) | 41 · 18 · 34 t | **Abyss:** a slow skull that grows as it flies, up to +40% at 25 tiles: pre-hardmode's big hit |
-| Promotion | **Cursed Apprentice Tome** (the Wall's reward) | 28 · 3 · 20 t | gives 2 back per hit |
-| First souls | **Grimoire of Sin** (12 mythril/orichalcum + 6 souls of night) | 51 · 6 · 20 t | **Sin:** leaps to 2 more foes, each leap at 60%; gives 3 back per hit |
-| First souls | **Cursed Staff** (12 mythril/orichalcum + 10 souls of night) | 57 · 8 · 22 t | **Cursed Blaze:** Cursed Inferno and a trail of flames that burn whoever touches them; +30% above 50 Corruption |
-| Adamantite | **Tome of the Abyss** (12 adamantite/titanium + 10 souls of night) | 64 · 10 · 26 t | **Rift:** bursts on hit, and the blast breaks into 3 shards that seek foes |
-| Chlorophyte | **Doom Orb** (12 chlorophyte + 8 souls of night) | 32 · 12 · 30 t | **Doom:** an orb that chases and strikes up to 3 times (it struck 10); +0.4% damage per point (+80% at 200) |
-| Chlorophyte + fright | **Book of Collapse** (14 chlorophyte + 8 souls of fright) | 80 · 14 · 24 t | **Collapse:** implodes: strikes the foes around and pulls them toward the blow; +50% above 150 |
-| Moon Lord | **Scepter of the End** (12 luminite + 6 nebula, Ancient Manipulator) | 105 · 16 · 22 t | **Sentence:** pierces 2; 3 s after its first hit, 30% of what it dealt strikes again; +0.3% per point (+60% at 200) |
-| Moon Lord | **Necronomicon of Eternia** (Scepter + 15 luminite + 8 nebula) | 130 · 18 · 20 t | **Necromancy:** pierces 2; what it kills rises as a wraith and hunts the nearest foe; +0.4% per point (+80%); **in hand, the Burst's power +15%** |
+(The numbers, the recipes and what each one does come out of the game, as of 0.12. **Left** and
+**right** are the clicks; **hold** is keeping the button down.)
 
-Times are ticks per cast (60 = 1 s). The ones that scale with Corruption (Cursed Staff, Doom Orb,
-Book of Collapse, Scepter, Necronomicon) hit less right after a Burst.
+| When | Weapon | Damage | What it does | How to get it |
+|---|---|---|---|---|
+| From the start | **Initiate's Grimoire** | 10 · 3 Energy | **Left:** Nails that stay in the foe and hex it, up to 5. **Right:** A hammer sinks them all | 15 Wood + 10 Cobweb |
+| The evil biome, the jungle, the Underworld | **Eclipse Staff** | 8 · 2 Energy | **Left:** A black sun over you throws rays and grows with each. **Right:** The sun falls where you point | 10 Demonite/Crimtane Bar |
+| The evil biome, the jungle, the Underworld | **Void Rod** | 20 · 6 Energy | **Left:** Pierces 3 foes and drags them along. **Right:** Open a mouth of the void: in by one, out by the other | 8 Demonite/Crimtane Bar + 15 Cobweb |
+| The evil biome, the jungle, the Underworld | **Forbidden Tome** | 16 · 8 Energy | **Hold left:** A maw opens under the cursor; let go to shut it | **Initiate's Grimoire** + 6 Demonite/Crimtane Bar + 6 Shadow Scale/Tissue Sample |
+| The evil biome, the jungle, the Underworld | **Abyssal Codex** | 41 · 18 Energy | **Left:** A slow skull that grows as it flies. **Right:** It bites right where it is | **Forbidden Tome** + 10 Hellstone Bar + 8 Obsidian |
+| Early hardmode | **Cursed Apprentice Tome** | 40 · 3 Energy | **Left:** Every cast is a word: STOP, FALL, BREAK. **Right:** Swallow a word and say the next | Your gift when you awaken |
+| Early hardmode | **Grimoire of Sin** | 51 · 6 Energy | **Left:** Leaps between foes and turns the wheel of seven sins. **Right:** Commit the sin on top | **Initiate's Grimoire** + 10 Mythril/Orichalcum Bar + 6 Soul of Night |
+| Early hardmode | **Cursed Staff** | 57 · 8 Energy | **Left:** Flames stand where you point: draw a circle and it shuts. **Right:** Shut the circle now | **Void Rod** + 10 Mythril/Orichalcum Bar + 10 Soul of Night |
+| Early hardmode | **Tome of the Abyss** | 64 · 10 Energy | **Hold left:** Three tentacles hold the foes and squeeze | **Abyssal Codex** + 10 Adamantite/Titanium Bar + 10 Soul of Night |
+| After the mechanical bosses | **Doom Orb** | 32 · 12 Energy | **Left:** Looses a chained beast: 3 bites a cast. **Right:** Haul it home with whatever it has bitten | **Eclipse Staff** + 10 Chlorophyte Bar + 8 Soul of Night |
+| After the mechanical bosses | **Book of Collapse** | 80 · 14 Energy | Two giant pages clap shut on the foe and pull in the rest | **Tome of the Abyss** + 10 Chlorophyte Bar + 8 Soul of Fright |
+| After the Moon Lord | **Scepter of the End** | 105 · 16 Energy | **Left:** An hourglass on every foe: a blade falls at blow number 10. **Right:** Every sentence falls at once | **Cursed Staff** + 10 Luminite Bar + 6 Nebula Fragment |
+| After the Moon Lord | **Necronomicon of Eternia** | 130 · 18 Energy | **Left:** What it kills rises as a hunting wraith. **Right:** At 100 Corruption: a domain where nothing misses | **Book of Collapse** + **Scepter of the End** + 12 Luminite Bar + 8 Nebula Fragment |
 
-**Each one has its own signature and its own bolt** (since 2026-09-30: before, 11 of the 12 fired
-the same purple ball); its tooltip names it (SIGNATURE). What they leave behind (the pool, the
-flames, the shards, the wraith) is a curse too: the Corruption, the tree, the Hex's marks and the
-Ritualist's Shadowflame reach it. They no longer set Shadowflame on their own (that is the
-Ritualist's). **None goes past the vanilla weapon of its stage**, counting what its signature adds
-against a single foe.
+What they leave behind (the pool, the flames, the nails, the wraith) is a curse too: the Corruption,
+the tree, the Hex's marks and the Ritualist's Shadowflame reach it.
 
 **The cursed vanilla weapons** spend their mana cost in Cursed Energy; their tooltip says `CURSE`
 and the cost in Energy:
@@ -299,68 +294,59 @@ Crystals, Focus, Band of Starpower), and a mana potion refills it at once.
 
 ## 10. Armour and accessories
 
-- **Pre-HM — the Ritualist set, the cursed path's armour** (2026-09-30): 10/14/12 evil bars
-  (Demonite or Crimtane) + 6/10/8 Shadow Scales or Tissue Samples, at an anvil; 14 def, blue
-  rarity. You can make it as soon as the Eater of Worlds or the Brain of Cthulhu falls. The pieces
-  are Emberweave's: +6% crit, +8% magic damage, +8% speed and **+40 max mana each, +120
-  Energy**. **The set bonus needs the Energy (Dark Ritual)**:
-  - **+2 Energy a second** (5 instead of 3 before the Wall).
-  - **Your curse spells leave Shadowflame** (3 s): the mod's and the cursed vanilla ones, and
-    what they spawn (the Vilethorn's thorns, the Crimson Rod's rain).
-  - **No price**: the curses are the accessories' business.
+**Armour:** a ladder: each of your sets **is made from the one before**. The pieces serve any Mage;
+the bonus of all three, from the second set on, only works as a Cursed Mage. The six made of the
+mod's metals (Soulstone, Animite, Revenite, Wraithite, Aetherium and Nullsteel) serve **any class**:
 
-  Once you're a Cursed Mage, that +2 only runs with Corruption, like all your regen (§4). It's a
-  charcoal hood whose veil falls to the chin: only the eyes show. Before the Eater/Brain, the
-  Jungle set is **Emberweave**: its +max mana is more Energy, but its regen never touches it and
-  its −14% mana cost doesn't touch the mod's curse weapons.
-- **Hardmode — the Cursed Mage's ladder (three sets):** each one touches **a different part of
-  the loop**, and the set bonus only works if you're a Cursed Mage (the pieces give Mage power to
-  anyone).
-  1. **Hexbinder** (10/14/12 Adamantite or Titanium + 6/8/6 Souls of Night; 27 def, pink rarity)
-     — *the climb*: after a Burst your Corruption **comes back 20% faster**, and **+1 Energy per
-     second**. A **crooked witch's hat**, deep violet with its lit buckle. From your first steps into
-     Hardmode.
-  2. **Blightweave** (12/18/14 spectre bars + 10/12/10 Souls of Night; 30 def, yellow rarity) —
-     *the edge*: **+40 worn Corruption** and the **Collapse line 10 points higher**. The tattered
-     green hood. From Plantera.
-  3. **Ruinsworn** (8/12/10 spectre bars + 8/12/10 Nullsteel + 6/8/6 Souls of Fright; 43 def, cyan
-     rarity) — *the Burst*: its power **15% stronger**, **lasting 15% longer**, and it gives back
-     **20 more Energy**. A black-crimson cowl with bone **horns** and violet-fire eyes. The definitive
-     pre-Moon Lord set.
-- **Accessories — the curse family (fuses into one):**
+| When | Set | Defense | The pieces | With all three | Made of |
+|---|---|---|---|---|---|
+| From the start | **Soulstone** | 10 | +2% critical chance / +2% damage / +5% movement speed | +6% damage for your Soul's class | 33 Soulstone Bar |
+| From the start | **Animite** | 16 | +4% critical chance / +4% damage / +8% movement speed | +10% damage for your Soul's class, and +2 defense | the Soulstone set + 27 Animite Bar |
+| The evil biome, the jungle, the Underworld | **Ritualist** | 14 | +6% magic critical strike chance and +40 maximum mana / +8% magic damage and +40 maximum mana / +40 maximum mana and +8% movement speed | With Cursed Energy: you regain 2 more a second, and your curse spells leave Shadowflame | 36 Demonite/Crimtane Bar + 24 Shadow Scale/Tissue Sample |
+| The evil biome, the jungle, the Underworld | **Revenite** | 22 | +6% critical chance / +6% damage / +10% movement speed | +14% damage and +5% crit for your Soul's class, and +4 defense | the Animite set + 33 Revenite Bar |
+| Early hardmode | **Hexbinder** | 27 | +6% magic damage and +4% magic critical strike chance / +9% magic damage / +5% magic critical strike chance and +6% movement speed | After a Cursed Burst your Corruption comes back 20% faster, and you regain 1 more Cursed Energy a second | the Ritualist set + 25 Adamantite/Titanium Bar + 20 Soul of Night |
+| Early hardmode | **Wraithite** | 36 | +6% critical chance / +7% damage / +3% crit and +10% movement speed | +16% damage for your Soul's class, and +4 defense | 48 Wraithite Bar |
+| Early hardmode | **Aetherium** | 46 | +8% critical chance / +9% damage / +4% damage and +12% movement speed | +22% damage and +6% crit for your Soul's class, and +6 defense | the Wraithite set + 33 Aetherium Bar |
+| After the mechanical bosses | **Nullsteel** | 58 | +10% critical chance / +12% damage / +5% damage and +14% movement speed | +30% damage and +10% crit for your Soul's class, and +8 defense | the Aetherium set + 40 Nullsteel Bar |
+| After Plantera | **Blightweave** | 30 | +8% magic damage and +60 maximum mana / +16% magic damage and +60 maximum mana / +8% magic critical strike chance and +8% movement speed | +40 worn Corruption, and the Collapse starts 10 points higher. Your power and your poison, both. | the Hexbinder set + 31 Spectre Bar + 32 Soul of Night |
+| After Plantera | **Ruinsworn** | 43 | +12% magic damage and +6% magic critical strike chance / +14% magic damage and +20 maximum life / +8% magic critical strike chance and +10% movement speed | Your Cursed Burst's power is 15% stronger, lasts 15% longer and hands back 20 more Cursed Energy | the Blightweave set + 21 Spectre Bar + 21 Nullsteel Bar + 20 Soul of Fright |
 
-  ```
-  Cursed Talisman ─┬─ Pact Seal ───────┐
-                   └─ Blighted Heart ──┴─ Ruinstone ─┐
-  Eternal Grimoire ──────────────────────────────────┴─ Covenant of Ruin
-  ```
+**The Ritualist is the cursed path's armour before the Wall**, and its bonus asks for the Energy
+(Dark Ritual). Once you are a Cursed Mage, that +2 only runs with Corruption, like all your regen
+(§4).
+
+**Accessories -- the curse family:** they fuse, and a fused piece gives what its parts gave in **one
+slot** plus a gift of its own (and is not worn beside what it absorbed). The table ends with the
+ones that serve your whole class:
+
+```
+Cursed Talisman ─┬─ Pact Seal ───────┐
+                 └─ Blighted Heart ──┴─ Ruinstone ─┐
+Eternal Grimoire ──────────────────────────────────┴─ Covenant of Ruin
+```
+
+| Accessory | What it does | Made of |
+|---|---|---|
+| **Weak Curse** | The safer curse. Binds a Cursed Mage alone:. +20 worn Corruption. Curse: -2 defense | 5 Rotten Chunk + 1 Fallen Star |
+| **Blood Curse** | The curse paid in blood. Binds a Cursed Mage alone:. +45 worn Corruption. Curse: -20 maximum life | 5 Vertebra + 3 Fallen Star |
+| **Cursed Talisman** | A shackle's curse. Binds a Cursed Mage alone:. +25 worn Corruption. Curse: -10% movement speed | 1 Shackle + 8 Demonite/Crimtane Bar + 6 Rotten Chunk |
+| **Pact Seal** | +60 worn Corruption. Curses: -10% movement speed; healing potions heal 25% less | **Cursed Talisman** + 1 Sorcerer Emblem + 12 Soul of Night |
+| **Blighted Heart** | The reckless pact: the Cursed Talisman, fused to a Philosopher's Stone. Binds a Cursed Mage alone:. +60 worn Corruption. Curses: -10% movement speed; -30 maximum life | **Cursed Talisman** + 1 Philosopher's Stone + 12 Soul of Fright |
+| **Ruinstone** | +95 worn Corruption. Curses: -10% movement speed; healing potions heal 25% less; -30 maximum life | **Pact Seal** + **Blighted Heart** + 10 Ectoplasm |
+| **Covenant of Ruin** | +14% magic damage, +60 maximum mana. Cursed Mage: +130 worn Corruption. Curses (a Cursed Mage's alone): -10% movement speed; healing potions heal 25% less; -30 maximum life | **Ruinstone** + **Eternal Grimoire** + 8 Luminite Bar |
+| **Soul of Ember** | For any Mage. +6% magic damage, +40 mana, faster mana regen | 12 Fallen Star + 8 Silver/Tungsten Bar, or sold by the Eternal |
+| **Crown Shard** | For any Mage. +6% magic damage, +4% magic crit. When you are hit, its rune wakes: for 3 seconds your spells cost half the mana | Dropped by Prototype-01 (always) |
+| **Eternal Grimoire** | The Mage's capstone. Serves every Mage mechanic at once -- attunement, Corruption, the undead's toll, and the Infinity Mage's well (it weighs 5% more) | **Soul of Ember** + 1 Avenger Emblem + 12 Luminite Bar |
 
   **Each one gives Corruption and a curse, nothing else** (since 2026-09-30; they gave Energy,
   damage and Burst bonuses before). **Both only touch a Cursed Mage**: before the Wall they do
   nothing, good or bad.
 
-  - **Cursed Talisman** (Shackle + 8 evil bars + 6 chunks, anvil): **25 Corruption**; curse:
-    **−10% movement speed** (it's a shackle).
-  - **Pact Seal** (Talisman + Sorcerer Emblem + 12 Souls of Night): the Talisman's share and **35
-    more (60)**; curse: **healing potions heal 25% less**.
-  - **Blighted Heart** (Talisman + Philosopher's Stone + 12 Souls of Fright): the Talisman's share
-    and **35 more (60)**; curse: **−30 life**.
-  - **Ruinstone** (Seal + Heart + 10 ectoplasm; post-Plantera): **both in one slot** (the
-    Talisman counted once): **95 Corruption** and the three curses.
-  - **Eternal Grimoire** (the Mage capstone, post-Moon Lord): +14% magic, +60 mana, and it serves
-    all four Mage mechanics — for you, 35 Corruption.
-  - **Covenant of Ruin** (Ruinstone + Eternal Grimoire + 8 luminite bars, Ancient Manipulator):
-    **the whole family and the capstone on one finger** — **130 Corruption**, the three curses,
-    +14% magic, +60 mana and the Grimoire's gifts to the other Mages. It won't go beside the
-    Boundless Covenant (both carry the Grimoire).
-  - **Rule:** a combined piece **can't be equipped next to the pieces it absorbed**.
-  - **Standalone** (made before the Wall, in any world): **Weak Curse** (5 evil chunks + 1 fallen
-    star; **20 Corruption**, curse **−2 defense**) and **Blood Curse** (5 chunks + 3 stars; **45
-    Corruption**, curse **−20 life**).
-- **It counts up to 200:** past 175 you enter the Collapse (§5). You choose how many curses you wear.
-- **Vanilla that counts:** all magic and "all" damage (Sorcerer / Celestial Emblem, Avenger /
-  Destroyer Emblem, Magic Power potions), magic crit, and **life and defense** (Worm Scarf, Frozen
-  Turtle Shell, Ironskin / Endurance potions): Corruption takes them away.
+**It counts up to 200:** past 175 you enter the Collapse (§5). You choose how many curses you wear.
+
+**Vanilla that counts:** all magic and "all" damage (Sorcerer / Celestial Emblem, Avenger /
+Destroyer Emblem, Magic Power potions), magic crit, and **life and defense** (Worm Scarf, Frozen
+Turtle Shell, Ironskin / Endurance potions): Corruption takes them away.
 
 ## 11. 🔁 The combat loop
 
@@ -376,8 +362,9 @@ make less Energy. **From Plantera** the power is ×1.5 and the key rests 7 s; **
 the Collapse drains you, and a Burst unleashed from there is 15% stronger.
 
 **Against hordes:** the Burst makes all your spells stronger, and the area ones spread it: the
-Forbidden Tome and the Tome of the Abyss burst on hit, the Grimoire of Sin leaps from one to the
-next and the Book of Collapse pulls them together; the Doom Orb chases on its own.
+Forbidden Tome opens its maw under the pack, the Tome of the Abyss holds three, the Grimoire of Sin
+leaps from one to the next and the Book of Collapse pulls them together; the Doom Orb's beast drags
+them home to you.
 
 **When NOT to unleash it:** with the boss invulnerable or far away, with little life (the Burst eats
 life: at 200 Corruption, up to 80 in 8 s) or with no Energy to make use of it. It spends it all:
@@ -425,23 +412,29 @@ you lose the Corruption, its speed and its Energy for the 10 s it takes to come 
 > until the Wall: make them and keep them. **The Ritualist set already works**: its bonus runs from
 > Dark Ritual on. Your only pre-HM goal: **raise your Curse affinity** to come out a Cursed Mage.
 
-| Boss | Weapon | Armour | Accessories |
-|---|---|---|---|
-| **King Slime** | **Initiate's Grimoire** (wood + cobweb), or **Vilethorn** / **Crimson Rod** from the orbs and hearts | Vanilla / the mod's ore | Hermes Boots, Cloud in a Bottle |
-| **Eye of Cthulhu** | Initiate's Grimoire; Mana Crystals (more mana is more Energy) | Vanilla | Band of Starpower |
-| **Eater / Brain** | **Void Rod** / **Eclipse Staff** from their bars | **Ritualist** (the bars + scales they drop): +2 Energy a second and Shadowflame on your curses | Make the **Cursed Talisman** (Shackle + bars + chunks) and the **Weak Curse** for the Wall |
-| **Queen Bee** | **Forbidden Tome** (bars + scales): it bursts against her bees | Ritualist | Make the **Blood Curse** for the Wall |
-| **Skeletron** | Forbidden Tome | Ritualist | Obsidian Skull |
-| **Deerclops** | Forbidden Tome, **Book of Skulls** (Skeletron) | Ritualist | Band of Starpower |
-| **Prototype-01** (the mod's boss) | Forbidden Tome / Demon Scythe | Ritualist | Mana Flower, boots + balloon |
-| **Wall of Flesh** | **Abyssal Codex** (hellstone + obsidian) for the big hit, **Demon Scythe** between bars | Ritualist | Magic Power potions; once it falls, put on the Talisman and the Curses |
+| Boss | Weapons | Armour | Accessories | How |
+|---|---|---|---|---|
+| **King Slime** | Initiate's Grimoire (10) | Soulstone (10) | Soul of Ember, Hermes Boots, Cloud in a Bottle | Stand on a platform above it and shoot down |
+| **Eye of Cthulhu** | Initiate's Grimoire (10) | Animite (16) | Soul of Ember, Band of Starpower | Shoot while it hovers, run sideways when it charges |
+| **Eater / Brain** | Void Rod (20), Eclipse Staff (8) | Animite (16) | Soul of Ember, Band of Regeneration | Eater: shoot along its body. Brain: the Creepers first |
+| **Queen Bee** | Forbidden Tome (16), Void Rod (20) | Ritualist (14) | Soul of Ember, Mana Flower | Dodge her charges up and down, shoot while she hovers |
+| **Skeletron** | Abyssal Codex (41), Forbidden Tome (16) | Ritualist (14) | Soul of Ember, Mana Flower, Obsidian Skull | The hands first, then the head. Finish before dawn |
+| **Deerclops** | Abyssal Codex (41), Forbidden Tome (16) | Ritualist (14) | Soul of Ember, Mana Flower, Obsidian Shield | Do not run far: away from everyone it cannot be hurt |
+| **Prototype-01** | Abyssal Codex (41), Forbidden Tome (16) | Ritualist (14) | Soul of Ember, Mana Flower, Lightning Boots | It copies YOUR class. Its attacks come in order, then it rests with the core bare: shoot then |
+| **Wall of Flesh** | Abyssal Codex (41), Forbidden Tome (16) | Ritualist (14) | Soul of Ember, Crown Shard, Magic Power and Mana Regeneration Potions | A long bridge across the Underworld; aim at the eyes |
 
-**How to summon Prototype-01:** the **Corrupted Soul Core** — buy it from the Eternal for 3 gold
-once you carry a class Soul, or craft it at an anvil from 2 Ancient Battery + 6 Energy Crystal +
-10 Damaged Circuit. It's the close of pre-hardmode.
+**How to call Prototype-01:** with the **Corrupted Soul Core**. The Eternal sells it for 3 gold once
+you carry a class Soul, or it is made at an anvil (2 Ancient Battery + 6 Energy Crystal + 10 Damaged
+Circuit). It is **four bosses in one**: it takes the form of YOUR Soul, so to you it comes with a
+crown and spells, like a Mage. Its attacks always come **in the same order**, and at the end it
+rests **with its core bare**: that is your moment.
+
+**What it drops:** Prototype Cores, Soul Alloy, the Soulforged Sabre, the accessory of its form (for
+you, the **Crown Shard**) and the **Prototype Learning Module**, which gives **+5% experience
+forever** (one per character).
 
 > ✨ **When you kill the Wall at level 20 you become a Cursed Mage** and receive the **Cursed Apprentice Tome
-> (28 / 20 t, 3 Energy)**. Corruption (your curse accessories wake up), the Burst and the other
+> (40 / 20 t, 3 Energy)**. Corruption (your curse accessories wake up), the Burst and the other
 > half of the nodes start here.
 
 ---
@@ -454,25 +447,24 @@ once you carry a class Soul, or craft it at an anvil from 2 Ancient Battery + 6 
 > zone), unleash the Burst when you're about to hit for real, and if your gear crosses the line,
 > unleash it before it drains you (or, with Pact of Ruin, live there).
 
-| Boss | Weapon | Armour | Key accessories |
-|---|---|---|---|
-| **Queen Slime** | Cursed Apprentice Tome → **Grimoire of Sin** (mythril + souls of night) | **Hexbinder** (Adamantite/Titanium + souls of night): Corruption comes back faster after the Burst | Cursed Talisman, Weak and Blood Curse → **Pact Seal** (Talisman + Sorcerer Emblem) |
-| **The Twins** | Grimoire of Sin / **Cursed Staff** (+30% past 50), or **Cursed Flames** / **Golden Shower** | Hexbinder | Pact Seal |
-| **The Destroyer** | **Tome of the Abyss** (adamantite): it bursts between its segments; with the Burst, your spells tear them apart | Hexbinder | Pact Seal |
-| **Skeletron Prime** | Tome of the Abyss / Cursed Staff | Hexbinder | Pact Seal, **Blighted Heart** if you have the Philosopher's Stone |
-| **Prototype-02** (the mod's boss) | Tome of the Abyss | Hexbinder | Pact Seal / Blighted Heart |
-| **Plantera** 🔓 Deepened | **Doom Orb** (chlorophyte + souls of night): it chases while you dodge | Hexbinder → **Blightweave** after her (spectre + souls of night) | With ectoplasm, **Ruinstone** (Seal + Heart): both in one slot, 95 Corruption |
-| **Golem** | **Book of Collapse** (chlorophyte + souls of fright): wear more than 150 Corruption; **Shadowbeam Staff** / **Inferno Fork** from the dungeon | Blightweave → **Ruinsworn** (spectre + Nullsteel + souls of fright): the strongest Burst | Ruinstone |
-| **Duke Fishron** | Book of Collapse / Doom Orb | Ruinsworn | Ruinstone. His charges keep everyone moving: save the Burst for when he stops between them |
-| **Empress of Light** | Book of Collapse | Ruinsworn | Ruinstone, Celestial Emblem |
-| **Lunatic Cultist** | Book of Collapse | Ruinsworn | Ruinstone |
-| **Pillars** | Book of Collapse — and the Burst when the shield drops | Ruinsworn | Ruinstone |
-| **Moon Lord** 🔓 Perfected | Book of Collapse → after him, the **Scepter of the End** and the **Necronomicon** (luminite + nebula): with it in hand, the Burst's power +15% | Ruinsworn | **Eternal Grimoire** → with the Ruinstone and 8 luminite bars, **Covenant of Ruin**: the whole family in one slot |
+| Boss | Weapons | Armour | Accessories | How |
+|---|---|---|---|---|
+| **Queen Slime** | Cursed Apprentice Tome (40), Grimoire of Sin (51) | Hexbinder (27) | Cursed Talisman, Blood Curse, Wings, Sorcerer Emblem | Keep a platform over her; at half life she flies |
+| **The Twins** | Cursed Staff (57), Grimoire of Sin (51) | Hexbinder (27) | Pact Seal, Blood Curse, Wings, Sorcerer Emblem | One at a time: Retinazer first, it never stops shooting |
+| **The Destroyer** | Tome of the Abyss (64), Cursed Staff (57) | Hexbinder (27) | Pact Seal, Blood Curse, Celestial Cuffs | Whatever pierces hits many segments. Its probes drop hearts |
+| **Skeletron Prime** | Tome of the Abyss (64), Cursed Staff (57) | Hexbinder (27) | Pact Seal, Blood Curse, Celestial Cuffs, Sorcerer Emblem | Go for the head, the arms can wait. Only at night |
+| **Prototype-02** | Book of Collapse (80), Doom Orb (32) | Hexbinder (27) | Pact Seal, Blighted Heart, Celestial Emblem | Woken with the Awakened Soul Core, once the 3 mechanical bosses are down |
+| **Plantera** | Book of Collapse (80), Doom Orb (32) | Hexbinder (27) | Pact Seal, Blighted Heart, Celestial Emblem, Charm of Myths | Dig a wide arena in the underground jungle before you break the bulb |
+| **Golem** | Book of Collapse (80), Doom Orb (32) | Blightweave (30) | Ruinstone, Celestial Emblem, Ankh Shield | It barely moves: keep your distance from its fists |
+| **Duke Fishron / Empress of Light** | Book of Collapse (80), Doom Orb (32) | Ruinsworn (43) | Ruinstone, Celestial Stone, Master Ninja Gear | Duke: on the beach, run in circles. Empress: only at night |
+| **Lunatic Cultist + Pillars** | Book of Collapse (80), Doom Orb (32) | Ruinsworn (43) | Ruinstone, Celestial Shell, Celestial Emblem | Never hit his copies. Then the 4 Pillars: kill their armies to drop the shields |
+| **Moon Lord** | Book of Collapse (80) | Ruinsworn (43) | Ruinstone, Celestial Shell, Ankh Shield | Hit each eye while it is open: the hands, the head, then the core |
+| **After the Moon Lord** | Scepter of the End (105), Necronomicon of Eternia (130) | Ruinsworn (43) | Eternal Grimoire, Covenant of Ruin | Luminite and the Pillars' fragments make your last pieces |
 
-**How to summon Prototype-02:** the **Awakened Soul Core** — 6 Prototype Core (from Prototype-01) +
-3 Souls of Might + 3 of Sight + 3 of Fright, at a Mythril/Orichalcum anvil. After the three
-mechanical bosses.
+**How to call Prototype-02:** with the **Awakened Soul Core**. In hardmode the Eternal sells it for
+12 gold, or it is made from 6 Prototype Core + 3 Soul of Might + 3 Soul of Sight + 3 Soul of Fright.
+It drops the Refined Prototype Core and the Soulforged Greatsaber.
 
 > ✨ **Against multi-part bosses (Twins, Destroyer, Moon Lord):** unleash the Burst when several
-> parts are in reach: its 8 s of power count for all your spells, and the Tome of the Abyss or the
+> parts are in reach: its 8 s of power count for all your spells, and the Grimoire of Sin or the
 > Book of Collapse spread it.

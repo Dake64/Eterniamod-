@@ -54,8 +54,9 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.ShroomiteBar, 8)
-                .AddIngredient<NullsteelBar>(8)
+                .AddIngredient<HawkeyeGarbHood>(1)
+                .AddIngredient(ItemID.ShroomiteBar, 6)
+                .AddIngredient<NullsteelBar>(6)
                 .AddIngredient(ItemID.SoulofFlight, 6)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
@@ -80,8 +81,9 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.ShroomiteBar, 12)
-                .AddIngredient<NullsteelBar>(12)
+                .AddIngredient<HawkeyeGarbChest>(1)
+                .AddIngredient(ItemID.ShroomiteBar, 8)
+                .AddIngredient<NullsteelBar>(8)
                 .AddIngredient(ItemID.SoulofFlight, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
@@ -106,8 +108,9 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.ShroomiteBar, 10)
-                .AddIngredient<NullsteelBar>(10)
+                .AddIngredient<HawkeyeGarbLeggings>(1)
+                .AddIngredient(ItemID.ShroomiteBar, 7)
+                .AddIngredient<NullsteelBar>(7)
                 .AddIngredient(ItemID.SoulofFlight, 6)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

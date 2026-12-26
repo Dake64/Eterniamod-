@@ -225,98 +225,87 @@ seguidos —la infusión se aprovecha lanzando sin parar— y cada hechizo es En
 
 ## 9. Armas por etapa — el arsenal elemental
 
-Quince bastones, uno por etapa, más la recompensa de promoción. **Cualquier Mago** puede usarlos.
-**Cada uno es único**: dispara **su propio proyectil** —una brasa, una chispa, un pegote de magma,
-un ave de fuego, un cristal, un glaciar, una cuchilla de aire, un orbe de tormenta, un remolino,
-una roca, una lanza de piedra— y tiene **su FIRMA**, lo que hace distinto. Los de varios elementos
-toman **la forma de tu elemento**: el bastón de promoción dispara dardos, el Sage orbes, el Grimorio
-los glifos alquímicos de los elementos, el Cataclysm cometas y el Heart of Gaia corazones del mundo.
-Cada uno imprime en su tooltip **su ELEMENTO** —lo que hace cada golpe, para cualquiera: el Fuego
-quema, el Agua empapa con Frostburn y un frío que ralentiza, el Viento atraviesa uno más, la Tierra
-revienta un cuarto del golpe sobre los 3 enemigos más cercanos—, **su FIRMA** y **qué hace
-DESPIERTO**: mientras corre la infusión de un Elementalista, cada bastón despierta a su manera y su
-proyectil brilla con un halo de su elemento. Si eres Elementalista, tu elemento se suma encima.
+Un bastón para cada etapa, más la recompensa de promoción. **Cualquier Mago** puede usarlos. Cada
+uno dice en su tooltip **su ELEMENTO** —lo que hace cada golpe, para cualquiera: el Fuego quema, el
+Agua empapa con Frostburn y ralentiza, el Viento atraviesa uno más, la Tierra revienta un cuarto del
+golpe sobre los 3 enemigos más cercanos—, **su FIRMA** y **qué hace DESPIERTO**: mientras corre la
+infusión de un Elementalista, cada bastón despierta a su manera. Si eres Elementalista, tu elemento
+se suma encima.
 
-**El balance (01-10-2026):** todos rinden entre **0,85x y 1x** el daño por segundo del arma vanilla
-de su etapa, contando lo que su firma suma sobre un solo enemigo. Iban de 0,38x (el bastón de
-promoción) a 1x: subieron el bastón de promoción (28 → 66), el Magma Tome (39 → 46), el Phoenix
-(61 → 75), el Glacial (68 → 82), el Seismic (88 → 136), el Cataclysm (114 → 190) y el Heart of Gaia
-(131 → 156); el Spark Rod bajó a 13, porque su destello suma un 20 %.
+(Los números, las recetas y lo que hace cada una salen del juego, de la 0.12. **Izquierdo** y
+**derecho** son los clics; **mantén**, dejar el clic apretado.)
 
-| Etapa | Bastón (cómo se consigue) | Daño · maná · ritmo | Elemento | Firma | Despierto |
-|---|---|---|---|---|---|
-| Inicio | **Ember Spark** (15 antorchas + 10 madera, mesa) | 12 · 6 · 24 t | Fuego | **Cinders**: una brasa que va soltando brasas encendidas al volar, un quinto del golpe cada una | **3 brasas** por lanzamiento, al 60 % cada una |
-| Hielo | **Boreal Staff** (en la mitad de los cofres de hielo) | 21 · 6 · 26 t | Agua | **Shards**: el cristal se rompe en **2 esquirlas** que siguen volando, un cuarto del golpe cada una | se rompe en **4 carámbanos**, al 30 % cada uno |
-| King Slime | **Spark Rod** (1 de cada 2 King Slime) | 13 · 7 · 18 t | Fuego | **Flashpoint**: una chispa muy rápida; **cada tercera** que golpea estalla por un 60 % más | la chispa además **salta a otro enemigo** |
-| Nubes | **Gale Scepter** (25 nubes + 10 madera, yunque) | 19 · 7 · 22 t | Viento | **Carom**: una cuchilla de aire que **rebota** en paredes y suelos, dos veces | **2 cuchillas de aire**, al 60 % cada una |
-| Granito | **Granite Core** (1 de cada 12 elementales / golems de granito) | 26 · 8 · 30 t | Tierra | **Boulder**: una roca de granito lanzada en arco que **rueda** por el suelo y atraviesa 3 enemigos | una roca **el doble de grande** que atraviesa **6** |
-| Infierno | **Magma Tome** (15 infernal + 10 obsidiana, yunque) | 46 · 9 · 28 t | Fuego | **Hellfire**: un pegote de magma; su fuego es Hellfire | su Hellfire **se extiende** a todo enemigo a 5 casillas |
-| Skeletron | **Elemental Sage Scepter** (1 de cada 2 Skeletron) | 38 · 10 · 24 t | los cuatro, por turno | **Lore**: un orbe de tu elemento con la firma del **primer bastón** de ese elemento (las brasas, las esquirlas, el rebote o la roca) | **dos elementos** a la vez, el tuyo y el siguiente, al 60 % |
-| Promoción | **Elemental Apprentice Staff** (recompensa del Muro) | 66 · 8 · 20 t | tu elemento | **Apprentice**: un dardo de tu elemento; cada uno que golpea **llena tu Enlace en 1** (no durante la infusión) | **dos rayos** a la vez, al 60 % |
-| Primeras barras | **Phoenix Staff** (12 mitrilo / oricalco + 10 infernal) | 75 · 10 · 22 t | Fuego | **Phoenix**: un ave de fuego que estalla en llamas, un tercio del golpe a los **5 enemigos más cercanos** a 5 casillas | el estallido **el doble de ancho** (10 casillas), por **dos tercios** del golpe, a 8 |
-| Adamantita | **Glacial Scepter** (12 adamantita / titanio + 25 bloques de hielo) | 82 · 11 · 24 t | Agua | **Glacier**: un gran cristal; uno de cada 5 golpes congela a un menor 1,5 s | un cristal **el doble de grande**, y **cada golpe** congela a un menor |
-| Adamantita | **Storm Orb** (12 adamantita / titanio + 8 almas de luz) | 58 · 11 · 16 t | Viento | **Ricochet**: un orbe de tormenta que salta al siguiente enemigo, dos veces | salta **cinco veces** |
-| Piratas | **Hurricane Staff** (1 de cada 3 Capitanes Pirata / Holandés Errante) | 73 · 12 · 20 t | Viento | **Squall**: un remolino que atraviesa cinco enemigos y los lanza lejos | atraviesa **diez** y los lanza **el doble de lejos** |
-| Golem | **Seismic Scepter** (1 de cada 2 Golem) | 136 · 12 · 28 t | Tierra | **Aftershock**: una lanza de roca; la ráfaga el doble de ancha (6 casillas) y por la mitad del golpe, sobre los **5 más cercanos** | la réplica a **9 casillas**, por **3/4** del golpe, sobre 8 |
-| Los cinco bastones | **Grimoire of the Four Elements** (los cinco bastones de hardmode, yunque de mitrilo) | 95 · 14 · 22 t | los cuatro | **Fourfold**: el glifo de tu elemento; cada cuarto hechizo suelta los cuatro a la vez, al 40 % | los cuatro elementos **cada segundo hechizo** |
-| Pilar Nebulosa | **Cataclysm Staff** (1 de cada 2 Pilar Nebulosa) | 190 · 14 · 20 t | los cuatro | **Attuned**: un cometa de tu elemento con la firma del **bastón de hardmode** de ese elemento | cada cometa lleva esa firma **despierta** |
-| Moon Lord | **Heart of Gaia** (el Grimorio + 15 luminita + 8 fragmentos de nebulosa, Manipulador Antiguo) | 156 · 16 · 18 t | los cuatro | **Worldheart**: un corazón del mundo; attuned, y fourfold con la firma de cada uno | sus firmas despiertas, y los cuatro elementos **cada segundo hechizo** |
+| Cuándo | Arma | Daño | Qué hace | Cómo se consigue |
+|---|---|---|---|---|
+| Desde el principio | **Apprentice Wand** | 8 · 4 de maná | **Mantén el izquierdo** y dibuja una línea en el aire: el hechizo la recorre | 10 Wood |
+| Desde el principio | **Ember Spark** | 12 · 6 de maná | **Izquierdo:** Fuego: haz clic y el polvo que colgaste estalla. **Derecho:** Cuelga hasta 4 nubes de polvo de brasa | 15 Torch + 10 Wood |
+| Desde el principio | **Gale Scepter** | 19 · 7 de maná | Viento: una hoja que rebota y te lanza a TI al otro lado | 25 Cloud + 10 Wood |
+| Desde el principio | **Boreal Staff** | 21 · 6 de maná | **Mantén el izquierdo:** Hasta 6 lanzas de hielo detrás de ti; suelta y salen. Agua | Cofres de las cuevas de hielo |
+| Desde el principio | **Granite Core** | 26 · 8 de maná | **Izquierdo:** Tierra: hasta 5 piedras giran a tu alrededor y paran disparos pequeños. **Derecho:** Lánzalas todas | Cae de enemigos de granito (8.3%) |
+| Desde el principio | **Spark Rod** | 14 · 7 de maná | Fuego: petardos que rebotan y se encienden entre ellos | Cae de King Slime (50%) |
+| Bioma maligno, jungla e Inframundo | **Magma Tome** | 46 · 9 de maná | Fuego: lava en arco que corre por el suelo | **Ember Spark** + 12 Hellstone Bar + 10 Obsidian |
+| Tras Skeletron | **Elemental Sage Scepter** | 31 · 10 de maná | **Izquierdo:** Dos elementos distintos en un enemigo REACCIONAN. **Derecho:** Lanza los cuatro a la vez | Cae de Skeletron (50%) |
+| Inicio del hardmode | **Storm Orb** | 58 · 11 de maná | **Izquierdo:** Viento: una nube lanza rayos y se carga. **Derecho:** Un gran rayo que salta | **Gale Scepter** + 10 Adamantite/Titanium Bar + 8 Soul of Light |
+| Inicio del hardmode | **Elemental Apprentice Staff** | 66 · 8 de maná | Tu elemento, como una bola que vuelve: batéala y la tercera estalla | Tu regalo al despertar |
+| Inicio del hardmode | **Hurricane Staff** | 73 · 12 de maná | **Mantén el izquierdo:** Un tornado sigue tu cursor; suelta y estalla. Viento | Cae de Pirate Captain (33.3%) |
+| Inicio del hardmode | **Phoenix Staff** | 75 · 10 de maná | **Mantén el izquierdo:** Guías un ave de fuego; deja un huevo y vuelve a nacer. Fuego | **Magma Tome** + 10 Mythril/Orichalcum Bar |
+| Inicio del hardmode | **Glacial Scepter** | 82 · 11 de maná | **Izquierdo:** Agua: un cristal de invierno. **Derecho:** Un muro de hielo; rómpelo y sale volando en pedazos | 12 Adamantite/Titanium Bar + 25 Ice Block |
+| Tras Golem | **Grimoire of the Four Elements** | 95 · 14 de maná | **Izquierdo:** Cuatro sellos sobre tu cabeza: su ORDEN decide el quinto hechizo. **Derecho:** Pasa la página | **Phoenix Staff** + **Glacial Scepter** + **Storm Orb** + **Hurricane Staff** + **Seismic Scepter** |
+| Tras Golem | **Seismic Scepter** | 136 · 12 de maná | **Mantén el izquierdo:** Algo cava hasta tu cursor; suelta y sale una corona de roca. Tierra | Cae de Golem (50%) |
+| Tras Golem | **Cataclysm Staff** | 190 · 14 de maná | **Mantén el izquierdo:** Se abre un círculo en el cielo; suelta y cae un cometa de tu elemento | Cae de Nebula Pillar (50%) |
+| Tras el Moon Lord | **Heart of Gaia** | 156 · 16 de maná | **Izquierdo:** Tu elemento; cada hechizo hace crecer el árbol. **Derecho:** Planta el Árbol del Mundo | **Grimoire of the Four Elements** + 15 Luminite Bar + 8 Nebula Fragment |
 
-Los tiempos son ticks por lanzamiento (60 = 1 s). **Los bastones de varios elementos** disparan tu
-elemento si eres Elementalista, y cada uno de los cuatro por turno para cualquier otro. (Hasta la
-0.7 el Spark Rod y el Storm Orb eran del Rayo, el Boreal Staff y el Glacial Scepter del Hielo, y el
-Grimorio era "of the Five Elements"; hasta el 01-10-2026 todos disparaban la misma bolita y siete
-no tenían firma.)
+**Los bastones de varios elementos** (el de promoción, el Sage, el Cataclysm y el Heart of Gaia)
+usan tu elemento si eres Elementalista, y los cuatro por turno para cualquier otro. Todos rinden
+entre **0,85x y 1x** el daño por segundo del arma vanilla de su etapa.
 
 > **Contra qué jefe rinde cada arma lo dice el Códice:** en la pestaña **BY RARITY** de cada
 > jefe, la columna **TIME** es cuánto tardaría el arma que llevas en la mano en matarlo.
 
 ## 10. Armadura y accesorios
 
-- **Pre-HM:** el set de Mago del mod es **Emberweave** (−14 % coste de maná y mucha regeneración),
-  o vanilla de mago (Jungle, Meteor).
-- **Hardmode — la escalera del Elementalista (tres sets):** cada uno toca **una parte distinta del
-  bucle**, y el bonus de set solo funciona si eres Elementalista (las piezas dan poder de Mago a
-  cualquiera).
-  1. **Attuner** (10/14/12 Adamantita o Titanio + 6/8/6 Almas de Luz; 27 def, rareza rosa) — *el
-     Enlace*: cada hechizo lo llena un **25 % más** y se llena **1 por segundo** solo. Un
-     **turbante** marfil con una piedra celeste en la frente y una pluma, sobre una túnica ocre.
-     Desde que entras a Hardmode.
-  2. **Prismatic** (12/18/14 barras sagradas + 8/10/8 Almas de Luz; 33 def, rareza morada clara) —
-     *la maestría*: la maestría de tu elemento crece **el doble de rápido** y el Surge que deja tu
-     infusión dura **3 s más**. La capucha ancha y pálida. Tras un mecánico.
-  3. **Quintessence** (8/12/10 barras espectrales + 8/12/10 Nullsteel + 6/8/6 Almas de Vista; 43 def,
-     rareza cian) — *la infusión*: tus misiles infundidos pegan un **25 % más**, la infusión dura un
-     **15 % más** y **deja 20 de Enlace**. Una **corona de oro con cuatro cristales**, uno por
-     elemento, sobre una túnica zafiro y una capa de oro. La definitiva pre-Moon Lord.
-- **Accesorios — la familia de los elementos (se funde en uno):**
+**Armaduras:** una escalera: cada set tuyo **se hace con el anterior**. Las piezas sirven a
+cualquier Mago; el bono de las tres, desde el segundo set, solo funciona siendo Elementalista. Los
+seis de los metales del mod (Soulstone, Animite, Revenite, Wraithite, Aetherium y Nullsteel) sirven
+a **cualquier clase**:
 
-  ```
-  Attunement Charm ─┬─ Elemental Prism ──────┐
-                    └─ Primal Convergence ───┴─ Elemental Nexus ─┐
-  Eternal Grimoire ──────────────────────────────────────────────┴─ Primordial Covenant
-  ```
+| Cuándo | Set | Defensa | Las piezas | Con las tres | De qué se hace |
+|---|---|---|---|---|---|
+| Desde el principio | **Soulstone** | 10 | +2% de crítico / +2% de daño / +5% de velocidad al moverte | +6% de daño para la clase de tu Alma | 33 Soulstone Bar |
+| Desde el principio | **Animite** | 16 | +4% de crítico / +4% de daño / +8% de velocidad al moverte | +10% de daño para la clase de tu Alma y +2 de defensa | el set Soulstone + 27 Animite Bar |
+| Bioma maligno, jungla e Inframundo | **Emberweave** | 14 | +6% de crítico mágico y +40 de maná máximo / +8% de daño mágico y +40 de maná máximo / +40 de maná máximo y +8% de velocidad al moverte | -14% de coste de maná, y el maná vuelve mucho más rápido | 36 Jungle Spores + 10 Stinger + 4 Vine |
+| Bioma maligno, jungla e Inframundo | **Revenite** | 22 | +6% de crítico / +6% de daño / +10% de velocidad al moverte | +14% de daño y +5% de crítico para la clase de tu Alma, y +4 de defensa | el set Animite + 33 Revenite Bar |
+| Inicio del hardmode | **Attuner's** | 27 | +6% de daño mágico y +20 de maná máximo / +8% de daño mágico y -6% de coste de maná / +4% de crítico mágico y +6% de velocidad al moverte | Cada hechizo llena tu Enlace un 25% más, y el Enlace sube 1 por segundo solo | el set Emberweave + 25 Adamantite/Titanium Bar + 20 Soul of Light |
+| Inicio del hardmode | **Wraithite** | 36 | +6% de crítico / +7% de daño / +3% de crítico y +10% de velocidad al moverte | +16% de daño para la clase de tu Alma y +4 de defensa | 48 Wraithite Bar |
+| Inicio del hardmode | **Aetherium** | 46 | +8% de crítico / +9% de daño / +4% de daño y +12% de velocidad al moverte | +22% de daño y +6% de crítico para la clase de tu Alma, y +6 de defensa | el set Wraithite + 33 Aetherium Bar |
+| Tras los jefes mecánicos | **Prismatic** | 33 | +8% de crítico mágico y +60 de maná máximo / +14% de daño mágico y +60 de maná máximo / -10% de coste de maná y +8% de velocidad al moverte | La maestría de tu elemento crece el doble de rápido, y el Surge que deja tu infusión dura 3 s más | el set Attuner's + 31 Hallowed Bar + 26 Soul of Light |
+| Tras los jefes mecánicos | **Nullsteel** | 58 | +10% de crítico / +12% de daño / +5% de daño y +14% de velocidad al moverte | +30% de daño y +10% de crítico para la clase de tu Alma, y +8 de defensa | el set Aetherium + 40 Nullsteel Bar |
+| Tras Plantera | **Quintessence** | 43 | +12% de daño mágico y +6% de crítico mágico / +14% de daño mágico y +40 de maná máximo / +8% de crítico mágico y +10% de velocidad al moverte | Tus proyectiles infundidos pegan un 25% más, la infusión dura un 15% más y deja 20 de Enlace | el set Prismatic + 21 Spectre Bar + 21 Nullsteel Bar + 20 Soul of Sight |
 
-  - **Attunement Charm** (Band of Starpower —o Panic Necklace en un mundo carmesí— + 10 estrellas
-    caídas, yunque): **+5 % daño mágico** a cualquier Mago; ya promovido, cada hechizo llena el
-    Enlace un 10 % más. **Funciona pre-HM.**
-  - **Elemental Prism** (Charm + Emblema de Hechicero + 10 Almas de Luz) — *la maestría*: lo del
-    Charm, +9 % magia en total, y tu maestría crece **un 50 % más rápido**.
-  - **Primal Convergence** (Charm + Mana Flower + 10 Almas de Vista) — *el Surge*: lo del Charm, +12 %
-    magia en total, +40 maná y **el Surge 4 s más**.
-  - **Elemental Nexus** (Prism + Convergence + 10 ectoplasma; post-Plantera): **los dos en un hueco**
-    (el Charm contado una vez) y lo suyo: **la infusión dura un 20 % más**.
-  - **Eternal Grimoire** (capstone del Mago, post-Moon Lord): +14 % magia, +60 maná, y sirve a las
-    cuatro mecánicas del Mago — a ti, una maestría un 25 % más rápida y 2 s más de Surge.
-  - **Primordial Covenant** (Nexus + Eternal Grimoire + 8 barras lunares, Manipulador Antiguo):
-    **toda la familia y el capstone en un dedo** — +30 % magia, +100 maná, todo lo anterior (la
-    maestría un 75 % más rápida), los regalos del Grimorio a los otros Magos, y lo suyo: **tus
-    misiles infundidos pegan un 25 % más**. No se pone junto a los otros dos pactos (Boundless
-    Covenant, Covenant of Ruin): los tres llevan el Grimorio.
-  - **Regla:** una pieza combinada **no se puede equipar junto a las piezas que absorbió**.
-- **Vanilla que cuenta:** todo el daño mágico y de "todo" (Sorcerer / Celestial Emblem, Avenger /
-  Destroyer Emblem, pociones de Magic Power), el crítico mágico, y **el maná** (Mana Flower, Magic /
-  Celestial Cuffs, pociones de Mana Regeneration): más maná es más hechizos, y cada hechizo es Enlace.
+**Accesorios — la familia de los elementos:** se funden, y la pieza fundida da lo de sus partes en
+**un solo hueco** más su propio regalo (y no se lleva junto a lo que absorbió). La tabla acaba con
+los que sirven a toda tu clase:
+
+```
+Attunement Charm ─┬─ Elemental Prism ──────┐
+                  └─ Primal Convergence ───┴─ Elemental Nexus ─┐
+Eternal Grimoire ──────────────────────────────────────────────┴─ Primordial Covenant
+```
+
+| Accesorio | Qué hace | De qué se hace |
+|---|---|---|
+| **Attunement Charm** | +5% de daño mágico. Elementalist: cada hechizo llena tu Enlace un 10% más | 1 Band of Starpower + 10 Fallen Star |
+| **Elemental Prism** | +9% de daño mágico. Elementalist: la maestría de tu elemento crece la mitad más rápido, y cada hechizo llena tu Enlace un 10% más | **Attunement Charm** + 1 Sorcerer Emblem + 10 Soul of Light |
+| **Primal Convergence** | +12% de daño mágico y +40 de maná máximo. Elementalist: el Surge que deja tu infusión dura 4 s más, y cada hechizo llena tu Enlace un 10% más | **Attunement Charm** + 1 Mana Flower + 10 Soul of Sight |
+| **Elemental Nexus** | +16% de daño mágico y +40 de maná máximo. Elementalist: la maestría de tu elemento crece la mitad más rápido y cada Surge dura 4 s más; cada hechizo llena tu Enlace un 10% más. Tu infusión dura un 20% más | **Elemental Prism** + **Primal Convergence** + 10 Ectoplasm |
+| **Primordial Covenant** | +30% de daño mágico y +100 de maná máximo. Elementalist: la maestría de tu elemento crece un 75% más rápido y cada Surge dura 6 s más; cada hechizo llena tu Enlace un 10% más; tu infusión dura un 20% más y sus proyectiles pegan un 25% más | **Elemental Nexus** + **Eternal Grimoire** + 8 Luminite Bar |
+| **Soul of Ember** | Para cualquier Mago. +6% de daño mágico, +40 de maná, y el maná vuelve más rápido | 12 Fallen Star + 8 Silver/Tungsten Bar, o lo vende el Eterno |
+| **Crown Shard** | Para cualquier Mago. +6% de daño mágico, +4% de crítico mágico. Cuando te golpean, su runa despierta: durante 3 s tus hechizos cuestan la mitad | Cae de Prototype-01 (siempre) |
+| **Eternal Grimoire** | La pieza final del Mago: sirve a todas sus mecánicas a la vez (elementos, Corrupción, el peaje de los no muertos y el pozo, que pesa un 5% más). Con el Infinity Loop, la Ruinstone o el Elemental Nexus forja un pacto | **Soul of Ember** + 1 Avenger Emblem + 12 Luminite Bar |
+
+**Vanilla que cuenta:** todo el daño mágico y de "todo" (Sorcerer / Celestial Emblem, Avenger /
+Destroyer Emblem, pociones de Magic Power), el crítico mágico, y **el maná** (Mana Flower, Magic /
+Celestial Cuffs, pociones de Mana Regeneration): más maná es más hechizos, y cada hechizo es Enlace.
 
 ## 11. 🔁 El bucle de combate
 
@@ -379,20 +368,26 @@ lances o no, y el Enlace no se llena mientras corre.
 > la cadena que alimentes decide tu elemento. Tu objetivo pre-HM: **subir afinidad Elemental** para
 > salir Elementalista, empezando por la cadena de tu elemento.
 
-| Jefe | Arma | Armadura | Accesorios |
-|---|---|---|---|
-| **King Slime** | **Ember Spark** (antorchas + madera) o el Apprentice Wand del Eternal | Vanilla / mineral del mod | Hermes Boots, Cloud in a Bottle |
-| **Eye of Cthulhu** | Ember Spark → **Spark Rod** (King Slime) o **Gale Scepter** (nubes) | Vanilla | Band of Starpower / Panic Necklace → **Attunement Charm** (+ 10 estrellas) |
-| **Eater / Brain** | Spark Rod / Gale Scepter; **Boreal Staff** si abres cofres de hielo | Vanilla / Jungle | Attunement Charm |
-| **Queen Bee** | Gale Scepter (atraviesa sus abejas); **Granite Core** si bajas al granito | **Emberweave** (para el maná) | Attunement Charm, Mana Flower |
-| **Skeletron** | **Magma Tome** (infernal + obsidiana) | Emberweave | Attunement Charm, Obsidian Skull |
-| **Deerclops** | Magma Tome / **Elemental Sage Scepter** (Skeletron, 1 de cada 2) | Emberweave | Attunement Charm |
-| **Prototype-01** (jefe del mod) | Elemental Sage Scepter | Emberweave | Attunement Charm, Mana Flower, botas + globo |
-| **Wall of Flesh** | Elemental Sage Scepter (los cuatro por turno) o Magma Tome | Emberweave | Attunement Charm, pociones de Magic Power |
+| Jefe | Armas | Armadura | Accesorios | Cómo |
+|---|---|---|---|---|
+| **King Slime** | Apprentice Wand (8), Ember Spark (12) | Soulstone (10) | Soul of Ember, Hermes Boots, Cloud in a Bottle | Súbete a una plataforma y dispárale hacia abajo |
+| **Eye of Cthulhu** | Gale Scepter (19), Spark Rod (14) | Animite (16) | Soul of Ember, Band of Starpower | Dispara mientras flota y corre de lado cuando embiste |
+| **Eater / Brain** | Boreal Staff (21), Granite Core (26) | Emberweave (14) | Attunement Charm, Band of Regeneration | Devorador: dispara a lo largo de su cuerpo. Cerebro: primero los Creepers |
+| **Queen Bee** | Magma Tome (46), Granite Core (26) | Emberweave (14) | Attunement Charm, Mana Flower | Esquiva sus embestidas arriba y abajo, y dispara mientras flota |
+| **Skeletron** | Magma Tome (46), Granite Core (26) | Emberweave (14) | Attunement Charm, Mana Flower, Obsidian Skull | Primero las manos, luego la cabeza. Acaba antes del amanecer |
+| **Deerclops** | Elemental Sage Scepter (31), Magma Tome (46) | Emberweave (14) | Attunement Charm, Mana Flower, Obsidian Shield | No corras lejos: lejos de todos no se le puede hacer daño |
+| **Prototype-01** | Elemental Sage Scepter (31), Magma Tome (46) | Emberweave (14) | Attunement Charm, Mana Flower, Lightning Boots | Copia TU clase. Sus ataques van en orden y luego descansa con el núcleo al aire: dispárale ahí |
+| **Wall of Flesh** | Elemental Sage Scepter (31), Magma Tome (46) | Emberweave (14) | Attunement Charm, Crown Shard, Magic Power and Mana Regeneration Potions | Un puente largo por el Inframundo; apunta a los ojos |
 
-**Cómo invocar a Prototype-01:** el **Corrupted Soul Core** — se lo compras al Eternal por 3 de oro
-en cuanto llevas un Soul de clase, o lo crafteas en un yunque con 2 Ancient Battery + 6 Energy
-Crystal + 10 Damaged Circuit. Es el cierre de pre-hardmode.
+**Cómo llamar a Prototype-01:** con el **Corrupted Soul Core**. Lo vende el Eterno por 3 de oro en
+cuanto llevas un Alma de clase, o se fabrica en un yunque (2 Ancient Battery + 6 Energy Crystal + 10
+Damaged Circuit). Es **cuatro jefes en uno**: toma la forma de TU Alma, así que a ti te sale con una
+corona y hechizos, como un Mago. Sus ataques van siempre **en el mismo orden** y al final descansa
+**con el núcleo al aire**: ese es tu momento.
+
+**Lo que suelta:** Prototype Core, Soul Alloy, el Soulforged Sabre, el accesorio de su forma (para
+ti, **Crown Shard**) y el **Prototype Learning Module**, que da **+5 % de experiencia para siempre**
+(uno por personaje).
 
 > ✨ **Al matar el Muro con nivel 20 te conviertes en Elementalista** y recibes el **Elemental Apprentice Staff
 > (66 / 20 t, 8 de maná)**, que dispara tu elemento. Aquí empiezan tu elemento, el Enlace, la
@@ -407,24 +402,23 @@ Crystal + 10 Damaged Circuit. Es el cierre de pre-hardmode.
 > **Perfecta al matar Moon Lord** (×2 y 12 s). **Regla de oro:** lanza en tu elemento, e infunde
 > donde cuente.
 
-| Jefe | Arma | Armadura | Accesorios clave |
-|---|---|---|---|
-| **Queen Slime** | Elemental Apprentice Staff → **Phoenix Staff** (mitrilo + infernal) | **Attuner** (Adamantita / Titanio + almas de luz): el Enlace se llena antes | Attunement Charm → **Elemental Prism** (Charm + Emblema de Hechicero) |
-| **Los Gemelos** | Phoenix Staff: estalla entre los dos | Attuner | Elemental Prism |
-| **The Destroyer** | **Storm Orb** (adamantita + almas de luz): salta entre sus segmentos, cinco veces infundido | Attuner | Elemental Prism |
-| **Skeletron Prime** | **Glacial Scepter** (adamantita + hielo): congela lo que suelta | Attuner → **Prismatic** (sagradas + almas de luz) | Prism, **Primal Convergence** (Charm + Mana Flower) |
-| **Prototype-02** (jefe del mod) | Storm Orb / Glacial Scepter | Prismatic | Prism / Convergence |
-| **Plantera** 🔓 Profunda | Storm Orb / Phoenix Staff: sus garfios y sus tentáculos | Prismatic | Con ectoplasma, **Elemental Nexus** (Prism + Convergence): los dos en un hueco y la infusión más larga |
-| **Golem** | Glacial / Storm → tras él, **Seismic Scepter** (1 de cada 2) | Prismatic → **Quintessence** (espectral + Nullsteel + almas de vista): la infusión más fuerte y más larga | Elemental Nexus |
-| **Duke Fishron** | Seismic Scepter / **Hurricane Staff** (piratas) | Quintessence | Nexus. El INFERNO contra él; el CYCLONE persigue a sus Sharkrons |
-| **Empress of Light** | **Grimoire of the Four Elements** (los cinco bastones de hardmode) | Quintessence | Nexus, Celestial Emblem |
-| **Lunatic Cultist** | Grimoire of the Four Elements | Quintessence | Nexus |
-| **Pilares** | Grimoire → **Cataclysm Staff** (Pilar Nebulosa, 1 de cada 2) | Quintessence | Nexus |
-| **Moon Lord** 🔓 Perfecta | Cataclysm Staff → tras él, **Heart of Gaia** | Quintessence | **Eternal Grimoire** → con el Nexus y 8 barras lunares, **Primordial Covenant**: toda la familia en un hueco |
+| Jefe | Armas | Armadura | Accesorios | Cómo |
+|---|---|---|---|---|
+| **Queen Slime** | Elemental Apprentice Staff (66), Storm Orb (58) | Attuner's (27) | Elemental Prism, Wings, Sorcerer Emblem | Ten una plataforma por encima de ella; a media vida vuela |
+| **The Twins** | Phoenix Staff (75), Hurricane Staff (73) | Attuner's (27) | Elemental Prism, Wings, Sorcerer Emblem | De uno en uno: primero Retinazer, que nunca deja de disparar |
+| **The Destroyer** | Glacial Scepter (82), Phoenix Staff (75) | Attuner's (27) | Elemental Prism, Celestial Cuffs | Lo que atraviesa le da a muchos segmentos. Sus sondas sueltan corazones |
+| **Skeletron Prime** | Glacial Scepter (82), Phoenix Staff (75) | Prismatic (33) | Elemental Prism, Primal Convergence, Celestial Cuffs, Sorcerer Emblem | Ve a la cabeza, los brazos pueden esperar. Solo de noche |
+| **Prototype-02** | Glacial Scepter (82), Hurricane Staff (73) | Prismatic (33) | Elemental Prism, Primal Convergence, Celestial Emblem | Se despierta con el Awakened Soul Core, cuando han caído los 3 jefes mecánicos |
+| **Plantera** | Phoenix Staff (75), Glacial Scepter (82) | Prismatic (33) | Elemental Prism, Primal Convergence, Celestial Emblem, Charm of Myths | Cava una arena ancha en la jungla subterránea antes de romper el bulbo |
+| **Golem** | Glacial Scepter (82), Phoenix Staff (75) | Quintessence (43) | Elemental Nexus, Celestial Emblem, Ankh Shield | Casi no se mueve: aléjate de sus puños |
+| **Duke Fishron / Empress of Light** | Seismic Scepter (136), Grimoire of the Four Elements (95) | Quintessence (43) | Elemental Nexus, Celestial Stone, Master Ninja Gear | Duque: en la playa, corre en círculos. Emperatriz: solo de noche |
+| **Lunatic Cultist + Pillars** | Grimoire of the Four Elements (95), Seismic Scepter (136) | Quintessence (43) | Elemental Nexus, Celestial Shell, Celestial Emblem | Nunca les des a sus copias. Luego los 4 Pilares: mata a sus ejércitos para bajar los escudos |
+| **Moon Lord** | Cataclysm Staff (190), Grimoire of the Four Elements (95) | Quintessence (43) | Elemental Nexus, Celestial Shell, Ankh Shield | Dale a cada ojo mientras está abierto: las manos, la cabeza y luego el núcleo |
+| **After the Moon Lord** | Heart of Gaia (156), Cataclysm Staff (190) | Quintessence (43) | Eternal Grimoire, Primordial Covenant | La Luminite y los fragmentos de los Pilares hacen tus últimas piezas |
 
-**Cómo invocar a Prototype-02:** el **Awakened Soul Core** — 6 Prototype Core (de Prototype-01) +
-3 Almas de Poder + 3 de Vista + 3 de Miedo, en un yunque de Mithril/Oricalco. Después de los tres
-mecánicos.
+**Cómo llamar a Prototype-02:** con el **Awakened Soul Core**. En hardmode lo vende el Eterno por 12
+de oro, o se fabrica con 6 Prototype Core + 3 Soul of Might + 3 Soul of Sight + 3 Soul of Fright.
+Suelta el Refined Prototype Core y el Soulforged Greatsaber.
 
 > ✨ **Contra jefes multi-parte (Gemelos, Destructor, Moon Lord):** la explosión del INFERNO y las
 > astillas del EARTHQUAKE saltan a las partes de al lado, y los misiles del CYCLONE las persiguen.

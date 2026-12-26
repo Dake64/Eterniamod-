@@ -57,7 +57,8 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.FallenStar, 8)
+                .AddIngredient<ManaSpark>(1)
+                .AddIngredient(ItemID.FallenStar, 6)
                 .AddIngredient(ItemID.Sapphire, 6)
                 .AddTile(TileID.Anvils)
                 .Register();

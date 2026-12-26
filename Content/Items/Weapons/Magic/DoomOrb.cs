@@ -69,7 +69,8 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.ChlorophyteBar, 12)
+                .AddIngredient<EclipseStaff>(1)
+                .AddIngredient(ItemID.ChlorophyteBar, 10)
                 .AddIngredient(ItemID.SoulofNight, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

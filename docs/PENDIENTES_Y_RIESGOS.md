@@ -8,6 +8,18 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P1 · Las invocaciones y los látigos arreglados (D-084), sin jugar (2026-12-26).** Con el personaje `invocador`:
+  - **Wisp Lantern y Spirit Banner:** clic izquierdo; las criaturas se quedan, te siguen y pelean. Llamar varias hasta llenar los huecos.
+  - **Omega Lash sin subclase:** no se agita y sale "Needs the Tech Summoner" sobre ti; su descripción también lo dice.
+  - **Training Whip y Leather Lash:** golpean con el botón apretado y con clics sueltos. Clic derecho del Leather Lash: el lazo.
+  - **Molten Lash** con el botón apretado: lejos de todo, latigazos; con un enemigo cerca, el anillo de fuego.
+  - **Con un Tech Summoner:** un dron de cada, y tres o más Omega con clic derecho (la nave). **Con un Beast Tamer:** domar un Slime y
+    llamarlo con el silbato: le cae encima al enemigo.
+  - **Con dos jugadores:** cada uno ve las invocaciones del otro.
+- **P1 · Las recetas que parten de lo anterior (D-083), sin jugar (2026-12-26).** La tabla entera: `recetas-linajes.md`.
+  - En un yunque con una Training Blade y 8 Iron Bar: sale la Serrated Iron Blade y la vieja se gasta.
+  - El Guía, con un arma en su hueco, enseña en qué se convierte.
+  - ¿Alguna te parece cara, barata o rara? Decir cuál. ¿Duele perder un arma con buena rareza? (ver "Decisiones que esperan").
 - **P1 · Los minerales dibujados otra vez (D-082), sin jugar (2026-12-25).** Un mundo que ya tenga vetas sirve: se ven con el dibujo
   nuevo sin crear otro.
   - **Antes del Muro:** Soulstone (bajo tierra, pico 40), Animite (cavernas, pico 55), Revenite (cavernas hondas, pico 65).
@@ -329,8 +341,7 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   Arreglarlo para todos toca una regla de `WhipPunchLooksSourceSmokeTest`; va con la familia de los látigos.
 - **P3 · Dos remates sin uso desde D-077:** `MirrorCut` (Quicksilver Fang) y `BoneJaws` (Bonewarden Sabre).
   Preguntar antes de borrarlos.
-- **P3 · Las guías** (`docs/*-guide.md` y `docs/en/`) y el CHANGELOG para jugadores no dicen nada de D-077:
-  van con la próxima versión (0.12).
+- **RESUELTO (2026-12-26) · Las guías y el CHANGELOG no decían nada de D-077:** rehechas para la 0.12 con los datos del juego (D-085).
 - **P2 · Las páginas del menú P, del mismo tamaño y con iconos (2026-12-20, D-072), sin mirar.**
   Un personaje con Alma de clase, mejor con puntos sin gastar. Abrir el menú (P) y mirar:
   - Las cinco páginas (Soul, Stats, Passives, Codex y, si se tiene, Establo) tienen el mismo
@@ -756,6 +767,13 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Por hacer
 
+- **P3 · Los 12 grimorios del Necromancer comparten ataques** y quedaron fuera de "cada arma pelea a su manera" (D-077). Nadie puede
+  usarlos todavía (D-061): se hacen al terminar esa subclase.
+- **RESUELTO (2026-12-26) · Las guías (es/en) decían las recetas viejas** (D-083): sus tablas las escribe ahora `node tools/gen_guide_tables.js`.
+- **RESUELTO (2026-12-26) · Palabras en español en los textos en inglés del juego:** eran 27, no tres. "Gancho" es ahora "Hook",
+  "Escudero" es "Guardian" y "Remate" (Ironchain) es "a sacrifice". En las armaduras, el escudo, el árbol, el Eterno y el Despertar.
+- **P3 · Las doce imágenes `<carta>-gear.png`** de `docs/discord-guides` ya no se usan (D-085), ni el `-Gear` que las dibuja en
+  `gen_guide_cards.ps1`; `start-gear.png` sí. Preguntar antes de borrarlas.
 - **P3 · `gen_items.ps1` crearía `StaffCast.png`**, un icono que nadie usa: toma `StaffCast.cs` (no es un objeto) por un arma
   (desde el 2026-12-24). Si sale un `??` con ese nombre al correrlo, no meterlo en el commit. Arreglo: que se salte las clases que
   no son objetos.
@@ -1128,6 +1146,11 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Decisiones que esperan al dueño
 
+- ~~¿La corrección de las invocaciones va en la 0.11.2?~~ **NO: todo sale como 0.12 (2026-12-26)**, y la 0.11.2 ya no hace falta. La 0.11.2 preparada solo trae el icono del Eterno, y en la versión
+  pública el Beast Tamer, el Advanced Summoner y el Tech Summoner no tienen invocaciones. Son 5 archivos y unas 10 líneas; ya
+  probado en una copia. Recomendado: sí, antes de subirla.
+- **¿Qué pasa con la rareza del arma que se gasta? (2026-12-26.)** Cada arma nueva saca la suya al azar, así que una Legendary gastada
+  en la siguiente se pierde. Opciones: dejarlo así; o que la nueva herede la de la vieja con un escalón menos.
 - ~~¿Le entramos al **Energy Gunner** como siguiente subclase?~~ **SÍ (2026-12-05):** D-051.
 - ~~**Efectos de jugador puestos a enemigos:** ¿se arreglan los 16 que quedan?~~ **SÍ (2026-12-06):** arreglados.
 - **Advanced Summoner tras los mecánicos (+44 %):** la simulación del paso 6 deja la Ascensión a

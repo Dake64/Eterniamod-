@@ -23,15 +23,13 @@ namespace Eternia.Content.Items.Weapons.Summoner
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.Book, 1)
-                .AddIngredient(ItemID.Bone, 15)
+                .AddIngredient<GrimoireOfDeath>(1)
                 .AddIngredient(ItemID.RottenChunk, 8)
                 .AddTile(TileID.WorkBenches)
                 .Register();
 
             CreateRecipe()
-                .AddIngredient(ItemID.Book, 1)
-                .AddIngredient(ItemID.Bone, 15)
+                .AddIngredient<GrimoireOfDeath>(1)
                 .AddIngredient(ItemID.Vertebrae, 8)
                 .AddTile(TileID.WorkBenches)
                 .Register();

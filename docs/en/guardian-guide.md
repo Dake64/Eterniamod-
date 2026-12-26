@@ -180,27 +180,29 @@ Any shield works for any class (it doesn't break the Soul's rules); the Training
 only one only a Guardian can use. Since the aura hits **the number you see on the weapon** and
 pulses at a fixed rhythm, **pick by damage and by signature**.
 
-| Stage | Shield (how to get it) | Damage / pulse | Radius | Signature |
-|---|---|---|---|---|
-| Start | Wooden Shield (25 wood, work bench) | 9 / 20 t | 8.1 tiles | **SPLINTERS:** every third pulse that lands throws 3 splinters at enemies within 2× the radius |
-| Iron | Iron Shield (12 iron/lead) | 12 / 20 t | 8.75 tiles | **TEMPER:** +1 def per pulse that lands with the shield up, cap 8 |
-| World evil | Corrupt Shield (**drop**: Brain 1/2, Eater on death) | 15 / 18 t | 9.4 tiles | **ROT:** every pulse strips 4 armour (5 stacks) for ALL the hits it takes, from anyone |
-| Ice | Glacial Shield (50 ice + 8 silver/tungsten; also in underground chests) | 17 / 18 t | 10 tiles | **FROST:** slows and frostburns; every third pulse in a row on an enemy **freezes** it |
-| Underworld | Ember Shield (12 hellstone) | 20 / 16 t | 10.5 tiles | **ERUPTION:** On Fire; every fourth pulse that lands throws 5 embers that fall burning around you |
-| Pre-Wall | Holy Shield (12 gold/platinum + 10 fallen stars) | 24 / 16 t | 11.7 tiles | **SANCTUARY:** you and the allies inside the aura get Ironskin (+8 def) and a light heal |
-| Promotion | **Training Shield** (the Wall's reward; the Eternal sells it for 2 gold) | 30 / 15 t | 10 tiles | **DISCIPLINE:** the Guard rises 25% faster (Guardian only) |
-| Mythril | Mythril Bulwark (14 mythril/orichalcum) | 33 / 16 t | 9.7 tiles | **RESONANCE:** every pulse that lands in a row makes the next one 5% stronger (cap +40%); a miss breaks the streak |
-| Hallowed | Hallowed Bulwark (14 Hallowed + 8 Souls of Light; 1/4 drop from the mechanical bosses) | 41 / 16 t | 10 tiles | **RADIANCE:** Cursed Inferno; every pulse that lands fires a star at the **farthest** enemy within 2× the radius |
-| Eclipse | Nightfall Barrier (Broken Hero Sword + 12 Hallowed; 1/4 drop from Mothron) | 48 / 15 t | 10.4 tiles | **ECLIPSE:** Ichor; at night the aura reaches 25% farther and hits 20% harder |
-| Plantera / Golem | Plaguebringer Wall (14 Chlorophyte + 6 Beetle Husk; 1/3 drop from Plantera) | 57 / 15 t | 10.8 tiles | **PLAGUE:** Venom + Cursed Inferno; every pulse stacks Plague (+4% damage taken from anyone, 5 stacks) |
-| Moon Lord | Luminite Barrier (14 Luminite + 6 solar fragments) | 70 / 14 t | 11.25 tiles (breathes) | **LUNAR TIDE:** Ichor + heal; the aura breathes between 85% and 135% of its radius every 4 s, and at the crest it hits 20% harder |
-| Peak | **Eternal Aegis** (Luminite Barrier + 6 of each fragment, Ancient Manipulator) | 86 / 14 t | 13 tiles | **AEGIS:** Shadowflame + Ichor + heal; the Retaliation returns the absorbed damage **one more time** and reaches **twice** as far |
+(The numbers, the recipes and what each one does come out of the game, as of 0.12. **Left** and
+**right** are the clicks; **hold** is keeping the button down.)
 
-The times are ticks between pulses (60 = 1 s): a 16 t shield pulses almost 4 times a second, and
-the tree, the Resonating Ward and the Bastion speed it up. The table's damage is the **base**:
-your defense, the tree, accessories and sets raise it (§1) and you see it on the weapon. The
-signatures that throw things (splinters, embers, star) are game projectiles painted as Generic
-damage.
+| When | Weapon | Damage | What it does | How to get it |
+|---|---|---|---|---|
+| From the start | **Wooden Shield** | 9 | **Left:** Every third pulse throws splinters. **Right:** Shove away whoever is in front | 25 Wood |
+| From the start | **Iron Shield** | 12 | **Left:** Every pulse that lands adds 1 defense, 8 at most. **Right:** Throw it: bounces between 3 foes | **Wooden Shield** + 10 Iron/Lead Bar |
+| From the start | **Glacial Shield** | 17 | **Left:** Slows, frostburns and freezes. **Right:** Ride it like a sled and ram | 50 Ice Block + 8 Silver/Tungsten Bar, or chests underground |
+| From the start | **Holy Shield** | 24 | **Left:** Heals you and your team inside the aura. **Right:** Plant it: a dome of light for 8 s | **Iron Shield** + 10 Gold/Platinum Bar + 10 Fallen Star |
+| The evil biome, the jungle, the Underworld | **Corrupt Shield** | 15 | **Left:** Every pulse strips 4 armour, five times over. **When struck:** Its jaws catch whoever hit you | Dropped by Eater / Brain (50%) |
+| The evil biome, the jungle, the Underworld | **Ember Shield** | 20 | **Left:** Sets foes on fire; every fourth pulse throws embers. **Right:** Slam it: a ring of fire | **Iron Shield** + 10 Hellstone Bar |
+| Early hardmode | **Training Shield** | 30 | **Left:** Guard builds 25% faster. **Right, a parry** just before the blow: it goes back x4 | Your gift when you awaken (the Eternal sells one too) |
+| Early hardmode | **Mythril Bulwark** | 33 | **Left:** Frostburn; pulses in a row hit harder and harder. **Right:** Let out the blows it took in one wave | **Ember Shield** + 10 Mythril/Orichalcum Bar |
+| After the mechanical bosses | **Hallowed Bulwark** | 41 | **Left:** Cursed Inferno, and a star at the farthest foe. **Raised:** Small shots go back as light | **Holy Shield** + 10 Hallowed Bar + 8 Soul of Light, or dropped by any mechanical boss (25%) |
+| After Plantera | **Nightfall Barrier** | 48 | **Left:** Ichor; at night it reaches further and hits harder. **Right:** Step through the dark behind the foe | **Hallowed Bulwark** + 1 Broken Hero Sword + 6 Hallowed Bar, or dropped by Mothron (25%) |
+| After Plantera | **Plaguebringer Wall** | 57 | **Left:** Venom, and a Plague that makes foes take more damage. **Right:** Grow a living wall for 6 s | **Mythril Bulwark** + 10 Chlorophyte Bar + 6 Beetle Husk, or dropped by Plantera (33.3%) |
+| After the Moon Lord | **Luminite Barrier** | 70 | **Left:** Ichor; the aura breathes like a tide. **As you lower it** at the crest: throws a full moon | **Nightfall Barrier** + 10 Luminite Bar + 6 Solar Fragment |
+| After the Moon Lord | **Eternal Aegis** | 86 | **Left:** The largest aura: the Retaliation returns more, twice as far. **Right:** Four petals no shot can pass | **Plaguebringer Wall** + **Luminite Barrier** + 4 Solar Fragment + 4 Vortex Fragment + 4 Nebula Fragment + 4 Stardust Fragment |
+
+Each shield **pulses** at its own rhythm (three to four times a second), and the tree, the
+Resonating Ward and the Bastion speed it up. The table's damage is the **base**: your defense, the
+tree, accessories and sets raise it (§1) and you see it on the weapon. Since 0.12 each shield also
+has **a second move** on the right click.
 
 > **Which shield works against which boss is in the Codex:** in each boss's **BY RARITY** tab,
 > the **TIME** column is how long the shield in your hand would take to kill it at that rarity
@@ -208,52 +210,54 @@ damage.
 
 ## 10. Armour and accessories
 
-- **Pre-HM:** there's no shield-oriented Warrior set (Steelbound powers Combo, another branch).
-  Use the mod's ores (Soulstone → Animite → Revenite) or vanilla armour: **what matters is total
-  defense**, because every point is aura damage.
-- **Hardmode — the Guardian's ladder (three sets):**
-  1. **Wardplate** (12/18/12 Adamantite/Titanium + 6/8/6 Souls of Night; 64 def, pink-violet
-     rarity) — *the aura*: **+25% damage and +20% radius**; the chestplate +5% damage reduction.
-     From the moment you enter hardmode.
-  2. **Aegis Bulwark** (12/18/14 Hallowed + 8/10/8 Souls of Might; 74 def, lime rarity) — *the
-     wall*: **+35% damage and +20% radius, +6% reduction**; chestplate +4% reduction, greaves +3
-     regen. From the mechanical bosses.
-  3. **Rampart** (6/8/6 Beetle Husk + 8/12/10 Nullsteel bars + 6/8/6 Souls of Might; 93 def, cyan
-     rarity) — *the Bastion*, **the definitive pre-Moon Lord set**: **the Bastion lasts 25%
-     longer, the Retaliation reaches 25% farther and the Guard rises 20% faster**; helmet +10%
-     aura, chestplate +6% reduction, greaves +4 regen and +6% speed. A dark-iron bucket helm with
-     a glowing cross visor. From Golem: it takes you through Fishron, the Empress, the Cultist and
-     the Pillars, and it's what you wear against the Moon Lord.
-- **Accessories — the shield family (it fuses into one):**
+**Armour:** a ladder: each of your sets **is made from the one before**. The pieces serve any
+Warrior; the bonus of all three, from the second set on, only works as a Guardian. The six made of
+the mod's metals (Soulstone, Animite, Revenite, Wraithite, Aetherium and Nullsteel) serve **any
+class**:
 
-  ```
-  Bulwark Charm ─┬─ Aegis Core ───────┐
-                 └─ Resonating Ward ──┴─ Wardstone ─┐
-  Eternal Bulwark ───────────────────────────────────┴─ Adamant Covenant
-  ```
+| When | Set | Defense | The pieces | With all three | Made of |
+|---|---|---|---|---|---|
+| From the start | **Soulstone** | 10 | +2% critical chance / +2% damage / +5% movement speed | +6% damage for your Soul's class | 33 Soulstone Bar |
+| From the start | **Animite** | 16 | +4% critical chance / +4% damage / +8% movement speed | +10% damage for your Soul's class, and +2 defense | the Soulstone set + 27 Animite Bar |
+| The evil biome, the jungle, the Underworld | **Steelbound** | 23 | +5% melee critical strike chance / +7% melee damage / +6% melee speed and movement speed | +3 max Combo, and the Combo window lasts 1 second longer | 50 Hellstone Bar + 20 Leather |
+| The evil biome, the jungle, the Underworld | **Revenite** | 22 | +6% critical chance / +6% damage / +10% movement speed | +14% damage and +5% crit for your Soul's class, and +4 defense | the Animite set + 33 Revenite Bar |
+| Early hardmode | **Wardplate** | 50 | +4 defense / +6 defense and +5% damage reduction / +4 defense | Your Defensive Aura hits 25% harder and reaches further | the Steelbound set + 31 Adamantite/Titanium Bar + 20 Soul of Night |
+| Early hardmode | **Wraithite** | 36 | +6% critical chance / +7% damage / +3% crit and +10% movement speed | +16% damage for your Soul's class, and +4 defense | 48 Wraithite Bar |
+| Early hardmode | **Aetherium** | 46 | +8% critical chance / +9% damage / +4% damage and +12% movement speed | +22% damage and +6% crit for your Soul's class, and +6 defense | the Wraithite set + 33 Aetherium Bar |
+| After the mechanical bosses | **Aegis Bulwark** | 60 | +4 defense / +6 defense and +4% damage reduction / +4 defense and faster life regeneration | +35% aura damage and +20% aura radius. The aura scales with Defense. | the Wardplate set + 31 Hallowed Bar + 26 Soul of Might |
+| After the mechanical bosses | **Nullsteel** | 58 | +10% critical chance / +12% damage / +5% damage and +14% movement speed | +30% damage and +10% crit for your Soul's class, and +8 defense | the Aetherium set + 40 Nullsteel Bar |
+| After Golem | **Rampart** | 79 | +4 defense and +10% aura damage / +6 defense and +6% damage reduction / +4 defense, faster life regeneration and +6% movement speed | Your Bastion holds 25% longer and the Retaliation reaches 25% further; Guard builds 20% faster. The aura and the Retaliation scale with Defense. | the Aegis Bulwark set + 14 Beetle Husk + 21 Nullsteel Bar + 20 Soul of Might |
 
-  - **Bulwark Charm** (Shackle + 14 iron): aura +12% radius, +4 def. **Works pre-HM.**
-  - **Aegis Core** (Charm + Warrior Emblem + 12 Hallowed): aura +30% damage, +8 def.
-  - **Resonating Ward** (Charm + Obsidian Shield + 10 Souls of Might): the aura pulses 30% faster
-    and reaches 25% farther, +5 def.
-  - **Wardstone** (Core + Ward + 10 Chlorophyte, Mythril anvil; post-Plantera): **both in one
-    slot** — +30% damage, ×0.7 rhythm, +25% radius, +13 def, **and the Guard rises 15% faster**.
-    The prize is the slot it frees.
-  - **Eternal Bulwark** (Soul of Steel + Avenger Emblem + 12 Luminite bars; post-Moon Lord): aura
-    +20% damage and +15% radius, +12% melee, +12 def (and gifts for the Fighter and the
-    Swordsman).
-  - **Adamant Covenant** (Wardstone + Eternal Bulwark + 8 Luminite bars, Ancient Manipulator):
-    **the whole family and the Warrior capstone in one slot** — +50% aura, ×0.7 rhythm, +40%
-    radius, +25 def, Guard ×1.15 **and the Retaliation hits 25% harder**. Three slots → one.
-  - **Rule:** a combined piece **can't be equipped next to the pieces it absorbed** (the game
-    stops you when you drag it), and the three covenants (Sanguine, the Fighter's and Adamant)
-    reject each other because all three contain the Bulwark.
-- **Which vanilla accessories count and which don't.** The aura inherits the **all damage**
-  bonuses: Avenger Emblem, Destroyer Emblem, Celestial Stone / Shell, the Wrath potion and the
-  Power stat **do** raise it. The **melee** ones — Warrior Emblem, Fire Gauntlet, Feral Claws,
-  attack speed — **don't** (it isn't melee and it isn't a swung weapon), and neither does crit —
-  Rage, Precision — (the aura doesn't crit). What always works: **defense** (Ironskin, Obsidian /
-  Ankh Shield) and **damage reduction** (Endurance, Frozen Turtle Shell, Worm Scarf).
+What counts is **total defense**: every point is aura damage. Steelbound's bonus is for the Combo,
+but your first hardmode set is made from it.
+
+**Accessories -- the shield family:** they fuse, and a fused piece gives what its parts gave in
+**one slot** plus a gift of its own (and is not worn beside what it absorbed). The table ends with
+the ones that serve your whole class:
+
+```
+Bulwark Charm ─┬─ Aegis Core ───────┐
+               └─ Resonating Ward ──┴─ Wardstone ─┐
+Eternal Bulwark ───────────────────────────────────┴─ Adamant Covenant
+```
+
+| Accessory | What it does | Made of |
+|---|---|---|
+| **Bulwark Charm** | Your defensive aura projects 12% wider. +4 defense | 1 Shackle + 14 Iron/Lead Bar |
+| **Aegis Core** | +30% aura damage. The aura already scales with Defense, so the defense this grants feeds back into itself | **Bulwark Charm** + 1 Warrior Emblem + 12 Hallowed Bar |
+| **Resonating Ward** | The aura pulses 30% faster and reaches 25% wider. The crowd-control build | **Bulwark Charm** + 1 Obsidian Shield + 10 Soul of Might |
+| **Wardstone** | Your aura hits 30% harder, pulses 30% faster and reaches 25% wider; +13 defense. Guard builds 15% faster | **Aegis Core** + **Resonating Ward** + 10 Chlorophyte Bar |
+| **Adamant Covenant** | Your aura hits 50% harder, pulses 30% faster and reaches 40% wider; Guard builds 15% faster; +12% melee damage, +25 defense. The Retaliation hits 25% harder; +5 max Combo and a 1.5s longer window; Crimson Trail floods in 30% faster | **Wardstone** + **Eternal Bulwark** + 8 Luminite Bar |
+| **Soul of Steel** | For any Warrior. +6% melee damage, +3% crit, +4 defense | 12 Iron/Lead Bar + 6 Leather, or sold by the Eternal |
+| **Chainbound Pauldron** | For any Warrior. +6% melee damage, +5 defense. When you are hit, its chains answer: your next melee or shield strike within 3 seconds deals 50% more damage | Dropped by Prototype-01 (always) |
+| **Eternal Bulwark** | The Warrior's capstone. Shores up EVERY Warrior mechanic at once -- Combo, Crimson Trail and the aura -- so it fits whichever subclass you took | **Soul of Steel** + 1 Avenger Emblem + 12 Luminite Bar |
+
+**Which vanilla accessories count and which don't.** The aura inherits the **all damage**
+bonuses: Avenger Emblem, Destroyer Emblem, Celestial Stone / Shell, the Wrath potion and the
+Power stat **do** raise it. The **melee** ones — Warrior Emblem, Fire Gauntlet, Feral Claws,
+attack speed — **don't** (it isn't melee and it isn't a swung weapon), and neither does crit —
+Rage, Precision — (the aura doesn't crit). What always works: **defense** (Ironskin, Obsidian /
+Ankh Shield) and **damage reduction** (Endurance, Frozen Turtle Shell, Worm Scarf).
 
 ## 11. 🔁 The combat loop
 
@@ -321,27 +325,26 @@ zero: if the boss is about to leave, better keep it.
 surface/underground) → **Animite** (T2) → **Revenite** (T3, deep caverns). Each has its own armour
 set and bar.
 
-| Boss | Shield (how to get it) | Armour | Accessories (vanilla) |
-|---|---|---|---|
-| **King Slime** | Wooden Shield (25 wood) → Iron Shield (12 iron) | Soulstone (8/14 bars) or vanilla | Hermes Boots, Cloud in a Bottle, Shackle (+1 def) |
-| **Eye of Cthulhu** | Iron Shield (TEMPER: +1 def per pulse, cap 8) | Soulstone / Animite | + Band of Regeneration, **Bulwark Charm** (Shackle + 14 iron: +4 def, aura +12% radius) |
-| **Eater / Brain** | Glacial Shield (50 ice + 8 silver; or underground chests) — they drop the **Corrupt Shield** (Brain 1/2, Eater on death) | Animite (10/16 bars) | + Worm Scarf / Brain of Confusion if you play Expert |
-| **Queen Bee** | Corrupt Shield (ROT: −4 armour per stack, 5 stacks, for the whole group) or Ember Shield (12 hellstone) | Animite / Revenite | + Honey Comb (releases bees every time you get hit — and you'll get hit a lot) |
-| **Skeletron** | Ember Shield (ERUPTION) → Holy Shield (12 gold + 10 fallen stars) | Revenite (12/20 bars) | + Cobalt Shield (dungeon) → **Obsidian Shield**: no knockback outside the Bastion |
-| **Deerclops** | Holy Shield (SANCTUARY: Ironskin and a heal for you and the group) | Revenite | + Obsidian Shield, Band of Regeneration |
-| **Prototype-01** (the mod's boss) | Holy Shield | **Revenite** (the mod's pre-HM top) or Steelbound (hellstone; its bonus is for Combo, not the shield, but it's the best pre-HM defense) | Obsidian Shield, Cross Necklace (here yes: pre-HM there's no Guard to lose), boots + balloon |
-| **Wall of Flesh** | Holy Shield (24 base, ~35 with your defense and nodes) — it pulses almost 4 times a second in an area: against the mouth and the eyes at once it performs like a 40-damage sword | Steelbound / Revenite | Wings or boots, Obsidian Shield, Ironskin / Endurance / Regeneration potions |
+| Boss | Weapons | Armour | Accessories | How |
+|---|---|---|---|---|
+| **King Slime** | Wooden Shield (9), Iron Shield (12) | Soulstone (10) | Bulwark Charm, Soul of Steel, Hermes Boots, Cloud in a Bottle | It stands still between jumps: hit it then, and clear the small slimes |
+| **Eye of Cthulhu** | Iron Shield (12), Glacial Shield (17) | Animite (16) | Bulwark Charm, Soul of Steel, Band of Regeneration, Shackle | It comes to you: hit it on the turn after each charge |
+| **Eater / Brain** | Holy Shield (24), Glacial Shield (17) | Animite (16) | Bulwark Charm, Soul of Steel, Feral Claws | Eater: stand where its body passes. Brain: the Creepers first |
+| **Queen Bee** | Holy Shield (24), Corrupt Shield (15) | Revenite (22) | Bulwark Charm, Soul of Steel, Feral Claws, Shark Tooth Necklace | She charges in a straight line: jump, and hit her as she passes |
+| **Skeletron** | Holy Shield (24), Ember Shield (20) | Revenite (22) | Bulwark Charm, Soul of Steel, Feral Claws, Obsidian Skull | The hands first, then the head. Finish before dawn |
+| **Deerclops** | Holy Shield (24), Ember Shield (20) | Steelbound (23) | Bulwark Charm, Soul of Steel, Obsidian Shield | Stay close: far from everyone it cannot be hurt. Step out of the ice spikes |
+| **Prototype-01** | Holy Shield (24), Ember Shield (20) | Steelbound (23) | Bulwark Charm, Soul of Steel, Obsidian Shield, Lightning Boots | It copies YOUR class. Its attacks come in order, then it rests with the core bare: hit then |
+| **Wall of Flesh** | Holy Shield (24), Ember Shield (20) | Steelbound (23) | Bulwark Charm, Chainbound Pauldron, Rage and Ironskin Potions | A long bridge across the Underworld, and never stop walking |
 
-**How to summon Prototype-01:** the **Corrupted Soul Core** — buy it from the Eternal for 3 gold
-once you carry a class Soul, or craft it at an anvil with 2 Ancient Battery (1/20 from Dungeon
-enemies) + 6 Energy Crystal (1/4 from Meteor Heads) + 10 Damaged Circuit (1/2 from the Dungeon).
-All pre-hardmode. It's the close of pre-hardmode: go with the Wall's kit. Endure its modules with
-the shield up and let the aura peel them.
+**How to call Prototype-01:** with the **Corrupted Soul Core**. The Eternal sells it for 3 gold once
+you carry a class Soul, or it is made at an anvil (2 Ancient Battery + 6 Energy Crystal + 10 Damaged
+Circuit). It is **four bosses in one**: it takes the form of YOUR Soul, so to you it comes with a
+sword in its hand, like a Warrior. Its attacks always come **in the same order**, and at the end it
+rests **with its core bare**: that is your moment.
 
-**What Prototype-01 drops:** 8-15 Prototype Core, 2-4 Soul Alloy, the Soulforged Sabre (30, a
-sword: no use to you) and the **Prototype Learning Module**: a consumable you raise over your head
-like a Life Crystal that gives you **+5% experience forever**. It's **one per character**: the
-second copy can't be used and is only good for another player or for selling.
+**What it drops:** Prototype Cores, Soul Alloy, the Soulforged Sabre, the accessory of its form (for
+you, the **Chainbound Pauldron**) and the **Prototype Learning Module**, which gives **+5%
+experience forever** (one per character).
 
 **The Wall:** walk backwards with the shield up pressed against the mouth; the Hungry die by
 themselves inside the aura and each one that comes in feeds your signature's splinters, embers or
@@ -366,31 +369,25 @@ stars.
 (deep caverns) → **Nullsteel** (near the underworld). All three have a set and a bar; Nullsteel is
 also **Rampart**'s bar.
 
-| Boss | Shield | Armour | Key accessories |
-|---|---|---|---|
-| **Queen Slime** | Training Shield (DISCIPLINE: Guard ×1.25) | Wraithite → **Wardplate** as soon as you have Adamantite/Titanium (12/18/12 bars + Souls of Night): aura +25% damage, +20% radius | Bulwark Charm, wings, Obsidian Shield. She lands on you: plant the Bastion on her landing and let go after the stomp |
-| **The Twins** | Mythril Bulwark (14 mythril/orichalcum; RESONANCE) | Wardplate | **Resonating Ward** (Charm + Obsidian Shield + 10 Souls of Might: rhythm ×0.7, +25% radius). Bastion when Spazmatism charges: its charges go through the double aura |
-| **The Destroyer** | Mythril Bulwark — its segments feed Resonance's streak pulse after pulse | Wardplate | Resonating Ward, Charm of Myths. It's the dream boss: it coils through your aura and every segment that touches you is +12 Guard |
-| **Skeletron Prime** | Mythril Bulwark → with the three mechanical bosses dead, **Hallowed Bulwark (41)** (14 Hallowed + 8 Souls of Light; or the 1/4 drop) | Wardplate → once Prime falls, **Aegis Bulwark** (12/18/14 Hallowed + 8/10/8 Souls of Might): aura +35%, +6% reduction | **Aegis Core** (Charm + Warrior Emblem + 12 Hallowed: aura +30%, +8 def), Frozen Turtle Shell (25% less damage under half life: more hits endured). Endure the arms with the shield up and return them |
-| **Prototype-02** (the mod's boss) | Hallowed Bulwark (RADIANCE) | Aegis Bulwark | Aegis Core + Resonating Ward, Ankh Shield in progress |
-| **Plantera** 🔓 Deepened | Hallowed Bulwark / **Nightfall Barrier (48)** at night (Broken Hero Sword + 12 Hallowed; or the 1/4 drop from Mothron) | Aegis Bulwark | With Chlorophyte, **Wardstone** (Core + Ward + 10 Chlorophyte): both in one slot and Guard ×1.15. Her hooks and seeds fill the Guard fast; plant the Bastion pressed against her bulb. She drops the **Plaguebringer Wall** (1/3) |
-| **Golem** | **Plaguebringer Wall (57)** (14 Chlorophyte + 6 Beetle Husk; or Plantera's drop) | Aegis Bulwark → with its Beetle Husks, **Rampart** (6/8/6 Husk + 8/12/10 Nullsteel + 6/8/6 Souls of Might): the definitive pre-Moon Lord set | Wardstone, **Paladin's Shield** (post-Plantera dungeon: it absorbs 25% of the damage your nearby allies take — in co-op it's free Guard and it's exactly your job), Celestial Stone (+10% all damage: it counts). Static and punching: five Plague stacks in seconds |
-| **Duke Fishron** | Plaguebringer Wall | Rampart | Wardstone, Ankh Shield, wings are a must, Celestial Shell. His charges go through the aura: Bastion with a full Guard before the third, and let go as he passes |
-| **Empress of Light** | Plaguebringer / Nightfall (at night) | Rampart | Ankh Shield, Celestial Shell. **Don't hug her by day**: she's the only one you shouldn't. At night, yes |
-| **Lunatic Cultist** | Plaguebringer / Nightfall | Rampart | Stick to him between teleports; the Reflect returns every orb whole |
-| **Pillars** | Plaguebringer Wall | Rampart | The hordes are the aura's dinner: **Tremor** when you plant and **Aftershock** after clear screens |
-| **Moon Lord** 🔓 Perfected | **Luminite Barrier (70)** (14 Luminite + 6 solar) → after the Pillars, **Eternal Aegis (86)** (Luminite Barrier + 6 of each fragment) | Rampart (Bastion ×1.25, Retaliation +25% reach, Guard ×1.2) | **Eternal Bulwark** (Soul of Steel + Avenger Emblem + 12 Luminite bars) → with the Wardstone and 8 Luminite bars, **Adamant Covenant**: the whole family in one slot (+50% aura, +25 def, Retaliation +25%). Destroyer Emblem, Celestial Shell. His beams and phantasmal bolts fill the Guard by themselves; with the Aegis the Retaliation returns ×3 (×4 with the keystone) within 34 tiles (42 with Rampart), and from here on it **heals you** 10% of what it returns |
+| Boss | Weapons | Armour | Accessories | How |
+|---|---|---|---|---|
+| **Queen Slime** | Training Shield (30), Mythril Bulwark (33) | Wardplate (50) | Bulwark Charm, Wings, Warrior Emblem | She lands between jumps: that is your moment. At half life she flies |
+| **The Twins** | Mythril Bulwark (33) | Wardplate (50) | Bulwark Charm, Wings, Cross Necklace | One at a time: Spazmatism comes close by itself |
+| **The Destroyer** | Hallowed Bulwark (41), Mythril Bulwark (33) | Wardplate (50) | Bulwark Charm, Wings, Power Glove | Every segment that passes is a hit. Its probes drop hearts |
+| **Skeletron Prime** | Hallowed Bulwark (41) | Aegis Bulwark (60) | Aegis Core, Wings, Warrior Emblem | Go for the head, the arms can wait. Only at night |
+| **Prototype-02** | Hallowed Bulwark (41) | Aegis Bulwark (60) | Aegis Core, Resonating Ward, Avenger Emblem, Mechanical Glove | Woken with the Awakened Soul Core, once the 3 mechanical bosses are down |
+| **Plantera** | Hallowed Bulwark (41) | Aegis Bulwark (60) | Wardstone, Mechanical Glove, Charm of Myths | Dig a wide arena in the underground jungle before you break the bulb |
+| **Golem** | Nightfall Barrier (48), Plaguebringer Wall (57) | Aegis Bulwark (60) | Wardstone, Fire Gauntlet, Ankh Shield | It barely moves: stay on it, and jump its fists |
+| **Duke Fishron / Empress of Light** | Plaguebringer Wall (57), Nightfall Barrier (48) | Rampart (79) | Wardstone, Celestial Stone, Master Ninja Gear | Duke: on the beach, hit him as he charges. Empress: only at night |
+| **Lunatic Cultist + Pillars** | Plaguebringer Wall (57), Nightfall Barrier (48) | Rampart (79) | Wardstone, Celestial Shell, Ankh Shield | Never hit his copies. Then the 4 Pillars: kill their armies to drop the shields |
+| **Moon Lord** | Plaguebringer Wall (57) | Rampart (79) | Wardstone, Celestial Shell, Ankh Shield | Hit each eye while it is open: the hands, the head, then the core |
+| **After the Moon Lord** | Luminite Barrier (70), Eternal Aegis (86) | Rampart (79) | Eternal Bulwark, Adamant Covenant | Luminite and the Pillars' fragments make your last pieces |
 
-**How to summon Prototype-02:** the **Awakened Soul Core** — 6 Prototype Core (from Prototype-01)
-+ 3 Souls of Might + 3 of Sight + 3 of Fright, at a Mythril/Orichalcum anvil. That is, after the
-three mechanical bosses. It drops the **Soulforged Greatsaber (70, melee, not a shield)** and
-10-18 Refined Prototype Core. Endure its modules with the shield up, like the first one, and plant
-the Bastion when its fast phase has you pinned.
+**How to call Prototype-02:** with the **Awakened Soul Core**. In hardmode the Eternal sells it for
+12 gold, or it is made from 6 Prototype Core + 3 Soul of Might + 3 Soul of Sight + 3 Soul of Fright.
+It drops the Refined Prototype Core and the Soulforged Greatsaber.
 
 > 🛡️ **Against multi-part bosses (Twins, Destroyer, Moon Lord):** every part that touches you with
 > the shield up is +12 Guard and every part inside the aura is a pulse that lands (+1 per extra
 > enemy). It's your mechanic's best scenario: the Guard fills in seconds and the Retaliation, with
 > its double radius, reaches all of them.
-
-> **Armour note:** there's no shield-oriented pre-HM Warrior set (Steelbound powers Combo). Until
-> Wardplate, the mod's ores or vanilla — what matters pre-HM is the affinity and total defense.

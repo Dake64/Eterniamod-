@@ -153,7 +153,8 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddRecipeGroup("EterniaMythril", 12)
+                .AddIngredient<VoidRod>(1)
+                .AddRecipeGroup("EterniaMythril", 10)
                 .AddIngredient(ItemID.SoulofNight, 10)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

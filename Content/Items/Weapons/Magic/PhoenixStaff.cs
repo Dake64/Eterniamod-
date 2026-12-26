@@ -42,8 +42,8 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddRecipeGroup("EterniaMythril", 12)
-                .AddIngredient(ItemID.HellstoneBar, 10)
+                .AddIngredient<MagmaTome>(1)
+                .AddRecipeGroup("EterniaMythril", 10)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
         }

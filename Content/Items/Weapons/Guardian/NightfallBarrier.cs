@@ -82,8 +82,9 @@ namespace Eternia.Content.Items.Weapons.Guardian
         public override void AddRecipes()
         {
             CreateRecipe()
+                .AddIngredient<HallowedBulwark>(1)
                 .AddIngredient(ItemID.BrokenHeroSword, 1)
-                .AddIngredient(ItemID.HallowedBar, 12)
+                .AddIngredient(ItemID.HallowedBar, 6)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
         }

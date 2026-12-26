@@ -90,7 +90,8 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.SpectreBar, 14)
+                .AddIngredient<ChlorophyteAutogun>(1)
+                .AddIngredient(ItemID.SpectreBar, 10)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
         }

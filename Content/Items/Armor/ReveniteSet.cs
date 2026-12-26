@@ -46,7 +46,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient<ReveniteBar>(12)
+                .AddIngredient<AnimiteHelm>(1)
+                .AddIngredient<ReveniteBar>(8)
                 .AddTile(TileID.Anvils)
                 .Register();
     }
@@ -67,7 +68,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient<ReveniteBar>(20)
+                .AddIngredient<AnimiteChest>(1)
+                .AddIngredient<ReveniteBar>(14)
                 .AddTile(TileID.Anvils)
                 .Register();
     }
@@ -88,7 +90,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient<ReveniteBar>(16)
+                .AddIngredient<AnimiteGreaves>(1)
+                .AddIngredient<ReveniteBar>(11)
                 .AddTile(TileID.Anvils)
                 .Register();
     }

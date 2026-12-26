@@ -137,7 +137,8 @@ namespace Eternia.Content.Items.Weapons.Guardian
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.LunarBar, 14)
+                .AddIngredient<NightfallBarrier>(1)
+                .AddIngredient(ItemID.LunarBar, 10)
                 .AddIngredient(ItemID.FragmentSolar, 6)
                 .AddTile(TileID.LunarCraftingStation)
                 .Register();

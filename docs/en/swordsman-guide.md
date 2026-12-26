@@ -119,54 +119,89 @@ more than anywhere else.
 
 ## 9. Weapons by stage
 
-Any **bleeding blade**. As a Swordsman your hits **always** apply bleeding (you skip the roll the
-other Warriors make), so **pick by raw DAMAGE**.
+Any **bleeding blade**. As a Swordsman your hits **always** open a wound (you skip the roll the
+other Warriors make), and since 0.12 **every sword fights in its own way**: one lays traps, one is a
+whip of bone, one beats like a heart. Pick by damage **and by how you like to fight**.
 
-| Stage | Weapon | Damage |
-|---|---|---|
-| Pre-HM | Bloodletter Blade | 30 |
-| Post-Wall | Sanguine Cleaver (14 Adamantite/Titanium bars) | 48 |
-| Mechanical bosses | Hallowed Bloodletter | 62 |
-| Post-Plantera | Crimson Requiem | 92 |
-| Endgame | Exsanguinator (Luminite bars) | 112 |
+(The numbers, the recipes and what each one does come out of the game, as of 0.12. **Left** and
+**right** are the clicks; **hold** is keeping the button down.)
 
-**Bonus:** your swords throw a **ranged bleeding slash** (25–40 tiles depending on the sword; the
-three starter ones, shorter) that also bleeds and charges the gauge. Use it against flying
-bosses. **Before the Wall the slash deals 70% of the sword's damage; in hardmode, 100%. It flies at most once every half second** (since 2026-09-24: on every swing, a fast sword threw it four times a second and hit twice as hard as a vanilla sword of its tier).
+| When | Weapon | Damage | What it does | How to get it |
+|---|---|---|---|---|
+| From the start | **Training Blade** | 8 | Two cuts, then a third that goes where you aim: up lifts, down pins | 10 Wood |
+| From the start | **Serrated Iron Blade** | 9 | **Hold left** to saw inside the foe, let go to tear the wound open | **Training Blade** + 8 Iron/Lead Bar |
+| From the start | **Silverlight Rapier** | 10 | **Left:** Quick stitches, and a lunge after every three. **Right:** Pass through the foe untouched | **Training Blade** + 8 Silver/Tungsten Bar |
+| From the start | **Hunter's Warblade** | 15 | **Left:** A folding blade: short and quick, or long and heavy. **Right:** Change it; the change strikes too | **Serrated Iron Blade** + 10 Gold/Platinum Bar |
+| The evil biome, the jungle, the Underworld | **Dread Reaver** | 19 | Every cut drags foes in; the third is the harvest, double on the dying | Dropped by Eye of Cthulhu (50%) |
+| The evil biome, the jungle, the Underworld | **Corruptor's Ripper** | 16 | **Left:** Low backhand cuts and a stab that spits cursed flame. **Right:** Leave its jaws in the ground as a trap | **Serrated Iron Blade** + 8 Demonite/Crimtane Bar + 5 Shadow Scale/Tissue Sample |
+| The evil biome, the jungle, the Underworld | **Revenite Cleaver** | 22 | A heart beats in it: cut on the beat for a far heavier blow | 14 Revenite Bar |
+| The evil biome, the jungle, the Underworld | **Molten Gutripper** | 25 | **Hold left** to heat it; let go white-hot to split the ground | **Hunter's Warblade** + 10 Hellstone Bar |
+| The evil biome, the jungle, the Underworld | **Thornrender** | 24 | **Left:** Every cut plants a thorn, up to 6. **Right:** They all bloom at once | 12 Bee Wax + 8 Stinger + 6 Jungle Spores, or dropped by Queen Bee (33.3%) |
+| After Skeletron | **Bonewarden Sabre** | 19 | **Left:** Its spine lashes out 15 tiles and bends round walls. **Hold left** to keep it stretched | Chests of the Dungeon, or dropped by Dungeon enemies (1.7%) |
+| After Skeletron | **Soulforged Sabre** | 30 | **Left:** Cuts enemy shots back at them; each one charges a chain of soul. **Right:** A guard that turns every shot | 10 Prototype Core, or dropped by Prototype-01 (always) |
+| Early hardmode | **Bloodletter Blade** | 30 | **Left:** Two cuts, then a dash through the foe. **Right:** Give it 5% of your life: it grows for 8 s | Your gift when you awaken |
+| Early hardmode | **Quicksilver Fang** | 32 | Dagger, sword or spear: it takes the shape the distance asks for | **Silverlight Rapier** + 10 Mythril/Orichalcum Bar |
+| Early hardmode | **Sanguine Cleaver** | 48 | **Left:** Wide, heavy cuts. **Hold right** through three steps: the last throws the guillotine | **Molten Gutripper** + 10 Adamantite/Titanium Bar |
+| After the mechanical bosses | **Hallowed Bloodletter** | 62 | **Left:** Three souls: wide cuts, long thrusts or two spinning blades. **Right:** Pass to the next soul | **Quicksilver Fang** + 10 Hallowed Bar + 5 Soul of Might + 5 Soul of Sight + 5 Soul of Fright |
+| After the mechanical bosses | **Nullsteel Reaver** | 62 | Up close a sword; far away it cuts through a rift where you point | **Revenite Cleaver** + 10 Nullsteel Bar |
+| After the mechanical bosses | **Chlorophyte Hemoblade** | 64 | **Hold left:** Thrown, it saws where your cursor is and sheds hunting petals | **Thornrender** + 12 Chlorophyte Bar |
+| After the mechanical bosses | **Soulforged Greatsaber** | 70 | **Left:** Heavy cuts; four that land load a soul cell, 3 at most. **Right:** Pull the trigger as it bites | **Soulforged Sabre** + 8 Refined Prototype Core, or dropped by Prototype-02 (always) |
+| After Plantera | **Crimson Requiem** | 92 | **Left:** Two cuts and a toll; the fifth mark on a foe goes off. **Hold right:** Petals of blood follow your cursor | **Hallowed Bloodletter** + 1 Broken Hero Sword + 6 Hallowed Bar + 8 Chlorophyte Bar, or dropped by Mothron (25%) |
+| After Golem | **Titan's Gutcleaver** | 84 | **Left:** A chop that breaks the ground and a heave that throws foes up. **Right:** Leap and fall blade first | **Sanguine Cleaver** + 8 Beetle Husk + 8 Chlorophyte Bar |
+| After the Moon Lord | **Exsanguinator** | 112 | **Left:** Every thrust draws blood into the barrel. **Right:** Inject it all: the foe bursts from inside | **Crimson Requiem** + 12 Luminite Bar + 10 Solar Fragment |
+
+**The slash that flies:** almost all your swords also throw a **bleeding slash** that opens wounds
+and fills the drop. Use it against flying bosses. Before the Wall it deals 70% of the sword's
+damage; in hardmode, 100%. It flies at most once every half second. The ones that already reach far
+do not have it (the Bonewarden Sabre and the Chlorophyte Hemoblade), and the ones that change shape
+only in one of their shapes (Hunter's Warblade, Quicksilver Fang, Hallowed Bloodletter and Nullsteel
+Reaver).
 
 ## 10. Armour and accessories
 
-- **Pre-HM:** there's no bleed-oriented Warrior set (Steelbound powers Combo, another branch). Use
-  generic ore (Revenite) or vanilla armour while you raise your affinity.
-- **Hardmode — the Swordsman's ladder (three sets, three identities):**
-  1. **Hemocarnage** (Adamantite/Titanium + Souls of Night; 43 def, pink-violet rarity) — *the
-     economy*: Trail ×1.6. The technique always charged. From the moment you enter Hardmode.
-  2. **Gorewrought** (Hallowed + Souls of Fright, 12/18/14 bars + 8/10/8 souls; 53 def, lime
-     rarity) — *the wound*: **+20% damage against bleeding enemies, your wounds bleed 3 s
-     longer and Crimson Execution hits ×2**. Pieces: +10% crit / +14% damage +6% speed /
-     +8% crit +10% movement. It deliberately gives up Hemocarnage's extra Trail: it's the
-     "I hit harder" answer to its "I execute more often"; you choose. From Skeletron Prime.
-  3. **Carnifex** (6/8/6 Beetle Husk + 8/12/10 Nullsteel bars + 6/8/6 Souls of Fright; 72 def,
-     cyan rarity) — *the executioner*, **the definitive pre-Moon Lord set**: Trail ×1.3, +25%
-     against bleeding, the Execution hits ×2.5 **and every enemy it kills refunds 15 Trail** (the
-     "toll": in a horde the Q chains by itself; against a boss it refunds nothing, because a boss
-     never dies to the execution). Pieces: +12% crit +6% damage / +18% damage +10% speed / +8%
-     crit +12% movement. From Golem: it carries you through Fishron, the Empress, the Cultist,
-     the Pillars, and it's what you wear against the Moon Lord.
-- **Accessories — the Trail family (since 2026-09-13 it fuses into one):**
-  - **Bloodletter Band** (Shackle + 8 evil bars + 6 scales): ×1.3 and +4% crit. Does nothing pre-HM.
-  - **Hemophage Sigil** (Band + Warrior Emblem + 10 Souls of Night): ×1.35 and +5% melee.
-  - **Crimson Chalice** (Band + Cross Necklace + 8 Souls of Fright): ×1.35, +8% crit, regen and a
-    little life steal.
-  - **Crimson Reliquary** (Sigil + Chalice + 8 Souls of Sight, Mythril anvil): **both in a single
-    slot** — ×1.8 Trail, +5% melee, +12% crit, regen and life steal. It gives the same as the two
-    pieces (×1.82); the prize is the slot it frees.
-  - **Sanguine Covenant** (Reliquary + Eternal Bulwark + 8 Luminite bars, Ancient Manipulator;
-    post-Moon Lord): **the whole family and the Warrior capstone on one finger** — ×2.3 Trail,
-    +17% melee, +12% crit, +12 defense, regen, and what the Bulwark gave the Fighter and the
-    Guardian. Three slots → one.
-  - **Rule:** a combined piece **can't be equipped next to the pieces it absorbed** (the game
-    refuses the drag): the multipliers multiply and would count twice.
+**Armour:** a ladder: each of your sets **is made from the one before**. The pieces serve any
+Warrior; the bonus of all three, from the second set on, only works as a Swordsman. The six made of
+the mod's metals (Soulstone, Animite, Revenite, Wraithite, Aetherium and Nullsteel) serve **any
+class**:
+
+| When | Set | Defense | The pieces | With all three | Made of |
+|---|---|---|---|---|---|
+| From the start | **Soulstone** | 10 | +2% critical chance / +2% damage / +5% movement speed | +6% damage for your Soul's class | 33 Soulstone Bar |
+| From the start | **Animite** | 16 | +4% critical chance / +4% damage / +8% movement speed | +10% damage for your Soul's class, and +2 defense | the Soulstone set + 27 Animite Bar |
+| The evil biome, the jungle, the Underworld | **Steelbound** | 23 | +5% melee critical strike chance / +7% melee damage / +6% melee speed and movement speed | +3 max Combo, and the Combo window lasts 1 second longer | 50 Hellstone Bar + 20 Leather |
+| The evil biome, the jungle, the Underworld | **Revenite** | 22 | +6% critical chance / +6% damage / +10% movement speed | +14% damage and +5% crit for your Soul's class, and +4 defense | the Animite set + 33 Revenite Bar |
+| Early hardmode | **Hemocarnage** | 43 | +10% melee critical strike chance / +12% melee damage and a little life steal / +6% melee critical strike chance and +8% movement speed | Crimson Trail builds 60% faster | the Steelbound set + 31 Adamantite/Titanium Bar + 20 Soul of Night |
+| Early hardmode | **Wraithite** | 36 | +6% critical chance / +7% damage / +3% crit and +10% movement speed | +16% damage for your Soul's class, and +4 defense | 48 Wraithite Bar |
+| Early hardmode | **Aetherium** | 46 | +8% critical chance / +9% damage / +4% damage and +12% movement speed | +22% damage and +6% crit for your Soul's class, and +6 defense | the Wraithite set + 33 Aetherium Bar |
+| After the mechanical bosses | **Gorewrought** | 53 | +10% melee critical strike chance / +14% melee damage and +6% melee speed / +8% melee critical strike chance and +10% movement speed | +20% damage against bleeding foes, your wounds bleed 3 seconds longer, and Crimson Execution hits twice as hard | the Hemocarnage set + 31 Hallowed Bar + 26 Soul of Fright |
+| After the mechanical bosses | **Nullsteel** | 58 | +10% critical chance / +12% damage / +5% damage and +14% movement speed | +30% damage and +10% crit for your Soul's class, and +8 defense | the Aetherium set + 40 Nullsteel Bar |
+| After Golem | **Carnifex** | 72 | +12% melee critical strike chance and +6% melee damage / +18% melee damage and +10% melee speed / +8% melee critical strike chance and +12% movement speed | Crimson Trail builds 30% faster and you deal +25% damage against bleeding foes. Crimson Execution hits 150% harder, and every foe it kills refunds 15 Trail | the Gorewrought set + 14 Beetle Husk + 21 Nullsteel Bar + 20 Soul of Fright |
+
+Steelbound's bonus is for the Combo, not for bleeding; but your first hardmode set is made from it,
+so do not throw it away.
+
+**Accessories -- the Trail family:** they fuse, and a fused piece gives what its parts gave in **one
+slot** plus a gift of its own (and is not worn beside what it absorbed). The table ends with the
+ones that serve your whole class:
+
+```
+Bloodletter Band ─┬─ Hemophage Sigil ──┐
+                  └─ Crimson Chalice ──┴─ Crimson Reliquary ─┐
+Eternal Bulwark ─────────────────────────────────────────────┴─ Sanguine Covenant
+```
+
+| Accessory | What it does | Made of |
+|---|---|---|
+| **Bloodletter's Band** | You bank Crimson Trail 30% faster off every bleeding wound | 1 Shackle + 8 Demonite/Crimtane Bar + 6 Shadow Scale/Tissue Sample |
+| **Hemophage Sigil** | Crimson Trail floods in 35% faster, +5% melee damage. Your technique comes back around | **Bloodletter's Band** + 1 Warrior Emblem + 10 Soul of Night |
+| **Crimson Chalice** | Crimson Trail builds faster, and your crits drink it back as life | **Bloodletter's Band** + 1 Cross Necklace + 8 Soul of Fright |
+| **Crimson Reliquary** | The Sigil and the Chalice, forged into one. Crimson Trail floods in 80% faster, +5% melee damage, +12% melee critical strike chance. Slow life regeneration and a little life steal | **Hemophage Sigil** + **Crimson Chalice** + 8 Soul of Sight |
+| **Sanguine Covenant** | Crimson Trail floods in 130% faster, +17% melee damage, +12% melee critical strike chance, +12 defense. Slow life regeneration and a little life steal. Combo caps 5 higher and lasts 1.5s longer; your aura hits 20% harder and reaches 15% further | **Crimson Reliquary** + **Eternal Bulwark** + 8 Luminite Bar |
+| **Soul of Steel** | For any Warrior. +6% melee damage, +3% crit, +4 defense | 12 Iron/Lead Bar + 6 Leather, or sold by the Eternal |
+| **Chainbound Pauldron** | For any Warrior. +6% melee damage, +5 defense. When you are hit, its chains answer: your next melee or shield strike within 3 seconds deals 50% more damage | Dropped by Prototype-01 (always) |
+| **Eternal Bulwark** | The Warrior's capstone. Shores up EVERY Warrior mechanic at once -- Combo, Crimson Trail and the aura -- so it fits whichever subclass you took | **Soul of Steel** + 1 Avenger Emblem + 12 Luminite Bar |
+
+> The Trail accessories **do nothing before the Wall**: you do not have the drop yet.
 
 ## 11. 🔁 The combat loop
 
@@ -203,26 +238,26 @@ Q (or with the sword) and execute with the next.
 surface/underground) → **Animite** (T2) → **Revenite** (T3, deep caverns). Each has its own
 armour set and bar.
 
-| Boss | Bleeding sword (how to get it) | Armour | Accessories (vanilla) |
-|---|---|---|---|
-| **King Slime** | Serrated Iron Blade (9) — 8 iron/lead bars + 5 wood | Soulstone (8/14 bars) or vanilla | Hermes Boots, Cloud in a Bottle, Shackle |
-| **Eye of Cthulhu** | Silverlight Rapier (10, silver/tungsten) → EoC drops the **Dread Reaver (19)** at 50% | Soulstone / Animite | + Band of Regeneration |
-| **Eater / Brain** | **Corruptor's Ripper (16)** — 10 demonite/crimtane bars + 5 scales/tissue; or Hunter's Warblade (15, gold/platinum) | Animite (10/16 bars) | + Feral Claws (melee speed) |
-| **Queen Bee** | **Thornrender (24)** — she drops it at 33%, or 12 wax + 8 stingers + 6 spores | Animite / Revenite | + Shark Tooth Necklace |
-| **Skeletron** | Thornrender / **Bonewarden Sabre (19)** — dungeon chests, or 1/60 from Angry Bones, Dark Caster and Cursed Skull | Revenite (12/20 bars) | + Obsidian Shield |
-| **Deerclops** | Bonewarden Sabre (19) | Revenite | + Fledgling Wings if you have them |
-| **Prototype-01** (the mod's boss) | **Revenite Cleaver (22)** (14 Revenite bars) or **Molten Gutripper (25)** (12 hellstone + 5 wood) | **Revenite** (the mod's pre-HM top) or Steelbound (hellstone; its bonus is Combo, not bleeding) | Feral Claws, Cross Necklace, boots + balloon |
-| **Wall of Flesh** | **Soulforged Sabre (30)** — Prototype-01 drops it; it's melee and **doesn't bleed**, but it's by far the best pre-HM DPS (30/20 and its crescent). A bleeding alternative: Molten Gutripper (25) | Revenite or vanilla Molten | Wings, Feral Claws, Rage/Lifeforce potions |
+| Boss | Weapons | Armour | Accessories | How |
+|---|---|---|---|---|
+| **King Slime** | Serrated Iron Blade (9), Silverlight Rapier (10) | Soulstone (10) | Soul of Steel, Hermes Boots, Cloud in a Bottle | It stands still between jumps: hit it then, and clear the small slimes |
+| **Eye of Cthulhu** | Hunter's Warblade (15), Silverlight Rapier (10) | Animite (16) | Soul of Steel, Band of Regeneration, Shackle | It comes to you: hit it on the turn after each charge |
+| **Eater / Brain** | Dread Reaver (19), Hunter's Warblade (15) | Animite (16) | Soul of Steel, Feral Claws | Eater: stand where its body passes. Brain: the Creepers first |
+| **Queen Bee** | Revenite Cleaver (22), Corruptor's Ripper (16) | Revenite (22) | Soul of Steel, Feral Claws, Shark Tooth Necklace | She charges in a straight line: jump, and hit her as she passes |
+| **Skeletron** | Thornrender (24), Revenite Cleaver (22) | Revenite (22) | Soul of Steel, Feral Claws, Obsidian Skull | The hands first, then the head. Finish before dawn |
+| **Deerclops** | Bonewarden Sabre (19), Thornrender (24) | Revenite (22) | Soul of Steel, Obsidian Shield | Stay close: far from everyone it cannot be hurt. Step out of the ice spikes |
+| **Prototype-01** | Molten Gutripper (25), Thornrender (24) | Steelbound (23) | Soul of Steel, Obsidian Shield, Lightning Boots | It copies YOUR class. Its attacks come in order, then it rests with the core bare: hit then |
+| **Wall of Flesh** | Soulforged Sabre (30), Molten Gutripper (25) | Steelbound (23) | Soul of Steel, Chainbound Pauldron, Rage and Ironskin Potions | A long bridge across the Underworld, and never stop walking |
 
-**How to summon Prototype-01:** the **Corrupted Soul Core** — buy it from the Eternal for 3 gold
-once you carry a class Soul, or craft it at an anvil with 2 Ancient Battery (1/20 from Dungeon
-enemies) + 6 Energy Crystal (1/4 from Meteor Heads) + 10 Damaged Circuit (1/2 from the Dungeon).
-All pre-hardmode. It closes pre-hardmode: go with your Wall kit.
+**How to call Prototype-01:** with the **Corrupted Soul Core**. The Eternal sells it for 3 gold once
+you carry a class Soul, or it is made at an anvil (2 Ancient Battery + 6 Energy Crystal + 10 Damaged
+Circuit). It is **four bosses in one**: it takes the form of YOUR Soul, so to you it comes with a
+sword in its hand, like a Warrior. Its attacks always come **in the same order**, and at the end it
+rests **with its core bare**: that is your moment.
 
-**What Prototype-01 drops:** 8-15 Prototype Core, 2-4 Soul Alloy, the Soulforged Sabre and, since
-2026-09-13, the **Prototype Learning Module**: a consumable you raise over your head like a Life
-Crystal that gives you **+5% experience forever**. It's **one per character**: a second copy can't
-be used (its tooltip says so) and is only good for another player or for selling.
+**What it drops:** Prototype Cores, Soul Alloy, the Soulforged Sabre, the accessory of its form (for
+you, the **Chainbound Pauldron**) and the **Prototype Learning Module**, which gives **+5%
+experience forever** (one per character).
 
 > 🩸 **When you kill the Wall at level 20 you become a Swordsman** and receive the **Bloodletter Blade (30)** —
 > your signature weapon. Here the Crimson Trail and the Q begin. From here on, a sword that
@@ -240,29 +275,24 @@ be used (its tooltip says so) and is only good for another player or for selling
 (deep caverns) → **Nullsteel** (near the underworld). All three have a set and a bar; Nullsteel
 also makes the **Nullsteel Reaver (62)**.
 
-| Boss | Bleeding sword | Armour | Key accessories |
-|---|---|---|---|
-| **Queen Slime** | Bloodletter Blade (30) → **Quicksilver Fang (32)** (12 Mythril/Orichalcum + 4 wood) | Wraithite → **Hemocarnage** as soon as you have Adamantite/Titanium (12/18 bars + Souls of Night) | **Hemophage Sigil** (Bloodletter Band + Warrior Emblem + 10 Souls of Night): ×1.35 Trail. Wings, boots |
-| **The Twins** | **Sanguine Cleaver (48)** (14 Adamantite/Titanium bars + 6 wood) — use the **ranged slash** (reaches ~28 tiles; the charged guillotine, 16-23), they fly | Hemocarnage (+60% Trail) | Hemophage Sigil, Mechanical Glove, wings |
-| **The Destroyer** | Sanguine Cleaver (48) — your bleeding catches on **every segment** | Hemocarnage | Hemophage Sigil, Ankh Shield in progress |
-| **Skeletron Prime** | Sanguine Cleaver (48) → with the three mechs dead, **Hallowed Bloodletter (62)** (14 Hallowed + 5 Might + 5 Sight + 5 Fright) | Hemocarnage → once Prime falls, **Gorewrought** (12/18/14 Hallowed + 8/10/8 Souls of Fright): +20% vs bleeding, +3 s wounds, Q ×2 | + with Souls of Fright, **Crimson Chalice** (Bloodletter Band + Cross Necklace + 8 Souls of Fright): ×1.35; with the Sigil, ×1.82 |
-| **Prototype-02** (the mod's boss) | Hallowed Bloodletter (62) / Nullsteel Reaver (62) | Gorewrought | With the three mechs dead, **Crimson Reliquary** (Sigil + Chalice + 8 Souls of Sight): both in one slot, ×1.8 |
-| **Plantera** 🔓 | Hallowed Bloodletter / Nullsteel Reaver (62) / **Chlorophyte Hemoblade (64)** (16 bars) | Gorewrought | Crimson Reliquary |
-| **Golem** | Chlorophyte Hemoblade (64) → its Beetle Husks make the next one | Gorewrought → with its Beetle Husks, **Carnifex** (6/8/6 Husk + 8/12/10 Nullsteel + 6/8/6 Souls of Fright): the definitive pre-Moon Lord set | Fire Gauntlet, Celestial Stone |
-| **Duke Fishron** | **Titan's Gutcleaver (84)** (8 Beetle Husk + 12 Chlorophyte) | Carnifex | Wings are a must, Celestial Shell |
-| **Empress of Light** | Titan's Gutcleaver (84) | Carnifex | Ankh Shield, Master Ninja Gear |
-| **Lunatic Cultist** | **Crimson Requiem (92)** (Broken Hero Sword + 12 Hallowed + 8 Chlorophyte; Mothron drops it at 25%) | Carnifex | the full kit |
-| **Moon Lord** 🔓 | Crimson Requiem (92) → after the Pillars, **Exsanguinator (112)** (16 Luminite bars + 10 solar fragments) | Carnifex (Trail ×1.3, +25% vs bleeding, Q ×2.5 and 15 Trail per kill) | **Eternal Bulwark** (Soul of Steel + Avenger Emblem + 12 Luminite bars): ×1.3 Trail + 12% melee → with the Reliquary and 8 Luminite bars, **Sanguine Covenant**: the whole family in one slot (×2.3, +17% melee, +12 def) |
+| Boss | Weapons | Armour | Accessories | How |
+|---|---|---|---|---|
+| **Queen Slime** | Bloodletter Blade (30), Quicksilver Fang (32) | Hemocarnage (43) | Hemophage Sigil, Wings, Warrior Emblem | She lands between jumps: that is your moment. At half life she flies |
+| **The Twins** | Sanguine Cleaver (48), Quicksilver Fang (32) | Hemocarnage (43) | Hemophage Sigil, Wings, Cross Necklace | One at a time: Spazmatism comes close by itself |
+| **The Destroyer** | Sanguine Cleaver (48) | Hemocarnage (43) | Hemophage Sigil, Wings, Power Glove | Every segment that passes is a hit. Its probes drop hearts |
+| **Skeletron Prime** | Sanguine Cleaver (48) | Hemocarnage (43) | Hemophage Sigil, Wings, Warrior Emblem | Go for the head, the arms can wait. Only at night |
+| **Prototype-02** | Hallowed Bloodletter (62), Nullsteel Reaver (62) | Gorewrought (53) | Crimson Reliquary, Avenger Emblem, Mechanical Glove | Woken with the Awakened Soul Core, once the 3 mechanical bosses are down |
+| **Plantera** | Chlorophyte Hemoblade (64), Hallowed Bloodletter (62) | Gorewrought (53) | Crimson Reliquary, Mechanical Glove, Charm of Myths | Dig a wide arena in the underground jungle before you break the bulb |
+| **Golem** | Crimson Requiem (92), Chlorophyte Hemoblade (64) | Gorewrought (53) | Crimson Reliquary, Fire Gauntlet, Ankh Shield | It barely moves: stay on it, and jump its fists |
+| **Duke Fishron / Empress of Light** | Titan's Gutcleaver (84), Crimson Requiem (92) | Carnifex (72) | Crimson Reliquary, Celestial Stone, Master Ninja Gear | Duke: on the beach, hit him as he charges. Empress: only at night |
+| **Lunatic Cultist + Pillars** | Crimson Requiem (92), Titan's Gutcleaver (84) | Carnifex (72) | Crimson Reliquary, Celestial Shell, Ankh Shield | Never hit his copies. Then the 4 Pillars: kill their armies to drop the shields |
+| **Moon Lord** | Crimson Requiem (92), Titan's Gutcleaver (84) | Carnifex (72) | Crimson Reliquary, Celestial Shell, Ankh Shield | Hit each eye while it is open: the hands, the head, then the core |
+| **After the Moon Lord** | Exsanguinator (112) | Carnifex (72) | Eternal Bulwark, Sanguine Covenant | Luminite and the Pillars' fragments make your last pieces |
 
-**How to summon Prototype-02:** the **Awakened Soul Core** — 6 Prototype Core (from Prototype-01)
-+ 3 Souls of Might + 3 of Sight + 3 of Fright. In other words, after the three mechs. It drops
-the **Soulforged Greatsaber (70, melee, doesn't bleed)**: strong raw damage (about a Chlorophyte
-Hemoblade's), but no Trail. Good for Golem/Duke if you're missing the Titan's; a bad idea if you
-rely on the Q.
+**How to call Prototype-02:** with the **Awakened Soul Core**. In hardmode the Eternal sells it for
+12 gold, or it is made from 6 Prototype Core + 3 Soul of Might + 3 Soul of Sight + 3 Soul of Fright.
+It drops the Refined Prototype Core and the Soulforged Greatsaber.
 
 > 🩸 **Against multi-part bosses (Twins, Destroyer, Moon Lord):** from Plantera on, a single Q
 > makes EVERY part bleed at once and each one pays you passive income. It's your mechanic's best
 > scenario.
-
-> **Armour note:** there's no bleed-oriented pre-HM Warrior set (Steelbound powers Combo). Until
-> Hemocarnage, use the mod's ores or vanilla — what matters pre-HM is the affinity.

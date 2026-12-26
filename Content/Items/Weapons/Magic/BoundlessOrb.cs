@@ -55,7 +55,8 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.SpectreBar, 12)
+                .AddIngredient<ArcaneSiphon>(1)
+                .AddIngredient(ItemID.SpectreBar, 10)
                 .AddIngredient<Eternia.Content.Items.Materials.NullsteelBar>(8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

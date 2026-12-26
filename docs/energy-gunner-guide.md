@@ -140,17 +140,27 @@ aunque el rayo no) y **Vitality** (sobrecalentarte quema). **Focus no sirve**: e
 
 ## 9. Armadura y accesorios
 
-**Armaduras:** una escalera, cada peldaño una parte del oficio (el bono de set solo funciona siendo
-Energy Gunner; las piezas dan daño y crítico a cualquier Ranger):
+**Armaduras:** una escalera: cada set tuyo **se hace con el anterior**. Las piezas sirven a
+cualquier Ranger; el bono de las tres, desde el segundo set, solo funciona siendo Energy Gunner. Los
+seis de los metales del mod (Soulstone, Animite, Revenite, Wraithite, Aetherium y Nullsteel) sirven
+a **cualquier clase**:
 
-| Set | Etapa | Bono de set |
-|---|---|---|
-| **Coilwright** (gorra con gafas de cobre y lente cian) | Adamantita / titanio + Energy Crystal + almas de luz | **EL CICLO:** la Descarga está lista con 10 % menos de calor (20 %; 15 % con Capacitor), y lo guardado se enfría la mitad de rápido |
-| **Reactor Suit** | Clorofita + Plasma Core + Ancient Battery | **LA DESCARGA:** tus disparos calientan un 15 % menos (caben más) y la Descarga paga un 20 % más |
-| **Fusion Exo** (casco blanco con visor naranja) | Champiñita + Nullsteel + Plasma Core (tras Golem) | **LA LÍNEA ROJA:** empieza 10 % más abajo (80 %; 75 % con Red Zone) y la Sobrecarga multiplica 0,25 más (×1,75; ×2 con Overload Coil) |
+| Cuándo | Set | Defensa | Las piezas | Con las tres | De qué se hace |
+|---|---|---|---|---|---|
+| Desde el principio | **Soulstone** | 10 | +2% de crítico / +2% de daño / +5% de velocidad al moverte | +6% de daño para la clase de tu Alma | 33 Soulstone Bar |
+| Desde el principio | **Animite** | 16 | +4% de crítico / +4% de daño / +8% de velocidad al moverte | +10% de daño para la clase de tu Alma y +2 de defensa | el set Soulstone + 27 Animite Bar |
+| Bioma maligno, jungla e Inframundo | **Revenite** | 22 | +6% de crítico / +6% de daño / +10% de velocidad al moverte | +14% de daño y +5% de crítico para la clase de tu Alma, y +4 de defensa | el set Animite + 33 Revenite Bar |
+| Tras Skeletron | **Hunter's** | 17 | +6% de crítico a distancia / +8% de daño a distancia / +6% de velocidad a distancia y +8% de velocidad al moverte | La Concentración sube un 30% más rápido | 105 Bone + 90 Cobweb |
+| Inicio del hardmode | **Coilwright** | 27 | +6% de daño a distancia y +4% de crítico a distancia / +8% de daño a distancia y +4% de crítico a distancia / +4% de crítico a distancia y +8% de velocidad al moverte | La Descarga está lista con un 10% menos de calor, y al enfriarte lo guardado baja a la mitad de velocidad | el set Hunter's + 25 Adamantite/Titanium Bar + 15 Energy Crystal + 20 Soul of Light |
+| Inicio del hardmode | **Wraithite** | 36 | +6% de crítico / +7% de daño / +3% de crítico y +10% de velocidad al moverte | +16% de daño para la clase de tu Alma y +4 de defensa | 48 Wraithite Bar |
+| Inicio del hardmode | **Aetherium** | 46 | +8% de crítico / +9% de daño / +4% de daño y +12% de velocidad al moverte | +22% de daño y +6% de crítico para la clase de tu Alma, y +6 de defensa | el set Wraithite + 33 Aetherium Bar |
+| Tras los jefes mecánicos | **Reactor** | 39 | +10% de crítico a distancia / +14% de daño a distancia / +6% de velocidad a distancia y +8% de velocidad al moverte | Tus disparos de energía calientan un 15% menos, así caben más, y la Descarga paga un 20% más | el set Coilwright + 26 Chlorophyte Bar + 30 Plasma Core + 19 Ancient Battery |
+| Tras los jefes mecánicos | **Nullsteel** | 58 | +10% de crítico / +12% de daño / +5% de daño y +14% de velocidad al moverte | +30% de daño y +10% de crítico para la clase de tu Alma, y +8 de defensa | el set Aetherium + 40 Nullsteel Bar |
+| Tras Plantera | **Fusion Exo** | 43 | +12% de daño a distancia y +6% de crítico a distancia / +14% de daño a distancia y +4% de crítico a distancia / +8% de crítico a distancia y +10% de velocidad al moverte | La línea roja empieza un 10% antes, y una SOBRECARGA multiplica por 0,25 más | el set Reactor + 21 Shroomite Bar + 21 Nullsteel Bar + 15 Plasma Core |
 
 **Accesorios — la familia del reactor:** se funden, y la pieza fundida da lo de sus partes en **un
-solo hueco** más su propio regalo (y no se lleva junto a lo que absorbió):
+solo hueco** más su propio regalo (y no se lleva junto a lo que absorbió). La tabla acaba con los
+que sirven a toda tu clase:
 
 ```
 Coolant Rig ─┬─ Heat Sink Array ─────┐
@@ -158,14 +168,16 @@ Coolant Rig ─┬─ Heat Sink Array ─────┐
 Eternal Sight ─────────────────────────────────────────┴─ Covenant of the Reactor
 ```
 
-| Accesorio | Receta | Qué da |
+| Accesorio | Qué hace | De qué se hace |
 |---|---|---|
-| **Coolant Rig** | 12 Energetic Fragment + 8 Damaged Circuit + Grillete, yunque | disparos un 10 % más fríos, +4 % de crítico |
-| **Heat Sink Array** | Rig + Emblema de Ranger + 8 Ancient Battery | lo del Rig, lo guardado se enfría un 25 % más despacio, +6 % de crítico |
-| **Refractory Plating** | Rig + Escudo de Obsidiana + 6 sagradas | lo del Rig, sobrecalentarte quema la mitad, +6 de defensa |
-| **Arc Condenser** | Array + Plating + 10 de champiñita | las dos en un hueco, y la Descarga paga un 15 % más |
-| **Eternal Sight** | Alma de la Caza + Emblema del Vengador + 12 de luminita | el remate del Ranger: para ti, disparos un 15 % más fríos y la Descarga un 10 % más fuerte |
-| **Covenant of the Reactor** | Condenser + Eternal Sight + 8 de luminita | toda la familia y la Sight en un hueco, y la Descarga paga un 20 % más (un 45 % en total) |
+| **Coolant Rig** | +4% de crítico a distancia. Energy Gunner: tus disparos de energía calientan un 10% menos, así caben más antes del rojo | 12 Energetic Fragment + 8 Damaged Circuit + 1 Shackle |
+| **Heat Sink Array** | +10% de crítico a distancia. Energy Gunner: tus disparos calientan un 10% menos, y al enfriarte lo guardado baja un 25% más lento | **Coolant Rig** + 1 Ranger Emblem + 8 Ancient Battery |
+| **Refractory Plating** | +4% de crítico a distancia y +6 de defensa. Energy Gunner: tus disparos calientan un 10% menos, y el sobrecalentamiento quema la mitad | **Coolant Rig** + 1 Obsidian Shield + 6 Hallowed Bar |
+| **Arc Condenser** | +10% de crítico a distancia y +6 de defensa. Energy Gunner: tus disparos calientan un 10% menos; al enfriarte lo guardado baja un 25% más lento; el sobrecalentamiento quema la mitad. La Descarga paga un 15% más | **Heat Sink Array** + **Refractory Plating** + 10 Shroomite Bar |
+| **Covenant of the Reactor** | +14% de daño, +18% de crítico a distancia y +6 de defensa. Energy Gunner: tus disparos calientan un 23,5% menos; al enfriarte lo guardado baja un 25% más lento; el sobrecalentamiento quema la mitad; la Descarga paga un 45% más | **Arc Condenser** + **Eternal Sight** + 8 Luminite Bar |
+| **Soul of the Hunt** | Para cualquier Ranger. +6% de daño a distancia, +3% de crítico, +5% de velocidad al moverte | 8 Leather + 12 Feather + 8 Iron/Lead Bar, o lo vende el Eterno |
+| **Chainstring** | Para cualquier Ranger. +6% de daño y +4% de crítico a distancia. Cuando te golpean, se tensa: tu siguiente disparo en 3 s hace un 50% más de daño, y una flecha o bala atraviesa a todos los enemigos | Cae de Prototype-01 (siempre) |
+| **Eternal Sight** | La pieza final del Ranger. +14% de daño y +8% de crítico a distancia. Energy Gunner: tus disparos de energía calientan un 15% menos y la Descarga paga un 10% más. Archer: la Concentración sube un 30% más rápido y los Disparos Perfectos pegan un 15% más. Gunslinger: tus balas ven los puntos débiles un 15% más grandes y cada verbo dura un 10% más | **Soul of the Hunt** + 1 Avenger Emblem + 12 Luminite Bar |
 
 **Tónico:** el **Coolant Draught** enfría más rápido, calienta un 15 % menos y parte a la mitad la
 quemadura del sobrecalentamiento (ya no la anula: llenar al 100 % gratis no sería una decisión).
@@ -173,39 +185,51 @@ quemadura del sobrecalentamiento (ya no la anula: llenar al 100 % gratis no ser�
 ## 10. Armas por etapa — el arsenal
 
 Cada arma está entre **0,92× y 1,00×** el arma de balas de vanilla de su etapa (contando lo que su
-firma añade contra un solo enemigo), y cada una tiene su **firma**. La columna "calor" es lo que
-calienta cada disparo (sobre 100):
+firma añade contra un solo enemigo). Las rápidas calientan poco con cada disparo (la Pulse SMG, 2 de
+100) y las lentas mucho (el Railgun Mk II, 13). **Los prototipos de laboratorio**, los de antes del
+Muro, van con balas y no calientan: son de cualquier Ranger.
 
-| Arma | Daño / ticks | Calor | Etapa / receta | Firma |
+(Los números, las recetas y lo que hace cada una salen del juego, de la 0.12. **Izquierdo** y
+**derecho** son los clics; **mantén**, dejar el clic apretado.)
+
+| Cuándo | Arma | Daño | Qué hace | Cómo se consigue |
 |---|---|---|---|---|
-| **Energy Sidearm** | 32 / 20 | 6,7 | al promover | suena y dice **READY** en cuanto puedes descargar |
-| **Pulse SMG** | 26 / 6 | 2 | 8 mitrilo/oricalco + 14 Energy Crystal | **Ráfaga fría:** tras 1 s de fuego seguido, cada disparo calienta la mitad |
-| **Plasma Carbine** | 30 / 7 | 2,3 | 8 mitrilo + 12 Energy Crystal | **Balas calientes:** desde el 40 %, prenden fuego 2 s |
-| **Laser Rifle** | 43 / 10 | 3,3 | 8 mitrilo + 10 Energy Crystal + 6 almas de luz | **Línea firme:** su calor no cambia; su Descarga dura un tercio más (un tercio más de golpes) |
-| **Beam Pistol** | 52 / 12 | 4 | 10 mitrilo + 4 Plasma Core + 8 almas de luz | **Punta de lanza:** cada enemigo que atraviesa te da +1 de calor y guarda su daño |
-| **Railgun Mk II** | 130 / 30 | 13 | 14 adamantita/titanio + 8 Plasma Core + 3 Ancient Battery | **Peso muerto:** corre caliente; desde el 60 % empuja y atraviesa el doble |
-| **Plasma Shotgun** | 21 / 26 ×5 | 8,7 | 12 adamantita + 8 Plasma Core + 8 almas de poder | **A quemarropa:** a 6 bloques o menos, los perdigones estallan también sobre el blanco (+25 %) |
-| **Tesla Cannon** | 44 / 9 | 3 | 12 sagradas + 14 Energy Crystal + 8 almas de la noche | **Arco extra:** desde el 70 %, salta a un enemigo más |
-| **Ion Rifle** | 55 / 12 | 4 | 12 sagradas + 6 Plasma Core + 8 almas de la vista | **Carga iónica:** cada acierto carga al enemigo: tus disparos de energía le pegan un 3 % más por carga (5 como mucho, 4 s) |
-| **Photon Blaster** | 54 / 11 | 3,7 | 14 clorofita + 10 Plasma Core + 5 Ancient Battery (o el Platillo marciano, 1 de cada 4) | **Empuje fotónico:** su retroceso crece con el calor, el doble al máximo |
-| **Hyper Beam** | 34 / 7 | 2,3 | 16 clorofita + 14 Plasma Core + 6 Ancient Battery | **Haz sostenido:** su Descarga sigue a tu cursor ya antes de Moon Lord |
-| **Pulse Accelerator** | 25 / 6 | 2 | 12 clorofita + 16 Energy Crystal + 6 almas del miedo | **Acelera:** +2 % de cadencia por disparo seguido, hasta +20 %; una pausa o una Descarga lo reinician |
-| **Quantum Rifle** | 49 / 12 | 4 | 16 clorofita + 10 Plasma Core + 4 Ancient Battery | **Salto cuántico:** 1 de cada 5 disparos sale doble |
-| **Arc Cannon** | 69 / 14 | 4,7 | 14 clorofita + 8 Plasma Core + 8 almas del miedo | **Electrifica:** sus arcos quitan 8 de defensa 4 s |
-| **Fusion Rifle** | 60 / 11 | 4,8 | 14 espectrales + 10 Plasma Core + 5 Ancient Battery | **Corre caliente:** calienta un 30 % más, pero pasada la línea roja pega un 25 % más |
-| **Neutron Launcher** | 121 / 18 | 6 | 12 espectrales + 8 Ancient Battery + 10 Plasma Core | **Gravedad:** su bola atrae un poco a los enemigos cercanos (nunca a un jefe, ni a través de paredes) |
-| **Nova Cannon** | 81 / 16 | 5,3 | 12 espectrales + 12 Plasma Core + 6 Ancient Battery | **Nova:** su explosión golpea también al blanco, por un tercio |
-| **Celestial Beam** | 94 / 6 | 2 | 14 luminita + 18 de nebulosa + 8 Ancient Battery | **Lluvia de estrellas:** cada 8.º disparo hace caer una estrella sobre el blanco (el doble) |
-| **Antimatter Cannon** | 254 / 13 | 4,3 | 12 luminita + 15 de vórtice + 8 Ancient Battery | **Aniquilación:** su explosión crece con el calor, el doble de ancha al máximo |
-| **Eternia Reactor Cannon** | 117 / 12 ×2 | 4 | 18 luminita + 20 de polvo estelar + 15 Ancient Battery (o Moon Lord, raro) | **Reactor gemelo:** su Descarga lanza dos rayos, cada uno de la mitad: a un jefe lo mismo, a una multitud el doble de terreno |
-| **Singularity Rifle** | 362 / 20 | 6,7 | 14 luminita + 18 de vórtice + 10 Ancient Battery | **Singularidad:** cada 5.º disparo abre un pozo que atrae 1 s y golpea |
-| **Stellar Railgun** | 443 / 34 | 11,3 | 18 luminita + 20 solares + 12 Ancient Battery | **Estela estelar:** cada enemigo que golpea recibe otro golpe, de la mitad |
+| Bioma maligno, jungla e Inframundo | **Experimental Plasma Shotgun** | 9 | **Izquierdo:** Cinco gotas de plasma. **Derecho:** Bombéala, hasta 3 veces: 5 gotas más cada una | 15 Energetic Fragment + 6 Plasma Core + 10 Energy Crystal |
+| Bioma maligno, jungla e Inframundo | **Pulse Launcher** | 12 | **Izquierdo:** Cargas que se pegan, hasta 10. **Derecho:** Hazlas estallar todas | 12 Energetic Fragment + 8 Energy Crystal + 3 Plasma Core |
+| Bioma maligno, jungla e Inframundo | **Experimental Photon Rifle** | 28 | **Izquierdo:** Luz que rebota en los muros y deja hilos. **Derecho:** Enciende cada hilo como un rayo | 14 Energy Crystal + 5 Plasma Core |
+| Tras Skeletron | **Spark Carbine** | 11 | **Izquierdo:** Moverte la carga: los tiros cargados saltan. **Derecho:** Suelta la carga como un trueno, hasta el 600% | 8 Energetic Fragment + 6 Damaged Circuit + 8 Iron/Lead Bar |
+| Tras Skeletron | **Tesla Repeater** | 15 | **Izquierdo:** Un chorro de cuentas cargadas. **Derecho:** Nodos en el aire que lanzan las cuentas como rayos | 12 Energetic Fragment + 8 Damaged Circuit + 4 Energy Crystal |
+| Tras Skeletron | **Coil Pistol** | 20 | **Izquierdo:** Dispara a una moneda en el aire: hasta el 500%. **Derecho:** Lanza una moneda, 3 en el aire | 8 Energetic Fragment + 5 Damaged Circuit + 10 Iron/Lead Bar |
+| Tras Skeletron | **Electromagnetic Rifle** | 38 | **Izquierdo:** Los dardos vuelven norte o sur a los enemigos, y los dos chocan. **Derecho:** Da la vuelta a los imanes | 12 Energetic Fragment + 6 Energy Crystal + 10 Damaged Circuit |
+| Tras Skeletron | **Unstable Plasma Cannon** | 68 | **Mantén el izquierdo** para cargar, 500% en el rojo; si te pasas, te estalla en las manos | 12 Energy Crystal + 6 Plasma Core + 10 Damaged Circuit |
+| Tras Skeletron | **Railgun Prototype** | 78 | **Izquierdo:** Lento y exacto. **Derecho:** Plántalo: 500% a través de todo | 8 Plasma Core + 12 Energy Crystal + 12 Damaged Circuit |
+| Inicio del hardmode | **Pulse SMG** | 26 | **Izquierdo:** Un arma pequeña con una caldera grande. **Derecho:** Suelta el vapor: hasta el 700% y 20 de calor menos | 8 Mythril/Orichalcum Bar + 14 Energy Crystal |
+| Inicio del hardmode | **Plasma Carbine** | 30 | Gotas pegajosas: la 10.ª las hace estallar todas al 250% | **Spark Carbine** + 8 Mythril/Orichalcum Bar + 8 Energy Crystal |
+| Inicio del hardmode | **Energy Sidearm** | 32 | Cada 8.º tiro el cargador sale volando: dispara cuando encaja, 200% | Tu regalo al despertar |
+| Inicio del hardmode | **Laser Rifle** | 43 | Cada 3.er tiro dibuja una línea en el suelo que se levanta | 8 Mythril/Orichalcum Bar + 10 Energy Crystal + 6 Soul of Light |
+| Inicio del hardmode | **Beam Pistol** | 52 | De cerca el rayo es un sable: 160% a todos | **Coil Pistol** + 8 Mythril/Orichalcum Bar + 4 Plasma Core + 8 Soul of Light |
+| Inicio del hardmode | **Railgun Mk II** | 130 | **Izquierdo:** Varillas de acero que quedan clavadas, hasta 6. **Derecho:** El imán: vuelven todas a través de los enemigos | **Railgun Prototype** + 10 Adamantite/Titanium Bar + 2 Plasma Core + 3 Ancient Battery |
+| Tras los jefes mecánicos | **Tesla Cannon** | 44 | **Izquierdo:** Rayo que salta a dos enemigos más. **Derecho:** Una bola lenta de trueno | **Tesla Repeater** + 10 Hallowed Bar + 10 Energy Crystal + 8 Soul of Night |
+| Tras los jefes mecánicos | **Ion Rifle** | 55 | **Izquierdo:** Proyectiles que se curvan hacia el enemigo. **Derecho:** Tras 8 aciertos: un rayo del satélite | **Electromagnetic Rifle** + 10 Hallowed Bar + 5 Plasma Core + 8 Soul of Sight |
+| Tras los jefes mecánicos | **Plasma Shotgun** | 21 | Su fogonazo se come los disparos que tiene delante y te los da | **Experimental Plasma Shotgun** + 10 Adamantite/Titanium Bar + 4 Plasma Core + 8 Soul of Might |
+| Tras los jefes mecánicos | **Pulse Accelerator** | 25 | **Izquierdo:** Más rápido con cada tiro seguido. **Derecho:** Cambia de marcha con la aguja en el verde | **Pulse SMG** + 10 Chlorophyte Bar + 10 Energy Crystal + 6 Soul of Fright |
+| Tras los jefes mecánicos | **Hyper Beam** | 34 | **Izquierdo:** Un rayo rápido que atraviesa. **Mantén el derecho** hasta 12 tiros y suéltalos como una ola | **Laser Rifle** + 12 Chlorophyte Bar + 12 Plasma Core + 6 Ancient Battery |
+| Tras los jefes mecánicos | **Quantum Rifle** | 49 | **Izquierdo:** Proyectiles guiados que dejan una puerta donde acaban. **Derecho:** Cruza la puerta más cercana | **Ion Rifle** + 12 Chlorophyte Bar + 8 Plasma Core + 4 Ancient Battery |
+| Tras los jefes mecánicos | **Photon Blaster** | 54 | **Mantén el izquierdo** en tres pasos: 260%, 560%, 1040% | **Experimental Photon Rifle** + 10 Chlorophyte Bar + 6 Plasma Core + 5 Ancient Battery, o cae de Martian Saucer (25%) |
+| Tras los jefes mecánicos | **Arc Cannon** | 69 | **Mantén el izquierdo** sobre un enemigo: un chorro que muerde cada vez más | **Tesla Cannon** + 10 Chlorophyte Bar + 8 Plasma Core + 8 Soul of Fright |
+| Tras Plantera | **Fusion Rifle** | 60 | **Izquierdo:** Se calienta mucho y paga pasada la línea roja. **Mantén el izquierdo:** Salen 7 celdas juntas | **Beam Pistol** + 10 Spectre Bar + 8 Plasma Core + 5 Ancient Battery |
+| Tras Plantera | **Nova Cannon** | 81 | **Izquierdo:** Cada tiro es una estrella que muere al chocar. **Derecho:** Un sol pequeño que crece: dispárale | **Unstable Plasma Cannon** + 10 Spectre Bar + 8 Plasma Core + 6 Ancient Battery |
+| Tras Plantera | **Neutron Launcher** | 121 | **Izquierdo:** Estrellas guiadas que atraen enemigos. **Derecho:** Una estrella pesada: dale 6 y se derrumba | **Pulse Launcher** + 10 Spectre Bar + 8 Ancient Battery + 8 Plasma Core |
+| Tras el Moon Lord | **Celestial Beam** | 94 | **Izquierdo:** Cada octavo tiro hace caer una estrella. **Derecho:** Un prisma: tus rayos salen en siete colores | **Hyper Beam** + 10 Luminite Bar + 14 Nebula Fragment + 8 Ancient Battery |
+| Tras el Moon Lord | **Eternia Reactor Cannon** | 117 | Sigue disparando y se abren dos cañones sobre tus hombros | **Fusion Rifle** + 14 Luminite Bar + 16 Stardust Fragment + 12 Ancient Battery, o cae de Moon Lord (11.1%) |
+| Tras el Moon Lord | **Antimatter Cannon** | 254 | **Izquierdo:** Antimateria: la explosión crece con tu calor. **Derecho:** Materia: donde se juntan las dos, 300% | **Nova Cannon** + 10 Luminite Bar + 12 Vortex Fragment + 8 Ancient Battery |
+| Tras el Moon Lord | **Singularity Rifle** | 362 | **Izquierdo:** Un tiro a través de todo; cada quinto abre un pozo. **Derecho:** Un agujero que traga disparos y los escupe | **Quantum Rifle** + 10 Luminite Bar + 14 Vortex Fragment + 10 Ancient Battery |
+| Tras el Moon Lord | **Stellar Railgun** | 443 | **Izquierdo:** A cada enemigo que golpea lo golpea otra vez. **Derecho:** Junta 4 tiros en uno: 760% | **Railgun Mk II** + 14 Luminite Bar + 16 Solar Fragment + 12 Ancient Battery |
 
-Todas se fabrican en un yunque de mitrilo/oricalco (las de luminita, en el Manipulador Antiguo).
 **Los materiales:** el **Energy Crystal** y el **Plasma Core** caen de las **Meteor Heads** (1 de
-cada 4 y 1 de cada 15) y de los marcianos; la **Ancient Battery**, de los enemigos de la **mazmorra**
-(1 de cada 20), de los marcianos y de algunos cofres. El **Energetic Fragment** (Meteor Heads) y el
-**Damaged Circuit** (mazmorra) son para el Coolant Rig.
+cada 4 y 1 de cada 15) y de los marcianos; la **Ancient Battery**, de los enemigos de la
+**Mazmorra** (1 de cada 20), de los marcianos y de algunos cofres; el **Energetic Fragment**, de las
+Meteor Heads, y el **Damaged Circuit**, de la Mazmorra.
 
 ## 11. 🔁 El bucle de combate
 
@@ -244,11 +268,26 @@ sola una Sobrecarga gratis (pero quema igual).
 > ⚠️ **Antes del Muro NO eres Energy Gunner** — eres un Ranger base, sin calor ni Descarga. Tu
 > objetivo pre-HM: **subir afinidad Energy** (rama Energy del árbol) y juntar materiales.
 
-| Etapa | Qué hacer |
-|---|---|
-| **Meteorito** | Mata **Meteor Heads**: Energetic Fragment, Energy Crystal y algún Plasma Core |
-| **Mazmorra** (tras Skeletron) | Damaged Circuit y alguna Ancient Battery. Fabrica el **Coolant Rig** (fragmentos + circuitos + Grillete) |
-| **Wall of Flesh** | Con nivel 20 y la afinidad Energy por delante |
+| Jefe | Armas | Armadura | Accesorios | Cómo |
+|---|---|---|---|---|
+| **King Slime** | Scrap Pistol (9), Hunter's Branch (5) | Soulstone (10) | Soul of the Hunt, Hermes Boots, Cloud in a Bottle | Súbete a una plataforma y dispárale hacia abajo |
+| **Eye of Cthulhu** | Rattler SMG (5), Wind Whisper (9) | Animite (16) | Soul of the Hunt, Shark Tooth Necklace | Dispara mientras flota y corre de lado cuando embiste |
+| **Eater / Brain** | Chatterbox (9), Rattler SMG (5) | Animite (16) | Soul of the Hunt, Shark Tooth Necklace, Band of Regeneration | Devorador: dispara a lo largo de su cuerpo. Cerebro: primero los Creepers |
+| **Queen Bee** | Experimental Photon Rifle (28), Pulse Launcher (12) | Revenite (22) | Soul of the Hunt, Shark Tooth Necklace | Esquiva sus embestidas arriba y abajo, y dispara mientras flota |
+| **Skeletron** | Experimental Photon Rifle (28), Experimental Plasma Shotgun (9) | Revenite (22) | Soul of the Hunt, Obsidian Skull | Primero las manos, luego la cabeza. Acaba antes del amanecer |
+| **Deerclops** | Coil Pistol (20), Spark Carbine (11) | Hunter's (17) | Soul of the Hunt, Obsidian Shield | No corras lejos: lejos de todos no se le puede hacer daño |
+| **Prototype-01** | Electromagnetic Rifle (38), Tesla Repeater (15) | Hunter's (17) | Soul of the Hunt, Obsidian Shield, Lightning Boots | Copia TU clase. Sus ataques van en orden y luego descansa con el núcleo al aire: dispárale ahí |
+| **Wall of Flesh** | Unstable Plasma Cannon (68), Railgun Prototype (78) | Hunter's (17) | Soul of the Hunt, Chainstring, Archery Potion, Shark Tooth Necklace | Un puente largo por el Inframundo; apunta a los ojos |
+
+**Cómo llamar a Prototype-01:** con el **Corrupted Soul Core**. Lo vende el Eterno por 3 de oro en
+cuanto llevas un Alma de clase, o se fabrica en un yunque (2 Ancient Battery + 6 Energy Crystal + 10
+Damaged Circuit). Es **cuatro jefes en uno**: toma la forma de TU Alma, así que a ti te sale con un
+arco, como un Ranger. Sus ataques van siempre **en el mismo orden** y al final descansa **con el
+núcleo al aire**: ese es tu momento.
+
+**Lo que suelta:** Prototype Core, Soul Alloy, el Soulforged Sabre, el accesorio de su forma (para
+ti, **Chainstring**) y el **Prototype Learning Module**, que da **+5 % de experiencia para siempre**
+(uno por personaje).
 
 > ✨ **Al matar el Muro con nivel 20 te conviertes en Energy Gunner** y recibes la **Energy Sidearm**.
 > Aquí empiezan el calor y la Descarga.
@@ -258,17 +297,20 @@ sola una Sobrecarga gratis (pero quema igual).
 > Ahora SÍ eres Energy Gunner. Los desbloqueos de tu mecánica: **la línea roja al matar Plantera**,
 > **el rayo que se barre al matar Moon Lord**. **Regla de oro:** no te quedes con el calor; gástalo.
 
-| Jefe | Arma | Armadura | Accesorios |
-|---|---|---|---|
-| **Queen Slime / Los Gemelos** | **Laser Rifle** / **Pulse SMG** / **Beam Pistol** | **Coilwright** | Coolant Rig |
-| **The Destroyer** | **Railgun Mk II** / **Plasma Shotgun** | Coilwright | Coolant Rig |
-| **Skeletron Prime** | **Tesla Cannon** / **Ion Rifle** | Coilwright | **Heat Sink Array** o **Refractory Plating** |
-| **Prototype-02** (jefe del mod) | **Arc Cannon** / **Pulse Accelerator** | **Reactor Suit** | Heat Sink Array |
-| **Plantera** 🔓 línea roja | Arc Cannon / **Hyper Beam** | Reactor Suit | Array o Plating |
-| **Golem** | **Nova Cannon** / **Fusion Rifle** | Reactor Suit → **Fusion Exo** | **Arc Condenser** |
-| **Duke Fishron / Empress of Light** | Fusion Rifle / **Neutron Launcher** | Fusion Exo | Arc Condenser |
-| **Lunatic Cultist** | Nova Cannon | Fusion Exo | Arc Condenser |
-| **Moon Lord** 🔓 el rayo que se barre | Fusion Rifle → **Celestial Beam** / **Stellar Railgun** | Fusion Exo | Arc Condenser → **Covenant of the Reactor** |
+| Jefe | Armas | Armadura | Accesorios | Cómo |
+|---|---|---|---|---|
+| **Queen Slime** | Energy Sidearm (32), Laser Rifle (43) | Coilwright (27) | Coolant Rig, Wings, Ranger Emblem | Ten una plataforma por encima de ella; a media vida vuela |
+| **The Twins** | Pulse SMG (26), Beam Pistol (52) | Coilwright (27) | Heat Sink Array, Wings, Ranger Emblem | De uno en uno: primero Retinazer, que nunca deja de disparar |
+| **The Destroyer** | Railgun Mk II (130), Plasma Carbine (30) | Coilwright (27) | Heat Sink Array, Wings, Cross Necklace | Lo que atraviesa le da a muchos segmentos. Sus sondas sueltan corazones |
+| **Skeletron Prime** | Tesla Cannon (44), Ion Rifle (55) | Coilwright (27) | Heat Sink Array, Wings, Ranger Emblem | Ve a la cabeza, los brazos pueden esperar. Solo de noche |
+| **Prototype-02** | Arc Cannon (69), Pulse Accelerator (25) | Reactor (39) | Heat Sink Array, Refractory Plating, Avenger Emblem | Se despierta con el Awakened Soul Core, cuando han caído los 3 jefes mecánicos |
+| **Plantera** | Hyper Beam (34), Quantum Rifle (49) | Reactor (39) | Heat Sink Array, Refractory Plating, Avenger Emblem, Charm of Myths | Cava una arena ancha en la jungla subterránea antes de romper el bulbo |
+| **Golem** | Fusion Rifle (60), Nova Cannon (81) | Fusion Exo (43) | Arc Condenser, Sniper Scope, Ankh Shield | Casi no se mueve: aléjate de sus puños |
+| **Duke Fishron / Empress of Light** | Neutron Launcher (121), Fusion Rifle (60) | Fusion Exo (43) | Arc Condenser, Destroyer Emblem, Master Ninja Gear | Duque: en la playa, corre en círculos. Emperatriz: solo de noche |
+| **Lunatic Cultist + Pillars** | Nova Cannon (81), Fusion Rifle (60) | Fusion Exo (43) | Arc Condenser, Celestial Shell, Sniper Scope | Nunca les des a sus copias. Luego los 4 Pilares: mata a sus ejércitos para bajar los escudos |
+| **Moon Lord** | Fusion Rifle (60), Neutron Launcher (121) | Fusion Exo (43) | Arc Condenser, Celestial Shell, Ankh Shield | Dale a cada ojo mientras está abierto: las manos, la cabeza y luego el núcleo |
+| **After the Moon Lord** | Celestial Beam (94), Stellar Railgun (443) | Fusion Exo (43) | Eternal Sight, Covenant of the Reactor | La Luminite y los fragmentos de los Pilares hacen tus últimas piezas |
 
-**Cómo invocar a Prototype-02:** el **Awakened Soul Core** — 6 Prototype Core (de Prototype-01) +
-3 Almas de Poder + 3 de Vista + 3 de Miedo, en un yunque de Mithril/Oricalco.
+**Cómo llamar a Prototype-02:** con el **Awakened Soul Core**. En hardmode lo vende el Eterno por 12
+de oro, o se fabrica con 6 Prototype Core + 3 Soul of Might + 3 Soul of Sight + 3 Soul of Fright.
+Suelta el Refined Prototype Core y el Soulforged Greatsaber.

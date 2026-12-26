@@ -66,8 +66,9 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.BeetleHusk, 6)
-                .AddIngredient<NullsteelBar>(8)
+                .AddIngredient<LegionRegaliaHood>(1)
+                .AddIngredient(ItemID.BeetleHusk, 4)
+                .AddIngredient<NullsteelBar>(6)
                 .AddIngredient(ItemID.SoulofSight, 6)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
@@ -92,8 +93,9 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.BeetleHusk, 8)
-                .AddIngredient<NullsteelBar>(12)
+                .AddIngredient<LegionRegaliaChest>(1)
+                .AddIngredient(ItemID.BeetleHusk, 6)
+                .AddIngredient<NullsteelBar>(8)
                 .AddIngredient(ItemID.SoulofSight, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
@@ -118,8 +120,9 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.BeetleHusk, 6)
-                .AddIngredient<NullsteelBar>(10)
+                .AddIngredient<LegionRegaliaLeggings>(1)
+                .AddIngredient(ItemID.BeetleHusk, 4)
+                .AddIngredient<NullsteelBar>(7)
                 .AddIngredient(ItemID.SoulofSight, 6)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

@@ -191,7 +191,6 @@ namespace Eternia.Content.Projectiles.Summoner
                 Projectile.timeLeft = 2;
             }
 
-            drones.DroneActive = true;
             Rank = drones.Report(Projectile);
             Ranks = Math.Max(Rank + 1, drones.CountOf(Type));
             Face = 0;

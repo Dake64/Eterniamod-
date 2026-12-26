@@ -12,13 +12,13 @@ namespace Eternia.Content.Items.Consumables
 
         public override void AddRecipes()
         {
-            // Every herb in one bottle -- an edge for all four souls at once.
-            CreateRecipe(2)
-                .AddIngredient(ItemID.BottledWater)
-                .AddIngredient(ItemID.Daybloom)
-                .AddIngredient(ItemID.Moonglow)
-                .AddIngredient(ItemID.Blinkroot)
-                .AddIngredient(ItemID.Waterleaf)
+            // The brew of each class poured into one bottle -- an edge for all four souls at once.
+            // It costs the herbs it always did: a brew is half a herb, and this used to make two.
+            CreateRecipe()
+                .AddIngredient<WarriorsBrew>(1)
+                .AddIngredient<ArcanistsBrew>(1)
+                .AddIngredient<HuntersBrew>(1)
+                .AddIngredient<PackleadersBrew>(1)
                 .AddTile(TileID.Bottles)
                 .Register();
         }

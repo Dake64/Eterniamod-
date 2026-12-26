@@ -55,7 +55,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.ChlorophyteBar, 10)
+                .AddIngredient<WildstalkerHood>(1)
+                .AddIngredient(ItemID.ChlorophyteBar, 7)
                 .AddIngredient<ManticoreSpine>(2)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
@@ -80,7 +81,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.ChlorophyteBar, 16)
+                .AddIngredient<WildstalkerCoat>(1)
+                .AddIngredient(ItemID.ChlorophyteBar, 11)
                 .AddIngredient<ManticoreSpine>(3)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
@@ -105,7 +107,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.ChlorophyteBar, 12)
+                .AddIngredient<WildstalkerBoots>(1)
+                .AddIngredient(ItemID.ChlorophyteBar, 8)
                 .AddIngredient<ManticoreSpine>(2)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

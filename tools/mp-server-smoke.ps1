@@ -27,8 +27,9 @@ $work = Join-Path $env:TEMP "eternia_mp_smoke"
 if (Test-Path $work) { Remove-Item -Recurse -Force $work }
 New-Item -ItemType Directory -Force (Join-Path $work "Mods") | Out-Null
 New-Item -ItemType Directory -Force (Join-Path $work "Worlds") | Out-Null
-Copy-Item $built (Join-Path $work "Mods\Eternia.tmod")
-'["Eternia"]' | Set-Content -Encoding ASCII (Join-Path $work "Mods\enabled.json")
+# (the mod is named after its folder, ETERNIA since 0.5, and tML tells the letters' case apart: "Eternia" enables nothing)
+Copy-Item $built (Join-Path $work "Mods\ETERNIA.tmod")
+'["ETERNIA"]' | Set-Content -Encoding ASCII (Join-Path $work "Mods\enabled.json")
 
 $world = Join-Path $work "Worlds\mp_smoke.wld"
 $out = Join-Path $work "server-stdout.txt"
@@ -74,7 +75,7 @@ $logText = Read-Text $log
 # window on a server (Console.Clear) and, with stdout redirected, that throws an IOException it
 # catches and logs itself ("Silently Caught Exception ... ConsolePal.Clear"): console noise, not
 # a mod problem, so those are dropped.
-$loaded = ($logText -match "Finalizing Content: Eternia") -and ($logText -match "Mod Load Completed")
+$loaded = ($logText -match "Finalizing Content: ETERNIA") -and ($logText -match "Mod Load Completed")
 $errors = @()
 $lines = $logText -split "`n"
 for ($i = 0; $i -lt $lines.Count; $i++) {

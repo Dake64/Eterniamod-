@@ -261,17 +261,27 @@ crítico.** **Focus casi no sirve**: el silbato no gasta maná.
 
 ## 13. Armadura y accesorios
 
-**Armaduras:** una escalera, cada peldaño una parte del oficio (el bono de set solo funciona siendo
-Beast Tamer; las piezas dan huecos y daño a cualquier Invocador):
+**Armaduras:** una escalera: cada set tuyo **se hace con el anterior**. Las piezas sirven a
+cualquier Invocador; el bono de las tres, desde el segundo set, solo funciona siendo Beast Tamer.
+Los seis de los metales del mod (Soulstone, Animite, Revenite, Wraithite, Aetherium y Nullsteel)
+sirven a **cualquier clase**:
 
-| Set | Etapa | Piezas | Bono de set |
-|---|---|---|---|
-| **Wildstalker** (capucha de lobo) | Cuero + Almas de la Noche + plumas de grifo (inicio de hardmode) | +2 huecos, +14 % de daño, +6 % de velocidad de látigo, +8 % de movimiento | **LA SANGRE:** la Ferocidad se llena un 25 % más rápido y cada presa que muere sangrando da 5 más |
-| **Alphahide** | Clorofita + púas de mantícora (tras los mecánicos) | +2 huecos, +22 % de daño, +10 % de velocidad de látigo, +8 % de movimiento | **LA MANADA:** tus criaturas tienen un 20 % más de vida y tus látigos de domador curan un 30 % más |
-| **Primeval** (cráneo con cornamenta) | Caparazón de escarabajo + escamas de hidra + Almas de Poder (tras Golem) | +2 huecos, +34 % de daño, +10 % de movimiento | **LA FORMA:** +2 huecos, y PRIMAL FORM pega un 20 % más y dura 2 s más |
+| Cuándo | Set | Defensa | Las piezas | Con las tres | De qué se hace |
+|---|---|---|---|---|---|
+| Desde el principio | **Soulstone** | 10 | +2% de crítico / +2% de daño / +5% de velocidad al moverte | +6% de daño para la clase de tu Alma | 33 Soulstone Bar |
+| Desde el principio | **Animite** | 16 | +4% de crítico / +4% de daño / +8% de velocidad al moverte | +10% de daño para la clase de tu Alma y +2 de defensa | el set Soulstone + 27 Animite Bar |
+| Bioma maligno, jungla e Inframundo | **Revenite** | 22 | +6% de crítico / +6% de daño / +10% de velocidad al moverte | +14% de daño y +5% de crítico para la clase de tu Alma, y +4 de defensa | el set Animite + 33 Revenite Bar |
+| Bioma maligno, jungla e Inframundo | **Packmaster's** | 14 | +1 invocación / +10% de daño de invocación / +5% de daño de invocación y +8% de velocidad al moverte | +2 invocaciones, y las marcas de tu látigo muerden más | 36 Bee Wax + 20 Leather |
+| Inicio del hardmode | **Wildstalker** | 22 | +1 invocación y +6% de daño de invocación / +1 invocación y +8% de daño de invocación / +6% de velocidad de látigo y +8% de velocidad al moverte | La Ferocidad sube un 25% más rápido, y cada presa que muere sangrando da 5 más | el set Packmaster's + 21 Leather + 20 Soul of Night + 7 Griffin Feather |
+| Inicio del hardmode | **Wraithite** | 36 | +6% de crítico / +7% de daño / +3% de crítico y +10% de velocidad al moverte | +16% de daño para la clase de tu Alma y +4 de defensa | 48 Wraithite Bar |
+| Inicio del hardmode | **Aetherium** | 46 | +8% de crítico / +9% de daño / +4% de daño y +12% de velocidad al moverte | +22% de daño y +6% de crítico para la clase de tu Alma, y +6 de defensa | el set Wraithite + 33 Aetherium Bar |
+| Tras los jefes mecánicos | **Alphahide** | 34 | +1 invocación y +8% de daño de invocación / +1 invocación y +14% de daño de invocación / +10% de velocidad de látigo y +8% de velocidad al moverte | Tus criaturas tienen un 20% más de vida, y tus látigos de domador curan un 30% más | el set Wildstalker + 26 Chlorophyte Bar + 7 Manticore Spine |
+| Tras los jefes mecánicos | **Nullsteel** | 58 | +10% de crítico / +12% de daño / +5% de daño y +14% de velocidad al moverte | +30% de daño y +10% de crítico para la clase de tu Alma, y +8 de defensa | el set Aetherium + 40 Nullsteel Bar |
+| Tras Golem | **Primeval** | 37 | +1 invocación y +12% de daño de invocación / +1 invocación y +14% de daño de invocación / +8% de daño de invocación y +10% de velocidad al moverte | +2 huecos de invocación, y la PRIMAL FORM pega un 20% más y dura 2 s más | el set Alphahide + 14 Beetle Husk + 4 Hydra Scale + 20 Soul of Might |
 
-**Accesorios — la familia de la Manada:** se funden, y la pieza fundida da lo de sus partes en
-**un solo hueco** más su propio regalo (y no se lleva junto a lo que absorbió):
+**Accesorios — la familia de la Manada:** se funden, y la pieza fundida da lo de sus partes en **un
+solo hueco** más su propio regalo (y no se lleva junto a lo que absorbió). La tabla acaba con los
+que sirven a toda tu clase:
 
 ```
 Alpha's Fang ─┬─ Beastlord's Collar ──┐
@@ -279,14 +289,16 @@ Alpha's Fang ─┬─ Beastlord's Collar ──┐
 Eternal Crown ─────────────────────────────────────────────┴─ Covenant of the Wild
 ```
 
-| Accesorio | Receta | Cualquier Invocador | El Beast Tamer |
-|---|---|---|---|
-| **Alpha's Fang** | 10 de cuero + 6 aguijones + 3 lianas, yunque (antes del Muro) | +5 % de daño | la Ferocidad un 30 % más rápida |
-| **Beastlord's Collar** | Fang + Emblema de Invocador + 8 Almas de la Noche | +1 hueco, +5 % | lo del Fang y tus criaturas un 10 % más de vida |
-| **Primal Totem** | Fang + 4 plumas de grifo + 8 Almas de Luz | +1 hueco, +5 % | lo del Fang y la forma pega un 10 % más |
-| **Wildheart Mantle** | Collar + Totem + 10 de ectoplasma (tras Plantera) | +2 huecos, +5 % | todo lo anterior y la Q descansa 2 s menos (nunca menos de 5 s) |
-| **Eternal Crown** | Alma de la Manada + Emblema del Vengador + 12 de luminita | +2 huecos, +14 % | la Ferocidad un 30 % más rápida y la forma un 12 % más (y lo suyo para el Advanced Summoner y el Tech Summoner) |
-| **Covenant of the Wild** | Mantle + Eternal Crown + 2 escamas de Dragón Estelar + 8 de luminita | +4 huecos, +19 % | todo lo anterior (la Ferocidad un 69 % más rápida, la forma un 22 % más) y la forma dura 2 s más |
+| Accesorio | Qué hace | De qué se hace |
+|---|---|---|
+| **Alpha's Fang** | +5% de daño de invocación. Beast Tamer: la Ferocidad sube un 30% más rápido | 10 Leather + 6 Stinger + 3 Vine |
+| **Beastlord's Collar** | +5% de daño de invocación y +1 invocación. Beast Tamer: la Ferocidad sube un 30% más rápido, y tus criaturas tienen un 10% más de vida | **Alpha's Fang** + 1 Summoner Emblem + 8 Soul of Night |
+| **Primal Totem** | +5% de daño de invocación y +1 invocación. Beast Tamer: la Ferocidad sube un 30% más rápido, y la PRIMAL FORM pega un 10% más | **Alpha's Fang** + 4 Griffin Feather + 8 Soul of Light |
+| **Wildheart Mantle** | +5% de daño de invocación y +2 invocaciones. Beast Tamer: la Ferocidad sube un 30% más rápido; tus criaturas tienen un 10% más de vida; la PRIMAL FORM pega un 10% más, y después la tecla descansa 2 s menos | **Beastlord's Collar** + **Primal Totem** + 10 Ectoplasm |
+| **Covenant of the Wild** | +19% de daño de invocación y +4 invocaciones. Beast Tamer: la Ferocidad sube un 69% más rápido; tus criaturas tienen un 10% más de vida; la PRIMAL FORM pega un 22% más y dura 2 s más, y después la tecla descansa 2 s menos | **Wildheart Mantle** + **Eternal Crown** + 2 Star Dragon Scale + 8 Luminite Bar |
+| **Soul of the Pack** | Para cualquier Invocador. +6% de daño de invocación, +1 invocación | 8 Leather + 20 Bone + 2 Vine, o lo vende el Eterno |
+| **Whipclaw** | Para cualquier Invocador. +6% de daño de invocación. Cuando te golpean, espolea a tu manada: durante 3 s tus invocaciones, centinelas y látigos hacen un 50% más de daño | Cae de Prototype-01 (siempre) |
+| **Eternal Crown** | La pieza final del Invocador: +14% de daño de invocación y +2 invocaciones. Beast Tamer: la Ferocidad sube un 30% más rápido y la PRIMAL FORM pega un 12% más. Tech Summoner: la chatarra llena la barra un 30% más rápido y las placas del traje son un 10% más gruesas. Advanced Summoner: el Mando sube un 30% más rápido y los ecos de la Ascensión llevan un 5% más del golpe | **Soul of the Pack** + 1 Avenger Emblem + 12 Luminite Bar |
 
 > El Beastlord's Collar y el Primal Totem se pueden llevar a la vez (dos huecos; así lo del Colmillo
 > cuenta dos veces); el Wildheart Mantle los junta en uno y cuenta el Colmillo una vez. El Covenant of the Wild y el Covenant of the Host llevan la misma Corona:
@@ -298,15 +310,25 @@ Dos familias. Los **de combate** abren la **herida de bestia** (la sangre que ll
 pegan entre 0,85 y 1 vez el látigo de vanilla de su etapa. Los **de domador** curan a tus criaturas
 al pasar y pegan menos (0,70-0,85): curar es lo suyo. **En plena pelea eliges cuál llevas.**
 
-| Látigo | Familia | Daño / ticks | Receta (etapa) | Lo suyo |
+(Los números, las recetas y lo que hace cada una salen del juego, de la 0.12. **Izquierdo** y
+**derecho** son los clics; **mantén**, dejar el clic apretado.)
+
+| Cuándo | Arma | Daño | Qué hace | Cómo se consigue |
 |---|---|---|---|---|
-| **Beast Whip** | domador | 30 / 26 | al promover | cura un 6 %; +12 al blanco |
-| **Bloodfang Whip** | combate | 31 / 25 | 10 barras de demonita o carmesí + 6 escamas, yunque (antes del Muro; cualquier Invocador) | abre la herida 5 s; +7 al blanco |
-| **Beastcaller Whip** | domador | 32 / 26 | 8 barras de mitrilo u oricalco + 6 de cuero (inicio de hardmode) | cura un 8 %; +12 al blanco |
-| **Feral Lash** | combate | 45 / 24 | 12 barras sagradas + 8 Almas de Poder (tras los mecánicos) | abre la herida 6 s; +16 al blanco |
-| **Savage Lash** | combate | 80 / 22 | 16 de clorofita + 6 de ectoplasma (tras Plantera) | abre la herida 7 s y envenena; +20 al blanco |
-| **Wildmend Lash** | domador | 66 / 24 | 14 de clorofita + 2 Life Fruit + 4 de ectoplasma (tras Plantera) | cura un 10 %; +8 al blanco |
-| **Alpha's Lash** | combate | 110 / 20 | 12 de luminita + 6 fragmentos solares (tras Moon Lord) | abre la herida 8 s; +26 al blanco |
+| Desde el principio | **Tamer's Whistle** | — | **Izquierdo:** Llama a tu manada, el líder primero. **Derecho:** El Establo. HOLD: vienen a tu lado, sin daño durante 3 s | 8 Wood |
+| Desde el principio | **Training Whip** | 8 | Solo la punta restalla: 160% ahí | 10 Wood |
+| Desde el principio | **Leather Lash** | 15 | **Izquierdo:** Marca enemigos y debilita a las bestias por domar. **Derecho:** El lazo: arrastra a un enemigo pequeño hasta tus pies | **Training Whip** + 6 Leather + 6 Iron/Lead Bar |
+| Bioma maligno, jungla e Inframundo | **Thorn Lash** | 23 | **Izquierdo:** Veneno; las púas que fallan echan raíz. **Derecho:** Una ráfaga de 5 púas venenosas | 8 Stinger + 4 Vine + 6 Jungle Spores |
+| Bioma maligno, jungla e Inframundo | **Revenite Lash** | 16 | Una cuerda a tu criatura más cercana, que vuela contra el enemigo | 13 Revenite Bar |
+| Bioma maligno, jungla e Inframundo | **Bloodfang Whip** | 25 | Muerde al ir y desgarra al volver; los marcados sangran | **Leather Lash** + 8 Demonite/Crimtane Bar + 6 Shadow Scale/Tissue Sample |
+| Bioma maligno, jungla e Inframundo | **Molten Lash** | 40 | **Izquierdo:** Prende a los marcados. **Mantén el izquierdo:** Un anillo de fuego que crece; suelta y azota | **Leather Lash** + 10 Hellstone Bar |
+| Inicio del hardmode | **Beast Whip** | 30 | Cura a tus criaturas un 6%; dos de ellas saltan sobre el enemigo | Tu regalo al despertar |
+| Inicio del hardmode | **Beastcaller Whip** | 32 | Cura un 8%. Hacia arriba, adelante o abajo: tres órdenes para la manada | **Leather Lash** + 8 Mythril/Orichalcum Bar + 4 Leather |
+| Tras los jefes mecánicos | **Feral Lash** | 45 | Dos látigos; donde se cruzan, un corte del 35% más | **Bloodfang Whip** + 10 Hallowed Bar + 8 Soul of Might |
+| Tras los jefes mecánicos | **Nullsteel Lash** | 40 | Su punta sale detrás del enemigo, hasta a 24 casillas, a través de los muros | **Revenite Lash** + 10 Nullsteel Bar |
+| Tras Plantera | **Wildmend Lash** | 66 | Cura un 10% y abre flores que siguen curando | **Beastcaller Whip** + 14 Chlorophyte Bar + 2 Life Fruit + 4 Ectoplasm |
+| Tras Plantera | **Savage Lash** | 80 | **Izquierdo:** Hace sangrar y envenena. **Mantén el izquierdo:** Se enrosca en el enemigo y aprieta | **Feral Lash** + 12 Chlorophyte Bar + 6 Ectoplasm |
+| Tras el Moon Lord | **Alpha's Lash** | 110 | Un lobo fantasma: cada 3.er latigazo muerde al 140% y la manada salta | **Savage Lash** + 10 Luminite Bar + 6 Solar Fragment |
 
 Los látigos de hardmode y el Beast Whip son solo del Beast Tamer.
 
@@ -348,14 +370,26 @@ la barra de golpe. Con la WILD HUNT, la forma se repite una vez seguida.
 > ⚠️ **Antes del Muro NO eres Beast Tamer**, pero **ya domas**: empieza la colección. Tu objetivo
 > pre-HM: **subir afinidad Beast** (rama Beast del árbol) y llenar tu Establo.
 
-| Etapa | Qué hacer |
-|---|---|
-| **El inicio** | Un látigo cualquiera y su comida: doma un **Slime** (fruta) o un **Demon Eye** (carne: un conejo con la red). Fabrica el **Tamer's Whistle** (8 de madera) |
-| **Las cuevas y los biomas** | **Wall Creeper**, **Antlion Charger**, **Snow Flinx**, **Ice Bat**, **Hornet**, **Jungle Bat**, **Shark**, **Crab** (lleva cebo, fruta y pescado) |
-| **La jungla** | **Alpha's Fang** (cuero, aguijones, lianas) |
-| **Eater of Worlds / Brain of Cthulhu** | **Bloodfang Whip** (barras del mal + escamas); **Eater of Souls** o **Crimera** |
-| **El Inframundo** | **Hellbat** (con Lavafly) |
-| **Wall of Flesh** | Con nivel 20 y la afinidad Beast por delante |
+| Jefe | Armas | Armadura | Accesorios | Cómo |
+|---|---|---|---|---|
+| **King Slime** | Tamer's Whistle, Leather Lash (15) | Soulstone (10) | Soul of the Pack, Hermes Boots, Cloud in a Bottle | Quédate en una plataforma y no le quites el látigo al Rey. **Doma:** Slime, Cave Bat, Demon Eye |
+| **Eye of Cthulhu** | Leather Lash (15) | Animite (16) | Soul of the Pack, Band of Regeneration | Corre de lado por una plataforma larga y no le quites el látigo. **Doma:** Crab, Vulture, Snow Flinx |
+| **Eater / Brain** | Thorn Lash (23), Leather Lash (15) | Animite (16) | Alpha's Fang, Band of Regeneration, Feral Claws (your whip) | Devorador: dale a cualquier segmento. Cerebro: primero los Creepers. **Doma:** Hornet, Shark, Wall Creeper |
+| **Queen Bee** | Bloodfang Whip (25), Thorn Lash (23) | Revenite (22) | Alpha's Fang, Feral Claws (your whip) | Pelea a cielo abierto: limpia su colmena antes de despertarla. **Doma:** Eater of Souls or Crimera |
+| **Skeletron** | Molten Lash (40), Bloodfang Whip (25) | Packmaster's (14) | Alpha's Fang, Pygmy Necklace (Witch Doctor) | Marca una mano, luego la otra, luego la cabeza. Acaba antes del amanecer. **Doma:** Hellbat (with a Lavafly) |
+| **Deerclops** | Molten Lash (40), Bloodfang Whip (25) | Packmaster's (14) | Alpha's Fang, Pygmy Necklace, Bewitching Table | No corras lejos: lejos de todos no se le puede hacer daño |
+| **Prototype-01** | Molten Lash (40), Bloodfang Whip (25) | Packmaster's (14) | Alpha's Fang, Pygmy Necklace, Lightning Boots | Copia TU clase. Sus ataques van en orden y luego descansa con el núcleo al aire: azótalo ahí |
+| **Wall of Flesh** | Molten Lash (40), Bloodfang Whip (25) | Packmaster's (14) | Alpha's Fang, Whipclaw, Summoning Potion, Bewitching Table | Un puente largo por el Inframundo; no le quites el látigo a la boca |
+
+**Cómo llamar a Prototype-01:** con el **Corrupted Soul Core**. Lo vende el Eterno por 3 de oro en
+cuanto llevas un Alma de clase, o se fabrica en un yunque (2 Ancient Battery + 6 Energy Crystal + 10
+Damaged Circuit). Es **cuatro jefes en uno**: toma la forma de TU Alma, así que a ti te sale con un
+látigo y sus criaturas, como un Invocador. Sus ataques van siempre **en el mismo orden** y al final
+descansa **con el núcleo al aire**: ese es tu momento.
+
+**Lo que suelta:** Prototype Core, Soul Alloy, el Soulforged Sabre, el accesorio de su forma (para
+ti, **Whipclaw**) y el **Prototype Learning Module**, que da **+5 % de experiencia para siempre**
+(uno por personaje).
 
 > ✨ **Al matar el Muro con nivel 20 te conviertes en Beast Tamer** y recibes el **Beast Whip**.
 > Aquí empiezan la Ferocidad, PRIMAL FORM y los niveles de tus criaturas.
@@ -366,15 +400,20 @@ la barra de golpe. Con la WILD HUNT, la forma se repite una vez seguida.
 > Plantera**, **toda la manada al matar Moon Lord**. **Regla de oro:** doma lo nuevo de cada etapa;
 > lo viejo se queda en su techo.
 
-| Jefe | Criaturas | Látigos | Armadura | Accesorios |
+| Jefe | Armas | Armadura | Accesorios | Cómo |
 |---|---|---|---|---|
-| **Queen Slime / Los Gemelos** | Unicorn, Pigron, Basilisk, **Griffin** | Bloodfang + **Beastcaller** | **Wildstalker** | Fang → **Collar** + **Totem** |
-| **The Destroyer / Skeletron Prime** | **Manticore** y **Phoenix** (salen tras el primer mecánico) | **Feral Lash** + Beastcaller | Wildstalker → **Alphahide** | Collar + Totem |
-| **Prototype-02** (jefe del mod) | Manticore, Phoenix | Feral + Beastcaller | Alphahide | Collar + Totem |
-| **Plantera** 🔓 se transforman dos | **Hydra** (mini-jefe de la jungla) | **Savage** + **Wildmend** | Alphahide | **Wildheart Mantle** |
-| **Golem** | Hydra | Savage + Wildmend | Alphahide → **Primeval** | Wildheart Mantle |
-| **Duke Fishron / Empress of Light / Lunatic Cultist** | Hydra | Savage + Wildmend | Primeval | Wildheart Mantle |
-| **Moon Lord** 🔓 toda la manada | → **Star Dragon** | **Alpha's Lash** + Wildmend | Primeval | Mantle + **Eternal Crown** → **Covenant of the Wild** |
+| **Queen Slime** | Beast Whip (30), Beastcaller Whip (32) | Packmaster's (14) | Beastlord's Collar, Primal Totem, Wings, Summoner Emblem | Márcala a ella, no a sus slimes. A media vida vuela. **Doma:** Unicorn, Pigron, Basilisk |
+| **The Twins** | Beastcaller Whip (32) | Wildstalker (22) | Beastlord's Collar, Primal Totem, Wings, Summoner Emblem | Marca a uno hasta que caiga, luego al otro. **Doma:** Griffin |
+| **The Destroyer** | Beastcaller Whip (32) | Wildstalker (22) | Beastlord's Collar, Primal Totem, Wings, Pygmy Necklace | Marca cualquier segmento y quédate arriba. Sus sondas sueltan corazones. **Doma:** Manticore, Phoenix |
+| **Skeletron Prime** | Feral Lash (45), Beastcaller Whip (32) | Wildstalker (22) | Beastlord's Collar, Primal Totem, Wings, Summoner Emblem | Marca la cabeza, no los brazos. Solo de noche |
+| **Prototype-02** | Feral Lash (45), Nullsteel Lash (40) | Alphahide (34) | Beastlord's Collar, Primal Totem, Avenger Emblem | Se despierta con el Awakened Soul Core, cuando han caído los 3 jefes mecánicos |
+| **Plantera** | Feral Lash (45), Nullsteel Lash (40) | Alphahide (34) | Beastlord's Collar, Primal Totem, Avenger Emblem, Charm of Myths | Cava una arena ancha en la jungla subterránea antes de romper el bulbo |
+| **Golem** | Savage Lash (80), Wildmend Lash (66) | Alphahide (34) | Wildheart Mantle, Hercules Beetle, Necromantic Scroll | Casi no se mueve: tu manada trabaja y tú saltas sus puños. **Doma:** Hydra |
+| **Duke Fishron / Empress of Light** | Savage Lash (80), Wildmend Lash (66) | Primeval (37) | Wildheart Mantle, Papyrus Scarab, Master Ninja Gear | Duque: en la playa, corre en círculos. Emperatriz: solo de noche |
+| **Lunatic Cultist + Pillars** | Savage Lash (80), Wildmend Lash (66) | Primeval (37) | Wildheart Mantle, Papyrus Scarab, Celestial Shell | Nunca marques a sus copias. Luego los 4 Pilares: mata a sus ejércitos para bajar los escudos |
+| **Moon Lord** | Savage Lash (80), Wildmend Lash (66) | Primeval (37) | Wildheart Mantle, Papyrus Scarab, Ankh Shield | Marca cada ojo mientras está abierto: las manos, la cabeza y luego el núcleo |
+| **After the Moon Lord** | Alpha's Lash (110), Wildmend Lash (66) | Primeval (37) | Eternal Crown, Covenant of the Wild | La Luminite y los fragmentos de los Pilares hacen tus últimas piezas. **Doma:** Star Dragon |
 
-**Cómo invocar a Prototype-02:** el **Awakened Soul Core** — 6 Prototype Core (de Prototype-01) +
-3 Almas de Poder + 3 de Vista + 3 de Miedo, en un yunque de Mithril/Oricalco.
+**Cómo llamar a Prototype-02:** con el **Awakened Soul Core**. En hardmode lo vende el Eterno por 12
+de oro, o se fabrica con 6 Prototype Core + 3 Soul of Might + 3 Soul of Sight + 3 Soul of Fright.
+Suelta el Refined Prototype Core y el Soulforged Greatsaber.

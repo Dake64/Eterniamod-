@@ -1,0 +1,383 @@
+# What to carry against each boss (tools/gen_guides.js draws it). "= name" opens a block.
+# A subclass row: stop | weapons | armour set | accessories | something to tame. gen_guides.js refuses a piece that cannot be had yet at that stop.
+# A class row: stop | vanilla things worth wearing. A "how" row: stop | melee | from afar | with a pack.
+
+= how
+KS    | It stands still between jumps: hit it then, and clear the small slimes | Stand on a platform above it and shoot down | Stay on a platform and keep your whip on the King
+EYE   | It comes to you: hit it on the turn after each charge | Shoot while it hovers, run sideways when it charges | Run sideways on a long platform and keep the whip on it
+EVIL  | Eater: stand where its body passes. Brain: the Creepers first | Eater: shoot along its body. Brain: the Creepers first | Eater: whip any segment. Brain: the Creepers first
+BEE   | She charges in a straight line: jump, and hit her as she passes | Dodge her charges up and down, shoot while she hovers | Fight in the open: clear her nest before you wake her
+SKEL  | The hands first, then the head. Finish before dawn | The hands first, then the head. Finish before dawn | Mark a hand, then the other, then the head. Finish before dawn
+DEER  | Stay close: far from everyone it cannot be hurt. Step out of the ice spikes | Do not run far: away from everyone it cannot be hurt | Do not run far: away from everyone it cannot be hurt
+P1    | It copies YOUR class. Its attacks come in order, then it rests with the core bare: hit then | It copies YOUR class. Its attacks come in order, then it rests with the core bare: shoot then | It copies YOUR class. Its attacks come in order, then it rests with the core bare: whip it then
+WALL  | A long bridge across the Underworld, and never stop walking | A long bridge across the Underworld; aim at the eyes | A long bridge across the Underworld; keep the whip on the mouth
+QS    | She lands between jumps: that is your moment. At half life she flies | Keep a platform over her; at half life she flies | Mark her, not her slimes. At half life she flies
+TWINS | One at a time: Spazmatism comes close by itself | One at a time: Retinazer first, it never stops shooting | Mark one until it falls, then the other
+DEST  | Every segment that passes is a hit. Its probes drop hearts | Whatever pierces hits many segments. Its probes drop hearts | Mark any segment and stay high. Its probes drop hearts
+PRIME | Go for the head, the arms can wait. Only at night | Go for the head, the arms can wait. Only at night | Mark the head, not the arms. Only at night
+P2    | Woken with the Awakened Soul Core, once the 3 mechanical bosses are down | Woken with the Awakened Soul Core, once the 3 mechanical bosses are down | Woken with the Awakened Soul Core, once the 3 mechanical bosses are down
+PLANT | Dig a wide arena in the underground jungle before you break the bulb | Dig a wide arena in the underground jungle before you break the bulb | Dig a wide arena in the underground jungle before you break the bulb
+GOLEM | It barely moves: stay on it, and jump its fists | It barely moves: keep your distance from its fists | It barely moves: your pack does the work, you jump its fists
+FISH  | Duke: on the beach, hit him as he charges. Empress: only at night | Duke: on the beach, run in circles. Empress: only at night | Duke: on the beach, run in circles. Empress: only at night
+CULT  | Never hit his copies. Then the 4 Pillars: kill their armies to drop the shields | Never hit his copies. Then the 4 Pillars: kill their armies to drop the shields | Never mark his copies. Then the 4 Pillars: kill their armies to drop the shields
+ML    | Hit each eye while it is open: the hands, the head, then the core | Hit each eye while it is open: the hands, the head, then the core | Mark each eye while it is open: the hands, the head, then the core
+END   | Luminite and the Pillars' fragments make your last pieces | Luminite and the Pillars' fragments make your last pieces | Luminite and the Pillars' fragments make your last pieces
+
+= Warrior
+KS | Hermes Boots, Cloud in a Bottle
+EYE | Band of Regeneration, Shackle
+EVIL | Feral Claws
+BEE | Feral Claws, Shark Tooth Necklace
+SKEL | Feral Claws, Obsidian Skull
+DEER | Obsidian Shield
+P1 | Obsidian Shield, Lightning Boots
+WALL | Rage and Ironskin Potions
+QS | Wings, Warrior Emblem
+TWINS | Wings, Cross Necklace
+DEST | Wings, Power Glove
+PRIME | Wings, Warrior Emblem
+P2 | Avenger Emblem, Mechanical Glove
+PLANT | Mechanical Glove, Charm of Myths
+GOLEM | Fire Gauntlet, Ankh Shield
+FISH | Celestial Stone, Master Ninja Gear
+CULT | Celestial Shell, Ankh Shield
+ML | Celestial Shell, Ankh Shield
+END |
+
+= Mage
+KS | Hermes Boots, Cloud in a Bottle
+EYE | Band of Starpower
+EVIL | Band of Regeneration
+BEE | Mana Flower
+SKEL | Mana Flower, Obsidian Skull
+DEER | Mana Flower, Obsidian Shield
+P1 | Mana Flower, Lightning Boots
+WALL | Magic Power and Mana Regeneration Potions
+QS | Wings, Sorcerer Emblem
+TWINS | Wings, Sorcerer Emblem
+DEST | Celestial Cuffs
+PRIME | Celestial Cuffs, Sorcerer Emblem
+P2 | Celestial Emblem
+PLANT | Celestial Emblem, Charm of Myths
+GOLEM | Celestial Emblem, Ankh Shield
+FISH | Celestial Stone, Master Ninja Gear
+CULT | Celestial Shell, Celestial Emblem
+ML | Celestial Shell, Ankh Shield
+END |
+
+= Ranger
+KS | Hermes Boots, Cloud in a Bottle
+EYE | Shark Tooth Necklace
+EVIL | Shark Tooth Necklace, Band of Regeneration
+BEE | Shark Tooth Necklace
+SKEL | Obsidian Skull
+DEER | Obsidian Shield
+P1 | Obsidian Shield, Lightning Boots
+WALL | Archery Potion, Shark Tooth Necklace
+QS | Wings, Ranger Emblem
+TWINS | Wings, Ranger Emblem
+DEST | Wings, Cross Necklace
+PRIME | Wings, Ranger Emblem
+P2 | Avenger Emblem
+PLANT | Avenger Emblem, Charm of Myths
+GOLEM | Sniper Scope, Ankh Shield
+FISH | Destroyer Emblem, Master Ninja Gear
+CULT | Celestial Shell, Sniper Scope
+ML | Celestial Shell, Ankh Shield
+END |
+
+= Summoner
+KS | Hermes Boots, Cloud in a Bottle
+EYE | Band of Regeneration
+EVIL | Band of Regeneration, Feral Claws (your whip)
+BEE | Feral Claws (your whip)
+SKEL | Pygmy Necklace (Witch Doctor)
+DEER | Pygmy Necklace, Bewitching Table
+P1 | Pygmy Necklace, Lightning Boots
+WALL | Summoning Potion, Bewitching Table
+QS | Wings, Summoner Emblem
+TWINS | Wings, Summoner Emblem
+DEST | Wings, Pygmy Necklace
+PRIME | Wings, Summoner Emblem
+P2 | Avenger Emblem
+PLANT | Avenger Emblem, Charm of Myths
+GOLEM | Hercules Beetle, Necromantic Scroll
+FISH | Papyrus Scarab, Master Ninja Gear
+CULT | Papyrus Scarab, Celestial Shell
+ML | Papyrus Scarab, Ankh Shield
+END |
+
+= swordsman
+KS    | SerratedIronBlade SilverlightRapier   | Soulstone   | SoulOfSteel |
+EYE   | HuntersWarblade SilverlightRapier     | Animite     | SoulOfSteel |
+EVIL  | DreadReaver HuntersWarblade           | Animite     | SoulOfSteel |
+BEE   | ReveniteCleaver CorruptorsRipper      | Revenite    | SoulOfSteel |
+SKEL  | Thornrender ReveniteCleaver           | Revenite    | SoulOfSteel |
+DEER  | BonewardenSabre Thornrender           | Revenite    | SoulOfSteel |
+P1    | MoltenGutripper Thornrender           | Steelbound  | SoulOfSteel |
+WALL  | SoulforgedSabre MoltenGutripper       | Steelbound  | SoulOfSteel ChainboundPauldron |
+QS    | BloodletterBlade QuicksilverFang      | Hemocarnage | HemophageSigil |
+TWINS | SanguineCleaver QuicksilverFang       | Hemocarnage | HemophageSigil |
+DEST  | SanguineCleaver                       | Hemocarnage | HemophageSigil |
+PRIME | SanguineCleaver                       | Hemocarnage | HemophageSigil |
+P2    | HallowedBloodletter NullsteelReaver   | Gorewrought | CrimsonReliquary |
+PLANT | ChlorophyteHemoblade HallowedBloodletter | Gorewrought | CrimsonReliquary |
+GOLEM | CrimsonRequiem ChlorophyteHemoblade   | Gorewrought | CrimsonReliquary |
+FISH  | TitansGutcleaver CrimsonRequiem       | Carnifex    | CrimsonReliquary |
+CULT  | CrimsonRequiem TitansGutcleaver       | Carnifex    | CrimsonReliquary |
+ML    | CrimsonRequiem TitansGutcleaver       | Carnifex    | CrimsonReliquary |
+END   | Exsanguinator                         | Carnifex    | EternalBulwark SanguineCovenant |
+
+= fighter
+KS    | PaddedFists IronKnuckles              | Soulstone   | BrawlersWraps SoulOfSteel |
+EYE   | ProspectorsGauntlets IronKnuckles     | Animite     | BrawlersWraps SoulOfSteel |
+EVIL  | ThornfistGauntlets ProspectorsGauntlets | Animite   | BrawlersWraps SoulOfSteel |
+BEE   | BloodfeastGauntlets ThornfistGauntlets | Revenite   | BrawlersWraps SoulOfSteel |
+SKEL  | BloodfeastGauntlets MoltenKnuckles    | Steelbound  | BrawlersWraps SoulOfSteel |
+DEER  | BloodfeastGauntlets MoltenKnuckles    | Steelbound  | BrawlersWraps SoulOfSteel |
+P1    | BloodfeastGauntlets MoltenKnuckles    | Steelbound  | BrawlersWraps SoulOfSteel |
+WALL  | BloodfeastGauntlets MoltenKnuckles    | Steelbound  | BrawlersWraps ChainboundPauldron |
+QS    | TrainingGauntlet MythrilBrawlers      | Ironknuckle | BrawlersWraps |
+TWINS | MythrilBrawlers                       | Ironknuckle | BrawlersWraps |
+DEST  | MythrilBrawlers HallowedKnuckles      | Ironknuckle | ChainBreaker |
+PRIME | HallowedKnuckles                      | Ironchain   | ChainBreaker EndlessRhythm |
+P2    | HallowedKnuckles                      | Ironchain   | UnbrokenWraps |
+PLANT | HallowedKnuckles                      | Ironchain   | UnbrokenWraps |
+GOLEM | NightfallGauntlets PlaguebringerFists | Ironchain   | UnbrokenWraps |
+FISH  | PlaguebringerFists NightfallGauntlets | Titanfist   | UnbrokenWraps |
+CULT  | PlaguebringerFists NightfallGauntlets | Titanfist   | UnbrokenWraps |
+ML    | PlaguebringerFists                    | Titanfist   | UnbrokenWraps |
+END   | LuminiteKnuckles EternalFury          | Titanfist   | EternalBulwark IronCovenant |
+
+= guardian
+KS    | WoodenShield IronShield               | Soulstone    | BulwarkCharm SoulOfSteel |
+EYE   | IronShield GlacialShield              | Animite      | BulwarkCharm SoulOfSteel |
+EVIL  | HolyShield GlacialShield              | Animite      | BulwarkCharm SoulOfSteel |
+BEE   | HolyShield CorruptShield              | Revenite     | BulwarkCharm SoulOfSteel |
+SKEL  | HolyShield EmberShield                | Revenite     | BulwarkCharm SoulOfSteel |
+DEER  | HolyShield EmberShield                | Steelbound   | BulwarkCharm SoulOfSteel |
+P1    | HolyShield EmberShield                | Steelbound   | BulwarkCharm SoulOfSteel |
+WALL  | HolyShield EmberShield                | Steelbound   | BulwarkCharm ChainboundPauldron |
+QS    | TrainingShield MythrilBulwark         | Wardplate    | BulwarkCharm |
+TWINS | MythrilBulwark                        | Wardplate    | BulwarkCharm |
+DEST  | HallowedBulwark MythrilBulwark        | Wardplate    | BulwarkCharm |
+PRIME | HallowedBulwark                       | AegisBulwark | AegisCore |
+P2    | HallowedBulwark                       | AegisBulwark | AegisCore ResonatingWard |
+PLANT | HallowedBulwark                       | AegisBulwark | Wardstone |
+GOLEM | NightfallBarrier PlaguebringerWall    | AegisBulwark | Wardstone |
+FISH  | PlaguebringerWall NightfallBarrier    | Rampart      | Wardstone |
+CULT  | PlaguebringerWall NightfallBarrier    | Rampart      | Wardstone |
+ML    | PlaguebringerWall                     | Rampart      | Wardstone |
+END   | LuminiteBarrier EternalAegis          | Rampart      | EternalBulwark AdamantCovenant |
+
+= infinity
+KS    | ApprenticeWand ManaSpark              | Soulstone  | StarwellCharm SoulOfEmber |
+EYE   | StarlitWand ManaSpark                 | Animite    | StarwellCharm SoulOfEmber |
+EVIL  | StarlitWand                           | Emberweave | StarwellCharm SoulOfEmber |
+BEE   | WellspringTome ReveniteScepter        | Emberweave | StarwellCharm SoulOfEmber |
+SKEL  | WellspringTome ReveniteScepter        | Emberweave | StarwellCharm SoulOfEmber |
+DEER  | WellspringTome ReveniteScepter        | Emberweave | StarwellCharm SoulOfEmber |
+P1    | WellspringTome ReveniteScepter        | Emberweave | StarwellCharm SoulOfEmber |
+WALL  | WellspringTome ReveniteScepter        | Emberweave | StarwellCharm CrownShard |
+QS    | InfinityTome ArcaneSiphon             | Manaweave  | SiphonRing |
+TWINS | ArcaneSiphon InfinityTome             | Manaweave  | SiphonRing OverloadCore |
+DEST  | ArcaneSiphon                          | Manaweave  | SiphonRing OverloadCore |
+PRIME | RecursionScepter ArcaneSiphon         | Everflow   | SiphonRing OverloadCore |
+P2    | RecursionScepter NullsteelScepter     | Everflow   | SiphonRing OverloadCore |
+PLANT | RecursionScepter NullsteelScepter     | Everflow   | SiphonRing OverloadCore |
+GOLEM | BoundlessOrb Loopstaff                | Boundless  | InfinityLoop |
+FISH  | BoundlessOrb Loopstaff                | Boundless  | InfinityLoop |
+CULT  | BoundlessOrb Loopstaff                | Boundless  | InfinityLoop |
+ML    | BoundlessOrb                          | Boundless  | InfinityLoop |
+END   | CodexOfTheInfinite                    | Boundless  | EternalGrimoire BoundlessCovenant |
+
+= cursed
+KS    | InitiatesGrimoire                     | Soulstone   | SoulOfEmber |
+EYE   | InitiatesGrimoire                     | Animite     | SoulOfEmber |
+EVIL  | VoidRod EclipseStaff                  | Animite     | SoulOfEmber |
+BEE   | ForbiddenTome VoidRod                 | Ritualist   | SoulOfEmber |
+SKEL  | AbyssalCodex ForbiddenTome            | Ritualist   | SoulOfEmber |
+DEER  | AbyssalCodex ForbiddenTome            | Ritualist   | SoulOfEmber |
+P1    | AbyssalCodex ForbiddenTome            | Ritualist   | SoulOfEmber |
+WALL  | AbyssalCodex ForbiddenTome            | Ritualist   | SoulOfEmber CrownShard |
+QS    | CursedApprenticeTome GrimoireOfSin    | Hexbinder   | CursedTalisman BloodCurse |
+TWINS | CursedStaff GrimoireOfSin             | Hexbinder   | PactSeal BloodCurse |
+DEST  | TomeOfTheAbyss CursedStaff            | Hexbinder   | PactSeal BloodCurse |
+PRIME | TomeOfTheAbyss CursedStaff            | Hexbinder   | PactSeal BloodCurse |
+P2    | BookOfCollapse DoomOrb                | Hexbinder   | PactSeal BlightedHeart |
+PLANT | BookOfCollapse DoomOrb                | Hexbinder   | PactSeal BlightedHeart |
+GOLEM | BookOfCollapse DoomOrb                | Blightweave | Ruinstone |
+FISH  | BookOfCollapse DoomOrb                | Ruinsworn   | Ruinstone |
+CULT  | BookOfCollapse DoomOrb                | Ruinsworn   | Ruinstone |
+ML    | BookOfCollapse                        | Ruinsworn   | Ruinstone |
+END   | ScepterOfTheEnd NecronomiconOfEternia | Ruinsworn   | EternalGrimoire RuinCovenant |
+
+= elementalist
+KS    | ApprenticeWand EmberSpark             | Soulstone    | SoulOfEmber |
+EYE   | GaleScepter SparkRod                  | Animite      | SoulOfEmber |
+EVIL  | BorealStaff GraniteCore               | Emberweave   | AttunementCharm |
+BEE   | MagmaTome GraniteCore                 | Emberweave   | AttunementCharm |
+SKEL  | MagmaTome GraniteCore                 | Emberweave   | AttunementCharm |
+DEER  | ElementalSageScepter MagmaTome        | Emberweave   | AttunementCharm |
+P1    | ElementalSageScepter MagmaTome        | Emberweave   | AttunementCharm |
+WALL  | ElementalSageScepter MagmaTome        | Emberweave   | AttunementCharm CrownShard |
+QS    | ElementalApprenticeStaff StormOrb     | Attuner      | ElementalPrism |
+TWINS | PhoenixStaff HurricaneStaff           | Attuner      | ElementalPrism |
+DEST  | GlacialScepter PhoenixStaff           | Attuner      | ElementalPrism |
+PRIME | GlacialScepter PhoenixStaff           | Prismatic    | ElementalPrism PrimalConvergence |
+P2    | GlacialScepter HurricaneStaff         | Prismatic    | ElementalPrism PrimalConvergence |
+PLANT | PhoenixStaff GlacialScepter           | Prismatic    | ElementalPrism PrimalConvergence |
+GOLEM | GlacialScepter PhoenixStaff           | Quintessence | ElementalNexus |
+FISH  | SeismicScepter GrimoireOfFiveElements | Quintessence | ElementalNexus |
+CULT  | GrimoireOfFiveElements SeismicScepter | Quintessence | ElementalNexus |
+ML    | CataclysmStaff GrimoireOfFiveElements | Quintessence | ElementalNexus |
+END   | HeartOfGaia CataclysmStaff            | Quintessence | EternalGrimoire PrimordialCovenant |
+
+= archer
+KS    | HuntersBranch TrainingBow             | Soulstone   | HuntersLens SoulOfTheHunt |
+EYE   | WindWhisper HuntersBranch             | Animite     | HuntersLens SoulOfTheHunt |
+EVIL  | FalconBow JungleStinger               | Animite     | HuntersLens SoulOfTheHunt |
+BEE   | CrimsonHunter WoodlandLongbow         | Revenite    | HuntersLens SoulOfTheHunt |
+SKEL  | MoltenLongbow ReveniteLongbow         | Revenite    | HuntersLens SoulOfTheHunt |
+DEER  | MoltenLongbow ReveniteLongbow         | HuntersGarb | HuntersLens SoulOfTheHunt |
+P1    | MoltenLongbow ReveniteLongbow         | HuntersGarb | HuntersLens SoulOfTheHunt |
+WALL  | MoltenLongbow                         | HuntersGarb | HuntersLens Chainstring |
+QS    | Longbow MythrilPrecisionBow           | Stalker     | FalconEye |
+TWINS | MythrilPrecisionBow Longbow           | Stalker     | FalconEye |
+DEST  | Frostpiercer MythrilPrecisionBow      | Stalker     | FalconEye |
+PRIME | Frostpiercer MythrilPrecisionBow      | Stalker     | FalconEye SteadyNerve |
+P2    | ChlorophyteSniperBow NullsteelRepeater | HawkeyeGarb | FalconEye SteadyNerve |
+PLANT | ChlorophyteSniperBow NullsteelRepeater | HawkeyeGarb | FalconEye SteadyNerve |
+GOLEM | EclipseRecurve ChlorophyteSniperBow   | Sunhawk     | HuntmastersScope |
+FISH  | TempleJudgement EclipseRecurve        | Sunhawk     | HuntmastersScope |
+CULT  | DragonboneBow TempleJudgement         | Sunhawk     | HuntmastersScope |
+ML    | CelestialHorizon DragonboneBow        | Sunhawk     | HuntmastersScope |
+END   | EternalHorizon                        | Sunhawk     | EternalSight HuntCovenant |
+
+= gunslinger
+KS    | ScrapPistol RattlerSMG                | Soulstone     | RecoilDamper SoulOfTheHunt |
+EYE   | TwinDerringer RattlerSMG              | Animite       | RecoilDamper SoulOfTheHunt |
+EVIL  | Chatterbox TwinDerringer              | Animite       | RecoilDamper SoulOfTheHunt |
+BEE   | HellfireRepeater Chatterbox           | Revenite      | RecoilDamper SoulOfTheHunt |
+SKEL  | HellfireRepeater Chatterbox           | Revenite      | RecoilDamper SoulOfTheHunt |
+DEER  | HellfireRepeater Chatterbox           | HuntersGarb   | RecoilDamper SoulOfTheHunt |
+P1    | HellfireRepeater Chatterbox           | HuntersGarb   | RecoilDamper SoulOfTheHunt |
+WALL  | HellfireRepeater                      | HuntersGarb   | RecoilDamper Chainstring |
+QS    | TrainingPistol MythrilRipper          | Duelist       | RecoilDamper |
+TWINS | MythrilRipper Autoloader              | Duelist       | RecoilDamper |
+DEST  | TwinVortexSMG MythrilRipper           | Duelist       | RecoilDamper |
+PRIME | Suppressor FrostSweeper               | Duelist       | RecoilDamper |
+P2    | ChlorophyteAutogun Suppressor         | GunslingerRig | HotStreakRig DeadEyeRegulator |
+PLANT | ChlorophyteAutogun FrostSweeper       | GunslingerRig | HotStreakRig DeadEyeRegulator |
+GOLEM | SpectralShredder ChlorophyteAutogun   | Marshal       | QuickdrawHolster |
+FISH  | SpectralShredder StormMinigun         | Marshal       | QuickdrawHolster |
+CULT  | SpectralShredder StormMinigun         | Marshal       | QuickdrawHolster |
+ML    | VortexRipper StormMinigun             | Marshal       | QuickdrawHolster |
+END   | SingularityBarrage                    | Marshal       | EternalSight DuelCovenant |
+
+= energy
+KS    | ScrapPistol HuntersBranch             | Soulstone   | SoulOfTheHunt |
+EYE   | RattlerSMG WindWhisper                | Animite     | SoulOfTheHunt |
+EVIL  | Chatterbox RattlerSMG                 | Animite     | SoulOfTheHunt |
+BEE   | ExperimentalPhotonRifle PulseLauncher | Revenite    | SoulOfTheHunt |
+SKEL  | ExperimentalPhotonRifle ExperimentalPlasmaShotgun | Revenite | SoulOfTheHunt |
+DEER  | CoilPistol SparkCarbine               | HuntersGarb | SoulOfTheHunt |
+P1    | ElectromagneticRifle TeslaRepeater    | HuntersGarb | SoulOfTheHunt |
+WALL  | UnstablePlasmaCannon RailgunPrototype | HuntersGarb | SoulOfTheHunt Chainstring |
+QS    | EnergySidearm LaserRifle              | Coilwright  | CoolantRig |
+TWINS | PulseSMG BeamPistol                   | Coilwright  | HeatSinkArray |
+DEST  | RailgunMkII PlasmaCarbine             | Coilwright  | HeatSinkArray |
+PRIME | TeslaCannon IonRifle                  | Coilwright  | HeatSinkArray |
+P2    | ArcCannon PulseAccelerator            | ReactorSuit | HeatSinkArray RefractoryPlating |
+PLANT | HyperBeam QuantumRifle                | ReactorSuit | HeatSinkArray RefractoryPlating |
+GOLEM | FusionRifle NovaCannon                | FusionExo   | ArcCondenser |
+FISH  | NeutronLauncher FusionRifle           | FusionExo   | ArcCondenser |
+CULT  | NovaCannon FusionRifle                | FusionExo   | ArcCondenser |
+ML    | FusionRifle NeutronLauncher           | FusionExo   | ArcCondenser |
+END   | CelestialBeam StellarRailgun          | FusionExo   | EternalSight ReactorCovenant |
+
+= advanced
+KS    | WispLantern LeatherLash               | Soulstone     | SoulOfThePack |
+EYE   | WispLantern LeatherLash               | Animite       | SoulOfThePack |
+EVIL  | WispLantern ThornLash                 | Animite       | SoulOfThePack |
+BEE   | WispLantern BloodfangWhip             | Revenite      | SoulOfThePack |
+SKEL  | WispLantern MoltenLash                | Packmaster    | SoulOfThePack |
+DEER  | SpiritBanner MoltenLash               | Packmaster    | CommandersSigil SoulOfThePack |
+P1    | ConstructCore MoltenLash              | Packmaster    | CommandersSigil SoulOfThePack |
+WALL  | ConstructCore MoltenLash              | Packmaster    | CommandersSigil Whipclaw |
+QS    | FusionMatrix FusionWhip               | Herald        | CommandersSigil |
+TWINS | FusionMatrix FusionLash               | Herald        | CommandersSigil |
+DEST  | SentinelBeacon FusionLash             | Herald        | CommandersSigil |
+PRIME | SentinelBeacon FusionLash             | Herald        | CommandersSigil |
+P2    | SentinelBeacon NullsteelLash          | LegionRegalia | CommandersSigil |
+PLANT | SentinelBeacon NullsteelLash          | LegionRegalia | CommandersSigil |
+GOLEM | PhantomReliquary NullsteelLash        | LegionRegalia | WarlordsBanner |
+FISH  | PhantomReliquary NullsteelLash        | Ascendant     | WarlordsBanner |
+CULT  | PhantomReliquary NullsteelLash        | Ascendant     | WarlordsBanner |
+ML    | PhantomReliquary NullsteelLash        | Ascendant     | WarlordsBanner |
+END   | SingularityCore LegionLash            | Ascendant     | EternalCrown HostCovenant |
+
+= beast
+KS    | TamerWhistle LeatherLash              | Soulstone   | SoulOfThePack | Slime, Cave Bat, Demon Eye
+EYE   | LeatherLash                           | Animite     | SoulOfThePack | Crab, Vulture, Snow Flinx
+EVIL  | ThornLash LeatherLash                 | Animite     | AlphasFang | Hornet, Shark, Wall Creeper
+BEE   | BloodfangWhip ThornLash               | Revenite    | AlphasFang | Eater of Souls or Crimera
+SKEL  | MoltenLash BloodfangWhip              | Packmaster  | AlphasFang | Hellbat (with a Lavafly)
+DEER  | MoltenLash BloodfangWhip              | Packmaster  | AlphasFang |
+P1    | MoltenLash BloodfangWhip              | Packmaster  | AlphasFang |
+WALL  | MoltenLash BloodfangWhip              | Packmaster  | AlphasFang Whipclaw |
+QS    | BeastWhip BeastcallerWhip             | Packmaster  | BeastlordsCollar PrimalTotem | Unicorn, Pigron, Basilisk
+TWINS | BeastcallerWhip                       | Wildstalker | BeastlordsCollar PrimalTotem | Griffin
+DEST  | BeastcallerWhip                       | Wildstalker | BeastlordsCollar PrimalTotem | Manticore, Phoenix
+PRIME | FeralLash BeastcallerWhip             | Wildstalker | BeastlordsCollar PrimalTotem |
+P2    | FeralLash NullsteelLash               | Alphahide   | BeastlordsCollar PrimalTotem |
+PLANT | FeralLash NullsteelLash               | Alphahide   | BeastlordsCollar PrimalTotem |
+GOLEM | SavageLash WildmendLash               | Alphahide   | WildheartMantle | Hydra
+FISH  | SavageLash WildmendLash               | Primeval    | WildheartMantle |
+CULT  | SavageLash WildmendLash               | Primeval    | WildheartMantle |
+ML    | SavageLash WildmendLash               | Primeval    | WildheartMantle |
+END   | AlphasLash WildmendLash               | Primeval    | EternalCrown WildCovenant | Star Dragon
+
+= tech
+KS    | TrainingWhip LeatherLash              | Soulstone   | SoulOfThePack |
+EYE   | LeatherLash                           | Animite     | SoulOfThePack |
+EVIL  | ThornLash LeatherLash                 | Animite     | SoulOfThePack |
+BEE   | BloodfangWhip ThornLash               | Revenite    | SoulOfThePack |
+SKEL  | MoltenLash BloodfangWhip              | Packmaster  | SoulOfThePack |
+DEER  | RepeaterDroneKit ScoutDroneKit        | Packmaster  | CapacitorBank SoulOfThePack |
+P1    | TeslaDroneKit ScoutDroneKit           | Packmaster  | CapacitorBank SoulOfThePack |
+WALL  | TeslaDroneKit MoltenLash              | Packmaster  | CapacitorBank Whipclaw |
+QS    | TechWhip PlasmaDroneKit               | Salvager    | CapacitorBank |
+TWINS | PlasmaDroneKit CircuitLash            | Salvager    | FusionCapacitor ReactivePlating |
+DEST  | RailDroneKit CircuitLash              | Salvager    | FusionCapacitor ReactivePlating |
+PRIME | RailDroneKit CircuitLash              | Salvager    | FusionCapacitor ReactivePlating |
+P2    | RailDroneKit NullsteelLash            | Exoframe    | FusionCapacitor ReactivePlating |
+PLANT | RailDroneKit NullsteelLash            | Exoframe    | FusionCapacitor ReactivePlating |
+GOLEM | MissileDroneKit RailDroneKit          | Exoframe    | AssemblyCore |
+FISH  | MissileDroneKit RailDroneKit          | Dreadnought | AssemblyCore |
+CULT  | MissileDroneKit RailDroneKit          | Dreadnought | AssemblyCore |
+ML    | MissileDroneKit RailDroneKit          | Dreadnought | AssemblyCore |
+END   | OmegaDroneKit OmegaLash               | Dreadnought | EternalCrown MachineCovenant |
+
+# "Start here": stop | the soul-metal armour any class can wear by then | what its fall is worth to every class. How each boss is called
+# and how much it raises the level cap are read from the mod's own code (BossGuide.cs, LevelCapRules.cs).
+= start
+KS    | Soulstone | Your first way past level 10. Soulstone lies underground, Animite in the caverns
+EYE   | Animite | Demonite or Crimtane for the weapons of the evil biome
+EVIL  | Animite | Shadow Scales or Tissue Samples. Revenite lies in the deep caverns and asks for a pick of 65%
+BEE   | Revenite | Bee Wax: the Summoner's first set
+SKEL  | Revenite | Opens the Dungeon and its chests. Bones: the Ranger's first set
+DEER  | Revenite | A bonus: skip it if you like
+P1    | Revenite | Sold by the Eternal for 3 gold. Drops Prototype Cores, Soul Alloy, the Soulforged Sabre and an accessory of your class
+WALL  | Revenite | HARDMODE. At level 20 you AWAKEN: your subclass, its weapon and its key. New metals grow in your world
+QS    | Wraithite | A bonus: skip it if you like
+TWINS | Wraithite | Hallowed Bars and Souls of Sight
+DEST  | Aetherium | Hallowed Bars and Souls of Might
+PRIME | Aetherium | Hallowed Bars and Souls of Fright. With the three down you can dig Nullsteel and Chlorophyte
+P2    | Nullsteel | Sold by the Eternal for 12 gold. Drops Refined Prototype Cores and the Soulforged Greatsaber
+PLANT | Nullsteel | DEEPENS your subclass: its key grows. Ectoplasm in the Dungeon
+GOLEM | Nullsteel | Beetle Husks: every subclass's last set
+FISH  | Nullsteel | Two bonuses: +4 for each
+CULT  | Nullsteel | The Pillars' fragments: Solar, Vortex, Nebula and Stardust
+ML    | Nullsteel | PERFECTS your subclass. Luminite, and level 100 with every boss down
+END   | Nullsteel | The last weapons, the class capstones and the covenants

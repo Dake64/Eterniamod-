@@ -169,7 +169,8 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.FragmentVortex, 18)
+                .AddIngredient<SpectralShredder>(1)
+                .AddIngredient(ItemID.FragmentVortex, 14)
                 .AddTile(TileID.LunarCraftingStation)
                 .Register();
         }

@@ -49,7 +49,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.ChlorophyteBar, 12)
+                .AddIngredient<StalkerCap>(1)
+                .AddIngredient(ItemID.ChlorophyteBar, 8)
                 .AddIngredient(ItemID.SoulofSight, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
@@ -71,7 +72,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.ChlorophyteBar, 18)
+                .AddIngredient<StalkerJerkin>(1)
+                .AddIngredient(ItemID.ChlorophyteBar, 13)
                 .AddIngredient(ItemID.SoulofSight, 10)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
@@ -96,7 +98,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.ChlorophyteBar, 14)
+                .AddIngredient<StalkerLeggings>(1)
+                .AddIngredient(ItemID.ChlorophyteBar, 10)
                 .AddIngredient(ItemID.SoulofSight, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

@@ -37,7 +37,7 @@ Bow, **Gun**, Music).
 
 - Para salir Gunslinger, tu **afinidad Gun** debe ser la mayor: súbela con la **rama Gun** del árbol.
 - Antes del Muro, habla con el **Eternal → "Read my soul"**: te dice hacia qué subclase vas.
-- Al promover recibes la **Training Pistol** (30 / 18 t) y **250 balas de mosquete**.
+- Al promover recibes la **Training Pistol** (38 / 18 t) y **250 balas de mosquete**.
 - Los puntos débiles y el Dead Eye llegan al promover; las armas del mod ya son tuyas antes.
 
 ## 3. ⚙️ Configuración obligatoria (no te la saltes)
@@ -162,40 +162,54 @@ juego es quedarte de pie y apuntar). **Focus no sirve**: es maná.
 Cada arma está entre **0,92× y 0,96×** el arma de balas de vanilla de su etapa (misma bala), y cada
 una tiene su **firma**:
 
-| Arma | Familia | Daño / ticks | Etapa / cómo | Firma |
+(Los números, las recetas y lo que hace cada una salen del juego, de la 0.12. **Izquierdo** y
+**derecho** son los clics; **mantén**, dejar el clic apretado.)
+
+| Cuándo | Arma | Daño | Qué hace | Cómo se consigue |
 |---|---|---|---|---|
-| **Scrap Pistol** | Pistola | 7 / 13 | 8 barras de hierro + 5 de madera, yunque | cada 5.º disparo es una bala pesada: +60 % |
-| **Twin Derringer** | Pistola | 7 / 24 ×2 | 10 barras de plata o tungsteno | los dos cañones: dos balas por disparo |
-| **Rattler SMG** | Manguera | 5 / 8 | 14 de hierro + 10 de gel | 1 bala de cada 5 envenena |
-| **Chatterbox** | Escopeta | 9 / 45 ×4 | 12 de oro o platino + Illegal Gun Parts | a 6 bloques o menos, cada perdigón pega un 20 % más |
-| **Hellfire Repeater** | Rifle | 58 / 26 | 14 de piedra infernal | cada bala quema: el arma para el Muro |
-| **Mythril Ripper** | Pistola | 40 / 12 | 12 de mitrilo u oricalco + 6 almas de luz | los puntos se ven un 30 % más grandes |
-| **Autoloader** | Escopeta | 12 / 40 ×5 | 12 de adamantita o titanio + 8 almas de luz | cada 3.er disparo carga dos perdigones más |
-| **Suppressor** | Pistola | 56 / 14 | 10 sagradas + 8 almas de la noche | cada verbo que hace le devuelve 1 s al Dead Eye |
-| **Twin Vortex SMG** | Manguera | 13 / 10 ×2 | 10 sagradas + 8 almas de la vista | cada bala atraviesa un enemigo más |
-| **Frost Sweeper** | Escopeta | 18 / 36 ×6 | 10 sagradas + 8 almas de poder + 30 de hielo | Frostburn |
-| **Chlorophyte Autogun** | Rifle | 86 / 20 | 16 de clorofita | un verbo revienta en esporas: envenena a todos a 6 bloques |
-| **Spectral Shredder** | Rifle | 145 / 24 | 14 barras espectrales | sus balas atraviesan paredes |
-| **Storm Minigun** | Manguera | 24 / 4 | Platillo marciano (1 de cada 4) | cada 8.ª bala es un trueno: el doble |
-| **Vortex Ripper** | Rifle | 180 / 18 | 18 fragmentos de vórtice, Manipulador Antiguo (antes de Moon Lord) | sus balas vuelan un 50 % más rápido |
-| **Singularity Barrage** | Manguera | 50 / 4 | 18 de luminita + 14 de vórtice | cada 20.ª bala colapsa: estalla a 5 bloques, 3× la bala |
+| Desde el principio | **Rattler SMG** | 5 | **Izquierdo:** Supresión: una bala de cada cinco envenena. **Derecho:** La víbora ataca y se queda en su enemigo | 14 Iron/Lead Bar + 10 Gel |
+| Desde el principio | **Twin Derringer** | 7 | **Izquierdo:** Pistolas: el arma izquierda. Altérnalas para acelerar. **Derecho:** El arma derecha | **Scrap Pistol** + 6 Silver/Tungsten Bar |
+| Desde el principio | **Scrap Pistol** | 9 | **Izquierdo:** Pistola: 8 balas; vacía, la lanzas y estalla. **Derecho:** Lánzala ya | 8 Iron/Lead Bar + 5 Wood |
+| Bioma maligno, jungla e Inframundo | **Chatterbox** | 9 | **Izquierdo:** Escopeta: a quien está pegado a la boca lo muerde. **Derecho:** Los dos cañones: 8 perdigones | 12 Gold/Platinum Bar + 1 Illegal Gun Parts |
+| Bioma maligno, jungla e Inframundo | **Hellfire Repeater** | 58 | **Izquierdo:** Rifle: fuego en cada bala. **Derecho:** Tira de la palanca: un anillo de fuego y un tiro más fuerte | 14 Hellstone Bar |
+| Inicio del hardmode | **Autoloader** | 12 | **Izquierdo:** Escopeta: 5 perdigones, 7 en el aire. **Derecho:** El disparo te lanza al lado contrario, dos veces | **Chatterbox** + 10 Adamantite/Titanium Bar + 8 Soul of Light |
+| Inicio del hardmode | **Training Pistol** | 38 | **Izquierdo:** Pistola. **Derecho:** Duelo: cuando el reloj hace clic, DESENFUNDA al 600% | Tu regalo al despertar (el Eterno también vende uno) |
+| Inicio del hardmode | **Mythril Ripper** | 66 | **Izquierdo:** Revólver: los puntos débiles se ven un 30% más grandes. **Derecho:** Dispara todas las balas de golpe | **Twin Derringer** + 10 Mythril/Orichalcum Bar + 6 Soul of Light |
+| Tras los jefes mecánicos | **Twin Vortex SMG** | 13 | **Izquierdo:** Supresión: dos armas, y una te cubre la espalda. **Derecho:** Gun kata: en todas direcciones a la vez | **Rattler SMG** + 8 Hallowed Bar + 8 Soul of Sight |
+| Tras los jefes mecánicos | **Suppressor** | 56 | Pistola: deja de disparar y te desvaneces; el tiro desde la sombra pega 500% | **Mythril Ripper** + 8 Hallowed Bar + 8 Soul of Night |
+| Tras los jefes mecánicos | **Frost Sweeper** | 18 | **Izquierdo:** Escopeta: seis perdigones de escarcha. **Derecho:** Un muro de hielo; dispárale y sale volando | **Autoloader** + 8 Hallowed Bar + 8 Soul of Might + 30 Ice Block |
+| Tras los jefes mecánicos | **Chlorophyte Autogun** | 86 | **Izquierdo:** Rifle: los puntos débiles sueltan esporas. **Derecho:** Planta una flor que dispara contigo | **Hellfire Repeater** + 12 Chlorophyte Bar |
+| Tras Plantera | **Spectral Shredder** | 145 | **Izquierdo:** Rifle: las balas atraviesan muros. **Derecho:** Deja tu fantasma; otra vez y cambias de sitio con él | **Chlorophyte Autogun** + 10 Spectre Bar |
+| Tras Golem | **Storm Minigun** | 25 | **Izquierdo:** Supresión: se junta una tormenta sobre ti; completa, suéltala al 1400%. **Derecho:** Gira los cañones | Cae de Martian Saucer (25%) |
+| Tras Golem | **Vortex Ripper** | 180 | **Izquierdo:** Rifle: balas muy rápidas. **Derecho:** Estasis: hasta 9 se paran en el aire y luego salen todas | **Spectral Shredder** + 14 Vortex Fragment |
+| Tras el Moon Lord | **Singularity Barrage** | 43 | **Izquierdo:** Supresión: se abren cañones detrás de ti, 5 como máximo. **Derecho:** Se derrumban en el cursor | **Twin Vortex SMG** + 14 Luminite Bar + 12 Vortex Fragment |
 
 Las de vanilla también sirven (Handgun, Venus Magnum y Sniper Rifle son pistolas y rifles de lujo
 para el Dead Eye).
 
 ## 11. Armadura y accesorios
 
-**Armaduras:** una escalera, cada peldaño una parte del oficio (el bono de set solo funciona siendo
-Gunslinger; las piezas dan daño y crítico a cualquier Ranger):
+**Armaduras:** una escalera: cada set tuyo **se hace con el anterior**. Las piezas sirven a
+cualquier Ranger; el bono de las tres, desde el segundo set, solo funciona siendo Gunslinger. Los
+seis de los metales del mod (Soulstone, Animite, Revenite, Wraithite, Aetherium y Nullsteel) sirven
+a **cualquier clase**:
 
-| Set | Etapa | Bono de set |
-|---|---|---|
-| **Duelist** (tricornio y casaca carmesí) | Adamantita / titanio + almas de luz | **LA VISTA:** los puntos se ven un 20 % más grandes y tus verbos duran un 20 % más |
-| **Gunslinger Rig** (sombrero de ala y guardapolvo) | Clorofita + almas de poder | **EL RITMO:** tus puntos cicatrizan un 35 % menos |
-| **Marshal** (sombrero alto con la estrella) | Champiñita + Nullsteel + almas del miedo (tras Golem) | **EL DISPARO:** el disparo llamado pega un 50 % más y su verbo dura un 50 % más |
+| Cuándo | Set | Defensa | Las piezas | Con las tres | De qué se hace |
+|---|---|---|---|---|---|
+| Desde el principio | **Soulstone** | 10 | +2% de crítico / +2% de daño / +5% de velocidad al moverte | +6% de daño para la clase de tu Alma | 33 Soulstone Bar |
+| Desde el principio | **Animite** | 16 | +4% de crítico / +4% de daño / +8% de velocidad al moverte | +10% de daño para la clase de tu Alma y +2 de defensa | el set Soulstone + 27 Animite Bar |
+| Bioma maligno, jungla e Inframundo | **Revenite** | 22 | +6% de crítico / +6% de daño / +10% de velocidad al moverte | +14% de daño y +5% de crítico para la clase de tu Alma, y +4 de defensa | el set Animite + 33 Revenite Bar |
+| Tras Skeletron | **Hunter's** | 17 | +6% de crítico a distancia / +8% de daño a distancia / +6% de velocidad a distancia y +8% de velocidad al moverte | La Concentración sube un 30% más rápido | 105 Bone + 90 Cobweb |
+| Inicio del hardmode | **Duelist's** | 27 | +6% de daño a distancia y +4% de crítico a distancia / +8% de daño a distancia y +4% de crítico a distancia / +4% de crítico a distancia y +8% de velocidad al moverte | Tus balas ven los puntos débiles un 20% más grandes, y cada verbo suyo dura un 20% más | el set Hunter's + 25 Adamantite/Titanium Bar + 20 Soul of Light |
+| Inicio del hardmode | **Wraithite** | 36 | +6% de crítico / +7% de daño / +3% de crítico y +10% de velocidad al moverte | +16% de daño para la clase de tu Alma y +4 de defensa | 48 Wraithite Bar |
+| Inicio del hardmode | **Aetherium** | 46 | +8% de crítico / +9% de daño / +4% de daño y +12% de velocidad al moverte | +22% de daño y +6% de crítico para la clase de tu Alma, y +6 de defensa | el set Wraithite + 33 Aetherium Bar |
+| Tras los jefes mecánicos | **Gunslinger's** | 39 | +10% de velocidad a distancia / +14% de daño a distancia / +6% de crítico a distancia y +8% de velocidad al moverte | El punto débil que aciertas queda en cicatriz un 35% menos | el set Duelist's + 31 Chlorophyte Bar + 26 Soul of Might |
+| Tras los jefes mecánicos | **Nullsteel** | 58 | +10% de crítico / +12% de daño / +5% de daño y +14% de velocidad al moverte | +30% de daño y +10% de crítico para la clase de tu Alma, y +8 de defensa | el set Aetherium + 40 Nullsteel Bar |
+| Tras Plantera | **Marshal's** | 43 | +12% de daño a distancia y +6% de crítico a distancia / +14% de daño a distancia y un 20% de no gastar munición / +8% de crítico a distancia y +10% de velocidad al moverte | El disparo llamado de Dead Eye pega un 50% más, y el verbo que hace dura un 50% más | el set Gunslinger's + 21 Shroomite Bar + 21 Nullsteel Bar + 20 Soul of Fright |
 
 **Accesorios — la familia del duelo:** se funden, y la pieza fundida da lo de sus partes en **un
-solo hueco** más su propio regalo (y no se lleva junto a lo que absorbió):
+solo hueco** más su propio regalo (y no se lleva junto a lo que absorbió). La tabla acaba con los
+que sirven a toda tu clase:
 
 ```
 Recoil Damper ─┬─ Hot Streak Rig ─────┐
@@ -203,14 +217,16 @@ Recoil Damper ─┬─ Hot Streak Rig ─────┐
 Eternal Sight ──────────────────────────────────────────────┴─ Covenant of the Duel
 ```
 
-| Accesorio | Receta | Qué da |
+| Accesorio | Qué hace | De qué se hace |
 |---|---|---|
-| **Recoil Damper** | Grillete + 12 de hierro + 6 de cuero, yunque | los puntos un 15 % más grandes, +5 % de velocidad |
-| **Hot Streak Rig** | Damper + Emblema de Ranger + 8 almas de poder | lo del Damper, +6 % de daño y cicatrices un 20 % más cortas |
-| **Dead Eye Regulator** | Damper + 8 sagradas + 8 almas de la vista | lo del Damper, +6 % de crítico, el Dead Eye 1 s menos y los verbos un 15 % más largos |
-| **Quickdraw Holster** | Rig + Regulator + 10 de champiñita | las dos en un hueco, y el Dead Eye 1 s menos más (2 s en total) |
-| **Eternal Sight** | Alma de la Caza + Emblema del Vengador + 12 de luminita | el remate del Ranger: alimenta las tres mecánicas |
-| **Covenant of the Duel** | Holster + Eternal Sight + 8 de luminita | toda la familia y la Sight en un hueco, y el disparo llamado pega un 20 % más. No se lleva junto al Covenant of the Hunt |
+| **Recoil Damper** | +5% de velocidad de ataque a distancia. Gunslinger: tus balas ven los puntos débiles un 15% más grandes | 1 Shackle + 12 Iron/Lead Bar + 6 Leather |
+| **Hot Streak Rig** | +5% de velocidad y +6% de daño a distancia. Gunslinger: tus balas ven los puntos débiles un 15% más grandes, y el que aciertas queda en cicatriz un 20% menos | **Recoil Damper** + 1 Ranger Emblem + 8 Soul of Might |
+| **Dead Eye Regulator** | +5% de velocidad y +6% de crítico a distancia. Gunslinger: tus balas ven los puntos débiles un 15% más grandes; Dead Eye descansa 1 s menos, y cada verbo dura un 15% más | **Recoil Damper** + 8 Hallowed Bar + 8 Soul of Sight |
+| **Quickdraw Holster** | +5% de velocidad, +6% de daño y +6% de crítico a distancia. Gunslinger: tus balas ven los puntos débiles un 15% más grandes y quedan en cicatriz un 20% menos; cada verbo dura un 15% más. Dead Eye descansa 2 s menos | **Hot Streak Rig** + **Dead Eye Regulator** + 10 Shroomite Bar |
+| **Covenant of the Duel** | +5% de velocidad, +20% de daño y +14% de crítico a distancia. Gunslinger: tus balas ven los puntos débiles un 30% más grandes y quedan en cicatriz un 20% menos; cada verbo dura un 25% más; Dead Eye descansa 2 s menos y su disparo llamado pega un 20% más | **Quickdraw Holster** + **Eternal Sight** + 8 Luminite Bar |
+| **Soul of the Hunt** | Para cualquier Ranger. +6% de daño a distancia, +3% de crítico, +5% de velocidad al moverte | 8 Leather + 12 Feather + 8 Iron/Lead Bar, o lo vende el Eterno |
+| **Chainstring** | Para cualquier Ranger. +6% de daño y +4% de crítico a distancia. Cuando te golpean, se tensa: tu siguiente disparo en 3 s hace un 50% más de daño, y una flecha o bala atraviesa a todos los enemigos | Cae de Prototype-01 (siempre) |
+| **Eternal Sight** | La pieza final del Ranger. +14% de daño y +8% de crítico a distancia. Energy Gunner: tus disparos de energía calientan un 15% menos y la Descarga paga un 10% más. Archer: la Concentración sube un 30% más rápido y los Disparos Perfectos pegan un 15% más. Gunslinger: tus balas ven los puntos débiles un 15% más grandes y cada verbo dura un 10% más | **Soul of the Hunt** + 1 Avenger Emblem + 12 Luminite Bar |
 
 ## 12. 🔁 El bucle de combate
 
@@ -249,14 +265,26 @@ lo apagas, la siguiente ventana es más corta: aprende a cubrirse.
 > ⚠️ **Antes del Muro NO eres Gunslinger** — eres un Ranger base, sin puntos débiles ni Dead Eye,
 > pero **las armas del mod ya son tuyas**. Tu objetivo pre-HM: **subir afinidad Gun**.
 
-| Jefe | Arma | Armadura | Accesorios |
-|---|---|---|---|
-| **King Slime** | **Scrap Pistol** (hierro + madera) | Vanilla | Hermes Boots, Cloud in a Bottle |
-| **Eye of Cthulhu** | **Twin Derringer** (plata) o **Rattler SMG** (hierro + gel) | Vanilla | **Recoil Damper** |
-| **Eater / Brain** | **Chatterbox** (oro + Illegal Gun Parts) | Vanilla | Recoil Damper |
-| **Queen Bee / Skeletron** | Chatterbox / Twin Derringer | Vanilla | Recoil Damper, Obsidian Skull |
-| **Prototype-01** (jefe del mod) | **Hellfire Repeater** (piedra infernal) | Vanilla | Recoil Damper |
-| **Wall of Flesh** | Hellfire Repeater: el arma para el Muro | Vanilla | Recoil Damper, pociones de Archery |
+| Jefe | Armas | Armadura | Accesorios | Cómo |
+|---|---|---|---|---|
+| **King Slime** | Scrap Pistol (9), Rattler SMG (5) | Soulstone (10) | Recoil Damper, Soul of the Hunt, Hermes Boots, Cloud in a Bottle | Súbete a una plataforma y dispárale hacia abajo |
+| **Eye of Cthulhu** | Twin Derringer (7), Rattler SMG (5) | Animite (16) | Recoil Damper, Soul of the Hunt, Shark Tooth Necklace | Dispara mientras flota y corre de lado cuando embiste |
+| **Eater / Brain** | Chatterbox (9), Twin Derringer (7) | Animite (16) | Recoil Damper, Soul of the Hunt, Shark Tooth Necklace, Band of Regeneration | Devorador: dispara a lo largo de su cuerpo. Cerebro: primero los Creepers |
+| **Queen Bee** | Hellfire Repeater (58), Chatterbox (9) | Revenite (22) | Recoil Damper, Soul of the Hunt, Shark Tooth Necklace | Esquiva sus embestidas arriba y abajo, y dispara mientras flota |
+| **Skeletron** | Hellfire Repeater (58), Chatterbox (9) | Revenite (22) | Recoil Damper, Soul of the Hunt, Obsidian Skull | Primero las manos, luego la cabeza. Acaba antes del amanecer |
+| **Deerclops** | Hellfire Repeater (58), Chatterbox (9) | Hunter's (17) | Recoil Damper, Soul of the Hunt, Obsidian Shield | No corras lejos: lejos de todos no se le puede hacer daño |
+| **Prototype-01** | Hellfire Repeater (58), Chatterbox (9) | Hunter's (17) | Recoil Damper, Soul of the Hunt, Obsidian Shield, Lightning Boots | Copia TU clase. Sus ataques van en orden y luego descansa con el núcleo al aire: dispárale ahí |
+| **Wall of Flesh** | Hellfire Repeater (58) | Hunter's (17) | Recoil Damper, Chainstring, Archery Potion, Shark Tooth Necklace | Un puente largo por el Inframundo; apunta a los ojos |
+
+**Cómo llamar a Prototype-01:** con el **Corrupted Soul Core**. Lo vende el Eterno por 3 de oro en
+cuanto llevas un Alma de clase, o se fabrica en un yunque (2 Ancient Battery + 6 Energy Crystal + 10
+Damaged Circuit). Es **cuatro jefes en uno**: toma la forma de TU Alma, así que a ti te sale con un
+arco, como un Ranger. Sus ataques van siempre **en el mismo orden** y al final descansa **con el
+núcleo al aire**: ese es tu momento.
+
+**Lo que suelta:** Prototype Core, Soul Alloy, el Soulforged Sabre, el accesorio de su forma (para
+ti, **Chainstring**) y el **Prototype Learning Module**, que da **+5 % de experiencia para siempre**
+(uno por personaje).
 
 > ✨ **Al matar el Muro con nivel 20 te conviertes en Gunslinger** y recibes la **Training Pistol** y 250
 > balas. Aquí empiezan los puntos débiles y el Dead Eye.
@@ -267,22 +295,20 @@ lo apagas, la siguiente ventana es más corta: aprende a cubrirse.
 > **WEAK POINT III al matar Moon Lord**. **Regla de oro:** lee, elige, y guarda el Dead Eye para lo
 > que cuenta.
 
-| Jefe | Arma | Armadura | Sus puntos débiles |
-|---|---|---|---|
-| **Queen Slime** | **Mythril Ripper** / **Autoloader** | **Duelist** | 🔵 la corona (corta su ráfaga de cristales), 🟡 el núcleo |
-| **Los Gemelos** | Mythril Ripper | Duelist | 🔵 la lente de Retinazer y la boca de Spazmatism, 🟡 atrás |
-| **The Destroyer** | Twin Vortex SMG / Autoloader | Duelist | 🟢 la cabeza (lo frena), 🔵 cada segmento (apaga su láser), 🟠 las sondas |
-| **Skeletron Prime** | **Suppressor** | Duelist | 🟡 la cabeza; 🔵 el cañón y el láser; 🟢 la sierra y la tenaza |
-| **Prototype-02** (jefe del mod) | **Chlorophyte Autogun** | **Gunslinger Rig** | 🔵 el núcleo en el Core Vent (apaga el ataque), 🟡 el núcleo herido |
-| **Plantera** 🔓 II | Chlorophyte Autogun / Frost Sweeper | Gunslinger Rig | 🔵 la boca (las semillas), 🔴 detrás; 🟢 cada gancho |
-| **Golem** | **Spectral Shredder** | Gunslinger Rig → **Marshal** | 🟡 el cuerpo; 🔵 la cabeza (sus láseres); 🟢 los puños |
-| **Duke Fishron** | Spectral Shredder / Storm Minigun | Marshal | 🔵 las agallas, 🔴 la cabeza |
-| **Empress of Light** | Spectral Shredder | Marshal | 🔵 el núcleo de las alas, 🔴 la cabeza |
-| **Lunatic Cultist** | **Vortex Ripper** | Marshal | 🔵 las manos, 🔴 la cabeza. **Los clones no tienen puntos: tú ves cuál es el real** |
-| **Moon Lord** 🔓 III | Vortex Ripper → **Singularity Barrage** | Marshal | 🔵 el ojo de la frente (corta el rayo) y los de las manos, 🟡 y 🔴 el núcleo |
+| Jefe | Armas | Armadura | Accesorios | Cómo |
+|---|---|---|---|---|
+| **Queen Slime** | Training Pistol (38), Mythril Ripper (66) | Duelist's (27) | Recoil Damper, Wings, Ranger Emblem | Ten una plataforma por encima de ella; a media vida vuela |
+| **The Twins** | Mythril Ripper (66), Autoloader (12) | Duelist's (27) | Recoil Damper, Wings, Ranger Emblem | De uno en uno: primero Retinazer, que nunca deja de disparar |
+| **The Destroyer** | Twin Vortex SMG (13), Mythril Ripper (66) | Duelist's (27) | Recoil Damper, Wings, Cross Necklace | Lo que atraviesa le da a muchos segmentos. Sus sondas sueltan corazones |
+| **Skeletron Prime** | Suppressor (56), Frost Sweeper (18) | Duelist's (27) | Recoil Damper, Wings, Ranger Emblem | Ve a la cabeza, los brazos pueden esperar. Solo de noche |
+| **Prototype-02** | Chlorophyte Autogun (86), Suppressor (56) | Gunslinger's (39) | Hot Streak Rig, Dead Eye Regulator, Avenger Emblem | Se despierta con el Awakened Soul Core, cuando han caído los 3 jefes mecánicos |
+| **Plantera** | Chlorophyte Autogun (86), Frost Sweeper (18) | Gunslinger's (39) | Hot Streak Rig, Dead Eye Regulator, Avenger Emblem, Charm of Myths | Cava una arena ancha en la jungla subterránea antes de romper el bulbo |
+| **Golem** | Spectral Shredder (145), Chlorophyte Autogun (86) | Marshal's (43) | Quickdraw Holster, Sniper Scope, Ankh Shield | Casi no se mueve: aléjate de sus puños |
+| **Duke Fishron / Empress of Light** | Spectral Shredder (145), Storm Minigun (25) | Marshal's (43) | Quickdraw Holster, Destroyer Emblem, Master Ninja Gear | Duque: en la playa, corre en círculos. Emperatriz: solo de noche |
+| **Lunatic Cultist + Pillars** | Spectral Shredder (145), Storm Minigun (25) | Marshal's (43) | Quickdraw Holster, Celestial Shell, Sniper Scope | Nunca les des a sus copias. Luego los 4 Pilares: mata a sus ejércitos para bajar los escudos |
+| **Moon Lord** | Vortex Ripper (180), Storm Minigun (25) | Marshal's (43) | Quickdraw Holster, Celestial Shell, Ankh Shield | Dale a cada ojo mientras está abierto: las manos, la cabeza y luego el núcleo |
+| **After the Moon Lord** | Singularity Barrage (43) | Marshal's (43) | Eternal Sight, Covenant of the Duel | La Luminite y los fragmentos de los Pilares hacen tus últimas piezas |
 
-Accesorios: **Hot Streak Rig** y **Dead Eye Regulator** tras los mecánicos → **Quickdraw Holster** con
-champiñita → **Covenant of the Duel** tras Moon Lord.
-
-**Cómo invocar a Prototype-02:** el **Awakened Soul Core** — 6 Prototype Core (de Prototype-01) +
-3 Almas de Poder + 3 de Vista + 3 de Miedo, en un yunque de Mithril/Oricalco.
+**Cómo llamar a Prototype-02:** con el **Awakened Soul Core**. En hardmode lo vende el Eterno por 12
+de oro, o se fabrica con 6 Prototype Core + 3 Soul of Might + 3 Soul of Sight + 3 Soul of Fright.
+Suelta el Refined Prototype Core y el Soulforged Greatsaber.

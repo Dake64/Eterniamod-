@@ -86,7 +86,8 @@ namespace Eternia.Content.Items.Weapons.Warrior
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddRecipeGroup("EterniaEvilBar", 10)
+                .AddIngredient<SerratedIronBlade>(1)
+                .AddRecipeGroup("EterniaEvilBar", 8)
                 .AddRecipeGroup("EterniaEvilScale", 5)
                 .AddTile(TileID.Anvils)
                 .Register();

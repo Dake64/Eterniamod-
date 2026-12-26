@@ -55,7 +55,8 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.DemoniteBar, 12)
+                .AddIngredient<TrainingBow>(1)
+                .AddIngredient(ItemID.DemoniteBar, 10)
                 .AddIngredient(ItemID.ShadowScale, 8)
                 .AddTile(TileID.Anvils)
                 .Register();

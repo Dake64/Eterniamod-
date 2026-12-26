@@ -57,7 +57,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.ChlorophyteBar, 10)
+                .AddIngredient<SalvagerMask>(1)
+                .AddIngredient(ItemID.ChlorophyteBar, 7)
                 .AddIngredient<DroneChassis>(3)
                 .AddIngredient<CommandChip>(3)
                 .AddTile(TileID.MythrilAnvil)
@@ -83,7 +84,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.ChlorophyteBar, 16)
+                .AddIngredient<SalvagerRig>(1)
+                .AddIngredient(ItemID.ChlorophyteBar, 11)
                 .AddIngredient<DroneChassis>(5)
                 .AddIngredient<ServoCore>(5)
                 .AddTile(TileID.MythrilAnvil)
@@ -109,7 +111,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.ChlorophyteBar, 12)
+                .AddIngredient<SalvagerBoots>(1)
+                .AddIngredient(ItemID.ChlorophyteBar, 8)
                 .AddIngredient<ServoCore>(4)
                 .AddIngredient<CommandChip>(4)
                 .AddTile(TileID.MythrilAnvil)

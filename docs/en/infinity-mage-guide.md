@@ -193,34 +193,29 @@ closes.
 
 ## 9. Weapons by stage — the Infinity arsenal
 
-These eight (and the promotion's Infinity Tome) are **the heart of your arsenal** (vanilla's
-fill it too): **pure mana** weapons, one per stage, that anyone can use,
-with the **INFINITY** line and a **SIGNATURE** in their tooltip that does more inside the well.
-All of them are crafted.
+The promotion's Infinity Tome and the other ten are **the heart of your arsenal** (vanilla's fill it
+too): **pure mana** weapons that anyone can use, with the **INFINITY** line in their tooltip and a
+**SIGNATURE** that does more inside the well.
 
-| Stage | Weapon (recipe) | Damage · mana · rhythm | Signature |
-|---|---|---|---|
-| Start | **Mana Spark** (10 wood + 3 fallen stars, work bench) | 10 · 4 · 20 t | **KINDLE:** every fifth cast is free |
-| After the first boss | **Starlit Wand** (8 fallen stars + 6 sapphires, anvil) | 16 · 8 · 22 t | **STAR TITHE:** every kill gives you back 16 mana (and 4 Overflow to the Infinity Mage) |
-| Underworld | **Wellspring Tome** (12 hellstone + 8 obsidian + 10 stars, anvil) | 35 · 16 · 24 t | **OVERFILL:** cast with full mana (or with the well brimming), it pierces two more enemies |
-| Promotion | **Infinity Tome** (the Wall's reward on promotion) | 26 · 8 · 18 t | — (pages of mana: the tome that teaches the well, cheap and fast) |
-| First souls | **Arcane Siphon** (8 Souls of Light + 8 Souls of Night + 12 crystal shards, Mythril anvil) | 49 · 16 · 20 t | **SIPHON:** every hit gives back 4 mana (and 1 Overflow); it hits two |
-| Mechanical bosses | **Recursion Scepter** (12 Hallowed + 8 Souls of Sight) | 56 · 20 · 22 t | **RECURSION:** the bolt that kills splits into two homing shards (three with the well brimming) |
-| Plantera | **Loopstaff** (14 Chlorophyte + 6 Ectoplasm) | 64 · 24 · 24 t | **LOOP:** the bolt goes out and **comes back** to your hand piercing enemies (it hits on both passes); caught, it gives you back half its mana |
-| Golem | **Boundless Orb** (12 Spectre bars + 8 Nullsteel) | 81 · 28 · 26 t | **SINGULARITY:** every sixth cast also releases a singularity that drags enemies in (not bosses) and bursts for **triple** (every third in the Overload) |
-| Moon Lord | **Codex of the Infinite** (12 Luminite + 10 Nebula, Ancient Manipulator) | 71 ×3 · 32 · 22 t | **PERPETUAL:** three bolts in a fan; in the Overload its drops' bolts carry the **whole** spell |
+(The numbers, the recipes and what each one does come out of the game, as of 0.12. **Left** and
+**right** are the clicks; **hold** is keeping the button down.)
 
-The times are ticks per cast (60 = 1 s). The **drops' bolts never pay**: the tithe, the siphon and
-the Loop's refund only count on your spells.
+| When | Weapon | Damage | What it does | How to get it |
+|---|---|---|---|---|
+| From the start | **Mana Spark** | 10 · 4 mana | **Left:** Every cast leaves a light over your head, 4 at most. **Right:** Throw them for free; all 4 fly as one star | 10 Wood + 3 Fallen Star |
+| From the start | **Starlit Wand** | 16 · 8 mana | Stars hang where you point, joined by a line that cuts; the 5th flares | **Mana Spark** + 6 Fallen Star + 6 Sapphire |
+| The evil biome, the jungle, the Underworld | **Revenite Scepter** | 17 · 6 mana | **Left:** Nails, 4 at most, with lightning running between them. **Right:** Tear them all out | 13 Revenite Bar |
+| The evil biome, the jungle, the Underworld | **Wellspring Tome** | 35 · 16 mana | Its cup fills while you do not cast; the next cast pours it all | 12 Hellstone Bar + 8 Obsidian + 10 Fallen Star |
+| Early hardmode | **Infinity Tome** | 38 · 8 mana | **Left:** Talismans stick to the foe, 6 at most. **Right:** Burn them all; the 6th closes a seal | Your gift when you awaken |
+| Early hardmode | **Arcane Siphon** | 49 · 16 mana | **Hold left:** Up to 3 foes on threads that drink mana for you | **Wellspring Tome** + 8 Soul of Light + 8 Soul of Night + 8 Crystal Shard |
+| After the mechanical bosses | **Recursion Scepter** | 56 · 20 mana | **Left:** Seeking crystals. **Right:** Split every crystal in the air in two, up to 3 times | **Starlit Wand** + 10 Hallowed Bar + 8 Soul of Sight |
+| After the mechanical bosses | **Nullsteel Scepter** | 44 · 8 mana | **Hold left:** A ball of soul-metal swings from your cursor | **Revenite Scepter** + 10 Nullsteel Bar |
+| After Plantera | **Loopstaff** | 64 · 24 mana | A ring that strikes going and coming; catch it and it hits harder | **Recursion Scepter** + 10 Chlorophyte Bar + 6 Ectoplasm |
+| After Plantera | **Boundless Orb** | 81 · 28 mana | **Hold left:** A hole that drags foes in and grows; let go and it bursts | **Arcane Siphon** + 10 Spectre Bar + 8 Nullsteel Bar |
+| After the Moon Lord | **Codex of the Infinite** | 71 · 32 mana | **Hold left:** Gates open behind you, 9 at most; let go and they rain | **Loopstaff** + **Boundless Orb** + 10 Luminite Bar + 8 Nebula Fragment |
 
-**Every weapon fires a projectile of its own**, so you know which one it is by seeing it fire: the
-Mana Spark a crackling spark (the fifth, free cast comes out bigger), the Starlit Wand a spinning
-gold star (on a kill its sparks fly back to you), the Wellspring Tome a wobbling droplet of mana
-(bigger at full mana, and it splashes), the Arcane Siphon a violet claw (on a hit, a thread of light
-runs back to your hand), the Recursion Scepter a crystal that breaks into shards, the Loopstaff a
-ring that goes out and comes back, the Boundless Orb a spinning orb, the Codex three different
-runes and the Infinity Tome a page of mana. In the Overload, **the drops orbiting you fire** with
-each of them.
+In the Overload, **the drops orbiting you fire** with each of your weapons. What the drops fire
+never pays: the siphon and the mana a signature gives back only count on your own spells.
 
 **Vanilla's weapons are your arsenal too:** they fill the well, get its bonus, cast free in the
 Overload and the drops fire with them (Water Bolt, Demon Scythe, Crystal Storm, Golden Shower,
@@ -235,47 +230,48 @@ and while you use them the well drains.
 
 ## 10. Armour and accessories
 
-- **Pre-HM:** the mod's Mage set is **Emberweave** (jungle spores + stingers, anvil; −14% mana
-  cost and lots of regeneration with the set), or vanilla mage armour (Jungle, Meteor).
-- **Hardmode — the Infinity Mage's ladder (three sets):** each one touches **a different half of
-  the loop**, and the set bonus only works if you're an Infinity Mage (the pieces give Mage power
-  to anyone).
-  1. **Manaweave** (10/16/12 Adamantite or Titanium + 6/8/6 Souls of Night; 27 def, pink rarity)
-     — *the well*: it fills **20% faster** and drops **20% slower**. The purple **wizard hat**
-     with its gold rune: the silhouette of the Mage you know. From the moment you enter hardmode.
-  2. **Everflow** (12/18/14 Hallowed + 8/10/8 Souls of Light; 33 def, violet rarity) — *the
-     brim*: with the well **brimming**, −20% cost and **+12% damage**. From the mechanical bosses.
-  3. **Boundless** (8/12/8 Spectre bars + 8/12/10 Nullsteel + 6/8/6 Souls of Might; 43 def, cyan
-     rarity) — *the Overload*: it lasts **25% longer**, hits **10% harder** and keeps **another
-     quarter** of the well (at Plantera tier you come out of it with three quarters of a well).
-     The diadem under a **halo**, glowing blue-white, with a cape. From Golem: the definitive
-     pre-Moon Lord set.
-- **Accessories — the well family (it fuses into one):**
+**Armour:** a ladder: each of your sets **is made from the one before**. The pieces serve any Mage;
+the bonus of all three, from the second set on, only works as an Infinity Mage. The six made of the
+mod's metals (Soulstone, Animite, Revenite, Wraithite, Aetherium and Nullsteel) serve **any class**:
 
-  ```
-  Starwell Charm ─┬─ Siphon Ring ────┐
-                  └─ Overload Core ──┴─ Infinity Loop ─┐
-  Eternal Grimoire ─────────────────────────────────────┴─ Boundless Covenant
-  ```
+| When | Set | Defense | The pieces | With all three | Made of |
+|---|---|---|---|---|---|
+| From the start | **Soulstone** | 10 | +2% critical chance / +2% damage / +5% movement speed | +6% damage for your Soul's class | 33 Soulstone Bar |
+| From the start | **Animite** | 16 | +4% critical chance / +4% damage / +8% movement speed | +10% damage for your Soul's class, and +2 defense | the Soulstone set + 27 Animite Bar |
+| The evil biome, the jungle, the Underworld | **Emberweave** | 14 | +6% magic critical strike chance and +40 maximum mana / +8% magic damage and +40 maximum mana / +40 maximum mana and +8% movement speed | -14% mana cost, and mana regenerates far faster | 36 Jungle Spores + 10 Stinger + 4 Vine |
+| The evil biome, the jungle, the Underworld | **Revenite** | 22 | +6% critical chance / +6% damage / +10% movement speed | +14% damage and +5% crit for your Soul's class, and +4 defense | the Animite set + 33 Revenite Bar |
+| Early hardmode | **Manaweave** | 27 | +6% magic damage and +20 maximum mana / +9% magic damage and faster mana regeneration / +10 maximum mana and +6% movement speed | Your Overflow builds 20% faster and settles 20% slower | the Emberweave set + 26 Adamantite/Titanium Bar + 20 Soul of Night |
+| Early hardmode | **Wraithite** | 36 | +6% critical chance / +7% damage / +3% crit and +10% movement speed | +16% damage for your Soul's class, and +4 defense | 48 Wraithite Bar |
+| Early hardmode | **Aetherium** | 46 | +8% critical chance / +9% damage / +4% damage and +12% movement speed | +22% damage and +6% crit for your Soul's class, and +6 defense | the Wraithite set + 33 Aetherium Bar |
+| After the mechanical bosses | **Everflow** | 33 | +8% magic damage and +20 maximum mana / +12% magic damage and faster mana regeneration / +6% magic critical strike chance and +8% movement speed | While your Overflow brims: spells cost 20% less mana and hit 12% harder | the Manaweave set + 31 Hallowed Bar + 26 Soul of Light |
+| After the mechanical bosses | **Nullsteel** | 58 | +10% critical chance / +12% damage / +5% damage and +14% movement speed | +30% damage and +10% crit for your Soul's class, and +8 defense | the Aetherium set + 40 Nullsteel Bar |
+| After Plantera | **Boundless** | 43 | +12% magic damage and +30 maximum mana / +16% magic damage and much faster mana regeneration / +8% magic critical chance and +10% movement speed | Your Arcane Overload runs 25% longer, hits 10% harder, and leaves a quarter more of the well | the Everflow set + 20 Spectre Bar + 21 Nullsteel Bar + 20 Soul of Might |
 
-  - **Starwell Charm** (Mana Crystal + 10 fallen stars, anvil): +10 mana, −5% cost; the well drops
-    15% slower. **Works pre-HM** (the mana is for any Mage).
-  - **Siphon Ring** (Charm + 10 Souls of Light + 8 crystal shards): the Charm's, +10 more mana,
-    and **the well fills 25% faster**.
-  - **Overload Core** (Charm + Sorcerer Emblem + 10 Souls of Night): the Charm's, +6% magic
-    damage, **the Overload lasts 20% longer and its echo carries 10% more**.
-  - **Infinity Loop** (Ring + Core + 10 Ectoplasm; post-Plantera): **both in one slot** (the Charm
-    counted once) and its own: **another 15% of the well survives the Overload**.
-  - **Eternal Grimoire** (the Mage capstone, post-Moon Lord): +14% magic, +60 mana, and it serves
-    all four of the Mage's mechanics — for you, the well weighs **5% more** on every spell.
-  - **Boundless Covenant** (Loop + Eternal Grimoire + 8 Luminite bars, Ancient Manipulator):
-    **the whole family and the capstone in one slot** — +20% magic, +80 mana, everything above,
-    the Grimoire's gifts to the other Mages, and its own: **the Overload hits 10% harder**.
-  - **Rule:** a combined piece **can't be equipped next to the pieces it absorbed**.
-- **Vanilla that counts:** all magic and "all" damage (Sorcerer / Celestial Emblem, Avenger /
-  Destroyer Emblem, Magic Cuffs / Celestial Cuffs, Magic Power and Mana Regeneration potions),
-  magic crit and mana. **Mana Flower / Celestial Cuffs** fit especially well: outside the Overload
-  mana is still your limit.
+**Accessories -- the well family:** they fuse, and a fused piece gives what its parts gave in **one
+slot** plus a gift of its own (and is not worn beside what it absorbed). The table ends with the
+ones that serve your whole class:
+
+```
+Starwell Charm ─┬─ Siphon Ring ────┐
+                └─ Overload Core ──┴─ Infinity Loop ─┐
+Eternal Grimoire ─────────────────────────────────────┴─ Boundless Covenant
+```
+
+| Accessory | What it does | Made of |
+|---|---|---|
+| **Starwell Charm** | +10 maximum mana; spells cost 5% less mana. Infinity Mage: your Overflow settles 15% slower | 1 Mana Crystal + 10 Fallen Star |
+| **Siphon Ring** | +20 maximum mana; spells cost 5% less mana. Infinity Mage: your Overflow builds 25% faster and settles 15% slower | **Starwell Charm** + 10 Soul of Light + 8 Crystal Shard |
+| **Overload Core** | +10 maximum mana; +6% magic damage; spells cost 5% less mana. Infinity Mage: the Arcane Overload runs 20% longer, its echo carries 10% more; your Overflow settles 15% slower | **Starwell Charm** + 1 Sorcerer Emblem + 10 Soul of Night |
+| **Infinity Loop** | +20 maximum mana; +6% magic damage; spells cost 5% less mana. Infinity Mage: your Overflow builds 25% faster and settles 15% slower; the Overload runs 20% longer and its echo carries 10% more. 15% more of the well survives the Arcane Overload | **Siphon Ring** + **Overload Core** + 10 Ectoplasm |
+| **Boundless Covenant** | +20% magic damage, +80 maximum mana; spells cost 5% less mana. Infinity Mage: the Overflow builds 25% faster and settles 15% slower and weighs 5% more on every spell; the Overload runs 20% longer, hits 10% harder, its echo carries 10% more, and 15% more of the well survives it | **Infinity Loop** + **Eternal Grimoire** + 8 Luminite Bar |
+| **Soul of Ember** | For any Mage. +6% magic damage, +40 mana, faster mana regen | 12 Fallen Star + 8 Silver/Tungsten Bar, or sold by the Eternal |
+| **Crown Shard** | For any Mage. +6% magic damage, +4% magic crit. When you are hit, its rune wakes: for 3 seconds your spells cost half the mana | Dropped by Prototype-01 (always) |
+| **Eternal Grimoire** | The Mage's capstone. Serves every Mage mechanic at once -- attunement, Corruption, the undead's toll, and the Infinity Mage's well (it weighs 5% more) | **Soul of Ember** + 1 Avenger Emblem + 12 Luminite Bar |
+
+**Vanilla that counts:** all magic and "all" damage (Sorcerer / Celestial Emblem, Avenger /
+Destroyer Emblem, Magic Cuffs / Celestial Cuffs, Magic Power and Mana Regeneration potions),
+magic crit and mana. **Mana Flower / Celestial Cuffs** fit especially well: outside the Overload
+mana is still your limit.
 
 ## 11. 🔁 The combat loop
 
@@ -291,9 +287,9 @@ soon as you refill the other half. **From the Moon Lord on** the well doesn't em
 of rest, and again. With **Perpetuum** every spell extends it and when it closes the well is left
 at half.
 
-**Against hordes:** the Boundless Orb (a singularity every third cast in the Overload), the
-Recursion Scepter (kills split into homing shards) and the Codex (three bolts, and its drops'
-bolts with the whole spell) are your cleaners; the drops' finale finishes the wounded.
+**Against hordes:** the Boundless Orb (its hole gathers them and bursts; in the Overload it grows
+twice as fast), the Recursion Scepter (every crystal splits in two that seek, up to 3 times) and the
+Codex (nine gates at once, and its drops' bolts with the whole spell) are your cleaners; the drops' finale finishes the wounded.
 
 **When NOT to open it:** with the boss invulnerable or off-screen (the Overload is on a timer:
 don't spend it waiting). And remember: **opening it spends the well** (all of it at first) and you
@@ -334,22 +330,28 @@ lose its +15% while you refill it.
 > goal: **raise Infinity affinity** to come out an Infinity Mage, and **mana + magic damage** on
 > your body.
 
-| Boss | Weapon | Armour | Accessories |
-|---|---|---|---|
-| **King Slime** | **Mana Spark** (wood + 3 stars) or the Eternal's Apprentice Wand | Vanilla / the mod's ores | Hermes Boots, Cloud in a Bottle, **Starwell Charm** as soon as you have a Mana Crystal |
-| **Eye of Cthulhu** | Mana Spark → **Starlit Wand** after it (stars + sapphires) | Vanilla | Starwell Charm, Band of Starpower / Panic Necklace |
-| **Eater / Brain** | Starlit Wand, Vilethorn / Crimson Rod | Vanilla / Jungle | Starwell Charm, Band of Regeneration |
-| **Queen Bee** | Starlit Wand → **Wellspring Tome** as soon as you mine hellstone (12 hellstone + 8 obsidian + 10 stars) | **Emberweave** (spores + stingers: −14% cost) | Starwell Charm, Mana Flower |
-| **Skeletron** | Wellspring Tome | Emberweave | Mana Flower, Obsidian Skull |
-| **Deerclops** | Wellspring Tome, **Water Bolt** (the dungeon is already open) | Emberweave | Mana Flower |
-| **Prototype-01** (the mod's boss) | Wellspring Tome / Demon Scythe | Emberweave | Starwell Charm, Mana Flower, boots + balloon |
-| **Wall of Flesh** | Wellspring Tome (with full mana it pierces three: ideal against the wall) / Demon Scythe | Emberweave | Starwell Charm, Mana Flower, Magic Power and Mana Regeneration potions |
+| Boss | Weapons | Armour | Accessories | How |
+|---|---|---|---|---|
+| **King Slime** | Apprentice Wand (8), Mana Spark (10) | Soulstone (10) | Starwell Charm, Soul of Ember, Hermes Boots, Cloud in a Bottle | Stand on a platform above it and shoot down |
+| **Eye of Cthulhu** | Starlit Wand (16), Mana Spark (10) | Animite (16) | Starwell Charm, Soul of Ember, Band of Starpower | Shoot while it hovers, run sideways when it charges |
+| **Eater / Brain** | Starlit Wand (16) | Emberweave (14) | Starwell Charm, Soul of Ember, Band of Regeneration | Eater: shoot along its body. Brain: the Creepers first |
+| **Queen Bee** | Wellspring Tome (35), Revenite Scepter (17) | Emberweave (14) | Starwell Charm, Soul of Ember, Mana Flower | Dodge her charges up and down, shoot while she hovers |
+| **Skeletron** | Wellspring Tome (35), Revenite Scepter (17) | Emberweave (14) | Starwell Charm, Soul of Ember, Mana Flower, Obsidian Skull | The hands first, then the head. Finish before dawn |
+| **Deerclops** | Wellspring Tome (35), Revenite Scepter (17) | Emberweave (14) | Starwell Charm, Soul of Ember, Mana Flower, Obsidian Shield | Do not run far: away from everyone it cannot be hurt |
+| **Prototype-01** | Wellspring Tome (35), Revenite Scepter (17) | Emberweave (14) | Starwell Charm, Soul of Ember, Mana Flower, Lightning Boots | It copies YOUR class. Its attacks come in order, then it rests with the core bare: shoot then |
+| **Wall of Flesh** | Wellspring Tome (35), Revenite Scepter (17) | Emberweave (14) | Starwell Charm, Crown Shard, Magic Power and Mana Regeneration Potions | A long bridge across the Underworld; aim at the eyes |
 
-**How to summon Prototype-01:** the **Corrupted Soul Core** — buy it from the Eternal for 3 gold
-once you carry a class Soul, or craft it at an anvil with 2 Ancient Battery + 6 Energy Crystal +
-10 Damaged Circuit. It's the close of pre-hardmode.
+**How to call Prototype-01:** with the **Corrupted Soul Core**. The Eternal sells it for 3 gold once
+you carry a class Soul, or it is made at an anvil (2 Ancient Battery + 6 Energy Crystal + 10 Damaged
+Circuit). It is **four bosses in one**: it takes the form of YOUR Soul, so to you it comes with a
+crown and spells, like a Mage. Its attacks always come **in the same order**, and at the end it
+rests **with its core bare**: that is your moment.
 
-> ✨ **When you kill the Wall at level 20 you become an Infinity Mage** and get the **Infinity Tome (26 /
+**What it drops:** Prototype Cores, Soul Alloy, the Soulforged Sabre, the accessory of its form (for
+you, the **Crown Shard**) and the **Prototype Learning Module**, which gives **+5% experience
+forever** (one per character).
+
+> ✨ **When you kill the Wall at level 20 you become an Infinity Mage** and get the **Infinity Tome (38 /
 > 18 t, 8 mana)**: cheap and fast, it fills the well by rhythm. Here the well, the Q and the other
 > half of the nodes at the bottom of the branch begin.
 
@@ -363,25 +365,24 @@ once you carry a class Soul, or craft it at an anvil with 2 Ancient Battery + 6 
 > well casting nonstop, open the Overload when the boss is in range, and don't let the well cool
 > between Overloads.
 
-| Boss | Weapon | Armour | Key accessories |
-|---|---|---|---|
-| **Queen Slime** | Infinity Tome / **Arcane Siphon** (souls + crystal shards) | **Manaweave** (Adamantite/Titanium + Souls of Night): the well fills faster and drops slower | Starwell Charm → **Siphon Ring** (Charm + Souls of Light + crystal shards) |
-| **The Twins** | Arcane Siphon (the siphon keeps your mana up) | Manaweave | Siphon Ring, **Overload Core** (Charm + Sorcerer Emblem + Souls of Night) |
-| **The Destroyer** | Arcane Siphon — every segment it pierces drinks mana and Overflow | Manaweave | Siphon Ring + Overload Core |
-| **Skeletron Prime** | **Recursion Scepter** (Hallowed + Souls of Sight) with the three mechanical bosses | Manaweave → **Everflow** (Hallowed + Souls of Light): with the well brimming, −20% cost and +12% damage | Siphon Ring, Overload Core, Celestial Cuffs |
-| **Prototype-02** (the mod's boss) | Recursion Scepter | Everflow | Siphon Ring, Overload Core |
-| **Plantera** 🔓 Deepened | Recursion Scepter → **Loopstaff** after her (Chlorophyte + Ectoplasm) | Everflow | With Ectoplasm, **Infinity Loop** (Ring + Core): both in one slot and +15% of the well kept |
-| **Golem** | Loopstaff (the Loop pierces its fists going out and coming back) | Everflow → **Boundless** (Spectre + Nullsteel + Souls of Might): a longer, stronger Overload, and more of the well kept | Infinity Loop, Celestial Emblem |
-| **Duke Fishron** | **Boundless Orb** (Spectre + Nullsteel) | Boundless | Infinity Loop. His charges keep nobody still: the singularity for his Sharkrons |
-| **Empress of Light** | Boundless Orb / Loopstaff | Boundless | Infinity Loop, Celestial Cuffs |
-| **Lunatic Cultist** | Boundless Orb | Boundless | Infinity Loop |
-| **Pillars** | Boundless Orb — in the Overload, a singularity every third cast clears the hordes | Boundless | Infinity Loop |
-| **Moon Lord** 🔓 Perfected | Boundless Orb → after him, **Codex of the Infinite** (Luminite + Nebula): three bolts and, in the Overload, five drops firing the whole spell | Boundless | **Eternal Grimoire** → with the Infinity Loop and 8 Luminite bars, **Boundless Covenant**: the whole family in one slot |
+| Boss | Weapons | Armour | Accessories | How |
+|---|---|---|---|---|
+| **Queen Slime** | Infinity Tome (38), Arcane Siphon (49) | Manaweave (27) | Siphon Ring, Wings, Sorcerer Emblem | Keep a platform over her; at half life she flies |
+| **The Twins** | Arcane Siphon (49), Infinity Tome (38) | Manaweave (27) | Siphon Ring, Overload Core, Wings, Sorcerer Emblem | One at a time: Retinazer first, it never stops shooting |
+| **The Destroyer** | Arcane Siphon (49) | Manaweave (27) | Siphon Ring, Overload Core, Celestial Cuffs | Whatever pierces hits many segments. Its probes drop hearts |
+| **Skeletron Prime** | Recursion Scepter (56), Arcane Siphon (49) | Everflow (33) | Siphon Ring, Overload Core, Celestial Cuffs, Sorcerer Emblem | Go for the head, the arms can wait. Only at night |
+| **Prototype-02** | Recursion Scepter (56), Nullsteel Scepter (44) | Everflow (33) | Siphon Ring, Overload Core, Celestial Emblem | Woken with the Awakened Soul Core, once the 3 mechanical bosses are down |
+| **Plantera** | Recursion Scepter (56), Nullsteel Scepter (44) | Everflow (33) | Siphon Ring, Overload Core, Celestial Emblem, Charm of Myths | Dig a wide arena in the underground jungle before you break the bulb |
+| **Golem** | Boundless Orb (81), Loopstaff (64) | Boundless (43) | Infinity Loop, Celestial Emblem, Ankh Shield | It barely moves: keep your distance from its fists |
+| **Duke Fishron / Empress of Light** | Boundless Orb (81), Loopstaff (64) | Boundless (43) | Infinity Loop, Celestial Stone, Master Ninja Gear | Duke: on the beach, run in circles. Empress: only at night |
+| **Lunatic Cultist + Pillars** | Boundless Orb (81), Loopstaff (64) | Boundless (43) | Infinity Loop, Celestial Shell, Celestial Emblem | Never hit his copies. Then the 4 Pillars: kill their armies to drop the shields |
+| **Moon Lord** | Boundless Orb (81) | Boundless (43) | Infinity Loop, Celestial Shell, Ankh Shield | Hit each eye while it is open: the hands, the head, then the core |
+| **After the Moon Lord** | Codex of the Infinite (71) | Boundless (43) | Eternal Grimoire, Boundless Covenant | Luminite and the Pillars' fragments make your last pieces |
 
-**How to summon Prototype-02:** the **Awakened Soul Core** — 6 Prototype Core (from Prototype-01)
-+ 3 Souls of Might + 3 of Sight + 3 of Fright, at a Mythril/Orichalcum anvil. After the three
-mechanical bosses.
+**How to call Prototype-02:** with the **Awakened Soul Core**. In hardmode the Eternal sells it for
+12 gold, or it is made from 6 Prototype Core + 3 Soul of Might + 3 Soul of Sight + 3 Soul of Fright.
+It drops the Refined Prototype Core and the Soulforged Greatsaber.
 
-> ✨ **Against multi-part bosses (Twins, Destroyer, Moon Lord):** the Arcane Siphon drinks from
-> every part it pierces, and the Recursion Scepter splits every kill into shards that seek the
-> next one: the well fills by itself.
+> ✨ **Against multi-part bosses (Twins, Destroyer, Moon Lord):** the Arcane Siphon hooks
+> up to three parts and drinks from them all, and the Recursion Scepter's crystals each seek their
+> own: the well fills by itself.

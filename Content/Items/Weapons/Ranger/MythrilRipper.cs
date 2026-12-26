@@ -173,7 +173,8 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddRecipeGroup("EterniaMythril", 12)
+                .AddIngredient<TwinDerringer>(1)
+                .AddRecipeGroup("EterniaMythril", 10)
                 .AddIngredient(ItemID.SoulofLight, 6)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

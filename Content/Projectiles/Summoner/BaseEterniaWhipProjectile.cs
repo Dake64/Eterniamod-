@@ -37,6 +37,9 @@ namespace Eternia.Content.Projectiles.Summoner
 
         protected virtual string RequiredSubclass => null;
 
+        // Whose it is, for the whip that swings it (SummonerWhip) to say.
+        public string Subclass => RequiredSubclass;
+
         // THE TAMER WHIPS (D-053 step 3): the item that swung it says how much the lash heals
         // (TamingRules.WhipHeal; 0 for every combat whip). On its owner's client -- who keeps the
         // Stable -- every creature of theirs the lash passes over is healed, once a swing.

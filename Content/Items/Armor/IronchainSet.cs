@@ -39,7 +39,7 @@ namespace Eternia.Content.Items.Armor
         {
             player.setBonus =
                 "+6 max Combo; a hit taken costs a quarter of your Combo instead of half, " +
-                "and the Remate gives back a quarter of the Combo it spends";
+                "and a sacrifice gives back a quarter of the Combo it spends";
 
             var fighter = player.GetModPlayer<FighterPlayer>();
             fighter.AccBonusMaxCombo += 6;
@@ -50,7 +50,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.HallowedBar, 12)
+                .AddIngredient<IronknuckleHelm>(1)
+                .AddIngredient(ItemID.HallowedBar, 8)
                 .AddIngredient(ItemID.SoulofMight, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
@@ -72,7 +73,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.HallowedBar, 18)
+                .AddIngredient<IronknuckleChest>(1)
+                .AddIngredient(ItemID.HallowedBar, 13)
                 .AddIngredient(ItemID.SoulofMight, 10)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
@@ -97,7 +99,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.HallowedBar, 14)
+                .AddIngredient<IronknuckleGreaves>(1)
+                .AddIngredient(ItemID.HallowedBar, 10)
                 .AddIngredient(ItemID.SoulofMight, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

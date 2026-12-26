@@ -1,7 +1,7 @@
 # Eternia - Progression Guide
 
-A player-facing walkthrough of the intended path through Eternia. (Balance and art are still in
-development; numbers here describe intent, not final tuning.)
+The road through Eternia, from your first Soul to the Moon Lord (0.12). Each subclass has its own guide
+with every weapon, set and accessory; this one is what they all share.
 
 ## 1. Get a Soul
 
@@ -25,7 +25,7 @@ Equip the class Soul in an accessory slot to activate the class.
 
 - Killing enemies grants **EXP** while a class Soul is active. Each level gives **stat points** and
   **passive points**.
-- **Level caps (0.9):** a soul grows only as far as its world has gone. A new world caps you at
+- **Level caps:** a soul grows only as far as its world has gone. A new world caps you at
   **level 10**, and **every boss of the Boss Codex** raises the cap the first time it falls in the
   world, in any order:
 
@@ -49,7 +49,7 @@ Equip the class Soul in an accessory slot to activate the class.
   bigger the break). The Boss Codex remembers your level at each first win.
 - Press **P** to open the Eternia menu. Its tabs are **Soul**, **Stats**, **Passives** and the
   **Codex** (a Summoner also gets the **Stable**). The Soul page is your character
-  sheet: who you are (Soul, subclass and its tier, level, the mechanic as a gauge, the skill, your
+  sheet, with your character standing in a sky of its affinities: who you are (Soul, subclass and its tier, level, the mechanic as a gauge, the skill, your
   affinities and where they point, your points) and what you are (offense, defense and mobility
   totals). Hover any row to see where the number comes from: stat points, affinity mastery, the
   subclass, milestones, the Combo and the gates for a Fighter, and the rest (gear and buffs).
@@ -64,7 +64,24 @@ Equip the class Soul in an accessory slot to activate the class.
 
 ## 3. Gear up (pre-Hardmode)
 
-- Each class has a full pre-Hardmode arsenal. The Eternal stocks starter gear for your Soul.
+- **Nothing is wasted: every piece grows into the next one.** Most weapons are made from an earlier
+  weapon of your class, and each armour set from the set before it. Before you sell something, look at
+  what it can become.
+- **Every weapon fights in its own way**, and most have a second move on the **right click** or by
+  **holding** the button: the tooltip says what each click does.
+- **The soul metals** grow only in worlds made with Eternia, and their armour serves any class:
+
+  | Metal | Where | Pick | Armour (defense) |
+  |---|---|---|---|
+  | **Soulstone** | underground | 40% | 10 |
+  | **Animite** | the caverns | 55% | 16 |
+  | **Revenite** | the deep caverns | 65% | 22 |
+  | **Wraithite** (hardmode) | the caverns | 100% | 36 |
+  | **Aetherium** (hardmode) | the deep caverns | 150% | 46 |
+  | **Nullsteel** (hardmode) | above the Underworld | 200% | 58 |
+
+- The Eternal stocks starter gear for your Soul, and an accessory for your class (the Soul of Steel, of
+  Ember, of the Hunt or of the Pack).
 - Brew **class potions** at a bottle: the base-class brews (melee/magic/ranged/summon), the Battle
   Tonic, the Eternal Feast, and the Warding Tonic (defense, great before a boss).
 - **Subclass mechanic tonics** (Coolant, Adrenaline, Focus, Warcry, Bloodlust, Overdrive) buff a
@@ -72,14 +89,18 @@ Equip the class Soul in an accessory slot to activate the class.
 
 ## 4. Prototype-01 (Eternia's pre-Hardmode boss)
 
-- Buy the **Corrupted Soul Core** from the Eternal (or craft it from salvaged tech), then use it to
-  summon **Prototype-01**.
-- It is **the Failed Vessel**: a body made to hold the Eternal's soul that could not bear it, a
-  chained prisoner of bone and black armour. It claws, throws soul fires and lashes with its chains
-  (watch the warning line). In phase 3 it tears its chains loose. Fight it between Skeletron and
-  the Wall of Flesh.
-- Drops: **Prototype Core** (advanced gear material), **Soul Alloy** (Soul Ascension), and the
-  **Soulforged Sabre**.
+- Buy the **Corrupted Soul Core** from the Eternal for 3 gold (or make it from 2 Ancient Battery, 6
+  Energy Crystal and 10 Damaged Circuit) and use it anywhere, at any time.
+- It is **the Failed Vessel**: a body made to hold the Eternal's soul that could not bear it, a chained
+  prisoner of bone and black armour with its violet core showing. And it is **four bosses in one**: it
+  takes **the form of your Soul** -- a swordsman for a Warrior, a sorcerer for a Mage, an archer for a
+  Ranger, a whip-bearer with its creatures for a Summoner.
+- **Its attacks come always in the same order**, and at the end of each round it rests **with its core
+  bare**: learn the order, and strike there. Fight it between Skeletron and the Wall of Flesh.
+- Drops: **Prototype Core** (advanced gear material), **Soul Alloy** (Soul Ascension), the **Soulforged
+  Sabre**, a **Prototype Learning Module** (+5% experience forever, one per character) and the accessory
+  of the form it took: the **Chainbound Pauldron** (Warrior), the **Crown Shard** (Mage), the
+  **Chainstring** (Ranger) or the **Whipclaw** (Summoner).
 
 ## 5. Ascend your Soul
 
@@ -102,16 +123,19 @@ Equip the class Soul in an accessory slot to activate the class.
 ## 7. Hardmode and Prototype-02
 
 - Your subclass arsenal continues into Hardmode, shaped by the subclass's signature mechanic.
-- Craft the **Awakened Soul Core** (or buy it from the Eternal in Hardmode) to summon **Prototype-02**
+- Craft the **Awakened Soul Core** (or buy it from the Eternal in Hardmode, for 12 gold) to summon **Prototype-02**
   -- **the Vessel Repaired**: the same body mended with gold, crowned and haloed, with wings of
   blades. It cuts with a golden slash and throws the blades of its wings. Drops the **Refined Prototype Core**
   and the **Soulforged Greatsaber**.
 
 ## 8. The Boss Codex
 
-- The **Codex** tab of the P menu: every boss on the road, filtered by tier or defeated status.
-- For bosses you have beaten it records your **kill count**, **fastest clear**, and the **highest
-  rarity** you ever faced them at, plus each boss's **real drops and drop rates**.
+- The **Codex** tab of the P menu is **a road of 21 bosses**: pick one and you see it alive in its land,
+  with how to call it, what it opens and what it drops, with the real rates.
+- **The next boss of your road is always marked**, and so is how far each one raises your level cap.
+- For bosses you have beaten it records your **kill count**, your **fastest clear** and the **highest
+  rarity** you ever faced them at. Rare bosses are told apart by **the shape of their aura** and by how
+  they arrive.
 
 ## Still to come
 

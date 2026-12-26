@@ -1,0 +1,363 @@
+# The Spanish of the full guides' tables (tools/gen_guide_tables.js): the same rows as lines.txt, the sets' bonuses, the accessories'
+# words and the "how" of routes.txt. Names of things stay in English, as the game shows them. HOLD, RAISED, STRUCK, LOWER IT and PARRY
+# are the same marks as in lines.txt.
+
+= weapons
+TrainingBlade | Dos cortes y un tercero que va a donde apuntas: arriba levanta, abajo clava |
+SerratedIronBlade | | HOLD para serrar dentro del enemigo y suelta para desgarrar la herida
+SilverlightRapier | Puntadas rápidas y una estocada larga cada tres | Atraviesas al enemigo sin que te toque
+HuntersWarblade | Hoja plegable: corta y rápida, o larga y pesada | La cambias; el cambio también golpea
+DreadReaver | Cada corte arrastra enemigos; el tercero es la siega, doble a los que agonizan |
+CorruptorsRipper | Reveses bajos y una estocada que escupe llama maldita | Deja sus fauces en el suelo como trampa
+ReveniteCleaver | Late un corazón en ella: corta con el latido y pega mucho más |
+MoltenGutripper | | HOLD para calentarla; suéltala al rojo blanco y parte el suelo
+Thornrender | Cada corte planta una espina, hasta 6 | Florecen todas a la vez
+BonewardenSabre | Su espinazo llega a 15 casillas y dobla las esquinas | HOLD para dejarla estirada
+SoulforgedSabre | Devuelve los disparos enemigos; cada uno carga una cadena de alma | Una guardia que desvía todo disparo
+BloodletterBlade | Dos cortes y una embestida a través del enemigo | Dale el 5% de tu vida: crece durante 8 s
+QuicksilverFang | Daga, espada o lanza: toma la forma que pide la distancia |
+SanguineCleaver | Cortes anchos y pesados | HOLD en tres pasos: el último lanza la guillotina
+HallowedBloodletter | Tres almas: cortes anchos, estocadas largas o dos hojas que giran | Pasas a la siguiente alma
+NullsteelReaver | De cerca es una espada; de lejos corta por una grieta donde apuntas |
+ChlorophyteHemoblade | | HOLD: lanzada, sierra donde está el cursor y suelta pétalos que persiguen
+SoulforgedGreatsaber | Cortes pesados; cuatro que acierten cargan una celda de alma, 3 como máximo | Aprieta el gatillo cuando muerde
+CrimsonRequiem | Dos cortes y una campanada; la quinta marca del enemigo estalla | HOLD: pétalos de sangre siguen tu cursor
+TitansGutcleaver | Un tajo que rompe el suelo y otro que lanza enemigos al aire | Salta y cae con la hoja por delante
+Exsanguinator | Cada estocada llena el tanque de sangre | La inyectas entera: el enemigo revienta por dentro
+PaddedFists | Puño, codo y rodillazo; cada tercer golpe regala uno más |
+IronKnuckles | El golpe atraviesa a un enemigo y le da al de atrás | HOLD quieto: hasta 3 respiraciones y un golpe enorme
+ProspectorsGauntlets | Los enemigos sueltan más monedas | Lanza una moneda; golpea cerca y el golpe salta de moneda en moneda
+ThornfistGauntlets | Veneno; cada cuarto golpe a un envenenado suelta esporas | Salta sobre un enemigo y trépalo
+MoltenKnuckles | Fuego; pegarle a uno que arde calienta los nudillos | HOLD para una lluvia de golpes; suelta para el gancho
+BloodfeastGauntlets | Algunos golpes beben vida; por debajo de media vida, todos | Agarra a un enemigo, muérdelo y lánzalo
+TrainingGauntlet | Cada golpe te acelera | Retrocedes sin que te toquen; el siguiente golpe es un contraataque
+MythrilBrawlers | Escarcha, y carámbanos que caen sobre los congelados | Golpea el suelo: una hilera de hielo avanza
+HallowedKnuckles | Los críticos estallan en luz; haz clic cuando el puño brilla y sale un destello exacto |
+NightfallGauntlets | Ichor; tu sombra se pone detrás del enemigo y repite cada golpe |
+PlaguebringerFists | Ponzoña; toca cinco puntos y la figura estalla al 390% |
+LuminiteKnuckles | El golpe atrae a los enemigos | El golpe empuja: haz los dos a uno y chocan
+EternalFury | Llama sombría; cada golpe suma Furia y a las diez tienes seis brazos más |
+WoodenShield | Cada tercer pulso lanza astillas | Empuja a quien tengas delante
+IronShield | Cada pulso que acierta suma 1 de defensa, 8 como máximo | Lánzalo: rebota entre 3 enemigos
+GlacialShield | Frena, escarcha y congela | Móntalo como un trineo y embiste
+HolyShield | Te cura a ti y a tu equipo dentro del aura | Plántalo: una cúpula de luz durante 8 s
+CorruptShield | Cada pulso quita 4 de armadura, hasta cinco veces | STRUCK: sus fauces atrapan a quien te golpeó
+EmberShield | Prende a los enemigos; cada cuarto pulso lanza brasas | Golpéalo contra el suelo: un anillo de fuego
+TrainingShield | La Guardia sube un 25% más rápido | PARRY justo antes del golpe: vuelve multiplicado por 4
+MythrilBulwark | Escarcha; los pulsos seguidos pegan cada vez más | Suelta en una ola los golpes que aguantó
+HallowedBulwark | Infierno maldito, y una estrella al enemigo más lejano | RAISED: los disparos pequeños vuelven como luz
+NightfallBarrier | Ichor; de noche llega más lejos y pega más | Pasas por lo oscuro hasta la espalda del enemigo
+PlaguebringerWall | Ponzoña, y una Plaga con la que reciben más daño | Hace crecer un muro vivo durante 6 s
+LuminiteBarrier | Ichor; el aura respira como la marea | LOWER IT en la cresta: lanza una luna llena
+EternalAegis | El aura más grande: la Represalia devuelve más, al doble de distancia | Cuatro pétalos que ningún disparo pasa
+ManaSpark | Cada hechizo deja una luz sobre tu cabeza, 4 como máximo | Lánzalas gratis; las 4 vuelan como una estrella
+StarlitWand | Las estrellas quedan donde apuntas, unidas por una línea que corta; la 5.ª estalla |
+ReveniteScepter | Clavos, 4 como máximo, con rayos entre ellos | Arráncalos todos
+WellspringTome | Su copa se llena mientras no lanzas; el siguiente hechizo la vacía entera |
+InfinityTome | Los talismanes se pegan al enemigo, 6 como máximo | Quémalos todos; con el 6.º se cierra un sello
+ArcaneSiphon | | HOLD: hasta 3 enemigos en hilos que beben maná para ti
+RecursionScepter | Cristales que persiguen | Parte en dos cada cristal que vuela, hasta 3 veces
+NullsteelScepter | | HOLD: una bola de metal del alma se balancea desde tu cursor
+Loopstaff | Un anillo que golpea al ir y al volver; atrápalo y pega más |
+BoundlessOrb | | HOLD: un agujero que arrastra enemigos y crece; suelta y estalla
+CodexOfTheInfinite | | HOLD: se abren puertas detrás de ti, 9 como máximo; suelta y llueven
+InitiatesGrimoire | Clavos que se quedan en el enemigo y lo maldicen, hasta 5 | Un martillo los hunde todos
+EclipseStaff | Un sol negro sobre ti lanza rayos y crece con cada uno | El sol cae donde apuntas
+VoidRod | Atraviesa a 3 enemigos y los arrastra | Abre una boca del vacío: entra por una y sale por la otra
+ForbiddenTome | | HOLD: se abren unas fauces bajo el cursor; suelta y se cierran
+AbyssalCodex | Un cráneo lento que crece al volar | Muerde justo donde está
+CursedApprenticeTome | Cada hechizo es una palabra: ALTO, CAE, RÓMPETE | Trágate una palabra y di la siguiente
+GrimoireOfSin | Salta entre enemigos y gira la rueda de los siete pecados | Comete el pecado que está arriba
+CursedStaff | Las llamas se quedan donde apuntas: dibuja un círculo y se cierra | Cierra el círculo ya
+TomeOfTheAbyss | | HOLD: tres tentáculos sujetan a los enemigos y aprietan
+DoomOrb | Suelta una bestia encadenada: 3 mordiscos por hechizo | Tráela de vuelta con lo que haya mordido
+BookOfCollapse | Dos páginas gigantes se cierran sobre el enemigo y atraen a los demás |
+ScepterOfTheEnd | Un reloj de arena sobre cada enemigo: al golpe 10 cae una hoja | Caen todas las sentencias a la vez
+NecronomiconOfEternia | Lo que mata se levanta como un espectro que caza | Con 100 de Corrupción: un dominio donde nada falla
+ApprenticeWand | | HOLD y dibuja una línea en el aire: el hechizo la recorre
+EmberSpark | Fuego: haz clic y el polvo que colgaste estalla | Cuelga hasta 4 nubes de polvo de brasa
+GaleScepter | Viento: una hoja que rebota y te lanza a TI al otro lado |
+BorealStaff | | HOLD: hasta 6 lanzas de hielo detrás de ti; suelta y salen. Agua
+GraniteCore | Tierra: hasta 5 piedras giran a tu alrededor y paran disparos pequeños | Lánzalas todas
+SparkRod | Fuego: petardos que rebotan y se encienden entre ellos |
+MagmaTome | Fuego: lava en arco que corre por el suelo |
+ElementalSageScepter | Dos elementos distintos en un enemigo REACCIONAN | Lanza los cuatro a la vez
+ElementalApprenticeStaff | Tu elemento, como una bola que vuelve: batéala y la tercera estalla |
+StormOrb | Viento: una nube lanza rayos y se carga | Un gran rayo que salta
+HurricaneStaff | | HOLD: un tornado sigue tu cursor; suelta y estalla. Viento
+PhoenixStaff | | HOLD: guías un ave de fuego; deja un huevo y vuelve a nacer. Fuego
+GlacialScepter | Agua: un cristal de invierno | Un muro de hielo; rómpelo y sale volando en pedazos
+GrimoireOfFiveElements | Cuatro sellos sobre tu cabeza: su ORDEN decide el quinto hechizo | Pasa la página
+SeismicScepter | | HOLD: algo cava hasta tu cursor; suelta y sale una corona de roca. Tierra
+CataclysmStaff | | HOLD: se abre un círculo en el cielo; suelta y cae un cometa de tu elemento
+HeartOfGaia | Tu elemento; cada hechizo hace crecer el árbol | Planta el Árbol del Mundo
+HuntersBranch | Más rápido corriendo, más recto si estás quieto | Salta hacia atrás soltando 2 flechas
+WindWhisper | Las flechas ganan velocidad al volar | HOLD: siguen tu cursor
+TrainingBow | | HOLD y suelta justo cuando la cuerda hace clic: 135%
+JungleStinger | La flecha se queda como una colmena; las siguientes le sacan avispas |
+FalconBow | Cada tercera flecha es un halcón que se queda contigo | Silba: caen todos en picada
+WoodlandLongbow | Pega más cuanto más lejos esté el enemigo | Dispara al cielo: cae sobre el cursor, por encima de cualquier muro
+CorruptHunter | Ichor; una flecha en el suelo salta bajo el enemigo más cercano |
+CrimsonHunter | Las flechas quedan en el enemigo con hilos de sangre | Arráncalas y bebe
+ReveniteLongbow | Una flecha pesada | HOLD: una estaca que clava al enemigo en la pared
+MoltenLongbow | Una flecha en el suelo levanta una cortina de fuego: dispara a través de ella |
+MythrilPrecisionBow | Acierta en el anillo donde está clavada tu flecha: la quinta lo atraviesa |
+Frostpiercer | 4 flechas encierran al enemigo en hielo; la siguiente lo rompe |
+Longbow | | HOLD quieto: 3 respiraciones, hasta el 360%
+NullsteelRepeater | Una ballesta rápida | Un virote con cable: te lleva a ti o trae al enemigo
+ChlorophyteSniperBow | Las flechas echan raíces; dale a uno enraizado y les das a todos | Tira de las raíces
+EclipseRecurve | Soles; un sol y una luna juntos hacen un eclipse | Suelta lunas, que atraviesan a 4 enemigos
+DragonboneBow | Un dragón fantasma con cada flecha | HOLD: dos dragones, 280% cada uno, a través de los muros
+TempleJudgement | Las flechas en el suelo son pilares con rayos de sol entre ellos | Pon un pilar en el aire
+CelestialHorizon | Tus flechas suben y caen como estrellas | Abre el anillo de estrellas en el cursor
+EternalHorizon | Cada tercer Disparo Perfecto es una Flecha Constelación | HOLD: un solo tiro corta el cielo, 1000%
+RattlerSMG | Supresión: una bala de cada cinco envenena | La víbora ataca y se queda en su enemigo
+TwinDerringer | Pistolas: el arma izquierda. Altérnalas para acelerar | El arma derecha
+ScrapPistol | Pistola: 8 balas; vacía, la lanzas y estalla | Lánzala ya
+Chatterbox | Escopeta: a quien está pegado a la boca lo muerde | Los dos cañones: 8 perdigones
+HellfireRepeater | Rifle: fuego en cada bala | Tira de la palanca: un anillo de fuego y un tiro más fuerte
+Autoloader | Escopeta: 5 perdigones, 7 en el aire | El disparo te lanza al lado contrario, dos veces
+TrainingPistol | Pistola | Duelo: cuando el reloj hace clic, DESENFUNDA al 600%
+MythrilRipper | Revólver: los puntos débiles se ven un 30% más grandes | Dispara todas las balas de golpe
+TwinVortexSMG | Supresión: dos armas, y una te cubre la espalda | Gun kata: en todas direcciones a la vez
+FrostSweeper | Escopeta: seis perdigones de escarcha | Un muro de hielo; dispárale y sale volando
+Suppressor | Pistola: deja de disparar y te desvaneces; el tiro desde la sombra pega 500% |
+ChlorophyteAutogun | Rifle: los puntos débiles sueltan esporas | Planta una flor que dispara contigo
+SpectralShredder | Rifle: las balas atraviesan muros | Deja tu fantasma; otra vez y cambias de sitio con él
+StormMinigun | Supresión: se junta una tormenta sobre ti; completa, suéltala al 1400% | Gira los cañones
+VortexRipper | Rifle: balas muy rápidas | Estasis: hasta 9 se paran en el aire y luego salen todas
+SingularityBarrage | Supresión: se abren cañones detrás de ti, 5 como máximo | Se derrumban en el cursor
+ExperimentalPlasmaShotgun | Cinco gotas de plasma | Bombéala, hasta 3 veces: 5 gotas más cada una
+PulseLauncher | Cargas que se pegan, hasta 10 | Hazlas estallar todas
+ExperimentalPhotonRifle | Luz que rebota en los muros y deja hilos | Enciende cada hilo como un rayo
+SparkCarbine | Moverte la carga: los tiros cargados saltan | Suelta la carga como un trueno, hasta el 600%
+TeslaRepeater | Un chorro de cuentas cargadas | Nodos en el aire que lanzan las cuentas como rayos
+CoilPistol | Dispara a una moneda en el aire: hasta el 500% | Lanza una moneda, 3 en el aire
+ElectromagneticRifle | Los dardos vuelven norte o sur a los enemigos, y los dos chocan | Da la vuelta a los imanes
+UnstablePlasmaCannon | | HOLD para cargar, 500% en el rojo; si te pasas, te estalla en las manos
+RailgunPrototype | Lento y exacto | Plántalo: 500% a través de todo
+PulseSMG | Un arma pequeña con una caldera grande | Suelta el vapor: hasta el 700% y 20 de calor menos
+PlasmaCarbine | Gotas pegajosas: la 10.ª las hace estallar todas al 250% |
+EnergySidearm | Cada 8.º tiro el cargador sale volando: dispara cuando encaja, 200% |
+LaserRifle | Cada 3.er tiro dibuja una línea en el suelo que se levanta |
+BeamPistol | De cerca el rayo es un sable: 160% a todos |
+RailgunMkII | Varillas de acero que quedan clavadas, hasta 6 | El imán: vuelven todas a través de los enemigos
+PlasmaShotgun | Su fogonazo se come los disparos que tiene delante y te los da |
+TeslaCannon | Rayo que salta a dos enemigos más | Una bola lenta de trueno
+IonRifle | Proyectiles que se curvan hacia el enemigo | Tras 8 aciertos: un rayo del satélite
+PulseAccelerator | Más rápido con cada tiro seguido | Cambia de marcha con la aguja en el verde
+HyperBeam | Un rayo rápido que atraviesa | HOLD hasta 12 tiros y suéltalos como una ola
+QuantumRifle | Proyectiles guiados que dejan una puerta donde acaban | Cruza la puerta más cercana
+PhotonBlaster | | HOLD en tres pasos: 260%, 560%, 1040%
+ArcCannon | | HOLD sobre un enemigo: un chorro que muerde cada vez más
+FusionRifle | Se calienta mucho y paga pasada la línea roja | HOLD: salen 7 celdas juntas
+NovaCannon | Cada tiro es una estrella que muere al chocar | Un sol pequeño que crece: dispárale
+NeutronLauncher | Estrellas guiadas que atraen enemigos | Una estrella pesada: dale 6 y se derrumba
+CelestialBeam | Cada octavo tiro hace caer una estrella | Un prisma: tus rayos salen en siete colores
+EterniaReactorCannon | Sigue disparando y se abren dos cañones sobre tus hombros |
+AntimatterCannon | Antimateria: la explosión crece con tu calor | Materia: donde se juntan las dos, 300%
+SingularityRifle | Un tiro a través de todo; cada quinto abre un pozo | Un agujero que traga disparos y los escupe
+StellarRailgun | A cada enemigo que golpea lo golpea otra vez | Junta 4 tiros en uno: 760%
+WispLantern | WISP: un enjambre que muerde por todos lados | Una gran llama lanzada al cursor
+SpiritBanner | SOLDIER: un muro de escudos que para disparos |
+ConstructCore | CONSTRUCT: sube sobre el enemigo y le cae encima |
+FusionMatrix | GOLEM: sujeta al enemigo y aprieta, sin contar su armadura |
+SentinelBeacon | SENTINEL: un anillo de hilos que electrocuta lo que queda dentro |
+PhantomReliquary | LANCER: dos filas que se cruzan en el enemigo | Marca a uno: cargan todos al 200%
+SingularityCore | WRAITH: sale de la propia sombra del enemigo |
+FusionWhip | Dos invocaciones golpean juntas un momento |
+FusionLash | Cada latigazo junta un alma, hasta 5 | Deja caer la bola de almas
+LegionLash | Un jinete fantasma con cada latigazo; cada 4.º, una fila de 5 |
+TrainingWhip | Solo la punta restalla: 160% ahí |
+LeatherLash | Marca enemigos y debilita a las bestias por domar | El lazo: arrastra a un enemigo pequeño hasta tus pies
+ThornLash | Veneno; las púas que fallan echan raíz | Una ráfaga de 5 púas venenosas
+ReveniteLash | Una cuerda a tu criatura más cercana, que vuela contra el enemigo |
+BloodfangWhip | Muerde al ir y desgarra al volver; los marcados sangran |
+MoltenLash | Prende a los marcados | HOLD: un anillo de fuego que crece; suelta y azota
+NullsteelLash | Su punta sale detrás del enemigo, hasta a 24 casillas, a través de los muros |
+TamerWhistle | Llama a tu manada, el líder primero | El Establo. HOLD: vienen a tu lado, sin daño durante 3 s
+BeastWhip | Cura a tus criaturas un 6%; dos de ellas saltan sobre el enemigo |
+BeastcallerWhip | Cura un 8%. Hacia arriba, adelante o abajo: tres órdenes para la manada |
+FeralLash | Dos látigos; donde se cruzan, un corte del 35% más |
+WildmendLash | Cura un 10% y abre flores que siguen curando |
+SavageLash | Hace sangrar y envenena | HOLD: se enrosca en el enemigo y aprieta
+AlphasLash | Un lobo fantasma: cada 3.er latigazo muerde al 140% y la manada salta |
+ScoutDroneKit | SCOUT: ilumina al enemigo y los tiros de todos los drones se curvan hacia él |
+RepeaterDroneKit | REPEATER: pasa sobre el enemigo disparando 5 tiros |
+TeslaDroneKit | TESLA: una valla de rayos entre dos de ellos |
+PlasmaDroneKit | PLASMA: un bombardero, dos bombas por pasada |
+RailDroneKit | RAIL: un francotirador cuyo tiro atraviesa a 3 enemigos |
+MissileDroneKit | MISSILE: tres misiles que buscan y estallan |
+OmegaDroneKit | OMEGA: una cuña que nunca deja de disparar | 3 o más se unen en una NAVE DE GUERRA durante 6 s
+TechWhip | Una garra: recoge chatarra y la lanza con el siguiente latigazo |
+CircuitLash | Se queda enchufado: la corriente va del enemigo a tus drones |
+OmegaLash | Marca al enemigo para toda la flota | HOLD: dibuja una ruta y 5 drones la vuelan disparando
+
+= sets
+Steelbound | +3 de Combo máximo, y la ventana del Combo dura 1 s más
+Hemocarnage | El Crimson Trail sube un 60% más rápido
+Gorewrought | +20% de daño a los que sangran, tus heridas duran 3 s más y Crimson Execution pega el doble
+Carnifex | El Crimson Trail sube un 30% más rápido y haces +25% de daño a los que sangran. Crimson Execution pega un 150% más y cada enemigo que mata devuelve 15
+Soulstone | +6% de daño para la clase de tu Alma
+Animite | +10% de daño para la clase de tu Alma y +2 de defensa
+Revenite | +14% de daño y +5% de crítico para la clase de tu Alma, y +4 de defensa
+Wraithite | +16% de daño para la clase de tu Alma y +4 de defensa
+Aetherium | +22% de daño y +6% de crítico para la clase de tu Alma, y +6 de defensa
+Nullsteel | +30% de daño y +10% de crítico para la clase de tu Alma, y +8 de defensa
+Ironknuckle | +8 de Combo máximo, y dura 2 s más
+Ironchain | +6 de Combo máximo; un golpe recibido te quita un cuarto del Combo en vez de la mitad, y el Remate devuelve un cuarto de lo que gasta
+Titanfist | +10 de Combo máximo y 2 s más de ventana. Tus Puertas duran un 25% más y queman un 25% más; el Gancho pega un 50% más y llega 4 casillas más lejos
+Wardplate | Tu aura pega un 25% más y llega más lejos
+AegisBulwark | +35% de daño y +20% de radio del aura. El aura crece con la Defensa
+Rampart | Tu Bastión dura un 25% más y la Represalia llega un 25% más lejos; la Guardia sube un 20% más rápido
+Emberweave | -14% de coste de maná, y el maná vuelve mucho más rápido
+Manaweave | Tu pozo sube un 20% más rápido y baja un 20% más lento
+Everflow | Con el pozo rebosando: los hechizos cuestan un 20% menos y pegan un 12% más
+Boundless | Tu Sobrecarga dura un 25% más, pega un 10% más y deja un cuarto más del pozo
+Ritualist | Con Energía Maldita: recuperas 2 más por segundo, y tus hechizos de maldición dejan Llama sombría
+Hexbinder | Tras un Burst tu Corrupción vuelve un 20% más rápido, y recuperas 1 Energía más por segundo
+Blightweave | +40 de Corrupción puesta, y el Collapse empieza 10 puntos más arriba
+Ruinsworn | El poder de tu Burst es un 15% más fuerte, dura un 15% más y devuelve 20 Energía más
+Attuner | Cada hechizo llena tu Enlace un 25% más, y el Enlace sube 1 por segundo solo
+Prismatic | La maestría de tu elemento crece el doble de rápido, y el Surge que deja tu infusión dura 3 s más
+Quintessence | Tus proyectiles infundidos pegan un 25% más, la infusión dura un 15% más y deja 20 de Enlace
+HuntersGarb | La Concentración sube un 30% más rápido
+Stalker | Tus flechas pegan un 10% más a tu presa, y cada una que la acierta llena un 50% más de Concentración
+HawkeyeGarb | La Concentración sube un 40% más rápido, y tras el Ojo de Halcón la tecla descansa 2 s menos
+Sunhawk | Tu Ojo de Halcón dura 1 s más y sus Disparos Perfectos pegan un 15% más; al cerrarse quedan 30 de Concentración
+Duelist | Tus balas ven los puntos débiles un 20% más grandes, y cada verbo suyo dura un 20% más
+GunslingerRig | El punto débil que aciertas queda en cicatriz un 35% menos
+Marshal | El disparo llamado de Dead Eye pega un 50% más, y el verbo que hace dura un 50% más
+Coilwright | La Descarga está lista con un 10% menos de calor, y al enfriarte lo guardado baja a la mitad de velocidad
+ReactorSuit | Tus disparos de energía calientan un 15% menos, así caben más, y la Descarga paga un 20% más
+FusionExo | La línea roja empieza un 10% antes, y una SOBRECARGA multiplica por 0,25 más
+Packmaster | +2 invocaciones, y las marcas de tu látigo muerden más
+Herald | El Mando sube un 25% más rápido, y el enemigo que marcas lo llena una vez más (x3 en vez de x2)
+LegionRegalia | Tu Ascensión dura 1 s más, y sus ecos llevan un 10% más del golpe
+Ascendant | +2 huecos de invocación, y en la Ascensión tus invocaciones ignoran 10 de defensa más
+Wildstalker | La Ferocidad sube un 25% más rápido, y cada presa que muere sangrando da 5 más
+Alphahide | Tus criaturas tienen un 20% más de vida, y tus látigos de domador curan un 30% más
+Primeval | +2 huecos de invocación, y la PRIMAL FORM pega un 20% más y dura 2 s más
+Salvager | La chatarra llena la barra un 25% más rápido, y vuela hacia ti desde un 50% más lejos
+Exoframe | Las placas del traje son un 20% más gruesas, y dura 2 s más
+Dreadnought | +2 huecos de invocación, y el arma y las torretas del traje pegan un 10% más
+
+= accessories
+BloodletterBand | El Crimson Trail sube un 30% más rápido con cada herida
+HemophageSigil | El Crimson Trail sube un 35% más rápido; +5% de daño cuerpo a cuerpo
+CrimsonChalice | El Crimson Trail sube más rápido, y tus críticos te devuelven vida
+CrimsonReliquary | El Crimson Trail sube un 80% más rápido, +5% de daño y +12% de crítico cuerpo a cuerpo. Regenera vida despacio y roba un poco de vida
+SanguineCovenant | El Crimson Trail sube un 130% más rápido, +17% de daño y +12% de crítico cuerpo a cuerpo, +12 de defensa. Regenera vida despacio y roba un poco de vida. +5 de Combo máximo y 1,5 s más; tu aura pega un 20% más y llega un 15% más lejos
+SoulOfSteel | Para cualquier Guerrero. +6% de daño cuerpo a cuerpo, +3% de crítico, +4 de defensa
+ChainboundPauldron | Para cualquier Guerrero. +6% de daño cuerpo a cuerpo, +5 de defensa. Cuando te golpean, sus cadenas responden: tu siguiente golpe o pulso de escudo en 3 s hace un 50% más de daño
+EternalBulwark | La pieza final del Guerrero: sirve a TODAS sus mecánicas a la vez (Combo, Crimson Trail y aura), así que encaja con cualquier subclase
+BrawlersWraps | +3 de Combo máximo y una ventana más larga antes de perderlo
+ChainBreaker | +8 de Combo máximo
+EndlessRhythm | La ventana del Combo dura 3 s más: esquiva y recolócate sin perder la cadena
+UnbrokenWraps | +11 de Combo máximo y 3 s más de ventana, +8% de velocidad y +8% de daño cuerpo a cuerpo
+IronCovenant | +16 de Combo máximo y 4,5 s más de ventana, +8% de velocidad y +20% de daño cuerpo a cuerpo, +12 de defensa. El Crimson Trail sube un 30% más rápido; tu aura pega un 20% más y llega un 15% más lejos
+BulwarkCharm | Tu aura llega un 12% más lejos. +4 de defensa
+AegisCore | +30% de daño del aura. El aura ya crece con la Defensa, así que la que da esta pieza cuenta dos veces
+ResonatingWard | El aura late un 30% más rápido y llega un 25% más lejos
+Wardstone | Tu aura pega un 30% más, late un 30% más rápido y llega un 25% más lejos; +13 de defensa. La Guardia sube un 15% más rápido
+AdamantCovenant | Tu aura pega un 50% más, late un 30% más rápido y llega un 40% más lejos; la Guardia sube un 15% más rápido; +12% de daño cuerpo a cuerpo, +25 de defensa. La Represalia pega un 25% más; +5 de Combo máximo y 1,5 s más; el Crimson Trail sube un 30% más rápido
+StarwellCharm | +10 de maná máximo; los hechizos cuestan un 5% menos. Infinity Mage: tu pozo baja un 15% más lento
+SiphonRing | +20 de maná máximo; los hechizos cuestan un 5% menos. Infinity Mage: tu pozo sube un 25% más rápido y baja un 15% más lento
+OverloadCore | +10 de maná máximo; +6% de daño mágico; los hechizos cuestan un 5% menos. Infinity Mage: la Sobrecarga dura un 20% más y su eco lleva un 10% más; tu pozo baja un 15% más lento
+InfinityLoop | +20 de maná máximo; +6% de daño mágico; los hechizos cuestan un 5% menos. Infinity Mage: tu pozo sube un 25% más rápido y baja un 15% más lento; la Sobrecarga dura un 20% más y su eco lleva un 10% más. Un 15% más del pozo sobrevive a la Sobrecarga
+BoundlessCovenant | +20% de daño mágico, +80 de maná máximo; los hechizos cuestan un 5% menos. Infinity Mage: el pozo sube un 25% más rápido, baja un 15% más lento y pesa un 5% más en cada hechizo; la Sobrecarga dura un 20% más, pega un 10% más, su eco lleva un 10% más y un 15% más del pozo le sobrevive
+SoulOfEmber | Para cualquier Mago. +6% de daño mágico, +40 de maná, y el maná vuelve más rápido
+CrownShard | Para cualquier Mago. +6% de daño mágico, +4% de crítico mágico. Cuando te golpean, su runa despierta: durante 3 s tus hechizos cuestan la mitad
+EternalGrimoire | La pieza final del Mago: sirve a todas sus mecánicas a la vez (elementos, Corrupción, el peaje de los no muertos y el pozo, que pesa un 5% más). Con el Infinity Loop, la Ruinstone o el Elemental Nexus forja un pacto
+WeakCurse | Solo ata a un Cursed Mage. +20 de Corrupción puesta. Maldición: -2 de defensa
+BloodCurse | Solo ata a un Cursed Mage. +45 de Corrupción puesta. Maldición: -20 de vida máxima
+CursedTalisman | Solo ata a un Cursed Mage. +25 de Corrupción puesta. Maldición: -10% de velocidad al moverte
+PactSeal | Solo ata a un Cursed Mage. +60 de Corrupción puesta. Maldiciones: -10% de velocidad al moverte; las pociones de vida curan un 25% menos
+BlightedHeart | Solo ata a un Cursed Mage. +60 de Corrupción puesta. Maldiciones: -10% de velocidad al moverte; -30 de vida máxima
+Ruinstone | Solo ata a un Cursed Mage. +95 de Corrupción puesta. Maldiciones: -10% de velocidad al moverte; las pociones de vida curan un 25% menos; -30 de vida máxima
+RuinCovenant | +14% de daño mágico, +60 de maná máximo. Cursed Mage: +130 de Corrupción puesta. Maldiciones (solo del Cursed Mage): -10% de velocidad al moverte; las pociones de vida curan un 25% menos; -30 de vida máxima
+AttunementCharm | +5% de daño mágico. Elementalist: cada hechizo llena tu Enlace un 10% más
+ElementalPrism | +9% de daño mágico. Elementalist: la maestría de tu elemento crece la mitad más rápido, y cada hechizo llena tu Enlace un 10% más
+PrimalConvergence | +12% de daño mágico y +40 de maná máximo. Elementalist: el Surge que deja tu infusión dura 4 s más, y cada hechizo llena tu Enlace un 10% más
+ElementalNexus | +16% de daño mágico y +40 de maná máximo. Elementalist: la maestría de tu elemento crece la mitad más rápido y cada Surge dura 4 s más; cada hechizo llena tu Enlace un 10% más. Tu infusión dura un 20% más
+PrimordialCovenant | +30% de daño mágico y +100 de maná máximo. Elementalist: la maestría de tu elemento crece un 75% más rápido y cada Surge dura 6 s más; cada hechizo llena tu Enlace un 10% más; tu infusión dura un 20% más y sus proyectiles pegan un 25% más
+HuntersLens | La Concentración sube un 25% más rápido. +4% de crítico a distancia
+FalconEye | +6% de daño y +4% de crítico a distancia; la Concentración sube un 25% más rápido. Archer: tu Ojo de Halcón dura 1 s más y sus Disparos Perfectos pegan un 15% más
+SteadyNerve | +4% de daño, +4% de crítico a distancia y +5 de defensa; la Concentración sube un 25% más rápido. Archer: un golpe te quita un 65% menos de Concentración, y cada flecha que acierta a tu presa llena un 25% más
+HuntmastersScope | +10% de daño, +4% de crítico a distancia y +5 de defensa; la Concentración sube un 25% más rápido. Archer: tu Ojo de Halcón dura 1 s más y sus Disparos Perfectos pegan un 15% más; un golpe te quita un 65% menos de Concentración, y cada flecha que acierta a tu presa llena un 25% más. Tras el Ojo, la tecla descansa 1 s menos
+HuntCovenant | +24% de daño, +12% de crítico a distancia y +5 de defensa; la Concentración sube un 62,5% más rápido. Archer: tu Ojo de Halcón dura 1 s más y sus Disparos Perfectos pegan un 30% más; un golpe te quita un 65% menos de Concentración; cada flecha que acierta a tu presa llena un 25% más y le pega un 10% más; tras el Ojo la tecla descansa 1 s menos
+SoulOfTheHunt | Para cualquier Ranger. +6% de daño a distancia, +3% de crítico, +5% de velocidad al moverte
+Chainstring | Para cualquier Ranger. +6% de daño y +4% de crítico a distancia. Cuando te golpean, se tensa: tu siguiente disparo en 3 s hace un 50% más de daño, y una flecha o bala atraviesa a todos los enemigos
+EternalSight | La pieza final del Ranger. +14% de daño y +8% de crítico a distancia. Energy Gunner: tus disparos de energía calientan un 15% menos y la Descarga paga un 10% más. Archer: la Concentración sube un 30% más rápido y los Disparos Perfectos pegan un 15% más. Gunslinger: tus balas ven los puntos débiles un 15% más grandes y cada verbo dura un 10% más
+RecoilDamper | +5% de velocidad de ataque a distancia. Gunslinger: tus balas ven los puntos débiles un 15% más grandes
+HotStreakRig | +5% de velocidad y +6% de daño a distancia. Gunslinger: tus balas ven los puntos débiles un 15% más grandes, y el que aciertas queda en cicatriz un 20% menos
+DeadEyeRegulator | +5% de velocidad y +6% de crítico a distancia. Gunslinger: tus balas ven los puntos débiles un 15% más grandes; Dead Eye descansa 1 s menos, y cada verbo dura un 15% más
+QuickdrawHolster | +5% de velocidad, +6% de daño y +6% de crítico a distancia. Gunslinger: tus balas ven los puntos débiles un 15% más grandes y quedan en cicatriz un 20% menos; cada verbo dura un 15% más. Dead Eye descansa 2 s menos
+DuelCovenant | +5% de velocidad, +20% de daño y +14% de crítico a distancia. Gunslinger: tus balas ven los puntos débiles un 30% más grandes y quedan en cicatriz un 20% menos; cada verbo dura un 25% más; Dead Eye descansa 2 s menos y su disparo llamado pega un 20% más
+CoolantRig | +4% de crítico a distancia. Energy Gunner: tus disparos de energía calientan un 10% menos, así caben más antes del rojo
+HeatSinkArray | +10% de crítico a distancia. Energy Gunner: tus disparos calientan un 10% menos, y al enfriarte lo guardado baja un 25% más lento
+RefractoryPlating | +4% de crítico a distancia y +6 de defensa. Energy Gunner: tus disparos calientan un 10% menos, y el sobrecalentamiento quema la mitad
+ArcCondenser | +10% de crítico a distancia y +6 de defensa. Energy Gunner: tus disparos calientan un 10% menos; al enfriarte lo guardado baja un 25% más lento; el sobrecalentamiento quema la mitad. La Descarga paga un 15% más
+ReactorCovenant | +14% de daño, +18% de crítico a distancia y +6 de defensa. Energy Gunner: tus disparos calientan un 23,5% menos; al enfriarte lo guardado baja un 25% más lento; el sobrecalentamiento quema la mitad; la Descarga paga un 45% más
+CommandersSigil | +5% de daño de invocación. Advanced Summoner: el Mando sube un 30% más rápido
+LegionStandard | +1 invocación y +5% de daño de invocación. Advanced Summoner: el Mando sube un 30% más rápido, y los ecos de la Ascensión llevan un 10% más del golpe
+OverclockGovernor | +1 invocación y +5% de daño de invocación. Advanced Summoner: el Mando sube un 30% más rápido, y la Ascensión dura 1 s más
+WarlordsBanner | +2 invocaciones y +5% de daño de invocación. Advanced Summoner: el Mando sube un 30% más rápido; la Ascensión dura 1 s más y sus ecos llevan un 10% más del golpe. Tras la Ascensión, la tecla descansa 2 s menos
+HostCovenant | +19% de daño de invocación y +4 invocaciones. Advanced Summoner: el Mando sube un 69% más rápido; la Ascensión dura 1 s más, sus invocaciones pegan un 10% más y sus ecos llevan un 15% más del golpe; después, la tecla descansa 2 s menos
+SoulOfThePack | Para cualquier Invocador. +6% de daño de invocación, +1 invocación
+Whipclaw | Para cualquier Invocador. +6% de daño de invocación. Cuando te golpean, espolea a tu manada: durante 3 s tus invocaciones, centinelas y látigos hacen un 50% más de daño
+EternalCrown | La pieza final del Invocador: +14% de daño de invocación y +2 invocaciones. Beast Tamer: la Ferocidad sube un 30% más rápido y la PRIMAL FORM pega un 12% más. Tech Summoner: la chatarra llena la barra un 30% más rápido y las placas del traje son un 10% más gruesas. Advanced Summoner: el Mando sube un 30% más rápido y los ecos de la Ascensión llevan un 5% más del golpe
+AlphasFang | +5% de daño de invocación. Beast Tamer: la Ferocidad sube un 30% más rápido
+BeastlordsCollar | +5% de daño de invocación y +1 invocación. Beast Tamer: la Ferocidad sube un 30% más rápido, y tus criaturas tienen un 10% más de vida
+PrimalTotem | +5% de daño de invocación y +1 invocación. Beast Tamer: la Ferocidad sube un 30% más rápido, y la PRIMAL FORM pega un 10% más
+WildheartMantle | +5% de daño de invocación y +2 invocaciones. Beast Tamer: la Ferocidad sube un 30% más rápido; tus criaturas tienen un 10% más de vida; la PRIMAL FORM pega un 10% más, y después la tecla descansa 2 s menos
+WildCovenant | +19% de daño de invocación y +4 invocaciones. Beast Tamer: la Ferocidad sube un 69% más rápido; tus criaturas tienen un 10% más de vida; la PRIMAL FORM pega un 22% más y dura 2 s más, y después la tecla descansa 2 s menos
+CapacitorBank | +5% de daño de invocación. Tech Summoner: la chatarra llena la barra un 30% más rápido
+FusionCapacitor | +5% de daño de invocación y +1 invocación. Tech Summoner: la chatarra llena la barra un 30% más rápido, y el traje dura 2 s más
+ReactivePlating | +5% de daño de invocación y +1 invocación. Tech Summoner: la chatarra llena la barra un 30% más rápido, y las placas del traje son un 10% más gruesas
+AssemblyCore | +5% de daño de invocación y +2 invocaciones. Tech Summoner: la chatarra llena la barra un 30% más rápido; el traje dura 2 s más y sus placas son un 10% más gruesas, y después la tecla descansa 2 s menos
+MachineCovenant | +19% de daño de invocación y +4 invocaciones. Tech Summoner: la chatarra llena la barra un 69% más rápido; el traje dura 2 s más, sus placas son un 20% más gruesas y su arma y sus torretas pegan un 10% más; después, la tecla descansa 2 s menos
+
+= how
+KS    | Se queda quieto entre salto y salto: pégale ahí, y limpia los slimes pequeños | Súbete a una plataforma y dispárale hacia abajo | Quédate en una plataforma y no le quites el látigo al Rey
+EYE   | Viene hacia ti: pégale en el giro tras cada embestida | Dispara mientras flota y corre de lado cuando embiste | Corre de lado por una plataforma larga y no le quites el látigo
+EVIL  | Devorador: ponte por donde pasa su cuerpo. Cerebro: primero los Creepers | Devorador: dispara a lo largo de su cuerpo. Cerebro: primero los Creepers | Devorador: dale a cualquier segmento. Cerebro: primero los Creepers
+BEE   | Embiste en línea recta: salta y pégale cuando pasa | Esquiva sus embestidas arriba y abajo, y dispara mientras flota | Pelea a cielo abierto: limpia su colmena antes de despertarla
+SKEL  | Primero las manos, luego la cabeza. Acaba antes del amanecer | Primero las manos, luego la cabeza. Acaba antes del amanecer | Marca una mano, luego la otra, luego la cabeza. Acaba antes del amanecer
+DEER  | Quédate cerca: lejos de todos no se le puede hacer daño. Sal de las púas de hielo | No corras lejos: lejos de todos no se le puede hacer daño | No corras lejos: lejos de todos no se le puede hacer daño
+P1    | Copia TU clase. Sus ataques van en orden y luego descansa con el núcleo al aire: pégale ahí | Copia TU clase. Sus ataques van en orden y luego descansa con el núcleo al aire: dispárale ahí | Copia TU clase. Sus ataques van en orden y luego descansa con el núcleo al aire: azótalo ahí
+WALL  | Un puente largo por el Inframundo, y nunca dejes de caminar | Un puente largo por el Inframundo; apunta a los ojos | Un puente largo por el Inframundo; no le quites el látigo a la boca
+QS    | Aterriza entre salto y salto: ese es tu momento. A media vida vuela | Ten una plataforma por encima de ella; a media vida vuela | Márcala a ella, no a sus slimes. A media vida vuela
+TWINS | De uno en uno: Spazmatism se acerca solo | De uno en uno: primero Retinazer, que nunca deja de disparar | Marca a uno hasta que caiga, luego al otro
+DEST  | Cada segmento que pasa es un golpe. Sus sondas sueltan corazones | Lo que atraviesa le da a muchos segmentos. Sus sondas sueltan corazones | Marca cualquier segmento y quédate arriba. Sus sondas sueltan corazones
+PRIME | Ve a la cabeza, los brazos pueden esperar. Solo de noche | Ve a la cabeza, los brazos pueden esperar. Solo de noche | Marca la cabeza, no los brazos. Solo de noche
+P2    | Se despierta con el Awakened Soul Core, cuando han caído los 3 jefes mecánicos | Se despierta con el Awakened Soul Core, cuando han caído los 3 jefes mecánicos | Se despierta con el Awakened Soul Core, cuando han caído los 3 jefes mecánicos
+PLANT | Cava una arena ancha en la jungla subterránea antes de romper el bulbo | Cava una arena ancha en la jungla subterránea antes de romper el bulbo | Cava una arena ancha en la jungla subterránea antes de romper el bulbo
+GOLEM | Casi no se mueve: quédate encima y salta sus puños | Casi no se mueve: aléjate de sus puños | Casi no se mueve: tu manada trabaja y tú saltas sus puños
+FISH  | Duque: en la playa, pégale cuando embiste. Emperatriz: solo de noche | Duque: en la playa, corre en círculos. Emperatriz: solo de noche | Duque: en la playa, corre en círculos. Emperatriz: solo de noche
+CULT  | Nunca golpees a sus copias. Luego los 4 Pilares: mata a sus ejércitos para bajar los escudos | Nunca les des a sus copias. Luego los 4 Pilares: mata a sus ejércitos para bajar los escudos | Nunca marques a sus copias. Luego los 4 Pilares: mata a sus ejércitos para bajar los escudos
+ML    | Pega a cada ojo mientras está abierto: las manos, la cabeza y luego el núcleo | Dale a cada ojo mientras está abierto: las manos, la cabeza y luego el núcleo | Marca cada ojo mientras está abierto: las manos, la cabeza y luego el núcleo
+END   | La Luminite y los fragmentos de los Pilares hacen tus últimas piezas | La Luminite y los fragmentos de los Pilares hacen tus últimas piezas | La Luminite y los fragmentos de los Pilares hacen tus últimas piezas
+
+= sources
+Chests of the Dungeon | Cofres de la Mazmorra
+Chests underground | Cofres bajo tierra
+Chests of the ice caves | Cofres de las cuevas de hielo
+Chests of the sky islands | Cofres de las islas flotantes
+Your gift when you awaken | Tu regalo al despertar
+Your gift when you awaken (the Eternal sells one too) | Tu regalo al despertar (el Eterno también vende uno)
+Sold by the Merchant once the Eye of Cthulhu is down | Lo vende el Mercader cuando cae el Eye of Cthulhu
+Sold by the Eternal | Lo vende el Eterno
+Dungeon enemies | enemigos de la Mazmorra
+Granite enemies | enemigos de granito
+any mechanical boss | cualquier jefe mecánico
+always | siempre
+Prototype-01 | Prototype-01
+From the start | Desde el principio
+The evil biome, the jungle, the Underworld | Bioma maligno, jungla e Inframundo
+After Skeletron | Tras Skeletron
+Early hardmode | Inicio del hardmode
+After the mechanical bosses | Tras los jefes mecánicos
+After Plantera | Tras Plantera
+After Golem | Tras Golem
+After the Moon Lord | Tras el Moon Lord

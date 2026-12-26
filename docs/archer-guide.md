@@ -169,43 +169,55 @@ Todos están entre **0,85× y 1×** el arco vanilla de su etapa, contando la fle
 le suma a un enemigo (el Tsunami con sus cinco flechas, el Phantasm con sus cuatro). Lo demás —la
 caza, el árbol, el equipo— va encima.
 
-| Arco | Dónde | Daño / tiempo | Firma |
-|---|---|---|---|
-| **Hunter's Branch** | 12 de madera + 4 de gel, banco de trabajo | 5 / 23 t | sus flechas vuelan un poco más rápido |
-| **Woodland Longbow** | El Mercader, tras el Ojo de Cthulhu | 9 / 24 t | hasta +20 % de daño con la distancia: desde 15 casillas, del todo a 40 |
-| **Falcon Bow** | 8 barras del mal + 10 de madera, yunque | 10 / 24 t | cada tercera flecha pega un 30 % más, con +15 % de crítico |
-| **Wind Whisper** | Cofres de las islas del cielo | 9 / 20 t | sus flechas atraviesan uno más y aceleran |
-| **Jungle Stinger** | 8 aguijones + 6 esporas + 3 lianas, yunque | 8 / 22 t | envenena, y pega un 15 % más a lo envenenado |
-| **Corrupt Hunter** | 12 de demonita + 8 escamas sombrías | 15 / 18 t | Ichor: les baja la defensa |
-| **Crimson Hunter** | 12 de carmesí + 8 muestras de tejido | 15 / 18 t | los críticos te curan 3 de vida |
-| **Molten Longbow** | 14 de piedra infernal, yunque | 24 / 20 t | quema; un Disparo Perfecto estalla y quema a los de alrededor con la mitad del golpe |
-| **Longbow** | Al promover | 36 / 26 t | — |
-| **Mythril Precision Bow** | 12 de mitrilo/oricalco + 6 almas de luz | 25 / 16 t | un Disparo Perfecto ignora 20 de defensa |
-| **Frostpiercer** | Ice Mimic (1 de cada 3) | 32 / 16 t | enfría y da Frostburn; un Disparo Perfecto congela a los enemigos normales |
-| **Chlorophyte Sniper Bow** | 14 de clorofita | 58 / 13 t | sus flechas corrigen el rumbo hacia los enemigos cercanos |
-| **Eclipse Recurve** | Mothron (1 de cada 5) | 145 / 13 t | atraviesa cuatro más, y pega un 15 % más por cada enemigo que ya atravesó |
-| **Temple Judgement** | Golem (1 de cada 3) | 174 / 15 t | un Disparo Perfecto lo atraviesa todo y suelta una onda: la mitad del golpe a los de alrededor |
-| **Dragonbone Bow** | Duke Fishron (1 de cada 4) | 107 / 15 t | cada flecha suelta un dragón que golpea una vez a cada enemigo de su camino, con el 60 % |
-| **Celestial Horizon** | 6 fragmentos de cada pilar, Manipulador Antiguo | 144 / 14 t | cada 8.º Disparo Perfecto llama una lluvia de cinco estrellas sobre el blanco, al 40 % cada una |
-| **Eternal Horizon** | 16 de luminita + 10 solar + 10 polvo estelar | 147 / 14 t | cada 3.er Disparo Perfecto suelta una Constellation Arrow: golpea una vez a cada enemigo, ignora la mitad de su defensa y pega hasta el doble con la distancia |
+(Los números, las recetas y lo que hace cada una salen del juego, de la 0.12. **Izquierdo** y
+**derecho** son los clics; **mantén**, dejar el clic apretado.)
 
-(Hasta la 0.8 los arcos iban de 0,5× —el Temple Judgement— a 2,4× —el Falcon Bow— su etapa: los
-primeros eran arcos rápidos con todo el daño, y la flecha, contada en cada disparo, los doblaba.)
+| Cuándo | Arma | Daño | Qué hace | Cómo se consigue |
+|---|---|---|---|---|
+| Desde el principio | **Hunter's Branch** | 5 | **Izquierdo:** Más rápido corriendo, más recto si estás quieto. **Derecho:** Salta hacia atrás soltando 2 flechas | 12 Wood + 4 Gel |
+| Desde el principio | **Wind Whisper** | 9 | **Izquierdo:** Las flechas ganan velocidad al volar. **Mantén el izquierdo:** Siguen tu cursor | Cofres de las islas flotantes |
+| Desde el principio | **Training Bow** | 9 | **Mantén el izquierdo** y suelta justo cuando la cuerda hace clic: 135% | 10 Wood |
+| Bioma maligno, jungla e Inframundo | **Jungle Stinger** | 7 | La flecha se queda como una colmena; las siguientes le sacan avispas | 8 Stinger + 6 Jungle Spores + 3 Vine |
+| Bioma maligno, jungla e Inframundo | **Woodland Longbow** | 9 | **Izquierdo:** Pega más cuanto más lejos esté el enemigo. **Derecho:** Dispara al cielo: cae sobre el cursor, por encima de cualquier muro | Lo vende el Mercader cuando cae el Eye of Cthulhu |
+| Bioma maligno, jungla e Inframundo | **Falcon Bow** | 10 | **Izquierdo:** Cada tercera flecha es un halcón que se queda contigo. **Derecho:** Silba: caen todos en picada | **Hunter's Branch** + 8 Demonite/Crimtane Bar |
+| Bioma maligno, jungla e Inframundo | **Corrupt Hunter** | 15 | Ichor; una flecha en el suelo salta bajo el enemigo más cercano | **Training Bow** + 10 Demonite Bar + 8 Shadow Scale |
+| Bioma maligno, jungla e Inframundo | **Crimson Hunter** | 15 | **Izquierdo:** Las flechas quedan en el enemigo con hilos de sangre. **Derecho:** Arráncalas y bebe | **Training Bow** + 10 Crimtane Bar + 8 Tissue Sample |
+| Bioma maligno, jungla e Inframundo | **Revenite Longbow** | 19 | **Izquierdo:** Una flecha pesada. **Mantén el izquierdo:** Una estaca que clava al enemigo en la pared | 13 Revenite Bar |
+| Bioma maligno, jungla e Inframundo | **Molten Longbow** | 24 | Una flecha en el suelo levanta una cortina de fuego: dispara a través de ella | **Corrupt Hunter** + 10 Hellstone Bar |
+| Inicio del hardmode | **Mythril Precision Bow** | 25 | Acierta en el anillo donde está clavada tu flecha: la quinta lo atraviesa | **Falcon Bow** + 10 Mythril/Orichalcum Bar + 6 Soul of Light |
+| Inicio del hardmode | **Frostpiercer** | 26 | 4 flechas encierran al enemigo en hielo; la siguiente lo rompe | Cae de Ice Mimic (33.3%) |
+| Inicio del hardmode | **Longbow** | 36 | **Mantén el izquierdo** quieto: 3 respiraciones, hasta el 360% | Tu regalo al despertar |
+| Tras los jefes mecánicos | **Nullsteel Repeater** | 46 | **Izquierdo:** Una ballesta rápida. **Derecho:** Un virote con cable: te lleva a ti o trae al enemigo | **Revenite Longbow** + 10 Nullsteel Bar |
+| Tras los jefes mecánicos | **Chlorophyte Sniper Bow** | 58 | **Izquierdo:** Las flechas echan raíces; dale a uno enraizado y les das a todos. **Derecho:** Tira de las raíces | **Jungle Stinger** + 10 Chlorophyte Bar |
+| Tras Plantera | **Eclipse Recurve** | 145 | **Izquierdo:** Soles; un sol y una luna juntos hacen un eclipse. **Derecho:** Suelta lunas, que atraviesan a 4 enemigos | Cae de Mothron (20%) |
+| Tras Golem | **Temple Judgement** | 174 | **Izquierdo:** Las flechas en el suelo son pilares con rayos de sol entre ellos. **Derecho:** Pon un pilar en el aire | Cae de Golem (33.3%) |
+| Tras Golem | **Dragonbone Bow** | 107 | **Izquierdo:** Un dragón fantasma con cada flecha. **Mantén el izquierdo:** Dos dragones, 280% cada uno, a través de los muros | Cae de Duke Fishron (25%) |
+| Tras Golem | **Celestial Horizon** | 144 | **Izquierdo:** Tus flechas suben y caen como estrellas. **Derecho:** Abre el anillo de estrellas en el cursor | **Mythril Precision Bow** + 5 Solar Fragment + 5 Vortex Fragment + 5 Nebula Fragment + 5 Stardust Fragment |
+| Tras el Moon Lord | **Eternal Horizon** | 147 | **Izquierdo:** Cada tercer Disparo Perfecto es una Flecha Constelación. **Mantén el izquierdo:** Un solo tiro corta el cielo, 1000% | **Celestial Horizon** + 12 Luminite Bar + 8 Solar Fragment + 8 Stardust Fragment |
 
 ## 10. Armadura y accesorios
 
-**Armaduras:** una escalera, cada peldaño con una parte de la caza (el bono de set solo funciona
-siendo Arquero; las piezas dan daño y crítico a cualquier Ranger):
+**Armaduras:** una escalera: cada set tuyo **se hace con el anterior**. Las piezas sirven a
+cualquier Ranger; el bono de las tres, desde el segundo set, solo funciona siendo Arquero. Los seis
+de los metales del mod (Soulstone, Animite, Revenite, Wraithite, Aetherium y Nullsteel) sirven a
+**cualquier clase**:
 
-| Set | Etapa | Bono de set |
-|---|---|---|
-| **Hunter's Garb** | Pre-hardmode (huesos y telarañas) | la Concentración se llena un 30 % más rápido (cualquier Ranger) |
-| **Stalker** | Adamantita / titanio + almas de la noche | **LA PRESA:** tus flechas le pegan un 10 % más, y cada una que la alcanza llena un 50 % más |
-| **Hawkeye Garb** | Clorofita + almas de la vista | **EL RITMO:** la Concentración se llena un 40 % más rápido, y la tecla descansa 2 s menos tras el Ojo |
-| **Sunhawk** | Champiñita + Nullsteel + almas de vuelo (tras Golem) | **EL OJO:** dura 1 s más, sus Disparos Perfectos pegan un 15 % más, y al cerrarse te deja 30 de Concentración |
+| Cuándo | Set | Defensa | Las piezas | Con las tres | De qué se hace |
+|---|---|---|---|---|---|
+| Desde el principio | **Soulstone** | 10 | +2% de crítico / +2% de daño / +5% de velocidad al moverte | +6% de daño para la clase de tu Alma | 33 Soulstone Bar |
+| Desde el principio | **Animite** | 16 | +4% de crítico / +4% de daño / +8% de velocidad al moverte | +10% de daño para la clase de tu Alma y +2 de defensa | el set Soulstone + 27 Animite Bar |
+| Bioma maligno, jungla e Inframundo | **Revenite** | 22 | +6% de crítico / +6% de daño / +10% de velocidad al moverte | +14% de daño y +5% de crítico para la clase de tu Alma, y +4 de defensa | el set Animite + 33 Revenite Bar |
+| Tras Skeletron | **Hunter's** | 17 | +6% de crítico a distancia / +8% de daño a distancia / +6% de velocidad a distancia y +8% de velocidad al moverte | La Concentración sube un 30% más rápido | 105 Bone + 90 Cobweb |
+| Inicio del hardmode | **Stalker's** | 27 | +6% de daño a distancia y +4% de crítico a distancia / +8% de daño a distancia y +4% de crítico a distancia / +4% de crítico a distancia y +8% de velocidad al moverte | Tus flechas pegan un 10% más a tu presa, y cada una que la acierta llena un 50% más de Concentración | el set Hunter's + 25 Adamantite/Titanium Bar + 20 Soul of Night |
+| Inicio del hardmode | **Wraithite** | 36 | +6% de crítico / +7% de daño / +3% de crítico y +10% de velocidad al moverte | +16% de daño para la clase de tu Alma y +4 de defensa | 48 Wraithite Bar |
+| Inicio del hardmode | **Aetherium** | 46 | +8% de crítico / +9% de daño / +4% de daño y +12% de velocidad al moverte | +22% de daño y +6% de crítico para la clase de tu Alma, y +6 de defensa | el set Wraithite + 33 Aetherium Bar |
+| Tras los jefes mecánicos | **Hawkeye** | 39 | +12% de crítico a distancia / +14% de daño a distancia / +6% de crítico a distancia y +8% de velocidad al moverte | La Concentración sube un 40% más rápido, y tras el Ojo de Halcón la tecla descansa 2 s menos | el set Stalker's + 31 Chlorophyte Bar + 26 Soul of Sight |
+| Tras los jefes mecánicos | **Nullsteel** | 58 | +10% de crítico / +12% de daño / +5% de daño y +14% de velocidad al moverte | +30% de daño y +10% de crítico para la clase de tu Alma, y +8 de defensa | el set Aetherium + 40 Nullsteel Bar |
+| Tras Plantera | **Sunhawk** | 43 | +12% de daño a distancia y +6% de crítico a distancia / +14% de daño a distancia y un 20% de no gastar munición / +8% de crítico a distancia y +10% de velocidad al moverte | Tu Ojo de Halcón dura 1 s más y sus Disparos Perfectos pegan un 15% más; al cerrarse quedan 30 de Concentración | el set Hawkeye + 21 Shroomite Bar + 21 Nullsteel Bar + 20 Soul of Flight |
 
 **Accesorios — la familia de la caza:** se funden, y la pieza fundida da lo de sus partes en **un
-solo hueco** más su propio regalo (y no se lleva junto a lo que absorbió):
+solo hueco** más su propio regalo (y no se lleva junto a lo que absorbió). La tabla acaba con los
+que sirven a toda tu clase:
 
 ```
 Hunter's Lens ─┬─ Falcon Eye ────┐
@@ -213,14 +225,16 @@ Hunter's Lens ─┬─ Falcon Eye ────┐
 Eternal Sight ──────────────────────────────────────────┴─ Covenant of the Hunt
 ```
 
-| Accesorio | Receta | Qué da |
+| Accesorio | Qué hace | De qué se hace |
 |---|---|---|
-| **Hunter's Lens** | Aglet + 8 de cuero + 10 plumas, yunque | Concentración un 25 % más rápida, +4 % de crítico (cualquier Ranger) |
-| **Falcon Eye** | Lens + Carcaj mágico + Emblema de Ranger | lo de la Lens, +6 % de daño; el Ojo dura 1 s más y sus Disparos Perfectos pegan un 15 % más |
-| **Steady Nerve** | Lens + Collar de la Cruz + 8 barras sagradas | lo de la Lens, +4 % de daño y +5 de defensa; un golpe quita un 65 % menos y tu presa llena un 25 % más |
-| **Huntmaster's Scope** | Falcon Eye + Steady Nerve + 10 de champiñita | las dos en un hueco, y la tecla descansa 1 s menos tras el Ojo |
-| **Eternal Sight** | Alma de la Caza + Emblema del Vengador + 12 de luminita | el remate del Ranger: alimenta las tres mecánicas del Ranger |
-| **Covenant of the Hunt** | Scope + Eternal Sight + 8 de luminita | toda la familia y la Eternal Sight en un hueco, y tus flechas pegan a tu presa un 10 % más |
+| **Hunter's Lens** | La Concentración sube un 25% más rápido. +4% de crítico a distancia | 1 Aglet + 8 Leather + 10 Feather |
+| **Falcon Eye** | +6% de daño y +4% de crítico a distancia; la Concentración sube un 25% más rápido. Archer: tu Ojo de Halcón dura 1 s más y sus Disparos Perfectos pegan un 15% más | **Hunter's Lens** + 1 Magic Quiver + 1 Ranger Emblem |
+| **Steady Nerve** | +4% de daño, +4% de crítico a distancia y +5 de defensa; la Concentración sube un 25% más rápido. Archer: un golpe te quita un 65% menos de Concentración, y cada flecha que acierta a tu presa llena un 25% más | **Hunter's Lens** + 1 Cross Necklace + 8 Hallowed Bar |
+| **Huntmaster's Scope** | +10% de daño, +4% de crítico a distancia y +5 de defensa; la Concentración sube un 25% más rápido. Archer: tu Ojo de Halcón dura 1 s más y sus Disparos Perfectos pegan un 15% más; un golpe te quita un 65% menos de Concentración, y cada flecha que acierta a tu presa llena un 25% más. Tras el Ojo, la tecla descansa 1 s menos | **Falcon Eye** + **Steady Nerve** + 10 Shroomite Bar |
+| **Covenant of the Hunt** | +24% de daño, +12% de crítico a distancia y +5 de defensa; la Concentración sube un 62,5% más rápido. Archer: tu Ojo de Halcón dura 1 s más y sus Disparos Perfectos pegan un 30% más; un golpe te quita un 65% menos de Concentración; cada flecha que acierta a tu presa llena un 25% más y le pega un 10% más; tras el Ojo la tecla descansa 1 s menos | **Huntmaster's Scope** + **Eternal Sight** + 8 Luminite Bar |
+| **Soul of the Hunt** | Para cualquier Ranger. +6% de daño a distancia, +3% de crítico, +5% de velocidad al moverte | 8 Leather + 12 Feather + 8 Iron/Lead Bar, o lo vende el Eterno |
+| **Chainstring** | Para cualquier Ranger. +6% de daño y +4% de crítico a distancia. Cuando te golpean, se tensa: tu siguiente disparo en 3 s hace un 50% más de daño, y una flecha o bala atraviesa a todos los enemigos | Cae de Prototype-01 (siempre) |
+| **Eternal Sight** | La pieza final del Ranger. +14% de daño y +8% de crítico a distancia. Energy Gunner: tus disparos de energía calientan un 15% menos y la Descarga paga un 10% más. Archer: la Concentración sube un 30% más rápido y los Disparos Perfectos pegan un 15% más. Gunslinger: tus balas ven los puntos débiles un 15% más grandes y cada verbo dura un 10% más | **Soul of the Hunt** + 1 Avenger Emblem + 12 Luminite Bar |
 
 ## 11. 🔁 El bucle de combate
 
@@ -271,20 +285,26 @@ que dura, y la barra no se llena mientras corre.
 > gasta 10) y **los arcos del mod ya son tuyos**. Tu objetivo pre-HM: **subir afinidad Bow** para
 > salir Arquero.
 
-| Jefe | Arco | Armadura | Accesorios |
-|---|---|---|---|
-| **King Slime** | **Hunter's Branch** (madera + gel) | Vanilla / mineral del mod | Hermes Boots, Cloud in a Bottle |
-| **Eye of Cthulhu** | Hunter's Branch → **Falcon Bow** (barras del mal) o **Wind Whisper** (islas del cielo) | Vanilla | **Hunter's Lens** (Aglet + cuero + plumas) |
-| **Eater / Brain** | **Woodland Longbow** (el Mercader, tras el Ojo) / Falcon Bow | Vanilla / **Hunter's Garb** | Hunter's Lens |
-| **Queen Bee** | **Jungle Stinger** (aguijones + esporas + lianas) | Hunter's Garb | Hunter's Lens |
-| **Skeletron** | **Corrupt / Crimson Hunter** (sus barras + escamas o tejido) | Hunter's Garb | Hunter's Lens, Obsidian Skull |
-| **Deerclops** | Corrupt / Crimson Hunter | Hunter's Garb | Hunter's Lens |
-| **Prototype-01** (jefe del mod) | **Molten Longbow** (piedra infernal) | Hunter's Garb | Hunter's Lens, botas + globo |
-| **Wall of Flesh** | Molten Longbow: el mejor arco para el Muro | Hunter's Garb | Hunter's Lens, pociones de Archery |
+| Jefe | Armas | Armadura | Accesorios | Cómo |
+|---|---|---|---|---|
+| **King Slime** | Hunter's Branch (5), Training Bow (9) | Soulstone (10) | Hunter's Lens, Soul of the Hunt, Hermes Boots, Cloud in a Bottle | Súbete a una plataforma y dispárale hacia abajo |
+| **Eye of Cthulhu** | Wind Whisper (9), Hunter's Branch (5) | Animite (16) | Hunter's Lens, Soul of the Hunt, Shark Tooth Necklace | Dispara mientras flota y corre de lado cuando embiste |
+| **Eater / Brain** | Falcon Bow (10), Jungle Stinger (7) | Animite (16) | Hunter's Lens, Soul of the Hunt, Shark Tooth Necklace, Band of Regeneration | Devorador: dispara a lo largo de su cuerpo. Cerebro: primero los Creepers |
+| **Queen Bee** | Crimson Hunter (15), Woodland Longbow (9) | Revenite (22) | Hunter's Lens, Soul of the Hunt, Shark Tooth Necklace | Esquiva sus embestidas arriba y abajo, y dispara mientras flota |
+| **Skeletron** | Molten Longbow (24), Revenite Longbow (19) | Revenite (22) | Hunter's Lens, Soul of the Hunt, Obsidian Skull | Primero las manos, luego la cabeza. Acaba antes del amanecer |
+| **Deerclops** | Molten Longbow (24), Revenite Longbow (19) | Hunter's (17) | Hunter's Lens, Soul of the Hunt, Obsidian Shield | No corras lejos: lejos de todos no se le puede hacer daño |
+| **Prototype-01** | Molten Longbow (24), Revenite Longbow (19) | Hunter's (17) | Hunter's Lens, Soul of the Hunt, Obsidian Shield, Lightning Boots | Copia TU clase. Sus ataques van en orden y luego descansa con el núcleo al aire: dispárale ahí |
+| **Wall of Flesh** | Molten Longbow (24) | Hunter's (17) | Hunter's Lens, Chainstring, Archery Potion, Shark Tooth Necklace | Un puente largo por el Inframundo; apunta a los ojos |
 
-**Cómo invocar a Prototype-01:** el **Corrupted Soul Core** — se lo compras al Eternal por 3 de oro
-en cuanto llevas un Soul de clase, o lo crafteas en un yunque con 2 Ancient Battery + 6 Energy
-Crystal + 10 Damaged Circuit. Es el cierre de pre-hardmode.
+**Cómo llamar a Prototype-01:** con el **Corrupted Soul Core**. Lo vende el Eterno por 3 de oro en
+cuanto llevas un Alma de clase, o se fabrica en un yunque (2 Ancient Battery + 6 Energy Crystal + 10
+Damaged Circuit). Es **cuatro jefes en uno**: toma la forma de TU Alma, así que a ti te sale con un
+arco, como un Ranger. Sus ataques van siempre **en el mismo orden** y al final descansa **con el
+núcleo al aire**: ese es tu momento.
+
+**Lo que suelta:** Prototype Core, Soul Alloy, el Soulforged Sabre, el accesorio de su forma (para
+ti, **Chainstring**) y el **Prototype Learning Module**, que da **+5 % de experiencia para siempre**
+(uno por personaje).
 
 > ✨ **Al matar el Muro con nivel 20 te conviertes en Arquero** y recibes el **Longbow (36 / 26 t)** y 250
 > flechas de madera. Aquí empiezan la presa, el Ojo de Halcón y la otra mitad de los nodos.
@@ -297,24 +317,23 @@ Crystal + 10 Damaged Circuit. Es el cierre de pre-hardmode.
 > desbloqueos de tu mecánica: **Profunda al matar Plantera** (el Ojo dura 6 s y pega más),
 > **Perfecta al matar Moon Lord** (7 s). **Regla de oro:** marca, caza, y abre el Ojo donde cuente.
 
-| Jefe | Arco | Armadura | Accesorios clave |
-|---|---|---|---|
-| **Queen Slime** | Longbow → **Mythril Precision Bow** (mitrilo + almas de luz) | **Stalker** (adamantita / titanio + almas de la noche): tu presa llena más | Hunter's Lens → **Falcon Eye** (Lens + Carcaj mágico + Emblema de Ranger) |
-| **Los Gemelos** | Mythril Precision Bow; márcalos uno a uno | Stalker | Falcon Eye |
-| **The Destroyer** | **Frostpiercer** (Ice Mimic) o Mythril; Piercing Shot atraviesa sus segmentos | Stalker | Falcon Eye, **Steady Nerve** (Lens + Collar de la Cruz + barras sagradas) |
-| **Skeletron Prime** | Frostpiercer / Mythril Precision Bow; márcalo a él, no a los brazos | Stalker | Falcon Eye + Steady Nerve |
-| **Prototype-02** (jefe del mod) | **Chlorophyte Sniper Bow** (clorofita) | **Hawkeye Garb** (clorofita + almas de la vista): el Ojo vuelve antes | Falcon Eye + Steady Nerve |
-| **Plantera** 🔓 Profunda | Chlorophyte Sniper Bow: corrige el rumbo hacia ella | Hawkeye Garb | Con champiñita, **Huntmaster's Scope** (Falcon Eye + Steady Nerve): las dos en un hueco |
-| **Golem** | **Eclipse Recurve** (Mothron) → tras él, **Temple Judgement** (1 de cada 3) | Hawkeye Garb → **Sunhawk** (champiñita + Nullsteel + almas de vuelo): el Ojo más largo y más fuerte | Huntmaster's Scope |
-| **Duke Fishron** | Temple Judgement → tras él, **Dragonbone Bow** (1 de cada 4) o el Tsunami | Sunhawk | Scope |
-| **Empress of Light** | Dragonbone Bow / Tsunami | Sunhawk | Scope, Emblema del Vengador |
-| **Lunatic Cultist** | Dragonbone Bow | Sunhawk | Scope |
-| **Pilares** | **Celestial Horizon** (seis fragmentos de cada pilar) | Sunhawk | Scope |
-| **Moon Lord** 🔓 Perfecta | Celestial Horizon → tras él, **Eternal Horizon** o el Phantasm | Sunhawk | **Eternal Sight** → con el Scope y 8 barras lunares, **Covenant of the Hunt**: toda la familia en un hueco |
+| Jefe | Armas | Armadura | Accesorios | Cómo |
+|---|---|---|---|---|
+| **Queen Slime** | Longbow (36), Mythril Precision Bow (25) | Stalker's (27) | Falcon Eye, Wings, Ranger Emblem | Ten una plataforma por encima de ella; a media vida vuela |
+| **The Twins** | Mythril Precision Bow (25), Longbow (36) | Stalker's (27) | Falcon Eye, Wings, Ranger Emblem | De uno en uno: primero Retinazer, que nunca deja de disparar |
+| **The Destroyer** | Frostpiercer (26), Mythril Precision Bow (25) | Stalker's (27) | Falcon Eye, Wings, Cross Necklace | Lo que atraviesa le da a muchos segmentos. Sus sondas sueltan corazones |
+| **Skeletron Prime** | Frostpiercer (26), Mythril Precision Bow (25) | Stalker's (27) | Falcon Eye, Steady Nerve, Wings, Ranger Emblem | Ve a la cabeza, los brazos pueden esperar. Solo de noche |
+| **Prototype-02** | Chlorophyte Sniper Bow (58), Nullsteel Repeater (46) | Hawkeye (39) | Falcon Eye, Steady Nerve, Avenger Emblem | Se despierta con el Awakened Soul Core, cuando han caído los 3 jefes mecánicos |
+| **Plantera** | Chlorophyte Sniper Bow (58), Nullsteel Repeater (46) | Hawkeye (39) | Falcon Eye, Steady Nerve, Avenger Emblem, Charm of Myths | Cava una arena ancha en la jungla subterránea antes de romper el bulbo |
+| **Golem** | Eclipse Recurve (145), Chlorophyte Sniper Bow (58) | Sunhawk (43) | Huntmaster's Scope, Sniper Scope, Ankh Shield | Casi no se mueve: aléjate de sus puños |
+| **Duke Fishron / Empress of Light** | Temple Judgement (174), Eclipse Recurve (145) | Sunhawk (43) | Huntmaster's Scope, Destroyer Emblem, Master Ninja Gear | Duque: en la playa, corre en círculos. Emperatriz: solo de noche |
+| **Lunatic Cultist + Pillars** | Dragonbone Bow (107), Temple Judgement (174) | Sunhawk (43) | Huntmaster's Scope, Celestial Shell, Sniper Scope | Nunca les des a sus copias. Luego los 4 Pilares: mata a sus ejércitos para bajar los escudos |
+| **Moon Lord** | Celestial Horizon (144), Dragonbone Bow (107) | Sunhawk (43) | Huntmaster's Scope, Celestial Shell, Ankh Shield | Dale a cada ojo mientras está abierto: las manos, la cabeza y luego el núcleo |
+| **After the Moon Lord** | Eternal Horizon (147) | Sunhawk (43) | Eternal Sight, Covenant of the Hunt | La Luminite y los fragmentos de los Pilares hacen tus últimas piezas |
 
-**Cómo invocar a Prototype-02:** el **Awakened Soul Core** — 6 Prototype Core (de Prototype-01) +
-3 Almas de Poder + 3 de Vista + 3 de Miedo, en un yunque de Mithril/Oricalco. Después de los tres
-mecánicos.
+**Cómo llamar a Prototype-02:** con el **Awakened Soul Core**. En hardmode lo vende el Eterno por 12
+de oro, o se fabrica con 6 Prototype Core + 3 Soul of Might + 3 Soul of Sight + 3 Soul of Fright.
+Suelta el Refined Prototype Core y el Soulforged Greatsaber.
 
 > ✨ **Contra jefes de varias partes (Gemelos, Destructor, Moon Lord):** marca la parte a la que
 > disparas; cuando cae, la marca salta a la siguiente, y el Ojo tuerce tus flechas hacia ella.

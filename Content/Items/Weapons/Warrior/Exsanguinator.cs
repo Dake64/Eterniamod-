@@ -97,7 +97,8 @@ namespace Eternia.Content.Items.Weapons.Warrior
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.LunarBar, 16)
+                .AddIngredient<CrimsonRequiem>(1)
+                .AddIngredient(ItemID.LunarBar, 12)
                 .AddIngredient(ItemID.FragmentSolar, 10)
                 .AddTile(TileID.LunarCraftingStation)
                 .Register();

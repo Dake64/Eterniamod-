@@ -86,7 +86,8 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.ChlorophyteBar, 16)
+                .AddIngredient<HellfireRepeater>(1)
+                .AddIngredient(ItemID.ChlorophyteBar, 12)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
         }

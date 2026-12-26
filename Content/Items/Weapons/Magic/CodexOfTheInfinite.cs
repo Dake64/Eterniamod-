@@ -58,8 +58,10 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.LunarBar, 12)
-                .AddIngredient(ItemID.FragmentNebula, 10)
+                .AddIngredient<Loopstaff>(1)
+                .AddIngredient<BoundlessOrb>(1)
+                .AddIngredient(ItemID.LunarBar, 10)
+                .AddIngredient(ItemID.FragmentNebula, 8)
                 .AddTile(TileID.LunarCraftingStation)
                 .Register();
         }

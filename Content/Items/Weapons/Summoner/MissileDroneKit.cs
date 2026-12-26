@@ -25,9 +25,10 @@ namespace Eternia.Content.Items.Weapons.Summoner
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient<DroneChassis>(5)
-                .AddIngredient<ServoCore>(4)
-                .AddIngredient<CommandChip>(4)
+                .AddIngredient<PlasmaDroneKit>(1)
+                .AddIngredient<DroneChassis>(2)
+                .AddIngredient<ServoCore>(1)
+                .AddIngredient<CommandChip>(2)
                 .AddIngredient<AncientBattery>(10)
                 .AddIngredient(ItemID.ChlorophyteBar, 8)
                 .AddIngredient(ItemID.Ectoplasm, 6)

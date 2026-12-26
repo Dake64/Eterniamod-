@@ -55,7 +55,8 @@ namespace Eternia.Content.Items.Weapons.Summoner
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.Leather, 8)
+                .AddIngredient<TrainingWhip>(1)
+                .AddIngredient(ItemID.Leather, 6)
                 .AddRecipeGroup("IronBar", 6)
                 .AddTile(TileID.Anvils)
                 .Register();

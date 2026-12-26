@@ -43,7 +43,8 @@ namespace Eternia.Content.Items.Weapons.Summoner
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.LunarBar, 12)
+                .AddIngredient<SavageLash>(1)
+                .AddIngredient(ItemID.LunarBar, 10)
                 .AddIngredient(ItemID.FragmentSolar, 6)
                 .AddTile(TileID.LunarCraftingStation)
                 .Register();

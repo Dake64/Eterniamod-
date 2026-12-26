@@ -2,6 +2,8 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Items.Weapons.Ranger;
+
 namespace Eternia.Content.Systems
 {
     // Recipe groups so the Swordsman sword line crafts from EITHER ore variant of a
@@ -45,6 +47,13 @@ namespace Eternia.Content.Systems
                 new RecipeGroup(
                     () => "Adamantite or Titanium Bar",
                     ItemID.AdamantiteBar, ItemID.TitaniumBar));
+
+            // The two bows of the evil biomes are one rung: either goes into the Molten Longbow.
+            RecipeGroup.RegisterGroup(
+                "EterniaHunterBow",
+                new RecipeGroup(
+                    () => "Corrupt Hunter or Crimson Hunter",
+                    ModContent.ItemType<CorruptHunter>(), ModContent.ItemType<CrimsonHunter>()));
         }
     }
 }

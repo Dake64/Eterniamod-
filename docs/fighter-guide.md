@@ -192,63 +192,70 @@ Cada puño tiene **una firma**: la única cosa que solo él hace. Ninguna toca e
 subclase) y ninguna repite la de otro puño. El puñetazo que lanzas es **la mano de ese puño**
 (cada una con su forma) y deja el rastro de su firma.
 
-| Etapa | Puño | Daño | Firma | Cómo |
-|---|---|---|---|---|
-| Inicio | Padded Fists | 8 | **Ráfaga:** cada tercer puñetazo que acierta lanza un jab gratis (½ daño) | 12 madera |
-| Inicio | Iron Knuckles | 11 | **Atraviesa:** el puñetazo cruza al primer enemigo y pega a un segundo | 8 hierro + 5 madera |
-| Subterráneo | Prospector's Gauntlets | 15 | **Fiebre del oro:** Midas 5 s (sueltan más monedas al morir) | solo en cofres subterráneos |
-| Jungla | Thornfist Gauntlets | 17 | **Zarza:** Veneno 6 s; cada 4.º puñetazo a un envenenado estalla en esporas (70 px, ½ daño, veneno) | 12 aguijones + 6 esporas + 2 enredadera (o Queen Bee) |
-| Hellstone | Molten Knuckles | 20 | **Calor:** En llamas 4 s; cada puñetazo a un enemigo ardiendo calienta los nudillos, +5 % daño por carga hasta +25 % (se enfrían 2 s después del último golpe) | 12 hellstone + 5 madera |
-| Cierre pre-HM | Bloodfeast Gauntlets | 24 | **Festín:** 1 de cada 3 golpes roba 2 de vida; bajo media vida del enemigo, todos; matar cura 10 | solo dropean: Brain of Cthulhu (1/2) / Eater of Worlds |
-| Promoción | Training Gauntlet | 34 (lento) | **Juego de pies:** cada puñetazo que acierta da Swiftness 1,5 s | regalo al volverte Peleador |
-| HM temprano | Mythril Brawlers | 42 | **Carámbanos:** Frostburn 4 s; un puñetazo a un enemigo con Frostburn baja un carámbano sobre él (1 de 2, 60 % daño) | 12 mithril/oricalco + 5 madera |
-| Post-mecánicos | Hallowed Knuckles | 54 | **Radiancia:** +12 % crítico; un puñetazo crítico estalla en luz (100 px, 60 % daño a todo lo que rodea al enemigo; desde el 03‑10‑2026 no al enemigo mismo, al que golpeaba dos veces) | 12 Hallowed + 8 Almas de Luz |
-| Post-Plantera (Eclipse) | Nightfall Gauntlets | 64 | **Eclipse:** Ichor 5 s; la sombra del puñetazo salta al siguiente enemigo a menos de 240 px (60 % daño) | Broken Hero Sword (Mothron, Eclipse post-Plantera) + 12 Hallowed |
-| Post-Golem | Plaguebringer Fists | 78 | **Contagio:** Venom 5 s; un envenenado que muere a puñetazos contagia a todo a 120 px (40 % daño, Venom) | 12 Chlorophyte + 6 Beetle Husk |
-| Post-Moon Lord | Luminite Knuckles | 98 | **Gravedad:** el empuje va HACIA ti: cada golpe arrastra al enemigo a bocajarro; ya pegado, casi no se mueve | 12 barras lunares + 5 fragmentos solares |
-| Endgame | Eternal Fury | 116 | **Furia:** Shadowflame 4 s; cada puñetazo que acierta apila Furia (máx. 10): +3 % velocidad de ataque por carga; se va 1,5 s después del último golpe | Luminite Knuckles + 6 de cada fragmento |
+(Los números, las recetas y lo que hace cada una salen del juego, de la 0.12. **Izquierdo** y
+**derecho** son los clics; **mantén**, dejar el clic apretado.)
 
-Ningún puño toca el Combo: eso lo hace la subclase. Elige por daño y por firma.
+| Cuándo | Arma | Daño | Qué hace | Cómo se consigue |
+|---|---|---|---|---|
+| Desde el principio | **Padded Fists** | 8 | Puño, codo y rodillazo; cada tercer golpe regala uno más | 12 Wood |
+| Desde el principio | **Iron Knuckles** | 11 | **Izquierdo:** El golpe atraviesa a un enemigo y le da al de atrás. **Mantén el izquierdo** quieto: hasta 3 respiraciones y un golpe enorme | **Padded Fists** + 8 Iron/Lead Bar |
+| Desde el principio | **Prospector's Gauntlets** | 15 | **Izquierdo:** Los enemigos sueltan más monedas. **Derecho:** Lanza una moneda; golpea cerca y el golpe salta de moneda en moneda | Cofres bajo tierra, o cae de Undead Miner (12.5%) |
+| Bioma maligno, jungla e Inframundo | **Thornfist Gauntlets** | 17 | **Izquierdo:** Veneno; cada cuarto golpe a un envenenado suelta esporas. **Derecho:** Salta sobre un enemigo y trépalo | 12 Stinger + 6 Jungle Spores + 2 Vine, o cae de Queen Bee (33.3%) |
+| Bioma maligno, jungla e Inframundo | **Molten Knuckles** | 20 | **Izquierdo:** Fuego; pegarle a uno que arde calienta los nudillos. **Mantén el izquierdo** para una lluvia de golpes; suelta para el gancho | **Iron Knuckles** + 10 Hellstone Bar |
+| Bioma maligno, jungla e Inframundo | **Bloodfeast Gauntlets** | 24 | **Izquierdo:** Algunos golpes beben vida; por debajo de media vida, todos. **Derecho:** Agarra a un enemigo, muérdelo y lánzalo | Cae de Eater / Brain (50%) |
+| Inicio del hardmode | **Training Gauntlet** | 34 | **Izquierdo:** Cada golpe te acelera. **Derecho:** Retrocedes sin que te toquen; el siguiente golpe es un contraataque | Tu regalo al despertar (el Eterno también vende uno) |
+| Inicio del hardmode | **Mythril Brawlers** | 42 | **Izquierdo:** Escarcha, y carámbanos que caen sobre los congelados. **Derecho:** Golpea el suelo: una hilera de hielo avanza | **Molten Knuckles** + 10 Mythril/Orichalcum Bar |
+| Tras los jefes mecánicos | **Hallowed Knuckles** | 54 | Los críticos estallan en luz; haz clic cuando el puño brilla y sale un destello exacto | **Mythril Brawlers** + 10 Hallowed Bar + 8 Soul of Light |
+| Tras Plantera | **Nightfall Gauntlets** | 64 | Ichor; tu sombra se pone detrás del enemigo y repite cada golpe | **Hallowed Knuckles** + 1 Broken Hero Sword + 6 Hallowed Bar, o cae de Mothron (25%) |
+| Tras Plantera | **Plaguebringer Fists** | 78 | Ponzoña; toca cinco puntos y la figura estalla al 390% | **Thornfist Gauntlets** + 8 Chlorophyte Bar + 6 Beetle Husk, o cae de Plantera (33.3%) |
+| Tras el Moon Lord | **Luminite Knuckles** | 98 | **Izquierdo:** El golpe atrae a los enemigos. **Derecho:** El golpe empuja: haz los dos a uno y chocan | **Nightfall Gauntlets** + 10 Luminite Bar + 5 Solar Fragment |
+| Tras el Moon Lord | **Eternal Fury** | 116 | Llama sombría; cada golpe suma Furia y a las diez tienes seis brazos más | **Plaguebringer Fists** + **Luminite Knuckles** + 4 Solar Fragment + 4 Vortex Fragment + 4 Nebula Fragment + 4 Stardust Fragment |
 
 ## 6. Armadura — la escalera del Peleador (tres sets, tres identidades)
 
-Y tres **aspectos** (desde el 17‑09‑2026; antes los tres de hardmode eran trajes grises con la
-silueta del Steelbound): **Ironknuckle** es el púgil — cabeza descubierta con una cinta naranja de
-dos colas, peto acanalado azul acero, guanteletes de hierro y piernas vendadas; **Ironchain** es
-la cota — cofia y malla de hierro oscuro con óxido y una espuela carmesí; **Titanfist** es el titán
-— casco de acero violeta del Nullsteel con los ojos al aire, guarda de oro sobre la mandíbula y una
-cresta de tres llamas de oro (las Puertas ardiendo), hombreras, cinturón de campeón en oro y grebas
-con franja de oro. Los acentos siguen a las Puertas: naranja (Aliento), carmesí (Sangre), oro
-(Ocaso).
+**Armaduras:** una escalera: cada set tuyo **se hace con el anterior**. Las piezas sirven a
+cualquier Guerrero; el bono de las tres, desde el segundo set, solo funciona siendo Luchador. Los
+seis de los metales del mod (Soulstone, Animite, Revenite, Wraithite, Aetherium y Nullsteel) sirven
+a **cualquier clase**:
 
-1. **Steelbound** (pre‑HM: 14/20 hellstone + cuero; 23 def): +3 de tope y +1 s. Sirve a cualquier
-   Guerrero.
-2. **Ironknuckle** (Adamantita/Titanio + Almas de Noche; 40 def) — *la cadena*: +8 de tope y +2 s de
-   ventana. Más que construir. Desde que entras a hardmode.
-3. **Ironchain** (12/18/14 Hallowed + 8/10/8 Almas de Poder; 53 def, rareza lima) — *la cadena
-   aguanta*: +6 de tope, **un golpe recibido te cuesta un cuarto del Combo en vez de la mitad**, y
-   abrir una Puerta **te devuelve un cuarto** de lo que gasta. Desde Skeletron Prime (hasta el 13‑09‑2026
-   era un segundo set de Adamantita casi idéntico al Ironknuckle).
-4. **Titanfist** (6/8/6 Beetle Husk + 8/12/10 Nullsteel + 6/8/6 Almas de Poder; 72 def, rareza
-   cian) — *el remate*, **la definitiva pre‑Moon Lord**: +10 de tope, +2 s, **las Puertas duran un
-   25 % más** (desde el 17‑09‑2026: la definitiva toca el premio, no solo el golpe de apertura) **y
-   arden un 25 % más** (desde el 03‑10‑2026), **y el Gancho pega un 50 % más y vuela 4 bloques más
-   lejos**. Piezas: +12 % crit +6 % daño / +18 %
-   daño +10 % velocidad / +8 % crit +12 % movimiento. Desde Golem.
+| Cuándo | Set | Defensa | Las piezas | Con las tres | De qué se hace |
+|---|---|---|---|---|---|
+| Desde el principio | **Soulstone** | 10 | +2% de crítico / +2% de daño / +5% de velocidad al moverte | +6% de daño para la clase de tu Alma | 33 Soulstone Bar |
+| Desde el principio | **Animite** | 16 | +4% de crítico / +4% de daño / +8% de velocidad al moverte | +10% de daño para la clase de tu Alma y +2 de defensa | el set Soulstone + 27 Animite Bar |
+| Bioma maligno, jungla e Inframundo | **Steelbound** | 23 | +5% de crítico cuerpo a cuerpo / +7% de daño cuerpo a cuerpo / +6% de velocidad cuerpo a cuerpo y al moverte | +3 de Combo máximo, y la ventana del Combo dura 1 s más | 50 Hellstone Bar + 20 Leather |
+| Bioma maligno, jungla e Inframundo | **Revenite** | 22 | +6% de crítico / +6% de daño / +10% de velocidad al moverte | +14% de daño y +5% de crítico para la clase de tu Alma, y +4 de defensa | el set Animite + 33 Revenite Bar |
+| Inicio del hardmode | **Ironknuckle** | 40 | +6% de velocidad cuerpo a cuerpo / +10% de daño cuerpo a cuerpo y +6% de velocidad cuerpo a cuerpo / +6% de crítico cuerpo a cuerpo y +10% de velocidad al moverte | +8 de Combo máximo, y dura 2 s más | el set Steelbound + 31 Adamantite/Titanium Bar + 20 Soul of Night |
+| Inicio del hardmode | **Wraithite** | 36 | +6% de crítico / +7% de daño / +3% de crítico y +10% de velocidad al moverte | +16% de daño para la clase de tu Alma y +4 de defensa | 48 Wraithite Bar |
+| Inicio del hardmode | **Aetherium** | 46 | +8% de crítico / +9% de daño / +4% de daño y +12% de velocidad al moverte | +22% de daño y +6% de crítico para la clase de tu Alma, y +6 de defensa | el set Wraithite + 33 Aetherium Bar |
+| Tras los jefes mecánicos | **Ironchain** | 53 | +8% de crítico cuerpo a cuerpo / +10% de daño cuerpo a cuerpo / +10% de velocidad cuerpo a cuerpo y +8% de velocidad al moverte | +6 de Combo máximo; un golpe recibido te quita un cuarto del Combo en vez de la mitad, y el Remate devuelve un cuarto de lo que gasta | el set Ironknuckle + 31 Hallowed Bar + 26 Soul of Might |
+| Tras los jefes mecánicos | **Nullsteel** | 58 | +10% de crítico / +12% de daño / +5% de daño y +14% de velocidad al moverte | +30% de daño y +10% de crítico para la clase de tu Alma, y +8 de defensa | el set Aetherium + 40 Nullsteel Bar |
+| Tras Golem | **Titanfist** | 72 | +12% de crítico cuerpo a cuerpo y +6% de daño cuerpo a cuerpo / +18% de daño cuerpo a cuerpo y +10% de velocidad cuerpo a cuerpo / +8% de crítico cuerpo a cuerpo y +12% de velocidad al moverte | +10 de Combo máximo y 2 s más de ventana. Tus Puertas duran un 25% más y queman un 25% más; el Gancho pega un 50% más y llega 4 casillas más lejos | el set Ironchain + 14 Beetle Husk + 21 Nullsteel Bar + 20 Soul of Might |
 
 ## 7. Accesorios — la familia del Combo (se funde en uno)
 
-- **Brawler's Wraps** (10 cuero + 8 hierro): +3 de tope, +0,75 s, +5 % velocidad.
-- **Chain Breaker** (Wraps + Warrior Emblem + 10 Hallowed): +8 de tope, +8 % velocidad.
-- **Endless Rhythm** (Wraps + Power Glove + 8 Almas de Poder): +3 de tope, +3 s de ventana, +8 % daño.
-- **Unbroken Wraps** (Chain Breaker + Endless Rhythm + 8 Almas de Vista, yunque de Mithril): **los
-  dos en un hueco** — +11 de tope, +3 s, +8 % velocidad, +8 % daño.
-- **Iron Covenant** (Unbroken Wraps + Eternal Bulwark + 8 barras lunares, Manipulador Antiguo):
-  **toda la familia y la capstone del Guerrero en una mano** — +16 de tope, +4,5 s, +8 % velocidad,
-  +20 % daño, +12 de defensa, más lo que el Bulwark daba al Espadachín y al Escudero.
-- **Regla:** una pieza combinada no se equipa junto a las que absorbió, y el Iron Covenant y el
-  Sanguine Covenant no se llevan juntos (los dos contienen el Bulwark).
-- **Adrenaline Draught** (agua + Daybloom + Blinkroot): +5 de tope y +2 s mientras dura.
+**Accesorios — la familia del Combo:** se funden, y la pieza fundida da lo de sus partes en **un
+solo hueco** más su propio regalo (y no se lleva junto a lo que absorbió). La tabla acaba con los
+que sirven a toda tu clase:
+
+```
+Brawler's Wraps ─┬─ Chain Breaker ───┐
+                 └─ Endless Rhythm ──┴─ Unbroken Wraps ─┐
+Eternal Bulwark ────────────────────────────────────────┴─ Iron Covenant
+```
+
+| Accesorio | Qué hace | De qué se hace |
+|---|---|---|
+| **Brawler's Wraps** | +3 de Combo máximo y una ventana más larga antes de perderlo | 10 Leather + 8 Iron/Lead Bar |
+| **Chain Breaker** | +8 de Combo máximo | **Brawler's Wraps** + 1 Warrior Emblem + 10 Hallowed Bar |
+| **Endless Rhythm** | La ventana del Combo dura 3 s más: esquiva y recolócate sin perder la cadena | **Brawler's Wraps** + 1 Power Glove + 8 Soul of Might |
+| **Unbroken Wraps** | +11 de Combo máximo y 3 s más de ventana, +8% de velocidad y +8% de daño cuerpo a cuerpo | **Chain Breaker** + **Endless Rhythm** + 8 Soul of Sight |
+| **Iron Covenant** | +16 de Combo máximo y 4,5 s más de ventana, +8% de velocidad y +20% de daño cuerpo a cuerpo, +12 de defensa. El Crimson Trail sube un 30% más rápido; tu aura pega un 20% más y llega un 15% más lejos | **Unbroken Wraps** + **Eternal Bulwark** + 8 Luminite Bar |
+| **Soul of Steel** | Para cualquier Guerrero. +6% de daño cuerpo a cuerpo, +3% de crítico, +4 de defensa | 12 Iron/Lead Bar + 6 Leather, o lo vende el Eterno |
+| **Chainbound Pauldron** | Para cualquier Guerrero. +6% de daño cuerpo a cuerpo, +5 de defensa. Cuando te golpean, sus cadenas responden: tu siguiente golpe o pulso de escudo en 3 s hace un 50% más de daño | Cae de Prototype-01 (siempre) |
+| **Eternal Bulwark** | La pieza final del Guerrero: sirve a TODAS sus mecánicas a la vez (Combo, Crimson Trail y aura), así que encaja con cualquier subclase | **Soul of Steel** + 1 Avenger Emblem + 12 Luminite Bar |
+
+> El Iron Covenant y el Sanguine Covenant no se llevan juntos: los dos contienen el Bulwark. Y el
+> **Adrenaline Draught** (agua + Daybloom + Blinkroot) da +5 de tope y +2 s mientras dura.
 
 ## 8. Stats — qué subir
 
@@ -265,16 +272,26 @@ con franja de oro. Los acentos siguen a las Puertas: naranja (Aliento), carmesí
 > (superficie/subsuelo, set 8/14/11 barras) → **Animite** (10/16/13) → **Revenite** (cavernas
 > profundas, 12/20/16). Los tres sets sirven a cualquier clase.
 
-| Jefe | Puño | Armadura | Accesorios | Cómo |
+| Jefe | Armas | Armadura | Accesorios | Cómo |
 |---|---|---|---|---|
-| **King Slime** | Iron Knuckles (11; 8 hierro + 5 madera) | Soulstone o vanilla | Hermes Boots, Cloud in a Bottle, Shackle | Se queda quieto entre saltos: pégale **pegado** y practica no soltar la cadena; los slimes pequeños son buenos para mantenerla |
-| **Eye of Cthulhu** | Prospector's Gauntlets (15; cofres subterráneos) o Iron Knuckles | Soulstone / Animite | + Band of Regeneration | Vuela y embiste: el puñetazo tiene poco alcance, golpéalo en el giro después de cada embestida, no persiguiéndolo |
-| **Eater / Brain** | Thornfist Gauntlets (17; 12 aguijones + 6 esporas + 2 enredadera, o Queen Bee) | Animite | + Feral Claws | Te dropean los **Bloodfeast Gauntlets** (24, roban vida; Brain 1/2, Eater al morir). El Devorador pasa por tu lado: puñetazos al cuerpo |
-| **Queen Bee** | Thornfist (17) o Bloodfeast (24) | Animite / Revenite | + Shark Tooth Necklace | Cuando embiste en horizontal es tu momento; las abejas se limpian a puñetazos sin salir de su lado |
-| **Skeletron** | Bloodfeast (24) / Molten Knuckles (20; 12 hellstone + 5 madera) | Revenite | + Obsidian Shield | Las manos vienen a ti: pégales; a la cabeza solo cuando gira cerca. El robo de vida del Bloodfeast compensa el castigo de pelear pegado |
-| **Deerclops** | Bloodfeast / Molten | Revenite | + Fledgling Wings si las tienes | Lento y de pie: el escenario ideal del puño. Sal de sus picos de hielo y vuelve |
-| **Prototype-01** (jefe del mod) | Bloodfeast (24) o Molten (20) | Revenite (tope pre-HM del mod) o **Steelbound** (23 def; +3 de tope y +1 s de ventana ya cuentan) | Feral Claws, Cross Necklace, botas + globo | **Invocar:** Corrupted Soul Core — el Eternal lo vende por 3 de oro, o 2 Ancient Battery + 6 Energy Crystal + 10 Damaged Circuit. Tres fases: pégale cuando cierra distancia, aléjate del núcleo cuando pulsa. **Botín:** Prototype Core, Soul Alloy, **Soulforged Sabre (30)** y el **Prototype Learning Module** (+5 % EXP para siempre, uno por personaje) |
-| **Wall of Flesh** 🔓 | **Bloodfeast (24)** con la cadena al tope (+40 % con Combo Instinct y Limit Breaker) pega como el **Soulforged Sabre (30)**, que es espada y no construye Combo; si te parten la cadena mucho, la espada | Steelbound o Revenite | Wings, Feral Claws, pociones de Rage y Lifeforce | Construye el puente. Al matarlo, si tu afinidad dominante es Combo y tienes nivel 20: **te vuelves Peleador**, recibes el **Training Gauntlet (34)** y el Combo **despierta** |
+| **King Slime** | Padded Fists (8), Iron Knuckles (11) | Soulstone (10) | Brawler's Wraps, Soul of Steel, Hermes Boots, Cloud in a Bottle | Se queda quieto entre salto y salto: pégale ahí, y limpia los slimes pequeños |
+| **Eye of Cthulhu** | Prospector's Gauntlets (15), Iron Knuckles (11) | Animite (16) | Brawler's Wraps, Soul of Steel, Band of Regeneration, Shackle | Viene hacia ti: pégale en el giro tras cada embestida |
+| **Eater / Brain** | Thornfist Gauntlets (17), Prospector's Gauntlets (15) | Animite (16) | Brawler's Wraps, Soul of Steel, Feral Claws | Devorador: ponte por donde pasa su cuerpo. Cerebro: primero los Creepers |
+| **Queen Bee** | Bloodfeast Gauntlets (24), Thornfist Gauntlets (17) | Revenite (22) | Brawler's Wraps, Soul of Steel, Feral Claws, Shark Tooth Necklace | Embiste en línea recta: salta y pégale cuando pasa |
+| **Skeletron** | Bloodfeast Gauntlets (24), Molten Knuckles (20) | Steelbound (23) | Brawler's Wraps, Soul of Steel, Feral Claws, Obsidian Skull | Primero las manos, luego la cabeza. Acaba antes del amanecer |
+| **Deerclops** | Bloodfeast Gauntlets (24), Molten Knuckles (20) | Steelbound (23) | Brawler's Wraps, Soul of Steel, Obsidian Shield | Quédate cerca: lejos de todos no se le puede hacer daño. Sal de las púas de hielo |
+| **Prototype-01** | Bloodfeast Gauntlets (24), Molten Knuckles (20) | Steelbound (23) | Brawler's Wraps, Soul of Steel, Obsidian Shield, Lightning Boots | Copia TU clase. Sus ataques van en orden y luego descansa con el núcleo al aire: pégale ahí |
+| **Wall of Flesh** | Bloodfeast Gauntlets (24), Molten Knuckles (20) | Steelbound (23) | Brawler's Wraps, Chainbound Pauldron, Rage and Ironskin Potions | Un puente largo por el Inframundo, y nunca dejes de caminar |
+
+**Cómo llamar a Prototype-01:** con el **Corrupted Soul Core**. Lo vende el Eterno por 3 de oro en
+cuanto llevas un Alma de clase, o se fabrica en un yunque (2 Ancient Battery + 6 Energy Crystal + 10
+Damaged Circuit). Es **cuatro jefes en uno**: toma la forma de TU Alma, así que a ti te sale con una
+espada en la mano, como un Guerrero. Sus ataques van siempre **en el mismo orden** y al final
+descansa **con el núcleo al aire**: ese es tu momento.
+
+**Lo que suelta:** Prototype Core, Soul Alloy, el Soulforged Sabre, el accesorio de su forma (para
+ti, **Chainbound Pauldron**) y el **Prototype Learning Module**, que da **+5 % de experiencia para
+siempre** (uno por personaje).
 
 ## 10. Jefes hardmode — jefe a jefe
 
@@ -284,19 +301,23 @@ con franja de oro. Los acentos siguen a las Puertas: naranja (Aliento), carmesí
 > encima; cuando se cierren, descansan 10 s: sostén la cadena al tope (su daño sigue contando) y vuelve a empezar en cuanto pase el descanso. Minerales del mod HM: **Wraithite** (cavernas) → **Aetherium** → **Nullsteel**
 > (cerca del inframundo), todos con set y barra.
 
-| Jefe | Puño | Armadura | Accesorios | Cómo |
+| Jefe | Armas | Armadura | Accesorios | Cómo |
 |---|---|---|---|---|
-| **Queen Slime** | Training Gauntlet (34) → **Mythril Brawlers (42)** (12 mithril/oricalco + 5 madera) | Wraithite → **Ironknuckle** en cuanto tengas Adamantita/Titanio (12/18/14 barras + Almas de Noche; 40 def, +8 tope, +2 s) | **Brawler's Wraps** (10 cuero + 8 hierro), Wings, botas | Sus cristales y esbirros son cadena gratis. Ella cae al suelo entre saltos: ahí abre la Puerta con el Gancho |
-| **Los Gemelos** | Mythril Brawlers (42) | Ironknuckle | Wraps, Mechanical Glove, Cross Necklace (los golpes recibidos parten la cadena: los iframes valen doble) | El peor jefe del Peleador: vuelan. Pega a Spazmatism cuando embiste (se te pone encima solo); Retinazer lo dejas para el final. Abre la Puerta cuando uno pase pegado, con el Gancho apuntado a él |
-| **The Destroyer** | Mythril Brawlers | Ironknuckle | Wraps, Ankh Shield en progreso | El mejor jefe del Peleador: cada segmento que pasa es un puñetazo, la cadena no baja nunca. Súbela al tope y **abre Puerta tras Puerta con el Gancho a la cabeza**; el impacto salpica a los segmentos pegados |
-| **Skeletron Prime** | Mythril → con Hallowed, **Hallowed Knuckles (54)** (12 Hallowed + 8 Almas de Luz) | Ironknuckle → al caer Prime, **Ironchain** (12/18/14 Hallowed + 8/10/8 Almas de Poder; 53 def): un golpe te cuesta un cuarto de la cadena y abrir una Puerta devuelve un cuarto | **Chain Breaker** (Wraps + Warrior Emblem + 10 Hallowed) y **Endless Rhythm** (Wraps + Power Glove + 8 Almas de Poder) | Los brazos vienen a ti: son cadena. La cabeza gira pegada en su fase de giro: ahí la Puerta |
-| **Prototype-02** (jefe del mod) | Hallowed Knuckles (54) | Ironchain | **Unbroken Wraps** (Chain Breaker + Endless Rhythm + 8 Almas de Vista): los dos en un hueco | **Invocar:** Awakened Soul Core (6 Prototype Core + 3 Almas de Poder, Vista y Miedo). Dropea el **Soulforged Greatsaber (70)**: espada sin Combo, el mayor DPS crudo hasta Plaguebringer — buena contra jefes voladores donde el Combo no rinde |
-| **Plantera** 🔓 | Hallowed Knuckles (54) | Ironchain | Unbroken Wraps, Charm of Myths | Arena grande. En fase 1 te sigue a ritmo de puño: tope y Puerta. En fase 2 sus tentáculos son cadena. Al matarla se abre la **Puerta del Hueso** (4.º sacrificio), las Puertas arden un 25 % más, la ventana solo parte la cadena por la mitad (+3 tope, +1 s) y verás el banner **DEEPENED** |
-| **Golem** | Con la Eclipse (Mothron, post-Plantera), **Nightfall Gauntlets (64)** (Broken Hero Sword + 12 Hallowed) | Ironchain → con sus Beetle Husk, **Titanfist** (6/8/6 Husk + 8/12/10 Nullsteel + 6/8/6 Almas de Poder; 72 def): Gancho ×1,5 y +4 bloques, Puertas +25 % de tiempo y de fuerza | Unbroken Wraps, Fire Gauntlet | De pie y lento: el otro jefe hecho para ti. Puños al cuerpo, Puerta en cada tope. Sus puños sueltos son cadena extra |
-| **Duke Fishron** | **Plaguebringer Fists (78)** (12 Chlorophyte + 6 Beetle Husk) | Titanfist | Wings imprescindibles, Master Ninja Gear (el dash te pone pegado), Frozen Turtle Shell | Difícil: embiste y se va. Pega en sus embestidas (te pasa por encima), abre la Puerta cuando remonta desde abajo. Rope-a-Dope y Sure Footing valen aquí |
-| **Empress of Light** | Plaguebringer (78) | Titanfist | Ankh Shield, Master Ninja Gear, Star Veil | De día es un suicidio para un cuerpo a cuerpo; de noche, pégale en sus pasadas horizontales y guarda la Puerta para cuando se queda quieta lanzando |
-| **Lunatic Cultist** | Plaguebringer (78) | Titanfist | Kit completo | Se queda quieto entre ataques: tope + Puerta. Ojo con el clon: no lo golpees |
-| **Moon Lord** 🔓 | Plaguebringer (78); **Luminite Knuckles (98)** y **Eternal Fury (116)** son post-ML | Titanfist | **Eternal Bulwark** (Soul of Steel + Avenger Emblem + 12 barras lunares) → **Iron Covenant** (Unbroken Wraps + Bulwark + 8 lunares): toda la familia en una mano | Las manos y la cabeza abren el ojo a intervalos: puñetazos al ojo abierto, Puerta cuando se cierra y estás pegado. Al matarlo se abre la **Puerta del Ocaso** (5.º sacrificio), las Puertas arden un 75 % más que al despertar, la ventana no corre al tope y la cadena se queda en dos tercios (+6 tope, +2 s), banner **PERFECTED** |
+| **Queen Slime** | Training Gauntlet (34), Mythril Brawlers (42) | Ironknuckle (40) | Brawler's Wraps, Wings, Warrior Emblem | Aterriza entre salto y salto: ese es tu momento. A media vida vuela |
+| **The Twins** | Mythril Brawlers (42) | Ironknuckle (40) | Brawler's Wraps, Wings, Cross Necklace | De uno en uno: Spazmatism se acerca solo |
+| **The Destroyer** | Mythril Brawlers (42), Hallowed Knuckles (54) | Ironknuckle (40) | Chain Breaker, Wings, Power Glove | Cada segmento que pasa es un golpe. Sus sondas sueltan corazones |
+| **Skeletron Prime** | Hallowed Knuckles (54) | Ironchain (53) | Chain Breaker, Endless Rhythm, Wings, Warrior Emblem | Ve a la cabeza, los brazos pueden esperar. Solo de noche |
+| **Prototype-02** | Hallowed Knuckles (54) | Ironchain (53) | Unbroken Wraps, Avenger Emblem, Mechanical Glove | Se despierta con el Awakened Soul Core, cuando han caído los 3 jefes mecánicos |
+| **Plantera** | Hallowed Knuckles (54) | Ironchain (53) | Unbroken Wraps, Mechanical Glove, Charm of Myths | Cava una arena ancha en la jungla subterránea antes de romper el bulbo |
+| **Golem** | Nightfall Gauntlets (64), Plaguebringer Fists (78) | Ironchain (53) | Unbroken Wraps, Fire Gauntlet, Ankh Shield | Casi no se mueve: quédate encima y salta sus puños |
+| **Duke Fishron / Empress of Light** | Plaguebringer Fists (78), Nightfall Gauntlets (64) | Titanfist (72) | Unbroken Wraps, Celestial Stone, Master Ninja Gear | Duque: en la playa, pégale cuando embiste. Emperatriz: solo de noche |
+| **Lunatic Cultist + Pillars** | Plaguebringer Fists (78), Nightfall Gauntlets (64) | Titanfist (72) | Unbroken Wraps, Celestial Shell, Ankh Shield | Nunca golpees a sus copias. Luego los 4 Pilares: mata a sus ejércitos para bajar los escudos |
+| **Moon Lord** | Plaguebringer Fists (78) | Titanfist (72) | Unbroken Wraps, Celestial Shell, Ankh Shield | Pega a cada ojo mientras está abierto: las manos, la cabeza y luego el núcleo |
+| **After the Moon Lord** | Luminite Knuckles (98), Eternal Fury (116) | Titanfist (72) | Eternal Bulwark, Iron Covenant | La Luminite y los fragmentos de los Pilares hacen tus últimas piezas |
+
+**Cómo llamar a Prototype-02:** con el **Awakened Soul Core**. En hardmode lo vende el Eterno por 12
+de oro, o se fabrica con 6 Prototype Core + 3 Soul of Might + 3 Soul of Sight + 3 Soul of Fright.
+Suelta el Refined Prototype Core y el Soulforged Greatsaber.
 
 ## 11. Errores comunes
 

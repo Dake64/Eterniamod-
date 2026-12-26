@@ -82,8 +82,9 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.HallowedBar, 12)
-                .AddIngredient<PlasmaCore>(6)
+                .AddIngredient<ElectromagneticRifle>(1)
+                .AddIngredient(ItemID.HallowedBar, 10)
+                .AddIngredient<PlasmaCore>(5)
                 .AddIngredient(ItemID.SoulofSight, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

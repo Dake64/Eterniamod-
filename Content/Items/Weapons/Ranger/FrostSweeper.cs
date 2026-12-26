@@ -84,7 +84,8 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.HallowedBar, 10)
+                .AddIngredient<Autoloader>(1)
+                .AddIngredient(ItemID.HallowedBar, 8)
                 .AddIngredient(ItemID.SoulofMight, 8)
                 .AddIngredient(ItemID.IceBlock, 30)
                 .AddTile(TileID.MythrilAnvil)

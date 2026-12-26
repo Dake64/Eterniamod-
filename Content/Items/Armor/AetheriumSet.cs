@@ -43,7 +43,7 @@ namespace Eternia.Content.Items.Armor
         }
 
         public override void AddRecipes() =>
-            CreateRecipe().AddIngredient<AetheriumBar>(12).AddTile(TileID.MythrilAnvil).Register();
+            CreateRecipe().AddIngredient<WraithiteHelm>(1).AddIngredient<AetheriumBar>(8).AddTile(TileID.MythrilAnvil).Register();
     }
 
     [AutoloadEquip(EquipType.Body)]
@@ -61,7 +61,7 @@ namespace Eternia.Content.Items.Armor
             player.GetDamage(DamageClass.Generic) += 0.09f;
 
         public override void AddRecipes() =>
-            CreateRecipe().AddIngredient<AetheriumBar>(20).AddTile(TileID.MythrilAnvil).Register();
+            CreateRecipe().AddIngredient<WraithiteChest>(1).AddIngredient<AetheriumBar>(14).AddTile(TileID.MythrilAnvil).Register();
     }
 
     [AutoloadEquip(EquipType.Legs)]
@@ -82,6 +82,6 @@ namespace Eternia.Content.Items.Armor
         }
 
         public override void AddRecipes() =>
-            CreateRecipe().AddIngredient<AetheriumBar>(16).AddTile(TileID.MythrilAnvil).Register();
+            CreateRecipe().AddIngredient<WraithiteGreaves>(1).AddIngredient<AetheriumBar>(11).AddTile(TileID.MythrilAnvil).Register();
     }
 }

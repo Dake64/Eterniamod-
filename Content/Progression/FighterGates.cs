@@ -234,7 +234,7 @@ namespace Eternia.Content.Progression
                 2 => "every punch pulses: all within three tiles of the foe take half the blow",
                 3 => "punches heal 1.5% of their damage",
                 4 => "no knockback, and no debuff can touch you",
-                5 => "it closes with a Gancho of its own at the nearest foe",
+                5 => "it closes with a Hook of its own at the nearest foe",
                 _ => string.Empty,
             };
         }
