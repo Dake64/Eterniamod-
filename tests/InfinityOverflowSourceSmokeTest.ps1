@@ -220,11 +220,9 @@ if ($remote -match 'EndOverload\(|Overflow =') { throw "RemoteTick never ends th
 if ($mage -notmatch 'private const int RemoteGraceTicks = 120;' -or $remote -notmatch 'if \(OverloadTicksLeft > 1\)\s*\{\s*OverloadTicksLeft--;\s*return;') { throw "A remote copy holds at the last tick for a two-second grace." }
 
 # --- 8. The readout: a well that fills, no key printed; the generic bar leaves the Infinity Mage alone ---------------
-if ($ui -notmatch 'private const int DropWidth = 17;' -or $ui -notmatch 'private const int DropHeight = 25;' -or $ui -notmatch 'private static void DrawDrop\(SpriteBatch spriteBatch, int dropX, int dropY, float fraction, Color color\)') { throw "The readout is a DROP of mana that fills, drawn from art pixels (the owner: not a circle)." }
+if ($ui -notmatch 'GaugeArt art = GaugeArt\.Drop;' -or $ui -notmatch 'Gauge\.Place\(player, art,') { throw "The readout is a DROP of mana that fills (the owner: not a circle), drawn beside the player since D-086." }
 if ($ui -match 'DrawOrb|OrbSize') { throw "The orb is gone: the gauge is a drop." }
-# The drop's silhouette: a round belly resting on the bottom, and the cone from the tip tangent to it.
-$half = [regex]::Match($ui, 'private static int HalfWidth\(int row\)([\s\S]+?)\n        \}').Groups[1].Value
-if ($half -notmatch 'float centre = DropHeight - radius;' -or $half -notmatch 'float tangentY = leg \* leg / centre;' -or $half -notmatch '\? y \* radius / leg') { throw "HalfWidth draws a drop: the tip's cone, tangent to the round belly." }
+if ($ui -notmatch 'art\.Pour\(spriteBatch, at\.Location, 1, DropTip, DropBottom, motion\.Shown' -or $ui -notmatch 'art\.Pour\(spriteBatch, at\.Location, 2, DropTip, DropBottom, motion\.Shown') { throw "The drop is poured from the bottom up: blue as Overflow builds, white-blue draining while Overloaded." }
 if ($ui -notmatch 'EterniaUI\.ShouldDrawWorldOverlay\(player\)') { throw "The readout steps aside for the mod's panels (the world-overlay gate)." }
 if ($ui -notmatch '"OVERLOAD READY"' -or $ui -notmatch '"BRIMMING"' -or $ui -notmatch 'FREE CASTS') { throw "The readout tags the brim, the ready Overload, and what the Overload gives." }
 $uiBody = ($ui -split "`n" | Where-Object { $_ -notmatch '^\s*//' }) -join "`n"

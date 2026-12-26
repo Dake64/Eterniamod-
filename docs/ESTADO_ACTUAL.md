@@ -2,7 +2,17 @@
 
 Última actualización: **2026-12-26**. Se reescribe al final de cada sesión.
 
-## Lo último: las invocaciones esperan a tus lados (2026-12-26)
+## Lo último: un medidor y una apertura para cada subclase (2026-12-26, D-086)
+
+El dueño: "mejorar visualmente las habilidades de las subclases asi como su barra de cargar [...] que fueran unicas pero que se vean bien".
+Once medidores dibujados (ojo, tambor, celda, corona, zarpa, engranaje, puño, elemento, escudo, gota de maná y frasco) en vez de barras
+planas, y doce aperturas de la Q detrás del personaje. El escudo, la gota y el frasco, tras la captura del dueño. Compila, 237/237 pruebas; visto solo en imágenes hechas con el código real, **sin ver en el juego ni en multijugador**.
+Detalle en `change-log.md`; qué mirar, en `PENDIENTES_Y_RIESGOS.md`.
+
+**Siguiente:** que el dueño lo vea en el juego; decidir los commits (el campamento por un lado, esto por otro) y si sale una 0.12.1 con la
+cortina de los látigos, el campamento y esto. Entonces, CHANGELOG para jugadores y las guías que dicen "sobre tu cabeza, la barra".
+
+## Antes: las invocaciones esperan a tus lados (2026-12-26)
 
 Campamento único (`SummonCampPlayer`) para la legión, los drones, la falange y las bestias domadas. Medido en el motor, **sin ver en el juego**.
 Detalle en `change-log.md`.

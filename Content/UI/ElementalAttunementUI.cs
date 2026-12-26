@@ -15,12 +15,13 @@ namespace Eternia.Content.UI
 {
     // The Elementalist's readout over the player, and what the screen does at an infusion.
     //
-    //   THE READOUT  your element's gem, of art pixels, lit; over it the element and its mastery
-    //                ("FIRE  Lv.3"), under it the ELEMENTAL LINK filling in the element's colour --
-    //                draining as the infusion runs -- and what the element is doing to your spells
-    //                right now; above it all, LINK READY, the infusion's name and time, or the
-    //                SURGE's. It showed the five elements as five gems, the cycle the mode key
-    //                walked, until the Elementalist kept one (2026-10-01).
+    //   THE READOUT  your element itself beside the player -- a flame, a wave, a gust, a rock (D-086) --
+    //                dark, and lit from below as the ELEMENTAL LINK fills, then draining as the infusion
+    //                runs; over it the element and its mastery ("FIRE  Lv.3"), under it LINK READY, the
+    //                infusion's name and time, or the SURGE's, and what the element is doing to your
+    //                spells right now. Until 2026-12-26 it was a small gem and a bar over the head; it
+    //                showed the five elements as five gems, the cycle the mode key walked, until the
+    //                Elementalist kept one (2026-10-01).
     //   THE INFUSION a wash of the element's colour, a camera crack that grows with the tier, and
     //                the infusion's name over the player with the mastery it was cast at -- or,
     //                with the keystone, "AVATAR OF FIRE" and a harder crack.
@@ -28,9 +29,7 @@ namespace Eternia.Content.UI
     // Nothing prints a key: players rebind, and a printed key goes stale.
     public class ElementalAttunementUI : ModSystem
     {
-        private const int ArtPixel = 2;
-        private const int GemHalf = 4;         // nine art pixels across
-        private const int LinkWidth = 84;
+        private static Gauge.Motion motion;
 
         // The screen effect running.
         private static int remainingTicks;
@@ -153,118 +152,61 @@ namespace Eternia.Content.UI
             var skill = player.GetModPlayer<SkillPlayer>();
             int element = ele.Infused ? ele.InfusedElement : ele.Element;
             Color color = ElementalAttunement.ColorOf(element);
-            float pulse = 0.5f + 0.5f * (float)System.Math.Sin(Main.GlobalTimeWrappedHourly * 6f);
+            GaugeArt art = GaugeArt.Element;
+            bool ready = !ele.Infused && ele.LinkFull && skill.CanUseSkill();
 
-            Vector2 anchor = EterniaUI.OverPlayer(player);
-            anchor.Y -= 126f;
-            anchor = EterniaUI.ClampWorldAnchored(anchor, -110, 0, 220, 90);
+            motion.Step(
+                ele.Infused
+                    ? ele.InfusionTimer / (float)System.Math.Max(1, ele.InfusionTicksTotal)
+                    : ele.Link / ElementalistPlayer.MaxLink,
+                ready);
 
-            int x = (int)anchor.X;
-            int top = (int)anchor.Y;
+            Rectangle at = Gauge.Place(player, art, 52, out bool onLeft);
 
-            // --- The tag ------------------------------------------------------------------------
+            if (ready || ele.Infused)
+            {
+                art.DrawHalo(spriteBatch, at.Location, element, color * (0.4f + 0.5f * Gauge.Swell(ele.Infused ? 1.6f : 0.8f)));
+            }
+
+            // Dark, and over it what is lit, from below.
+            int lit = (int)System.Math.Round(motion.Shown * (art.Tall - 2));
+            art.Draw(spriteBatch, at.Location, 0, element, Color.White);
+            art.DrawRows(spriteBatch, at.Location, 1, element, art.Tall - 1 - lit, lit + 1, Color.White);
+
+            Gauge.Word(
+                spriteBatch, at, onLeft, -at.Height - 14,
+                $"{ElementalAttunement.Names[element].ToUpperInvariant()}  Lv.{ele.LevelOf(element)}",
+                Color.Lerp(color, Color.White, 0.3f), 0.55f);
+
             if (ele.Infused)
             {
-                EterniaUI.DrawPill(
-                    spriteBatch,
-                    new Rectangle(x - 66, top, 132, 18),
+                Gauge.Motes(spriteBatch, new Rectangle(at.X, at.Y - 14, at.Width, at.Height), 10, 1f, color);
+                Gauge.Word(
+                    spriteBatch, at, onLeft, 1,
                     $"{ElementalAttunement.InfusionNames[element]} {ele.InfusionTimer / 60f:0.0} s",
-                    Color.Lerp(color, Color.White, 0.3f + 0.3f * pulse),
-                    0.42f);
+                    Color.Lerp(color, Color.White, 0.3f + 0.3f * Gauge.Swell(1.6f)), 0.62f);
             }
-            else if (ele.LinkFull && skill.CanUseSkill())
+            else if (ready)
             {
-                EterniaUI.DrawPill(
-                    spriteBatch,
-                    new Rectangle(x - 58, top, 116, 18),
-                    "LINK READY",
-                    Color.Lerp(color, Color.White, 0.45f * pulse),
-                    0.42f);
+                Gauge.Burst(spriteBatch, at, motion.SinceFull, color);
+                Gauge.Ready(spriteBatch, at, onLeft, "LINK READY", color);
             }
             else if (ele.SurgeTimer > 0)
             {
-                EterniaUI.DrawCenteredText(
-                    spriteBatch,
-                    $"SURGE {ele.SurgeTimer / 60f:0.0} s",
-                    new Rectangle(x - 110, top + 2, 220, 16),
-                    Color.Lerp(Color.White, color, 0.4f),
-                    0.42f);
+                Gauge.Word(spriteBatch, at, onLeft, 1, $"SURGE {ele.SurgeTimer / 60f:0.0} s", Color.Lerp(Color.White, color, 0.4f), 0.62f);
+            }
+            else
+            {
+                Gauge.Word(spriteBatch, at, onLeft, 0, $"{(int)(ele.Link * 100f / ElementalistPlayer.MaxLink)}%", Color.Lerp(Color.White, color, motion.Shown), 0.72f);
             }
 
-            // --- The element and its mastery ------------------------------------------------
-            EterniaUI.DrawCenteredText(
-                spriteBatch,
-                $"{ElementalAttunement.Names[element].ToUpperInvariant()}  Lv.{ele.LevelOf(element)}",
-                new Rectangle(x - 110, top + 20, 220, 14),
-                color,
-                0.5f);
+            // What the element is doing, a thing a line.
+            int y = 18;
 
-            // --- Your element's gem: it burns while the infusion runs ------------------------------
-            int gemY = top + 46;
-
-            DrawGem(spriteBatch, x, gemY, GemHalf, ele.Infused ? Color.Lerp(color, Color.White, 0.35f * pulse) : color, true);
-
-            // --- The Link: it fills as you cast, and drains with the infusion -----------------------
-            int barY = gemY + (GemHalf + 2) * ArtPixel + 4;
-            float fraction = ele.Infused
-                ? MathHelper.Clamp(ele.InfusionTimer / (float)System.Math.Max(1, ele.InfusionTicksTotal), 0f, 1f)
-                : MathHelper.Clamp(ele.Link / ElementalistPlayer.MaxLink, 0f, 1f);
-            Color barColor = ele.Infused || ele.LinkFull ? Color.Lerp(color, Color.White, 0.4f * pulse) : color;
-
-            DrawBar(spriteBatch, x - LinkWidth / 2, barY, LinkWidth, fraction, barColor);
-
-            // --- What the element is doing -------------------------------------------------
-            EterniaUI.DrawCenteredText(
-                spriteBatch,
-                EffectLine(ele),
-                new Rectangle(x - 110, barY + 3 * ArtPixel + 4, 220, 14),
-                EterniaUI.MutedText * 0.9f,
-                0.42f);
-        }
-
-        // A gem: a diamond of art pixels, a stroke around it in the panel outline so it reads over
-        // any background, a lighter top-left facet.
-        private static void DrawGem(SpriteBatch spriteBatch, int cx, int cy, int half, Color color, bool lit)
-        {
-            Texture2D pixel = TextureAssets.MagicPixel.Value;
-
-            DrawDiamond(spriteBatch, pixel, cx, cy, half + 1, EterniaUI.PanelOutline * 0.9f);
-            DrawDiamond(spriteBatch, pixel, cx, cy, half, color);
-
-            if (lit)
+            foreach (string effect in EffectLine(ele).Split("  "))
             {
-                spriteBatch.Draw(pixel, new Rectangle(cx - ArtPixel, cy - ArtPixel * (half - 1), ArtPixel, ArtPixel * 2), Color.Lerp(color, Color.White, 0.6f));
-            }
-        }
-
-        private static void DrawDiamond(SpriteBatch spriteBatch, Texture2D pixel, int cx, int cy, int half, Color color)
-        {
-            for (int dy = -half; dy <= half; dy++)
-            {
-                int w = half - System.Math.Abs(dy);
-
-                spriteBatch.Draw(
-                    pixel,
-                    new Rectangle(cx - w * ArtPixel - ArtPixel / 2, cy + dy * ArtPixel - ArtPixel / 2, (2 * w + 1) * ArtPixel, ArtPixel),
-                    color);
-            }
-        }
-
-        // The Link: a bar three art pixels tall, filling from the left.
-        private static void DrawBar(SpriteBatch spriteBatch, int x, int y, int width, float fraction, Color color)
-        {
-            Texture2D pixel = TextureAssets.MagicPixel.Value;
-            int height = 3 * ArtPixel;
-
-            spriteBatch.Draw(pixel, new Rectangle(x - ArtPixel, y - ArtPixel, width + 2 * ArtPixel, height + 2 * ArtPixel), EterniaUI.PanelOutline * 0.9f);
-            spriteBatch.Draw(pixel, new Rectangle(x, y, width, height), EterniaUI.PanelShadow * 0.85f);
-
-            int filled = (int)(width * fraction) / ArtPixel * ArtPixel;
-
-            if (filled > 0)
-            {
-                spriteBatch.Draw(pixel, new Rectangle(x, y, filled, height), color);
-                spriteBatch.Draw(pixel, new Rectangle(x, y, filled, ArtPixel), Color.Lerp(color, Color.White, 0.35f));
+                Gauge.Word(spriteBatch, at, onLeft, y, effect, EterniaUI.MutedText, 0.46f);
+                y += 12;
             }
         }
 

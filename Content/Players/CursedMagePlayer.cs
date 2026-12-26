@@ -13,6 +13,7 @@ using Eternia.Content.Items;
 using Eternia.Content.Particles;
 using Eternia.Content.Passives;
 using Eternia.Content.Progression;
+using Eternia.Content.Projectiles;
 using Eternia.Content.Souls;
 using Eternia.Content.UI;
 
@@ -692,6 +693,7 @@ namespace Eternia.Content.Players
             if (Player.whoAmI == Main.myPlayer)
             {
                 CursedCorruptionUI.FireBurst(tier, Player.Center, corruption, power);
+                SkillRite.Perform(Player, RiteKind.Burst);
 
                 // The other clients see the power on their copy of you (MP sync).
                 if (Main.netMode == NetmodeID.MultiplayerClient)

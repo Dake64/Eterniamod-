@@ -734,6 +734,11 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   *Por qué:* lo publicado no se puede retirar del todo.
 - **D-046** · 2026-10-06 · Nada de enlaces a GitHub para los jugadores; la puerta es el Discord.
   *Por qué:* pedido del dueño, para que los jugadores entren a la comunidad.
+- **D-086** · 2026-12-26 · **Cada subclase tiene su medidor y su apertura, y ninguno se repite.** El medidor es el objeto del que está hecha
+  su Q (ojo, tambor, celda, corona, zarpa, engranaje, puño, elemento, escudo, gota de maná y frasco; la gota de sangre ya lo era), dibujado
+  con `node tools/gen_gauges.js` y puesto al lado del personaje, no sobre él; ninguna vuelve a la barra plana. La Q se abre con una imagen
+  propia detrás del personaje (`SkillRite`): no hace daño, la ven todos y dura menos de un segundo; los efectos de pantalla, solo quien la
+  usa. *Por qué:* el dueño: "me gustaria que fueran unicas pero que se vean bien".
 - **D-085** · 2026-12-26 · **Una guía en #guides enseña TODO lo de su subclase, en imágenes, una por mensaje**: (1) el texto corto con
   CÓMO SE JUEGA (la mecánica, como en D-066); (2) y (3) el camino jefe por jefe, antes del Muro y en hardmode; (4) y (5) todas las
   armas, con su daño, qué hace cada clic y cómo se consiguen; (6) todas las armaduras, puestas; (7) todos los accesorios; (8) la guía

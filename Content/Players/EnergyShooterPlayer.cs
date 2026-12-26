@@ -12,6 +12,7 @@ using Eternia.Content.Particles;
 using Eternia.Content.Passives;
 using Eternia.Content.Progression;
 using Eternia.Content.Projectiles.Ranger;
+using Eternia.Content.Projectiles;
 using Eternia.Content.Souls;
 using Eternia.Content.Systems;
 
@@ -539,6 +540,8 @@ namespace Eternia.Content.Players
                         flags);
                 }
             }
+
+            SkillRite.Perform(Player, RiteKind.Discharge, heatPercent, overload ? 1f : 0f, aim);
 
             // Twin Coils: a thin second ray at another foe near you.
             if (twinCoils && FindTwinTarget(aim, out Vector2 twinAim))

@@ -9,6 +9,7 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Particles;
 using Eternia.Content.Progression;
+using Eternia.Content.Projectiles;
 using Eternia.Content.Souls;
 using Eternia.Content.Systems;
 
@@ -429,6 +430,7 @@ namespace Eternia.Content.Players
             eyeLengthened = 0;
             Player.GetModPlayer<SkillPlayer>().SetCooldown(ticks + rest);
             BeginEye(ticks);
+            SkillRite.Perform(Player, RiteKind.HawkEye);
 
             if (Player.whoAmI == Main.myPlayer && Main.netMode == NetmodeID.MultiplayerClient)
             {

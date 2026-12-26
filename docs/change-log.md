@@ -17,6 +17,23 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-26 - Un medidor y una apertura para cada subclase (D-086, después de subir la 0.12)
+
+- **Objetivo:** el dueño: "puedes mejorar visualmente las habilidades de las subclases asi como su barra de cargar que tienen algunas, me
+  gustaria que fueran unicas pero que se vean bien".
+- **Medidores:** once dibujados (`tools/gen_gauges.js` → `Content/UI/Gauges`), al lado del personaje: ojo que se abre (Archer), tambor que se
+  carga (Gunslinger), celda de plasma (Energy Gunner), corona (Advanced Summoner), zarpa (Beast Tamer), engranaje (Tech Summoner), puño con
+  su anillo de tiempo (Fighter), llama, ola, ráfaga o roca (Elementalist) y, desde la captura del dueño ("te falto mejorar la barrita del
+  escudero"), escudo que se esmalta (Guardian), gota de maná (Infinity Mage) y frasco con su tubo de energía (Cursed Mage), que seguían planos
+  y sobre la cabeza. Lo común en `Gauge.cs` y `GaugeArt.cs`. La gota de sangre del Swordsman ya era un dibujo.
+- **Aperturas:** doce, una por Q (`SkillRite`, `RiteKind`, `RiteArt`): un proyectil que no hace daño, creado por el dueño y dibujado detrás de
+  él, así que lo ven todos. Efectos de pantalla (`RiteScreenUI`) solo para quien la usa, y sin parpadeos.
+- **Fallo arreglado de paso:** el Advanced Summoner pintaba dos barras de COMMAND, una encima de otra (`SubclassResourceUI`).
+- **Pruebas cambiadas porque cambió la regla:** `SubclassResourceUI` (pedía las barras planas), `OverlayClamp` (acepta `Gauge.Place`) y
+  `UIRework` (`GaugeArt.cs` en su lista). `GuardianBastion` e `InfinityOverflow` pedían el dibujo plano. Nueva: `SubclassGaugeSourceSmokeTest`.
+- **Verificación:** compila; 237/237; pintado con el código real fuera del juego; la apertura más pesada cuesta 1,8 ms por cuadro. **No visto en
+  el juego ni en multijugador.**
+
 ## 2026-12-26 - Las invocaciones esperan a tus lados, no encima (después de subir la 0.12)
 
 - **Objetivo:** el dueño, con una captura: "me gustaria que las invocaciones no se pongan tan cerca del personaje, se ve feo asi".

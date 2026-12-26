@@ -2,7 +2,6 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
 using Terraria;
-using Terraria.GameContent;
 using Terraria.ModLoader;
 using Terraria.UI;
 
@@ -10,19 +9,21 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.UI
 {
-    // The Advanced Summoner's bar over its head (D-052): COMMAND filling while the summons fight --
-    // brighter and marked x2 while they hit the foe you marked -- then, full, READY; during the
-    // ASCENSION it runs down in the subclass's violet with the seconds left; after it, REST and the
-    // seconds until the bar may fill again. Under it, the ARMY: the slots filled out of the cap, the
-    // thing that makes the bar fill faster.
+    // The Advanced Summoner's gauge (D-052, D-086): a CROWN beside the player. COMMAND gilds it from the
+    // band up while the summons fight -- marked x2 while they hit the foe you marked --; whole, it floats
+    // and shines: READY. In the ASCENSION it is violet and burns down with the seconds; after it, it
+    // RESTS, dark. Under it the ARMY, a light for every slot, lit the ones that are filled: the thing that
+    // makes the crown fill faster. Until 2026-12-26 it was a flat bar, with a second COMMAND bar of
+    // SubclassResourceUI's on top of it.
     public class AdvancedSummonerUI : ModSystem
     {
-        public override void ModifyInterfaceLayers(
-            System.Collections.Generic.List<GameInterfaceLayer> layers)
+        private static Gauge.Motion motion;
+
+        private static readonly Color Gold = new Color(255, 210, 110);
+
+        public override void ModifyInterfaceLayers(System.Collections.Generic.List<GameInterfaceLayer> layers)
         {
-            int mouseTextIndex =
-                layers.FindIndex(
-                    layer => layer.Name.Equals("Vanilla: Mouse Text"));
+            int mouseTextIndex = layers.FindIndex(layer => layer.Name.Equals("Vanilla: Mouse Text"));
 
             if (mouseTextIndex != -1)
             {
@@ -30,7 +31,7 @@ namespace Eternia.Content.UI
                     mouseTextIndex,
                     new LegacyGameInterfaceLayer(
                         "Eternia: Advanced Summoner UI",
-                        DrawUI,
+                        () => EterniaUI.GuardedDraw("Advanced Summoner UI", DrawUI),
                         InterfaceScaleType.UI));
             }
         }
@@ -52,75 +53,100 @@ namespace Eternia.Content.UI
             }
 
             SpriteBatch spriteBatch = Main.spriteBatch;
-            Texture2D texture = TextureAssets.MagicPixel.Value;
-
-            Vector2 drawPos =
-                EterniaUI.WorldToUI(player.Top) + new Vector2(-60, -40);
-
-            drawPos = EterniaUI.ClampWorldAnchored(drawPos, -2, -44, 124, 68);
-
+            GaugeArt art = GaugeArt.Crown;
             int rest = player.GetModPlayer<SkillPlayer>().SkillCooldown;
             bool ascended = summoner.Ascended;
             bool resting = !ascended && rest > 0;
             float percent = summoner.Command / AdvancedSummonerPlayer.MaxCommand;
             bool ready = !ascended && !resting && percent >= 1f;
 
-            Rectangle backRect = new Rectangle((int)drawPos.X, (int)drawPos.Y, 120, 12);
-            spriteBatch.Draw(texture, backRect, EterniaUI.PanelSurface * 0.86f);
+            motion.Step(
+                ascended ? (summoner.AscensionDuration <= 0 ? 0f : summoner.AscensionTicks / (float)summoner.AscensionDuration) : percent,
+                ready);
 
-            float fill;
-            Color fillColor;
-            string title;
-            Color titleColor = Color.White;
+            Rectangle at = Gauge.Place(player, art, 46, out bool onLeft);
+
+            // Whole, or worn: it floats.
+            Point crown = at.Location;
+
+            if (ready || ascended)
+            {
+                crown.Y -= 2 + (int)System.Math.Round(Gauge.Swell(0.5f)) * GaugeArt.Pixel;
+                Color glow = ascended ? AdvancedSummonerPlayer.AscensionColor : Gold;
+                Rays(spriteBatch, new Vector2(at.Center.X, crown.Y + 26), glow * (0.3f + 0.25f * Gauge.Swell(0.5f)));
+                art.DrawHalo(spriteBatch, crown, 0, glow * (0.4f + 0.5f * Gauge.Swell(ascended ? 1.6f : 0.8f)));
+            }
+
+            // Dark, and over it what is lit, from the band up.
+            int lit = (int)System.Math.Round(motion.Shown * (art.Tall - 2));
+            art.Draw(spriteBatch, crown, 0, 0, Color.White);
+            art.DrawRows(spriteBatch, crown, ascended ? 2 : 1, 0, art.Tall - 1 - lit, lit + 1, resting ? Color.Gray : Color.White);
 
             if (ascended)
             {
-                fill = summoner.AscensionDuration <= 0 ? 0f : summoner.AscensionTicks / (float)summoner.AscensionDuration;
-                float pulse = 0.85f + 0.15f * (float)System.Math.Sin(Main.GlobalTimeWrappedHourly * 8f);
-                fillColor = AdvancedSummonerPlayer.AscensionColor * pulse;
-                title = $"ASCENSION {summoner.AscensionTicks / 60f:0.0}s";
-                titleColor = AdvancedSummonerPlayer.AscensionColor;
+                Gauge.Motes(spriteBatch, new Rectangle(at.X, at.Y - 18, at.Width, 40), 8, 1.2f, AdvancedSummonerPlayer.AscensionColor);
+                Gauge.Word(spriteBatch, at, onLeft, 1, $"ASCENSION {summoner.AscensionTicks / 60f:0.0}s", AdvancedSummonerPlayer.AscensionColor, 0.62f);
             }
             else if (resting)
             {
                 // Empty, or a quarter with ETERNAL HOST; Fading Glory still burns for a moment.
-                fill = percent;
-                fillColor = Color.Gray;
-                title = $"REST {rest / 60f:0.0}s" + (summoner.GloryTicks > 0 ? "  GLORY" : "");
-                titleColor = Color.LightGray;
+                Gauge.Word(spriteBatch, at, onLeft, 1, $"REST {rest / 60f:0.0}s" + (summoner.GloryTicks > 0 ? "  GLORY" : ""), Color.LightGray, 0.62f);
+            }
+            else if (ready)
+            {
+                Gauge.Burst(spriteBatch, at, motion.SinceFull, Gold);
+                Gauge.Ready(spriteBatch, at, onLeft, "COMMAND - READY", Gold);
             }
             else
             {
-                fill = percent;
-                fillColor = ready ? new Color(225, 180, 255) : summoner.OnMarked ? new Color(170, 120, 240) : Color.SlateBlue;
+                bool marked = summoner.Fighting && summoner.OnMarked;
 
-                var keys = EterniaKeybinds.SkillKey?.GetAssignedKeys();
-                bool unbound = keys == null || keys.Count == 0;
-
-                title = ready
-                    ? (unbound ? "COMMAND - READY (SET KEY)" : "COMMAND - READY")
-                    : $"COMMAND {(int)(percent * 100f)}%" + (summoner.Fighting && summoner.OnMarked ? "  x" + summoner.MarkedMult.ToString("0.#") : "");
-                titleColor = ready ? new Color(225, 180, 255) : Color.White;
+                Gauge.Word(
+                    spriteBatch, at, onLeft, 0,
+                    $"{(int)(percent * 100f)}%" + (marked ? "  x" + summoner.MarkedMult.ToString("0.#") : ""),
+                    marked ? new Color(215, 170, 255) : Color.Lerp(Color.White, Gold, motion.Shown), 0.72f);
             }
 
-            Rectangle fillRect = new Rectangle((int)drawPos.X, (int)drawPos.Y, (int)(120 * MathHelper.Clamp(fill, 0f, 1f)), 12);
-            spriteBatch.Draw(texture, fillRect, fillColor);
-
-            EterniaUI.DrawBorder(spriteBatch, backRect, ready ? new Color(225, 180, 255) : Color.Silver * 0.55f);
-
-            EterniaUI.DrawText(spriteBatch, title, drawPos + new Vector2(8, -20), titleColor, 0.7f);
-
-            // The ARMY: how many slots are filled out of the cap -- a fuller army fills Command faster.
-            int cap = player.maxMinions <= 0 ? 1 : player.maxMinions;
-
-            EterniaUI.DrawText(
-                spriteBatch,
-                $"ARMY {player.slotsMinions:0.#}/{cap}",
-                drawPos + new Vector2(8, 16),
-                Color.MediumPurple,
-                0.62f);
+            Army(spriteBatch, at, onLeft, player);
 
             return true;
+        }
+
+        // The ARMY: how many slots are filled out of the cap -- a fuller army fills Command faster.
+        private static void Army(SpriteBatch spriteBatch, Rectangle at, bool onLeft, Player player)
+        {
+            const int Row = 12;
+
+            int cap = player.maxMinions <= 0 ? 1 : player.maxMinions;
+            int across = System.Math.Min(cap, Row);
+            int left = at.X + (at.Width - across * 6 + 2) / 2;
+            left = onLeft ? System.Math.Min(left, at.Right - across * 6 + 2) : System.Math.Max(left, at.X);
+
+            for (int i = 0; i < cap && i < Row * 2; i++)
+            {
+                float filled = MathHelper.Clamp(player.slotsMinions - i, 0f, 1f);
+                int x = left + i % Row * 6;
+                int y = at.Bottom + 21 + i / Row * 6;
+
+                Gauge.Dot(spriteBatch, x, y, Color.Lerp(new Color(58, 46, 78), new Color(205, 140, 255), filled), 2);
+            }
+
+            Gauge.Word(spriteBatch, at, onLeft, (cap > Row ? 32 : 26), $"ARMY {player.slotsMinions:0.#}/{cap}", Color.MediumPurple, 0.5f);
+        }
+
+        // Light behind the crown: seven rays that turn slowly.
+        private static void Rays(SpriteBatch spriteBatch, Vector2 centre, Color color)
+        {
+            for (int ray = 0; ray < 7; ray++)
+            {
+                Vector2 way = (MathHelper.TwoPi * ray / 7f + Gauge.Time * 0.5f).ToRotationVector2();
+
+                for (int i = 9; i < 20; i++)
+                {
+                    Vector2 cell = centre + way * i * GaugeArt.Pixel;
+                    Gauge.Dot(spriteBatch, cell.X, cell.Y, color * (1f - (i - 9) / 11f), i < 14 ? 2 : 1);
+                }
+            }
         }
     }
 }

@@ -10,6 +10,7 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Items;
 using Eternia.Content.Progression;
+using Eternia.Content.Projectiles;
 using Eternia.Content.UI;
 
 namespace Eternia.Content.Players
@@ -131,6 +132,7 @@ namespace Eternia.Content.Players
             if (Player.whoAmI == Main.myPlayer)
             {
                 GuardianBastionUI.FirePlant(Player.Center);
+                SkillRite.Perform(Player, RiteKind.Bastion);
 
                 // The other clients plant the same stance on their copy of you (0.4, MP sync).
                 if (Main.netMode == NetmodeID.MultiplayerClient)

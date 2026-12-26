@@ -8,6 +8,16 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P1 · Los medidores y las aperturas de las subclases (D-086), sin mirar en el juego (2026-12-26).** Vistos solo en imágenes. Mirar:
+  - el medidor a la izquierda del personaje: se lee a tu escala de interfaz, no tapa nada, y pasa a la derecha en el borde del mundo;
+  - llenarlo, tenerlo listo (halo) y usar la Q: la apertura sale detrás del personaje y se va en menos de un segundo. La corona de la
+    Ascensión se queda puesta hasta que acaba;
+  - Advanced Summoner: ya no salen dos barras de COMMAND, una encima de otra. **RESUELTO (2026-12-26)** en el código;
+  - un Swordsman con puños: la gota a la izquierda y el puño a la derecha; un Guardian con puños, el escudo a la izquierda y el puño igual;
+  - Guardian: el escudo se llena de abajo arriba y salta cuando un golpe te da Guard; lleno, BASTION READY; plantado, dorado. Infinity Mage:
+    la gota se llena de maná y late al desbordar. Cursed Mage: el frasco sube, avisa del colapso en rojo y el tubo de al lado es la energía;
+  - con dos jugadores: cada uno ve la apertura del otro, y los efectos de pantalla solo en la suya.
+- **P2 · Las guías hablan de "la barra sobre tu cabeza".** Las once de D-086, en español y en inglés. Se cambian con la versión que lo lleve.
 - **P1 · El campamento de las invocaciones, sin mirar en el juego (2026-12-26).** Ya no se ponen encima: esperan a los dos lados, a 48 píxeles
   de aire o más. Medido en el motor (`engine-bench`, modos `rest`, `restturn` y `resthill`), no visto. Mirar: 3 y 10 invocaciones quietas, andar,
   girarse, un túnel estrecho (ahí atraviesan la pared, como antes) y las bestias domadas. Las de la Necromancer (sin terminar) siguen igual.

@@ -15,15 +15,16 @@ namespace Eternia.Content.UI
 {
     // The Cursed Mage's readout over the player, and what the screen does at the Burst.
     //
-    //   THE READOUT  the Corruption as A CURSED FLASK THAT FILLS: a corked flask drawn from art
-    //                pixels, filling from the bottom -- what you carry in bright purple, and above
+    //   THE READOUT  the Corruption as A CURSED FLASK THAT FILLS: a corked flask beside the player
+    //                (flat rows over the head until 2026-12-26, D-086), filling from the bottom,
+    //                its surface rolling -- what you carry in bright purple, and above
     //                it, dim, what a Burst spent and is still coming back, up to what you WEAR
     //                (since 2026-09-30 the Corruption is all worn; it showed the worn floor and the
     //                cast load on top) -- with the Collapse line marked on the glass at its
     //                height. Over the line the whole load turns red and pulses. Beside it the Cursed Energy, the ammunition, as
-    //                a thin vial of its own; above it the tag (BURST READY, the key resting,
+    //                a thin vial of its own; under it the tag (BURST READY, the key resting,
     //                COLLAPSE, or while the Burst's power runs UNLEASHED and the seconds it has
-    //                left); under it what the Corruption is doing to you right now: the magic
+    //                left) and what the Corruption is doing to you right now: the magic
     //                damage it gives, the defense and the life it takes -- or, unleashed, the
     //                power and the life the curse eats a second. It replaces the top-of-the-screen
     //                panel CursedMageUI drew, which printed the V key.
@@ -35,21 +36,16 @@ namespace Eternia.Content.UI
     // Nothing prints a key: players rebind, and a printed key goes stale.
     public class CursedCorruptionUI : ModSystem
     {
-        private const int ArtPixel = 2;
+        // The rows of the flask that hold the load, and of the vial that hold the energy, in art pixels.
+        private const int LoadTop = 6;
+        private const int LoadBottom = 27;
+        private const int EnergyTop = 13;
+        private const int EnergyBottom = 27;
 
-        // The flask, row by row: how many art pixels each side of the centre column. A lip, a
-        // neck, the shoulders and a round belly -- fifteen across at its widest, odd so the neck
-        // sits on the centre column.
-        private static readonly int[] FlaskHalf = { 3, 2, 2, 2, 2, 3, 5, 6, 7, 7, 7, 7, 7, 7, 7, 7, 6, 6, 5, 4, 2 };
+        // The columns of its sheet: the glass, then what it holds, then the light on it.
+        private const int Glass = 0, Carried = 1, Returning = 2, Collapsed = 3, Energy = 4, Shine = 5;
 
-        private static int FlaskRows => FlaskHalf.Length;
-
-        private const int FlaskCols = 15;
-        private const int CorkRows = 2;
-        private const int CorkHalf = 1;
-
-        private static readonly Color Glass = new Color(196, 176, 220);
-        private static readonly Color Cork = new Color(122, 88, 60);
+        private static Gauge.Motion motion;
 
         // The screen effect running.
         private static int remainingTicks;
@@ -152,265 +148,129 @@ namespace Eternia.Content.UI
                 return;
             }
 
-            float time = Main.GlobalTimeWrappedHourly;
-            float pulse = 0.5f + 0.5f * (float)System.Math.Sin(time * 6f);
             bool collapsing = mage.Collapsing;
-
-            // The stack, top to bottom: the tag, the word, the corked flask, the cost line. Its
-            // bottom sits clear of the head; the whole box is clamped like every over-the-player
-            // readout, so a player at the top edge still reads it.
-            Vector2 anchor = EterniaUI.OverPlayer(player);
-            anchor.Y -= 148f;
-            anchor = EterniaUI.ClampWorldAnchored(anchor, -110, 0, 220, 100);
-
-            int x = (int)anchor.X;
-            int top = (int)anchor.Y;
-            int flaskW = FlaskCols * ArtPixel;
-            int flaskX = x - flaskW / 2;
-            int corkY = top + 36;
-            int rimY = corkY + CorkRows * ArtPixel;
-            int bottomY = rimY + FlaskRows * ArtPixel;
-
-            // --- The tag: what the key would do right now ---------------------------------------
-            if (mage.Unleashed)
-            {
-                EterniaUI.DrawPill(
-                    spriteBatch,
-                    new Rectangle(x - 64, top, 128, 18),
-                    $"UNLEASHED {mage.BurstTicks / 60f:0.0} s",
-                    Color.Lerp(CursedCorruption.CorruptionColor, Color.White, 0.45f * pulse),
-                    0.42f);
-            }
-            else if (collapsing)
-            {
-                EterniaUI.DrawPill(
-                    spriteBatch,
-                    new Rectangle(x - 46, top, 92, 18),
-                    "COLLAPSE",
-                    Color.Lerp(CursedCorruption.CollapseColor, Color.White, 0.35f * pulse),
-                    0.42f);
-            }
-            else if (c >= CursedMagePlayer.BurstMinCorruption && skill.CanUseSkill())
-            {
-                EterniaUI.DrawPill(
-                    spriteBatch,
-                    new Rectangle(x - 52, top, 104, 18),
-                    "BURST READY",
-                    Color.Lerp(CursedCorruption.CorruptionColor, Color.White, 0.45f * pulse),
-                    0.42f);
-            }
-            else if (!skill.CanUseSkill())
-            {
-                EterniaUI.DrawCenteredText(
-                    spriteBatch,
-                    $"BURST IN {skill.SkillCooldown / 60f:0.0} s",
-                    new Rectangle(x - 110, top + 2, 220, 16),
-                    EterniaUI.MutedText * 0.85f,
-                    0.42f);
-            }
-
-            // --- The word: what you carry, and while a Burst's spend climbs back, what it climbs to --
+            bool ready = !mage.Unleashed && !collapsing && c >= CursedMagePlayer.BurstMinCorruption && skill.CanUseSkill();
             int worn = mage.WornCorruption;
 
-            EterniaUI.DrawCenteredText(
-                spriteBatch,
-                c < worn ? $"CORRUPTION {c}/{worn}" : $"CORRUPTION {c}",
-                new Rectangle(x - 110, top + 20, 220, 14),
-                collapsing ? Color.Lerp(CursedCorruption.CollapseColor, Color.White, 0.3f) : EterniaUI.MutedText,
-                0.5f);
+            motion.Step(c / (float)CursedCorruption.Max, ready);
+
+            GaugeArt art = GaugeArt.Flask;
+            Rectangle at = Gauge.Place(player, art, 60, out bool onLeft);
 
             // --- The flask ------------------------------------------------------------------------
-            Color load = collapsing
-                ? Color.Lerp(CursedCorruption.CollapseColor, Color.White, 0.25f * pulse)
-                : CursedCorruption.CorruptionColor;
 
-            DrawFlask(
-                spriteBatch,
-                flaskX,
-                corkY,
-                c / (float)CursedCorruption.Max,
-                worn / (float)CursedCorruption.Max,
-                mage.CollapseLine / (float)CursedCorruption.Max,
-                load,
-                CursedCorruption.BaseColor * 0.6f);
+            if (mage.Unleashed || collapsing || ready)
+            {
+                Color edge = collapsing ? CursedCorruption.CollapseColor : CursedCorruption.CorruptionColor;
+                art.DrawHalo(spriteBatch, at.Location, 0, edge * (0.4f + 0.5f * Gauge.Swell(ready ? 0.8f : 1.6f)));
+            }
 
-            // --- The energy: the ammunition, a thin vial at the flask's side ---------------------
-            int energyX = flaskX - 6 * ArtPixel;
-            int energyTop = rimY + 6 * ArtPixel;
+            art.Draw(spriteBatch, at.Location, Glass, 0, Color.White);
 
-            DrawEnergyVial(
-                spriteBatch,
-                energyX,
-                energyTop,
-                bottomY - energyTop,
-                mage.CursedEnergy / (float)System.Math.Max(1, mage.MaxCursedEnergy));
+            // What a Burst spent and is coming back, dim, up to what you wear; what you carry over it.
+            if (worn > c)
+            {
+                art.Pour(spriteBatch, at.Location, Returning, LoadTop, LoadBottom, worn / (float)CursedCorruption.Max, Color.White, 0f);
+            }
+
+            art.Pour(
+                spriteBatch, at.Location, collapsing ? Collapsed : Carried, LoadTop, LoadBottom, motion.Shown, Color.White,
+                collapsing || mage.Unleashed ? 1.6f : 0.9f);
+
+            // The energy: the ammunition, a thin vial at the flask's side.
+            art.Pour(
+                spriteBatch, at.Location, Energy, EnergyTop, EnergyBottom,
+                MathHelper.Clamp(mage.CursedEnergy / (float)System.Math.Max(1, mage.MaxCursedEnergy), 0f, 1f), Color.White, 0f);
+
+            art.Draw(spriteBatch, at.Location, Shine, 0, Color.White * 0.6f);
+            DrawCollapseLine(spriteBatch, at, mage.CollapseLine / (float)CursedCorruption.Max);
 
             EterniaUI.DrawCenteredText(
                 spriteBatch,
                 mage.CursedEnergy.ToString(),
-                new Rectangle(energyX - 20, rimY + 2, 40 + 2 * ArtPixel, 12),
+                new Rectangle(at.X - 12, at.Y + 4, 32, 12),
                 CursedCorruption.EnergyColor,
-                0.38f);
+                0.45f);
 
-            // --- What it is doing to you ---------------------------------------------------------
+            if (mage.Unleashed || collapsing)
+            {
+                Gauge.Motes(
+                    spriteBatch, new Rectangle(at.X + 16, at.Y - 16, at.Width - 16, at.Height), 9, 1f,
+                    collapsing ? CursedCorruption.CollapseColor : CursedCorruption.EnergyColor);
+            }
+
+            // --- What it is, what the key would do, and what it is doing to you --------------------
+
+            string carried = c < worn ? $"{c}/{worn}" : $"{c}";
+
             if (mage.Unleashed)
             {
                 // The Burst's power and its price, while it runs.
-                EterniaUI.DrawCenteredText(
-                    spriteBatch,
+                Gauge.Word(spriteBatch, at, onLeft, 1, $"UNLEASHED {mage.BurstTicks / 60f:0.0} s", Color.Lerp(CursedCorruption.CorruptionColor, Color.White, 0.35f), 0.62f);
+                Gauge.Word(
+                    spriteBatch, at, onLeft, 17,
                     $"+{mage.BurstPower * 100f:0}% MAGIC   -{mage.BurstDrainPerSecond} LIFE A SECOND",
-                    new Rectangle(x - 110, bottomY + 4, 220, 14),
-                    Color.Lerp(CursedCorruption.CorruptionColor, CursedCorruption.CollapseColor, 0.35f),
-                    0.42f);
+                    Color.Lerp(CursedCorruption.CorruptionColor, CursedCorruption.CollapseColor, 0.35f), 0.5f);
+                Gauge.Word(spriteBatch, at, onLeft, 31, $"CORRUPTION {carried}", EterniaUI.MutedText, 0.5f);
+                return;
             }
-            else if (c > 0)
+
+            if (collapsing)
             {
-                string cost =
-                    $"+{mage.CorruptionDamageBonus() * 100f:0}% MAGIC   -{mage.DefensePenalty(c)} DEF   -{mage.LifePenalty(c)} LIFE";
+                Gauge.Word(spriteBatch, at, onLeft, 1, $"COLLAPSE {carried}", Color.Lerp(CursedCorruption.CollapseColor, Color.White, 0.35f * Gauge.Swell(1.6f)), 0.62f);
+                Gauge.Word(spriteBatch, at, onLeft, 17, $"-{mage.CollapseDrainPerSecond} LIFE A SECOND", CursedCorruption.CollapseColor, 0.5f);
+                return;
+            }
 
-                if (collapsing)
-                {
-                    cost = $"-{mage.CollapseDrainPerSecond} LIFE A SECOND";
-                }
+            int under = 31;
 
-                EterniaUI.DrawCenteredText(
-                    spriteBatch,
-                    cost,
-                    new Rectangle(x - 110, bottomY + 4, 220, 14),
-                    collapsing ? CursedCorruption.CollapseColor : EterniaUI.MutedText * 0.9f,
-                    0.42f);
+            if (ready)
+            {
+                Gauge.Burst(spriteBatch, at, motion.SinceFull, CursedCorruption.EnergyColor);
+                under = Gauge.Ready(spriteBatch, at, onLeft, "BURST READY", Color.Lerp(CursedCorruption.CorruptionColor, Color.White, 0.25f));
+                Gauge.Word(spriteBatch, at, onLeft, under, $"CORRUPTION {carried}", EterniaUI.MutedText, 0.5f);
+                under += 14;
+            }
+            else
+            {
+                Gauge.Count(spriteBatch, at, onLeft, carried, "CORRUPTION", Color.Lerp(Color.White, CursedCorruption.EnergyColor, 0.6f));
+            }
+
+            if (c > 0)
+            {
+                Gauge.Word(
+                    spriteBatch, at, onLeft, under,
+                    $"+{mage.CorruptionDamageBonus() * 100f:0}% MAGIC   -{mage.DefensePenalty(c)} DEF   -{mage.LifePenalty(c)} LIFE",
+                    EterniaUI.MutedText * 0.9f, 0.45f);
+                under += 13;
             }
             else if (mage.CursedEnergy < mage.MaxCursedEnergy)
             {
                 // The Energy comes from the Corruption alone (2026-09-30): at zero it stays where it
                 // is, and a drop display that stops filling reads as a bug unless something says why.
-                EterniaUI.DrawCenteredText(
-                    spriteBatch,
-                    "NO CORRUPTION, NO ENERGY",
-                    new Rectangle(x - 110, bottomY + 4, 220, 14),
-                    CursedCorruption.EnergyColor * 0.85f,
-                    0.42f);
+                Gauge.Word(spriteBatch, at, onLeft, under, "NO CORRUPTION, NO ENERGY", CursedCorruption.EnergyColor * 0.85f, 0.45f);
+                under += 13;
+            }
+
+            if (!skill.CanUseSkill())
+            {
+                Gauge.Word(spriteBatch, at, onLeft, under, $"BURST IN {skill.SkillCooldown / 60f:0.0} s", EterniaUI.MutedText * 0.85f, 0.45f);
             }
         }
 
-        // =================================================
-        // THE FLASK
-        // =================================================
-
-        // The face inside the glass: one art pixel in from the silhouette on every side.
-        private static int InnerHalfWidth(int row)
+        // The Collapse line: a red notch on each side of the glass, at its height.
+        private static void DrawCollapseLine(SpriteBatch spriteBatch, Rectangle at, float share)
         {
-            if (row <= 0 || row >= FlaskRows - 1)
+            const float BellyMiddle = 20.2f, BellyRadius = 8.7f;
+
+            int row = LoadBottom + 1 - (int)System.Math.Round(MathHelper.Clamp(share, 0f, 1f) * (LoadBottom + 1 - LoadTop));
+            float down = row - BellyMiddle;
+            int half = row <= 11 ? 2 : row == 12 ? 3 : (int)System.Math.Sqrt(System.Math.Max(4f, BellyRadius * BellyRadius - down * down));
+
+            for (int i = 0; i < 2; i++)
             {
-                return -1;
-            }
-
-            return System.Math.Min(FlaskHalf[row - 1], System.Math.Min(FlaskHalf[row], FlaskHalf[row + 1])) - 1;
-        }
-
-        private static void DrawRow(SpriteBatch spriteBatch, Texture2D pixel, int flaskX, int y, int halfWidth, Color color)
-        {
-            if (halfWidth < 0)
-            {
-                return;
-            }
-
-            spriteBatch.Draw(
-                pixel,
-                new Rectangle(flaskX + ((FlaskCols - 1) / 2 - halfWidth) * ArtPixel, y, (2 * halfWidth + 1) * ArtPixel, ArtPixel),
-                color);
-        }
-
-        // A corked flask that fills from the bottom up: `fraction` of it lit in the load's colour,
-        // and above that, up to `target` (what you wear, which the Corruption climbs back to after
-        // a Burst), the part still coming back, dim; the collapse line marked on the glass. The
-        // stroke (the silhouette shifted an art pixel each way, in the panel outline) keeps it
-        // readable over any background -- the Infinity Mage's well is drawn the same way.
-        private static void DrawFlask(
-            SpriteBatch spriteBatch,
-            int flaskX,
-            int corkY,
-            float fraction,
-            float target,
-            float collapseLine,
-            Color load,
-            Color returning)
-        {
-            Texture2D pixel = TextureAssets.MagicPixel.Value;
-            Color stroke = EterniaUI.PanelOutline * 0.9f;
-            Color trough = EterniaUI.PanelShadow * 0.85f;
-            int rimY = corkY + CorkRows * ArtPixel;
-
-            foreach ((int dx, int dy) in new[] { (-ArtPixel, 0), (ArtPixel, 0), (0, -ArtPixel), (0, ArtPixel) })
-            {
-                for (int row = 0; row < CorkRows; row++)
-                {
-                    DrawRow(spriteBatch, pixel, flaskX + dx, corkY + dy + row * ArtPixel, CorkHalf, stroke);
-                }
-
-                for (int row = 0; row < FlaskRows; row++)
-                {
-                    DrawRow(spriteBatch, pixel, flaskX + dx, rimY + dy + row * ArtPixel, FlaskHalf[row], stroke);
-                }
-            }
-
-            for (int row = 0; row < CorkRows; row++)
-            {
-                DrawRow(spriteBatch, pixel, flaskX, corkY + row * ArtPixel, CorkHalf, Cork);
-            }
-
-            for (int row = 0; row < FlaskRows; row++)
-            {
-                DrawRow(spriteBatch, pixel, flaskX, rimY + row * ArtPixel, FlaskHalf[row], Glass * 0.85f);
-            }
-
-            int innerRows = FlaskRows - 2;
-            int filled = (int)System.Math.Clamp(System.Math.Ceiling(fraction * innerRows), 0, innerRows);
-            int targetRows = (int)System.Math.Clamp(System.Math.Ceiling(target * innerRows), filled, innerRows);
-
-            for (int row = 1; row < FlaskRows - 1; row++)
-            {
-                int halfWidth = InnerHalfWidth(row);
-                int fromBottom = FlaskRows - 1 - row;   // 1 at the row just above the bottom
-                bool lit = fromBottom <= filled;
-                Color color = lit ? load : fromBottom <= targetRows ? returning : trough;
-
-                DrawRow(spriteBatch, pixel, flaskX, rimY + row * ArtPixel, halfWidth, color);
-
-                if (lit && fromBottom == filled)
-                {
-                    DrawRow(spriteBatch, pixel, flaskX, rimY + row * ArtPixel, halfWidth, Color.Lerp(color, Color.White, 0.45f));
-                }
-            }
-
-            // The Collapse line: a notch on each side of the glass at its height.
-            int lineFromBottom = (int)System.Math.Clamp(System.Math.Round(collapseLine * innerRows), 1, innerRows);
-            int lineRow = FlaskRows - 1 - lineFromBottom;
-            int half = FlaskHalf[lineRow];
-            int centre = flaskX + (FlaskCols - 1) / 2 * ArtPixel;
-            int lineY = rimY + lineRow * ArtPixel;
-            Color notch = CursedCorruption.CollapseColor;
-
-            spriteBatch.Draw(pixel, new Rectangle(centre - (half + 2) * ArtPixel, lineY, 2 * ArtPixel, ArtPixel), notch);
-            spriteBatch.Draw(pixel, new Rectangle(centre + (half + 1) * ArtPixel, lineY, 2 * ArtPixel, ArtPixel), notch);
-        }
-
-        // The energy: a thin vial two art pixels wide, filling from the bottom.
-        private static void DrawEnergyVial(SpriteBatch spriteBatch, int x, int y, int height, float fraction)
-        {
-            Texture2D pixel = TextureAssets.MagicPixel.Value;
-            int width = 2 * ArtPixel;
-            int rows = System.Math.Max(1, height / ArtPixel);
-            int lit = (int)System.Math.Clamp(System.Math.Ceiling(fraction * rows), 0, rows);
-
-            spriteBatch.Draw(pixel, new Rectangle(x - ArtPixel, y - ArtPixel, width + 2 * ArtPixel, rows * ArtPixel + 2 * ArtPixel), EterniaUI.PanelOutline * 0.9f);
-
-            for (int row = 0; row < rows; row++)
-            {
-                int fromBottom = rows - row;
-                Color color = fromBottom <= lit ? CursedCorruption.EnergyColor : EterniaUI.PanelShadow * 0.85f;
-
-                spriteBatch.Draw(pixel, new Rectangle(x, y + row * ArtPixel, width, ArtPixel), color);
+                Gauge.Dot(spriteBatch, at.X + (18 - half - i) * GaugeArt.Pixel, at.Y + row * GaugeArt.Pixel, CursedCorruption.CollapseColor);
+                Gauge.Dot(spriteBatch, at.X + (18 + half + i) * GaugeArt.Pixel, at.Y + row * GaugeArt.Pixel, CursedCorruption.CollapseColor);
             }
         }
 

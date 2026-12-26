@@ -15,6 +15,7 @@ using Eternia.Content.Particles;
 using Eternia.Content.Passives;
 using Eternia.Content.Progression;
 using Eternia.Content.Projectiles.Summoner;
+using Eternia.Content.Projectiles;
 using Eternia.Content.Souls;
 
 namespace Eternia.Content.Players
@@ -573,6 +574,7 @@ namespace Eternia.Content.Players
             gloryTicks = 0;
             skill.SetCooldown(ticks + AscensionRules.RestFor(MechanicTier.Current(), shortVigil, AccRestCutTicks));
             Begin(ticks);
+            SkillRite.Perform(Player, RiteKind.Ascension);
 
             if (Main.netMode == NetmodeID.MultiplayerClient)
             {

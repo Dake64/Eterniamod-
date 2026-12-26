@@ -1,23 +1,23 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
-using Terraria.GameContent;
 using Terraria.ModLoader;
 using Eternia.Content.Players;
 using Eternia.Content.Progression;
 
 namespace Eternia.Content.UI
 {
-    // The Combo readout over the player: the count, big and lit in the chain's colour, that
-    // POPS on every hit; a tag for the peak ("MAX") and for a Remate that is ready; and under
-    // them the window as a segmented meter that empties -- and reddens and flickers as the
-    // drain accelerates (FighterPlayer.ComboDrainRate), so "stop hitting and it bleeds out"
-    // is something you see, not something you read. Owner, 2026-09-16: "mejorar lo visual de
-    // cuando sale el combo y la barra, siento que esta muy simple".
+    // The Combo's readout. Over the player the count, big and lit in the chain's colour, that POPS on every
+    // hit (owner, 2026-09-16: "mejorar lo visual de cuando sale el combo y la barra, siento que esta muy
+    // simple"). Beside them, since 2026-12-26 (D-086), a FIST that heats up with the chain, from the wraps
+    // to the knuckles, and round it the window as a ring of thirteen links that go out one by one -- and
+    // redden and flicker as the drain accelerates (FighterPlayer.ComboDrainRate), so "stop hitting and it
+    // bleeds out" is something you see. An open gate paints the fist its colour, sets it alight and puts a
+    // second ring outside the first: the time it has left. Until then both were flat meters over the head.
     //
-    // Any Warrior with a chain sees it (the Combo and its branch work before the promotion).
-    // The Remate tag is the promoted Fighter's, like the Remate. No key is ever printed: players
-    // rebind, and a printed key goes stale.
+    // Any Warrior with a chain sees it (the Combo and its branch work before the promotion). The gate's
+    // word is the promoted Fighter's, like the gates. No key is ever printed: players rebind, and a
+    // printed key goes stale.
     public class FighterComboUI : ModSystem
     {
         // The count as it was last frame, to notice a hit; and the pop it starts (ticks left).
@@ -25,12 +25,13 @@ namespace Eternia.Content.UI
         private static int popTicks;
         private const int PopLength = 12;
 
-        // The window meter: thirteen segments, like the mod's other gauges.
+        // The rings: thirteen links, a quarter turn from the top on, clockwise.
         private const int Segments = 13;
-        private const int SegmentWidth = 6;
-        private const int SegmentGap = 1;
-        private const int MeterHeight = 7;
-        private const int MeterWidth = Segments * SegmentWidth + (Segments - 1) * SegmentGap;
+        private const int Around = 18;
+        private static readonly Vector3[] WindowRing = RingCells(27.5f, 31.5f);
+        private static readonly Vector3[] GateRing = RingCells(34f, 38f);
+
+        private static Gauge.Motion motion;
 
         public override void PostDrawInterface(SpriteBatch spriteBatch)
         {
@@ -102,8 +103,6 @@ namespace Eternia.Content.UI
             // (The box is the whole readout, gate block and its numbers included.)
             drawPosition = EterniaUI.ClampWorldAnchored(drawPosition, -110, -30, 220, 110);
 
-            Texture2D pixel = TextureAssets.MagicPixel.Value;
-
             // =================================================
             // THE COUNT: big, lit, and it pops on every hit
             // =================================================
@@ -140,27 +139,79 @@ namespace Eternia.Content.UI
                 Color.Lerp(chainColor, Color.White, 0.35f + 0.65f * pop),
                 scale);
 
-            // =================================================
-            // TAGS: the word, the peak, a Remate that is ready
-            // =================================================
-
-            int tagY = (int)drawPosition.Y + 14;
-
             EterniaUI.DrawCenteredText(
                 spriteBatch,
                 "COMBO",
-                new Rectangle((int)drawPosition.X - 110, tagY, 220, 16),
+                new Rectangle((int)drawPosition.X - 110, (int)drawPosition.Y + 14, 220, 16),
                 EterniaUI.MutedText,
                 0.5f);
 
-            if (atMax)
+            // =================================================
+            // THE FIST: it heats up with the chain
+            // =================================================
+
+            motion.Step(gateOpen ? 1f : fraction, atMax || gateOpen);
+
+            // Clear of the count over the head; a Swordsman who punches has the drop of blood on the left,
+            // and a Guardian the shield.
+            Rectangle at = Gauge.Place(
+                player, GaugeArt.Fist, Around + 50, out bool onLeft, Around + 10,
+                player.GetModPlayer<SwordsmanPlayer>().IsActiveSwordsman()
+                    || player.GetModPlayer<GuardianPlayer>().IsActiveGuardian());
+            Rectangle whole = new Rectangle(at.X - Around, at.Y - Around, at.Width + Around * 2, at.Height + Around * 2);
+
+            // A blow landed: it jolts.
+            Point fist = new Point(at.X, at.Y - (pop > 0.55f ? GaugeArt.Pixel * 2 : pop > 0.2f ? GaugeArt.Pixel : 0));
+            int heated = (int)System.Math.Round(motion.Shown * (GaugeArt.Fist.Tall - 2));
+
+            if (atMax || gateOpen)
             {
-                EterniaUI.DrawPill(
-                    spriteBatch,
-                    new Rectangle((int)drawPosition.X + 30, tagY - 3, 44, 18),
-                    "MAX",
-                    chainColor,
-                    0.42f);
+                GaugeArt.Fist.DrawHalo(spriteBatch, fist, 0, chainColor * (0.45f + 0.4f * pulse));
+            }
+
+            GaugeArt.Fist.Draw(spriteBatch, fist, 0, 0, Color.White);
+            GaugeArt.Fist.DrawRows(
+                spriteBatch, fist, 1, 0, GaugeArt.Fist.Tall - 1 - heated, heated + 1,
+                Color.Lerp(chainColor, Color.White, 0.6f * pop * pop));
+
+            if (gateOpen)
+            {
+                Gauge.Motes(spriteBatch, new Rectangle(at.X, at.Y - 14, at.Width, at.Height), 10, 0.8f, FighterGates.ColorOf(gates.GateTier));
+            }
+            else if (atMax)
+            {
+                Gauge.Burst(spriteBatch, whole, motion.SinceFull, Color.Gold);
+            }
+
+            // =================================================
+            // THE WINDOW: a ring that empties, and bleeds out faster
+            // =================================================
+
+            int window = System.Math.Max(1, fighterPlayer.ComboWindowNow);
+            float progress = MathHelper.Clamp(fighterPlayer.ComboTimer / (float)window, 0f, 1f);
+
+            // How hard the drain is running: 0 evenly, 1 at three times the pace.
+            float heat = MathHelper.Clamp((fighterPlayer.ComboDrainRate - 1f) / 2f, 0f, 1f);
+
+            // Bleeding out: the ring reddens with the drain and flickers.
+            Color meterColor = Color.Lerp(chainColor, new Color(255, 60, 40), heat);
+            float flicker = heat > 0f ? 0.8f + 0.2f * (float)System.Math.Sin(time * 16f) : 1f;
+
+            if (fighterPlayer.HoldingPeak)
+            {
+                meterColor = Color.Lerp(Color.Gold, Color.White, 0.5f * pulse);
+                flicker = 1f;
+            }
+
+            DrawRing(spriteBatch, WindowRing, at, progress, meterColor * flicker);
+
+            // =================================================
+            // THE WORDS: a gate that is ready, or open
+            // =================================================
+
+            if (gateOpen)
+            {
+                DrawGate(spriteBatch, gates, at, whole, onLeft, pulse);
             }
 
             // The gate is the promoted Fighter's; the tag says a sacrifice is ready -- the first
@@ -179,142 +230,74 @@ namespace Eternia.Content.UI
                     : "BURN ON";
 
                 Color tagColor =
-                    resting ? new Color(170, 170, 175)
+                    resting ? new Color(190, 190, 195)
                     : Color.Lerp(gateOpen ? FighterGates.ColorOf(gates.GateTier) : new Color(255, 160, 60), Color.White, 0.5f * pulse);
 
-                EterniaUI.DrawPill(
-                    spriteBatch,
-                    new Rectangle((int)drawPosition.X - 100, tagY - 3, 70, 18),
-                    gateTag,
-                    tagColor,
-                    0.42f);
+                Gauge.Word(spriteBatch, whole, onLeft, gateOpen ? 31 : 1, gateTag, tagColor, 0.62f);
             }
-
-            // =================================================
-            // THE WINDOW: a segmented meter that empties, and bleeds out faster
-            // =================================================
-
-            int window = System.Math.Max(1, fighterPlayer.ComboWindowNow);
-            float progress = MathHelper.Clamp(fighterPlayer.ComboTimer / (float)window, 0f, 1f);
-
-            // How hard the drain is running: 0 evenly, 1 at three times the pace.
-            float heat = MathHelper.Clamp((fighterPlayer.ComboDrainRate - 1f) / 2f, 0f, 1f);
-            bool holding = fighterPlayer.HoldingPeak;
-
-            int meterX = (int)drawPosition.X - MeterWidth / 2;
-            int meterY = tagY + 20;
-
-            Rectangle plate =
-                new Rectangle(meterX - 4, meterY - 3, MeterWidth + 8, MeterHeight + 6);
-
-            EterniaUI.FillChamfered(spriteBatch, plate, EterniaUI.PanelOutline * 0.9f, 2);
-            EterniaUI.FillChamfered(
-                spriteBatch,
-                new Rectangle(plate.X + 1, plate.Y + 1, plate.Width - 2, plate.Height - 2),
-                EterniaUI.PanelBackground * 0.92f,
-                2);
-
-            // Bleeding out: the meter reddens with the drain and its lit segments flicker.
-            Color meterColor = Color.Lerp(chainColor, new Color(255, 60, 40), heat);
-            float flicker = heat > 0f ? 0.75f + 0.25f * (float)System.Math.Sin(time * 40f) : 1f;
-
-            if (holding)
+            else if (atMax)
             {
-                meterColor = Color.Lerp(Color.Gold, Color.White, 0.5f * pulse);
-                flicker = 1f;
-            }
-
-            int lit = (int)System.Math.Ceiling(progress * Segments);
-
-            for (int i = 0; i < Segments; i++)
-            {
-                Rectangle seg =
-                    new Rectangle(meterX + i * (SegmentWidth + SegmentGap), meterY, SegmentWidth, MeterHeight);
-
-                if (i < lit)
-                {
-                    spriteBatch.Draw(pixel, seg, meterColor * flicker);
-                    spriteBatch.Draw(pixel, new Rectangle(seg.X, seg.Y, seg.Width, 1), Color.Lerp(meterColor, Color.White, 0.5f) * flicker);
-                }
-                else
-                {
-                    spriteBatch.Draw(pixel, seg, EterniaUI.PanelShadow * 0.8f);
-                }
-            }
-
-            // A soft wash around the meter while it drains fast: the alarm.
-            if (heat > 0.25f && !holding)
-            {
-                spriteBatch.Draw(
-                    pixel,
-                    new Rectangle(plate.X - 2, plate.Y - 2, plate.Width + 4, plate.Height + 4),
-                    new Color(255, 60, 40) * (0.12f * heat * flicker));
-            }
-
-            EterniaUI.DrawChamferedBorder(spriteBatch, plate, meterColor * 0.55f, 2, 1);
-
-            if (gateOpen)
-            {
-                DrawGate(spriteBatch, gates, meterX, meterY + MeterHeight + 8, pulse);
+                Gauge.Word(spriteBatch, whole, onLeft, 1, "MAX", chainColor, 0.62f);
             }
         }
 
-        // The open gate: its name in its colour, and under it a second meter -- the time it has
-        // left -- that runs down in the gate's colour. The chain rebuilds above it meanwhile.
-        private static void DrawGate(SpriteBatch spriteBatch, FighterSkillPlayer gates, int meterX, int y, float pulse)
+        // The open gate: its name in its colour, and outside the window's ring a second one -- the time it
+        // has left. The chain rebuilds inside it meanwhile.
+        private static void DrawGate(SpriteBatch spriteBatch, FighterSkillPlayer gates, Rectangle at, Rectangle whole, bool onLeft, float pulse)
         {
-            Texture2D pixel = TextureAssets.MagicPixel.Value;
             Color color = FighterGates.ColorOf(gates.GateTier);
             string name = FighterGates.NameOf(gates.GateTier).ToUpper();
-
-            EterniaUI.DrawPill(
-                spriteBatch,
-                new Rectangle(meterX - 4, y, MeterWidth + 8, 18),
-                name,
-                Color.Lerp(color, Color.White, 0.4f * pulse),
-                0.42f);
-
-            int gateY = y + 22;
             float progress = gates.GateDuration <= 0 ? 0f : MathHelper.Clamp(gates.GateTicksLeft / (float)gates.GateDuration, 0f, 1f);
-            int lit = (int)System.Math.Ceiling(progress * Segments);
 
-            Rectangle plate = new Rectangle(meterX - 4, gateY - 3, MeterWidth + 8, MeterHeight + 6);
+            DrawRing(spriteBatch, GateRing, at, progress, color);
 
-            EterniaUI.FillChamfered(spriteBatch, plate, EterniaUI.PanelOutline * 0.9f, 2);
-            EterniaUI.FillChamfered(
-                spriteBatch,
-                new Rectangle(plate.X + 1, plate.Y + 1, plate.Width - 2, plate.Height - 2),
-                EterniaUI.PanelBackground * 0.92f,
-                2);
-
-            for (int i = 0; i < Segments; i++)
-            {
-                Rectangle seg = new Rectangle(meterX + i * (SegmentWidth + SegmentGap), gateY, SegmentWidth, MeterHeight);
-
-                if (i < lit)
-                {
-                    spriteBatch.Draw(pixel, seg, color);
-                    spriteBatch.Draw(pixel, new Rectangle(seg.X, seg.Y, seg.Width, 1), Color.Lerp(color, Color.White, 0.5f));
-                }
-                else
-                {
-                    spriteBatch.Draw(pixel, seg, EterniaUI.PanelShadow * 0.8f);
-                }
-            }
-
-            EterniaUI.DrawChamferedBorder(spriteBatch, plate, color * 0.6f, 2, 1);
+            Gauge.Word(spriteBatch, whole, onLeft, 1, name, Color.Lerp(color, Color.White, 0.4f * pulse), 0.62f);
 
             // The power, in numbers, under the timer: a power-up you can read is one you feel
             // (owner, 2026-09-17: "no siento que sea un verdadero powerup").
             int damage = (int)System.Math.Round(gates.GateDamageBonus * 100f);
             int speed = (int)System.Math.Round(gates.GateAttackSpeedBonus * 100f);
 
-            EterniaUI.DrawCenteredText(
-                spriteBatch,
+            Gauge.Word(
+                spriteBatch, whole, onLeft, 17,
                 $"+{damage}% DMG  +{speed}% SPD",
-                new Rectangle(meterX - 30, plate.Bottom + 1, MeterWidth + 60, 14),
                 Color.Lerp(color, Color.White, 0.35f + 0.25f * pulse),
                 0.5f);
+        }
+
+        // A ring round the fist, lit up to a part of it.
+        private static void DrawRing(SpriteBatch spriteBatch, Vector3[] cells, Rectangle at, float part, Color color)
+        {
+            int lit = (int)System.Math.Ceiling(part * Segments);
+            Color dark = new Color(26, 22, 34) * 0.85f;
+
+            foreach (Vector3 cell in cells)
+            {
+                Gauge.Dot(spriteBatch, at.Center.X + cell.X, at.Center.Y + cell.Y, cell.Z < lit ? color with { A = 255 } : dark);
+            }
+        }
+
+        // The cells of a ring between two radii: where, and of which link; a gap between links.
+        private static Vector3[] RingCells(float inner, float outer)
+        {
+            var cells = new System.Collections.Generic.List<Vector3>();
+
+            for (float y = -outer; y <= outer; y += GaugeArt.Pixel)
+            {
+                for (float x = -outer; x <= outer; x += GaugeArt.Pixel)
+                {
+                    float far = (float)System.Math.Sqrt(x * x + y * y);
+                    double turn = System.Math.Atan2(y, x) + MathHelper.PiOver2;
+                    double link = (turn < 0 ? turn + MathHelper.TwoPi : turn) / MathHelper.TwoPi * Segments;
+
+                    if (far >= inner && far <= outer && link % 1 > 0.16)
+                    {
+                        cells.Add(new Vector3(x, y, (float)System.Math.Floor(link)));
+                    }
+                }
+            }
+
+            return cells.ToArray();
         }
     }
 }

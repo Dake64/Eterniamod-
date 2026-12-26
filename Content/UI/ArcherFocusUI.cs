@@ -2,7 +2,6 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
 using Terraria;
-using Terraria.GameContent;
 using Terraria.ModLoader;
 using Terraria.UI;
 
@@ -11,16 +10,17 @@ using Eternia.Content.Progression;
 
 namespace Eternia.Content.UI
 {
-    // The Archer's readout over the player: CONCENTRATION in five diamonds -- the HAWK'S EYE's
-    // seconds draining through them while it runs -- and above them the hunt's word: HAWK'S EYE
-    // READY at a full bar with the key ready, the eye's seconds while it runs, the rest's seconds
-    // when the bar is full and the key is not, and a small PREY tag while a foe is marked. The
-    // prey's reticle sits on the foe itself (ArcherPreyGlobalNPC). Until 2026-10-02 it said
-    // PERFECT READY: the next arrow at a full bar fired the Perfect Shot by itself.
+    // The Archer's gauge (D-086): a hawk's EYE beside the player. CONCENTRATION opens it, lid by lid; full
+    // with the key ready it is wide open, gold, and blinks; while the HAWK'S EYE runs it burns, slit-eyed,
+    // and closes as its seconds go; full while the key rests, half shut. PREY over it while a foe is
+    // marked (the prey's reticle sits on the foe itself, ArcherPreyGlobalNPC). Until 2026-12-26 it was five
+    // squares in a row; until 2026-10-02 it said PERFECT READY: the next arrow at a full bar fired the
+    // Perfect Shot by itself.
     public class ArcherFocusUI : ModSystem
     {
-        public override void ModifyInterfaceLayers(
-            System.Collections.Generic.List<GameInterfaceLayer> layers)
+        private static Gauge.Motion motion;
+
+        public override void ModifyInterfaceLayers(System.Collections.Generic.List<GameInterfaceLayer> layers)
         {
             int mouseTextIndex = layers.FindIndex(layer => layer.Name.Equals("Vanilla: Mouse Text"));
 
@@ -52,61 +52,60 @@ namespace Eternia.Content.UI
             }
 
             SpriteBatch spriteBatch = Main.spriteBatch;
-            Texture2D texture = TextureAssets.MagicPixel.Value;
+            var skill = player.GetModPlayer<SkillPlayer>();
+            bool resting = !archer.Eye && archer.FocusFull && !skill.CanUseSkill();
 
-            Vector2 drawPos = EterniaUI.WorldToUI(player.Top) + new Vector2(-45, -40);
-            drawPos = EterniaUI.ClampWorldAnchored(drawPos, -22, -64, 114, 78);
+            motion.Step(
+                archer.Eye ? archer.EyeTimer / (float)System.Math.Max(1, archer.EyeTicksTotal) : archer.Focus / ArcherPlayer.MaxFocus,
+                archer.EyeReady);
 
-            // The diamonds: Concentration -- or, while the Hawk's Eye runs, its seconds left.
-            const int totalSegments = 5;
-            float fill = archer.Eye
-                ? archer.EyeTimer / (float)System.Math.Max(1, archer.EyeTicksTotal)
-                : archer.Focus / ArcherPlayer.MaxFocus;
-            int filledSegments = (int)System.Math.Ceiling(fill * totalSegments - 0.001f);
-            float pulse = (float)System.Math.Sin(Main.GlobalTimeWrappedHourly * 5f) * 0.5f + 0.5f;
+            Rectangle at = Gauge.Place(player, GaugeArt.HawkEye, 32, out bool onLeft);
 
-            for (int i = 0; i < totalSegments; i++)
+            // How far the lids are up, 0 to 6.
+            int open = archer.Eye ? 1 + (int)System.Math.Round(motion.Shown * 5f)
+                : resting ? 2
+                : (int)(motion.Shown * 6f + 0.01f);
+
+            // Wide open and waiting, it blinks.
+            if (archer.EyeReady)
             {
-                Rectangle diamond = new Rectangle((int)drawPos.X + i * 18, (int)drawPos.Y, 14, 14);
-                bool filled = i < filledSegments;
-
-                Color color = !filled ? Color.DarkSlateGray
-                    : archer.Eye ? ArcherHunt.EyeColor
-                    : Color.Gold;
-
-                // A full bar with the key ready glows.
-                if (archer.EyeReady)
-                {
-                    color = Color.Lerp(Color.Gold, Color.White, pulse);
-                }
-
-                spriteBatch.Draw(texture, diamond, color);
-                EterniaUI.DrawBorder(spriteBatch, diamond, EterniaUI.Border * 0.45f);
+                float blink = Gauge.Time % 3.4f;
+                open = blink < 0.05f || (blink > 0.13f && blink < 0.18f) ? 3 : blink < 0.13f ? 1 : 6;
             }
 
-            EterniaUI.DrawText(spriteBatch, "FOCUS", drawPos + new Vector2(8, -20), Color.White, 0.7f);
+            int look = archer.Eye ? 2 : archer.EyeReady ? 1 : 0;
 
-            // The hunt's word, above.
-            Rectangle pill = new Rectangle((int)drawPos.X - 22, (int)drawPos.Y - 42, 134, 20);
-            var skill = player.GetModPlayer<SkillPlayer>();
+            if (look > 0)
+            {
+                Color glow = archer.Eye ? ArcherHunt.EyeColor : Color.Gold;
+                GaugeArt.HawkEye.DrawHalo(spriteBatch, at.Location, 0, glow * (0.35f + 0.5f * Gauge.Swell(archer.Eye ? 1.6f : 0.8f)));
+            }
+
+            GaugeArt.HawkEye.Draw(spriteBatch, at.Location, open, look, Color.White);
 
             if (archer.Eye)
             {
-                EterniaUI.DrawPill(spriteBatch, pill, $"HAWK'S EYE {archer.EyeTimer / 60f:0.0} s", ArcherHunt.EyeColor, 0.48f);
+                Gauge.Motes(spriteBatch, new Rectangle(at.X + 6, at.Y - 16, at.Width - 12, 26), 6, 1.1f, ArcherHunt.EyeColor);
+                Gauge.Word(spriteBatch, at, onLeft, 1, $"HAWK'S EYE {archer.EyeTimer / 60f:0.0} s", ArcherHunt.EyeColor, 0.62f);
             }
             else if (archer.EyeReady)
             {
-                EterniaUI.DrawPill(spriteBatch, pill, "HAWK'S EYE READY", Color.Gold, 0.48f);
+                Gauge.Burst(spriteBatch, at, motion.SinceFull, Color.Gold);
+                Gauge.Ready(spriteBatch, at, onLeft, "HAWK'S EYE READY", Color.Gold);
             }
-            else if (archer.FocusFull && !skill.CanUseSkill())
+            else if (resting)
             {
-                EterniaUI.DrawPill(spriteBatch, pill, $"EYE RESTS {skill.SkillCooldown / 60f:0.0} s", new Color(170, 170, 175), 0.48f);
+                Gauge.Word(spriteBatch, at, onLeft, 1, $"EYE RESTS {skill.SkillCooldown / 60f:0.0} s", new Color(170, 170, 175), 0.62f);
+            }
+            else
+            {
+                Gauge.Count(spriteBatch, at, onLeft, $"{(int)(archer.Focus * 100f / ArcherPlayer.MaxFocus)}%", "FOCUS", Color.Lerp(Color.White, Color.Gold, motion.Shown));
             }
 
             // A foe is marked.
             if (archer.PreyNpc != null)
             {
-                EterniaUI.DrawText(spriteBatch, "PREY", drawPos + new Vector2(64, -20), ArcherHunt.HuntColor, 0.6f);
+                Gauge.Word(spriteBatch, at, onLeft, -at.Height - 15, "PREY", ArcherHunt.HuntColor, 0.6f);
             }
 
             return true;

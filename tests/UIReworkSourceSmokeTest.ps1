@@ -73,7 +73,10 @@ $allowedWithoutToolkit = @(
     # draw from (2026-12-20).
     "EterniaIcons.cs",
     # Draws no interface: your character, with the game's own renderer (2026-12-23, D-075).
-    "PlayerPortrait.cs"
+    "PlayerPortrait.cs",
+    # Part of the toolkit too: the drawn sheets of the subclasses' gauges (2026-12-26, D-086); Gauge.cs
+    # places them and writes their words.
+    "GaugeArt.cs"
 )
 
 Get-ChildItem -File $uiRoot -Filter "*.cs" | ForEach-Object {

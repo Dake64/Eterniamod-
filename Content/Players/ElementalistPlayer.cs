@@ -12,6 +12,7 @@ using Eternia.Content.Globals;
 using Eternia.Content.Particles;
 using Eternia.Content.Passives;
 using Eternia.Content.Progression;
+using Eternia.Content.Projectiles;
 using Eternia.Content.Souls;
 using Eternia.Content.Systems;
 using Eternia.Content.UI;
@@ -581,6 +582,7 @@ namespace Eternia.Content.Players
             if (Player.whoAmI == Main.myPlayer)
             {
                 ElementalAttunementUI.FireInfusion(element, tier, LevelOf(element), avatar, Player.Center);
+                SkillRite.Perform(Player, RiteKind.Infusion, element);
 
                 // The other clients see the same infusion on their copy of you (MP sync).
                 if (Main.netMode == NetmodeID.MultiplayerClient)

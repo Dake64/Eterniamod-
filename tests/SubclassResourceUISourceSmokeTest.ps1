@@ -44,7 +44,6 @@ Get-ChildItem -File $uiRoot -Filter "*.cs" | ForEach-Object {
 # It must surface each of the five mechanics (active check + resource field).
 foreach ($token in @(
     "IsActiveArcaneBard", "Crescendo",
-    "IsActiveAdvancedSummoner", "Command",
     "IsActiveYoyoMaster", "precisionStacks")) {
     if ($src -notmatch [regex]::Escape($token)) {
         throw "SubclassResourceUI should surface '$token'."
@@ -61,7 +60,7 @@ if ($src -match "IsActiveBeastTamer") {
     throw "SubclassResourceUI must not draw the Beast Tamer: BeastTamerUI draws its bar (D-053 step 4)."
 }
 $beastUi = Get-Content -Raw (Join-Path $uiRoot "BeastTamerUI.cs")
-foreach ($token in @("IsActiveBeastTamer", "ShouldDrawWorldOverlay", "DrawFloatingResourceBar", "beast.Ferocity", "beast.InForm", '"PRIMAL FORM"')) {
+foreach ($token in @("IsActiveBeastTamer", "ShouldDrawWorldOverlay", "GaugeArt.Paw", "beast.Ferocity", "beast.InForm", '"PRIMAL FORM"')) {
     if ($beastUi -notmatch [regex]::Escape($token)) {
         throw "BeastTamerUI should draw the Beast Tamer's bar ('$token')."
     }
@@ -72,10 +71,17 @@ if ($src -match "IsActiveTechSummoner") {
     throw "SubclassResourceUI must not draw the Tech Summoner: TechSummonerUI draws its bar (D-054 step 1)."
 }
 $techUi = Get-Content -Raw (Join-Path $uiRoot "TechSummonerUI.cs")
-foreach ($token in @("IsActiveTechSummoner", "ShouldDrawWorldOverlay", "DrawFloatingResourceBar", "tech.Scrap", "tech.Suited", '"PLATES"', '"ASSEMBLE"')) {
+foreach ($token in @("IsActiveTechSummoner", "ShouldDrawWorldOverlay", "GaugeArt.Gear", "tech.Scrap", "tech.Suited", '"PLATES"', '"ASSEMBLE"')) {
     if ($techUi -notmatch [regex]::Escape($token)) {
         throw "TechSummonerUI should draw the Tech Summoner's bar ('$token')."
     }
+}
+
+
+# The Advanced Summoner's Command was drawn twice until 2026-12-26, a flat bar of its own and this one on
+# top of it: its crown (AdvancedSummonerUI) is the only one.
+if ($src -match "IsActiveAdvancedSummoner") {
+    throw "SubclassResourceUI must not draw the Advanced Summoner: AdvancedSummonerUI draws its crown (D-086)."
 }
 
 Write-Host "Subclass resource UI source smoke test passed."

@@ -287,6 +287,7 @@ namespace Eternia.Content.Players
             skill.SetCooldown(WeakPointRules.RestFor(MechanicTier.Current(), AccRestCut));
 
             Announce("DEAD EYE", new Color(255, 215, 90));
+            SkillRite.Perform(Player, RiteKind.DeadEye);
             SoundEngine.PlaySound(SoundID.Unlock with { Volume = 0.6f, Pitch = 0.5f }, Player.Center);
         }
 

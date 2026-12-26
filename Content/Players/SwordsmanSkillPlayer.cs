@@ -10,6 +10,7 @@ using Terraria.ModLoader;
 using Eternia.Content.Buffs;
 using Eternia.Content.NPCs;
 using Eternia.Content.Progression;
+using Eternia.Content.Projectiles;
 
 namespace Eternia.Content.Players
 {
@@ -180,6 +181,7 @@ namespace Eternia.Content.Players
             skillPlayer.SetCooldown(TechniqueCooldown);
 
             int annihilated = PerformCrimsonExecution(tier, radius, out int refund);
+            SkillRite.Perform(Player, RiteKind.Execution);
 
             if (annihilated > 0)
             {

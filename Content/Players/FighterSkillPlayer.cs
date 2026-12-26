@@ -244,6 +244,7 @@ namespace Eternia.Content.Players
             if (Player.whoAmI == Main.myPlayer)
             {
                 GateOpeningUI.Fire(gate, spent, Player.Center);
+                SkillRite.Perform(Player, RiteKind.Gate, gate);
 
                 // The other clients open the same gate on their copy of you (0.4, MP sync):
                 // the flame, the rings and the pillar were the owner's screen alone.

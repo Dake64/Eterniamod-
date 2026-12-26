@@ -13,6 +13,7 @@ using Eternia.Content.NPCs;
 using Eternia.Content.Passives;
 using Eternia.Content.Progression;
 using Eternia.Content.Projectiles.Summoner;
+using Eternia.Content.Projectiles;
 using Eternia.Content.Souls;
 using Eternia.Content.Taming;
 
@@ -369,6 +370,8 @@ namespace Eternia.Content.Players
             {
                 creature.BeginPrimal(duration);
             }
+
+            SkillRite.Perform(Player, RiteKind.PrimalForm);
 
             return true;
         }

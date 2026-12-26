@@ -2,25 +2,41 @@
 using Microsoft.Xna.Framework.Graphics;
 
 using Terraria;
-using Terraria.GameContent;
 using Terraria.ModLoader;
 using Terraria.UI;
 
+using Eternia.Content.Players;
+using Eternia.Content.Progression;
+
 namespace Eternia.Content.UI
 {
+    // The Energy Gunner's gauge (D-086): a CELL OF PLASMA beside the player. The heat is what is in it
+    // (THE DISCHARGE, D-051: the heat is a charge). Two notches on its side: gold where the Discharge is
+    // ready (EnergyDischargeRules.ReadyPercent, 30%; Capacitor 25%), red at the RED LINE (RedLinePercent,
+    // 90%; Red Zone 85% -- bright once Plantera has fallen: a Discharge past it is an OVERLOAD). Dim blue
+    // below the first, cyan once it is ready, orange where it turns critical, red and arcing at the red
+    // line; overheated, it steams. The words say what the next Discharge would pay. Until 2026-12-26 it was
+    // ten rectangles over the head.
     public class EnergyHeatUI : ModSystem
     {
-        public override void ModifyInterfaceLayers(
-            System.Collections.Generic.List<GameInterfaceLayer>
-            layers)
+        private static Gauge.Motion motion;
+
+        // The glass, in art pixels of the cell (GLASS in tools/gen_gauges.js).
+        private const int GlassLeft = 4;
+        private const int GlassTop = 6;
+        private const int GlassWide = 7;
+        private const int GlassTall = 18;
+
+        private static Color shownTone = Cold;
+
+        private static readonly Color Cold = new Color(60, 118, 150);
+        private static readonly Color Charged = new Color(70, 225, 255);
+        private static readonly Color Critical = new Color(255, 160, 40);
+        private static readonly Color Red = new Color(255, 70, 30);
+
+        public override void ModifyInterfaceLayers(System.Collections.Generic.List<GameInterfaceLayer> layers)
         {
-            int mouseTextIndex =
-                layers.FindIndex(
-                    layer =>
-                    layer.Name.Equals(
-                        "Vanilla: Mouse Text"
-                    )
-                );
+            int mouseTextIndex = layers.FindIndex(layer => layer.Name.Equals("Vanilla: Mouse Text"));
 
             if (mouseTextIndex != -1)
             {
@@ -28,10 +44,8 @@ namespace Eternia.Content.UI
                     mouseTextIndex,
                     new LegacyGameInterfaceLayer(
                         "Eternia: Energy Heat UI",
-                        DrawUI,
-                        InterfaceScaleType.UI
-                    )
-                );
+                        () => EterniaUI.GuardedDraw("Energy Heat UI", DrawUI),
+                        InterfaceScaleType.UI));
             }
         }
 
@@ -44,178 +58,150 @@ namespace Eternia.Content.UI
                 return true;
             }
 
-            var energyPlayer =
-                player.GetModPlayer<
-                    Eternia.Content.Players.EnergyShooterPlayer>();
+            var energyPlayer = player.GetModPlayer<EnergyShooterPlayer>();
 
-            // =============================================
             // ONLY ENERGY GUNNER
-            // =============================================
-
             if (!energyPlayer.IsActiveEnergyGunner())
             {
                 return true;
             }
 
-            SpriteBatch spriteBatch =
-                Main.spriteBatch;
+            SpriteBatch spriteBatch = Main.spriteBatch;
+            bool redLineOpen = MechanicTier.Current() >= MechanicTier.Deepened;
+            float percent = energyPlayer.HeatPercent;
 
-            Texture2D texture =
-                TextureAssets.MagicPixel.Value;
+            motion.Step(percent / 100f, energyPlayer.DischargeReady && !energyPlayer.Overheated);
 
-            // =============================================
-            // POSITION
-            // =============================================
+            Color tone =
+                energyPlayer.Overheated || (redLineOpen && percent >= energyPlayer.RedLine) ? Red
+                : percent >= EnergyDischargeRules.CriticalPercent ? Critical
+                : percent >= energyPlayer.ReadyPercent ? Charged
+                : Cold;
 
-            Vector2 drawPos =
-                EterniaUI.WorldToUI(player.Top)
-                + new Vector2(-55, -40);
+            shownTone = Color.Lerp(shownTone, tone, 0.15f);
 
-            drawPos =
-                EterniaUI.ClampWorldAnchored(drawPos, -8, -42, 116, 60);
+            Rectangle at = Gauge.Place(player, GaugeArt.Cell, 32, out bool onLeft);
+            bool live = energyPlayer.DischargeReady && !energyPlayer.Overheated;
 
-            // =============================================
-            // SETTINGS
-            // =============================================
-
-            // THE DISCHARGE (D-051): the bar reads the heat as a charge. A gold mark where the
-            // Discharge is ready (EnergyDischargeRules.ReadyPercent, 30%; Capacitor 25%), the RED
-            // LINE (RedLinePercent, 90%; Red Zone 85% -- bright once Plantera has fallen: a Discharge
-            // past it is an OVERLOAD), and the label says what the next Discharge would pay. The
-            // marks sit exactly at their percent, between or inside the segments.
-            int totalSegments = 10;
-
-            int filledSegments =
-                (int)(
-                    (energyPlayer.Heat
-                    / energyPlayer.MaxHeat)
-                    * totalSegments
-                );
-
-            bool redLineOpen =
-                Eternia.Content.Progression.MechanicTier.Current() >=
-                Eternia.Content.Progression.MechanicTier.Deepened;
-
-            float readyAt = energyPlayer.ReadyPercent;
-            float redAt = energyPlayer.RedLine;
-
-            // =============================================
-            // DRAW SEGMENTS
-            // =============================================
-
-            for (int i = 0; i < totalSegments; i++)
+            if (live)
             {
-                int x =
-                    (int)drawPos.X
-                    + (i * 11);
-
-                int y =
-                    (int)drawPos.Y;
-
-                Rectangle segment =
-                    new Rectangle(
-                        x,
-                        y,
-                        9,
-                        14
-                    );
-
-                bool filled =
-                    i < filledSegments;
-
-                // =========================================
-                // COLOR
-                // =========================================
-
-                Color color =
-                    Color.DarkSlateGray;
-
-                if (filled)
-                {
-                    // Dim below the Discharge, cyan once it is ready, orange where it turns
-                    // critical, red at the red line.
-                    float pct = (i + 0.5f) / totalSegments * 100f;
-
-                    color =
-                        pct >= redAt ? (redLineOpen ? Color.OrangeRed : Color.Orange) :
-                        pct >= Eternia.Content.Progression.EnergyDischargeRules.CriticalPercent ? Color.Orange :
-                        pct >= readyAt ? Color.Cyan :
-                        new Color(70, 130, 150);
-                }
-
-                // =========================================
-                // DRAW SEGMENT
-                // =========================================
-
-                spriteBatch.Draw(
-                    texture,
-                    segment,
-                    color
-                );
-
-                EterniaUI.DrawBorder(
-                    spriteBatch,
-                    segment,
-                    EterniaUI.Border * 0.45f);
+                GaugeArt.Cell.DrawHalo(spriteBatch, at.Location, 0, shownTone * (0.3f + 0.45f * Gauge.Swell(energyPlayer.AtRedLine ? 1.8f : 0.8f)));
             }
 
-            // =============================================
-            // MARKS (ready, the red line), at their percent
-            // =============================================
+            GaugeArt.Cell.Draw(spriteBatch, at.Location, 0, 0, Color.White);
+            Pour(spriteBatch, at, motion.Shown, shownTone, live, energyPlayer.Overheated);
+            GaugeArt.Cell.Draw(spriteBatch, at.Location, 1, 0, Color.White * 0.5f);
 
-            DrawMark(spriteBatch, texture, drawPos, totalSegments, readyAt, Color.Gold);
-            DrawMark(spriteBatch, texture, drawPos, totalSegments, redAt, redLineOpen ? Color.Red : Color.Red * 0.35f);
+            // Where it is ready, and the red line, at their percent.
+            DrawMark(spriteBatch, at, energyPlayer.ReadyPercent, Color.Gold);
+            DrawMark(spriteBatch, at, energyPlayer.RedLine, redLineOpen ? Red : Red * 0.4f);
 
-            // =============================================
-            // LABEL: what the next Discharge would pay
-            // =============================================
-
-            string zoneText;
-            Color zoneColor;
+            if (energyPlayer.AtRedLine && !energyPlayer.Overheated)
+            {
+                Arcs(spriteBatch, at);
+            }
 
             if (energyPlayer.Overheated)
             {
-                zoneText = "OVERHEAT";
-                zoneColor = Color.Red;
+                Gauge.Motes(spriteBatch, new Rectangle(at.X + 4, at.Y - 26, at.Width - 8, 32), 9, 0.9f, new Color(215, 215, 220) * 0.7f);
+            }
+
+            // What the next Discharge would pay.
+            if (energyPlayer.Overheated)
+            {
+                Gauge.Word(spriteBatch, at, onLeft, 1, "OVERHEAT", Red, 0.62f);
             }
             else if (energyPlayer.DischargeTicks > 0)
             {
-                zoneText = "DISCHARGING";
-                zoneColor = Color.White;
+                Gauge.Word(spriteBatch, at, onLeft, 1, "DISCHARGING", Color.White, 0.62f);
             }
             else if (energyPlayer.AtRedLine)
             {
-                zoneText = $"OVERLOAD {energyPlayer.NextDischarge}";
-                zoneColor = Color.OrangeRed;
+                Gauge.Burst(spriteBatch, at, motion.SinceFull, Charged);
+                Gauge.Word(spriteBatch, at, onLeft, 1, $"OVERLOAD {energyPlayer.NextDischarge}", Color.Lerp(Color.OrangeRed, Color.White, 0.35f * Gauge.Swell(1.8f)), 0.62f);
             }
             else if (energyPlayer.DischargeReady)
             {
-                zoneText = $"DISCHARGE {energyPlayer.NextDischarge}";
-                zoneColor = Color.Cyan;
+                Gauge.Burst(spriteBatch, at, motion.SinceFull, Charged);
+                Gauge.Word(spriteBatch, at, onLeft, 1, $"DISCHARGE {energyPlayer.NextDischarge}", Color.Cyan, 0.62f);
             }
             else
             {
-                zoneText = $"HEAT {(int)energyPlayer.HeatPercent}%";
-                zoneColor = new Color(120, 170, 190);
+                Gauge.Count(spriteBatch, at, onLeft, $"{(int)percent}%", "HEAT", new Color(150, 200, 220));
             }
-
-            EterniaUI.DrawText(
-                spriteBatch,
-                zoneText,
-                drawPos + new Vector2(0, -20),
-                zoneColor,
-                0.7f
-            );
 
             return true;
         }
 
-        // A thin upright mark at a percent of the bar (each segment is 10%, 11 px with its gap).
-        private static void DrawMark(SpriteBatch spriteBatch, Texture2D texture, Vector2 drawPos, int segments, float percent, Color color)
+        // The plasma: lit along its left, its surface rolling, bubbles rising in it.
+        private static void Pour(SpriteBatch spriteBatch, Rectangle at, float fill, Color tone, bool live, bool overheated)
         {
-            int x = (int)(drawPos.X + percent / 100f * segments * 11f) - 1;
+            const int Pixel = GaugeArt.Pixel;
 
-            spriteBatch.Draw(texture, new Rectangle(x, (int)drawPos.Y - 4, 2, 22), color);
+            if (fill <= 0.01f)
+            {
+                return;
+            }
+
+            float time = Gauge.Time * (live ? 5f : 2.5f);
+
+            for (int x = 0; x < GlassWide; x++)
+            {
+                float roll = 0.7f * (float)System.Math.Sin(time + x * 0.9f) * (fill > 0.96f ? 0.3f : 1f);
+                int rows = System.Math.Clamp((int)System.Math.Round(fill * GlassTall + roll), 1, GlassTall);
+                float light = x == 0 ? 0.62f : x == 1 ? 1.12f : x < 4 ? 1f : x == GlassWide - 1 ? 0.55f : 0.8f;
+
+                for (int y = 0; y < rows; y++)
+                {
+                    bool top = y == rows - 1;
+                    bool bubble = !top && y > 0 && Gauge.Hash(x * 57 + (int)(y - Gauge.Time * (overheated ? 3f : 7f)) * 131) > 0.94f;
+                    Color cell = Color.Lerp(Color.Black, tone, System.Math.Min(1f, light * (0.62f + 0.38f * y / GlassTall)));
+
+                    if (top || bubble)
+                    {
+                        cell = Color.Lerp(tone, Color.White, top ? 0.6f : 0.4f);
+                    }
+
+                    Gauge.Dot(
+                        spriteBatch,
+                        at.X + (GlassLeft + x) * Pixel,
+                        at.Y + (GlassTop + GlassTall - 1 - y) * Pixel,
+                        cell with { A = 255 });
+                }
+            }
+        }
+
+        // A notch on the cell's side, away from its light, at a percent of the glass.
+        private static void DrawMark(SpriteBatch spriteBatch, Rectangle at, float percent, Color color)
+        {
+            int row = GlassTop + GlassTall - (int)System.Math.Round(percent / 100f * GlassTall);
+
+            for (int i = 0; i < 3; i++)
+            {
+                Gauge.Dot(spriteBatch, at.X + (GlassLeft + GlassWide + 1 + i) * GaugeArt.Pixel, at.Y + row * GaugeArt.Pixel, color);
+            }
+
+            Gauge.Dot(spriteBatch, at.X + (GlassLeft + GlassWide - 1) * GaugeArt.Pixel, at.Y + row * GaugeArt.Pixel, color * 0.6f);
+        }
+
+        // At the red line: two sparks jump off its caps, a new way three times a second.
+        private static void Arcs(SpriteBatch spriteBatch, Rectangle at)
+        {
+            int beat = (int)(Gauge.Time * 3f);
+            float fade = 1f - Gauge.Time * 3f % 1f;
+
+            for (int arc = 0; arc < 2; arc++)
+            {
+                float x = arc == 0 ? at.X : at.Right;
+                float y = at.Y + 6 + Gauge.Hash(beat * 7 + arc) * (at.Height - 20);
+
+                for (int i = 0; i < 7; i++)
+                {
+                    Gauge.Dot(spriteBatch, x, y, Color.Lerp(Critical, Color.White, 0.6f) * fade);
+                    x += (arc == 0 ? -1 : 1) * (Gauge.Hash(beat * 13 + i * 3 + arc) > 0.4f ? GaugeArt.Pixel : 0);
+                    y += Gauge.Hash(beat * 5 + i * 11 + arc) > 0.5f ? GaugeArt.Pixel : -GaugeArt.Pixel;
+                }
+            }
         }
     }
 }

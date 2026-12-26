@@ -32,6 +32,7 @@ foreach ($overlay in $overlays) {
     # Either clamp directly, or route through the shared floating resource bar
     # helper (EterniaUI.DrawFloatingResourceBar), which clamps internally.
     if ($content -notmatch "EterniaUI\.ClampWorldAnchored\(" -and
+        $content -notmatch "Gauge\.Place\(player, GaugeArt\." -and
         $content -notmatch "EterniaUI\.DrawFloatingResourceBar\(") {
         throw "$overlay should clamp its player-anchored draw position via EterniaUI.ClampWorldAnchored (directly or through DrawFloatingResourceBar)."
     }
@@ -42,6 +43,12 @@ foreach ($overlay in $overlays) {
 # the Crimson Trail drop, then 15 other overlays, sat in the wrong place). A point of the world goes
 # through EterniaUI.WorldToUI -- or OverPlayer, the player's centre kept the same pixels under the
 # head -- and nothing else in Content\UI subtracts the screen position.
+# The drawn gauges (D-086) all sit where Gauge.Place puts them, and that is clamped.
+$gauge = Get-Content -Raw (Join-Path $uiRoot "Gauge.cs")
+if ($gauge -notmatch "public static Rectangle Place\([\s\S]*?EterniaUI\.ClampWorldAnchored\(") {
+    throw "Gauge.Place should clamp the gauges via EterniaUI.ClampWorldAnchored."
+}
+
 if ($eternia -notmatch "public static Vector2 WorldToUI\(Vector2 world\)") {
     throw "EterniaUI should expose WorldToUI for the overlays that sit on something in the world."
 }

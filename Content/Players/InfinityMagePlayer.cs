@@ -11,6 +11,7 @@ using Terraria.ModLoader;
 using Eternia.Content.Particles;
 using Eternia.Content.Passives;
 using Eternia.Content.Progression;
+using Eternia.Content.Projectiles;
 using Eternia.Content.Souls;
 using Eternia.Content.UI;
 
@@ -601,6 +602,7 @@ namespace Eternia.Content.Players
                 AddDrop();
 
                 InfinityOverflowUI.FireOverload(tier, Player.Center);
+                SkillRite.Perform(Player, RiteKind.Overload);
 
                 // The other clients open the same Overload on their copy of you (MP sync).
                 if (Main.netMode == NetmodeID.MultiplayerClient)

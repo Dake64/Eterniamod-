@@ -13,6 +13,7 @@ using Eternia.Content.Passives;
 using Eternia.Content.Progression;
 using Eternia.Content.Projectiles.Summoner;
 using Eternia.Content.Projectiles.Summoner.SummonMoves;
+using Eternia.Content.Projectiles;
 using Eternia.Content.Souls;
 using Eternia.Content.Tech;
 
@@ -436,6 +437,7 @@ namespace Eternia.Content.Players
             CombatText.NewText(Player.Hitbox, AssembleRules.SuitColor(Suit), $"ASSEMBLE: {Suit.ToString().ToUpperInvariant()}{turrets}!", true);
             SoundEngine.PlaySound(SoundID.Item92, Player.Center);
             SoundEngine.PlaySound(SoundID.Item37 with { Pitch = -0.3f }, Player.Center);
+            SkillRite.Perform(Player, RiteKind.Assemble, (float)Suit);
 
             for (int i = 0; i < 26; i++)
             {
