@@ -17,6 +17,21 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-26 - Las cinco bestias grandes, en el juego (D-090, después de subir la 0.12)
+
+- **Objetivo:** el dueño, a la propuesta: "si hazlo". Las cinco mitológicas que ya existían, con su dibujo nuevo y una pelea de caza.
+- **Arte:** `tools/beasts/*.js` articulados (`draw(pose)`) y `tools/gen_beasts.js` (nuevo): diez cuadros, en dos tamaños. Las cinco hojas
+  viejas se reemplazan (siguen en git); `gen_mythics.ps1` ya no las escribe.
+- **Código:** `BeastSheet`, `BeastSheets` (generado), `MythicCreature` y las cinco bestias reescritas (ronda, avisa, ataca, descansa),
+  `TamedCreatureMinion`, `TameSpecies` (`Small`, `Wild` en vez de `PrimalLook`), `TamingGlobalNPC`, `StableUI`.
+- **Números:** vida 700/1800/1500/7000/14000 -> 1200/2800/1800/9000/18000. Daño, defensa, huecos y daño de las domadas, sin tocar.
+- **Prueba cambiada porque cambió la regla:** `BeastTaming` (la PRIMAL FORM eran cuatro cuadros más de la misma hoja; ahora es la salvaje).
+- **Generadores:** `gen_guides.js` enseña las cinco grandes; `gen_guide_cards.ps1` y `gen_poster.ps1` leen las hojas nuevas.
+- **Banco del motor:** modo `hunt`. Arreglado con él: el Grifo y el Dragón seguían de largo bajo el suelo, y la Mantícora y la Hidra se
+  quedaban pegadas a ti dando golpes sin parar.
+- **Verificación:** compila; 239/239; en el motor real las cinco pelean, caen y se doman, y las domadas atacan. **No visto en el juego ni en
+  multijugador.**
+
 ## 2026-12-26 - Toda bestia rendida cae (D-089, después de subir la 0.12)
 
 - **Objetivo:** el dueño: "cuando quiero tamear un ojo [...] se sigue moviendo y no sale la barra [...] cuando llegue a esa barra todo

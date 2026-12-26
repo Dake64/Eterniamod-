@@ -9,42 +9,44 @@ using Eternia.Content.Items.Taming;
 
 namespace Eternia.Content.NPCs.Mythic
 {
-    // THE GRIFFIN (D-053 step 5): eagle and lion, the Hallow's sky from the start of hardmode. It
-    // circles high over its prey, then folds its wings and DIVES, and climbs again on the other
-    // side. ai[0] = state (0 circle, 1 dive, 2 climb), ai[1] = the state's clock, ai[2] = the side
-    // it circles on. Tamed, it is a flyer whose PRIMAL swoop ends in a SKYFALL.
+    // THE GRIFFIN (D-053 step 5, D-090): eagle and lion, the Hallow's sky from the start of hardmode. It circles high over
+    // its prey; it throws its wings back and SCREAMS -- the signal --, then folds them and DIVES through where its prey
+    // stood. Below half its life it dives twice. ai[2] = the side it circles on, ai[3] = dives in this pass.
+    // Tamed, it is a flyer whose PRIMAL swoop ends in a SKYFALL.
     public class Griffin : MythicCreature
     {
-        private const int CircleTicks = 150;
-        private const int DiveTicks = 38;
-        private const int ClimbTicks = 30;
+        private const int CircleTicks = 130;
+        private const int GatherTicks = 34;
+        private const int AgainTicks = 20;
+        private const int DiveTicks = 36;
+        private const int RestTicks = 40;
+        private const float DiveSpeed = 17f;
 
+        protected override BeastSheet Sheet => BeastSheets.Griffin;
         protected override int FrameTicks => 5;
         protected override int MaterialType => ModContent.ItemType<GriffinFeather>();
+        protected override Color Glow => new Color(255, 215, 100);
+        protected override int GlowDust => DustID.GoldFlame;
 
         public override void SetDefaults()
         {
-            NPC.width = 48;
-            NPC.height = 40;
-            NPC.lifeMax = 700;
+            NPC.lifeMax = 1200;
             NPC.defense = 20;
             NPC.damage = 55;
-            NPC.knockBackResist = 0.5f;
-            NPC.noGravity = true;
-            NPC.noTileCollide = true;
-            NPC.value = 2500f;
+            NPC.knockBackResist = 0.1f;
+            NPC.value = 4000f;
             NPC.rarity = 2;
             NPC.HitSound = SoundID.NPCHit1;
             NPC.DeathSound = SoundID.NPCDeath4;
-            NPC.aiStyle = -1;
-            CentreSheet(60);
+            TakeBody();
         }
 
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
             Player player = spawnInfo.Player;
 
-            if (!Main.hardMode || !player.ZoneHallow || spawnInfo.PlayerSafe || spawnInfo.Invasion || spawnInfo.Water)
+            if (!Main.hardMode || !player.ZoneHallow || spawnInfo.PlayerSafe || spawnInfo.Invasion || spawnInfo.Water ||
+                NPC.AnyNPCs(Type))
             {
                 return 0f;
             }
@@ -55,6 +57,7 @@ namespace Eternia.Content.NPCs.Mythic
         public override void AI()
         {
             Player prey = Hunt();
+            Breathe();
 
             if (prey == null)
             {
@@ -67,61 +70,92 @@ namespace Eternia.Content.NPCs.Mythic
                 NPC.ai[2] = prey.Center.X > NPC.Center.X ? -1f : 1f;
             }
 
-            NPC.ai[1]++;
-
-            switch ((int)NPC.ai[0])
+            switch (Doing)
             {
-                case 0:
+                case Act.Roam:
                     // Circling high above, on one side.
-                    Vector2 spot = prey.Center + new Vector2(NPC.ai[2] * 220f, -200f);
-                    Fly(spot, 9f, 18f);
+                    Fly(prey.Center + new Vector2(NPC.ai[2] * 260f, -230f), 9f * Pace, 18f);
                     Face(prey.Center.X);
 
-                    if (NPC.ai[1] >= CircleTicks && Server)
+                    if (Clock >= Ticks(CircleTicks))
                     {
-                        NPC.ai[0] = 1f;
-                        NPC.ai[1] = 0f;
-                        NPC.velocity = (prey.Center - NPC.Center).SafeNormalize(Vector2.UnitY) * 15f;
-                        NPC.netUpdate = true;
+                        NPC.ai[3] = 0f;
+                        Begin(Act.Gather);
                     }
 
                     break;
 
-                case 1:
-                    // The dive: straight at where its prey was.
-                    if (NPC.ai[1] == 1f)
+                case Act.Gather:
+                    // It hangs, wings thrown back.
+                    if (Clock == 1)
                     {
-                        SoundEngine.PlaySound(SoundID.Roar with { Volume = 0.5f, Pitch = 0.6f }, NPC.Center);
+                        SoundEngine.PlaySound(SoundID.Roar with { Volume = 0.6f, Pitch = 0.65f }, NPC.Center);
                     }
 
-                    Face(NPC.Center.X + NPC.velocity.X);
+                    NPC.velocity *= 0.88f;
+                    NPC.velocity.Y -= 0.12f;
+                    Face(prey.Center.X);
 
-                    if (NPC.ai[1] >= DiveTicks && Server)
+                    if (Clock >= Ticks(NPC.ai[3] > 0f ? AgainTicks : GatherTicks) && Server)
                     {
-                        NPC.ai[0] = 2f;
-                        NPC.ai[1] = 0f;
+                        NPC.velocity = (prey.Center - NPC.Center).SafeNormalize(Vector2.UnitY) * DiveSpeed;
+                        Begin(Act.Strike);
+                    }
+
+                    break;
+
+                case Act.Strike:
+                    // The dive: straight at where its prey was, and up again past it.
+                    if (Clock == 1)
+                    {
+                        SoundEngine.PlaySound(SoundID.Item32 with { Volume = 1f, Pitch = -0.4f }, NPC.Center);
+                    }
+
+                    Sweep(prey);
+
+                    if (NPC.velocity.X != 0f)
+                    {
+                        Face(NPC.Center.X + NPC.velocity.X);
+                    }
+
+                    if (!Main.dedServ)
+                    {
+                        Dust wind = Dust.NewDustDirect(NPC.position, NPC.width, NPC.height, DustID.Cloud, 0f, 0f, 120, default, 1.4f);
+                        wind.velocity = -NPC.velocity * 0.25f;
+                        wind.noGravity = true;
+                    }
+
+                    if (Clock >= DiveTicks && Server)
+                    {
                         NPC.ai[2] = -NPC.ai[2];
-                        NPC.netUpdate = true;
+
+                        if (Hurt && !Tired && NPC.ai[3] < 1f)
+                        {
+                            NPC.ai[3]++;
+                            Begin(Act.Gather);
+                        }
+                        else
+                        {
+                            Begin(Act.Rest);
+                        }
                     }
 
                     break;
 
                 default:
-                    // Climbing back up.
+                    // Slow, low and open: the moment to hit it. Then up again.
                     NPC.velocity *= 0.95f;
-                    NPC.velocity.Y -= 0.35f;
+                    NPC.velocity.Y -= Clock > RestTicks / 2 ? 0.35f : 0f;
 
-                    if (NPC.ai[1] >= ClimbTicks && Server)
+                    if (Clock >= Ticks(RestTicks))
                     {
-                        NPC.ai[0] = 0f;
-                        NPC.ai[1] = 0f;
-                        NPC.netUpdate = true;
+                        Begin(Act.Roam);
                     }
 
                     break;
             }
 
-            NPC.rotation = MathHelper.Clamp(NPC.velocity.X * 0.03f, -0.4f, 0.4f);
+            NPC.rotation = MathHelper.Clamp(NPC.velocity.X * 0.02f, -0.3f, 0.3f);
         }
     }
 }

@@ -2,6 +2,8 @@ using Microsoft.Xna.Framework;
 
 using Terraria;
 
+using Eternia.Content.NPCs.Mythic;
+
 namespace Eternia.Content.Taming
 {
     // One creature the Beast Tamer can tame (D-053, docs/beast-tamer-taming.md). What you tame
@@ -98,9 +100,10 @@ namespace Eternia.Content.Taming
         // up and it is REBORN with part of its life instead (TamingRules.RebornLife).
         public bool Reborn;
 
-        // The mythic creatures of the mod change LOOK in their PRIMAL FORM: their sheet holds a
-        // second set of frames this far down (0 = none: the vanilla ones only glow).
-        public int PrimalLook;
+        // The great beasts of the mod (D-090) have two sheets of their own: the SMALL one follows you, and in its PRIMAL
+        // FORM the creature is the wild one again, whole (null: a vanilla creature, that only grows and glows).
+        public BeastSheet Small;
+        public BeastSheet Wild;
 
         public bool IsSource(int npcType)
         {

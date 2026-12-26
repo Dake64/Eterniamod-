@@ -2,17 +2,25 @@
 
 Última actualización: **2026-12-26**. Se reescribe al final de cada sesión.
 
-## Lo último: látigos más finos y largos (D-088) y toda bestia rendida cae (D-089) (2026-12-26)
+## Lo último: las cinco bestias grandes, en el juego (D-090) (2026-12-26)
+
+Griffin, Manticore, Phoenix, Hydra y Star Dragon con su dibujo nuevo, enormes de salvajes y pequeñas de domadas; pelean por turnos (rondan,
+avisan, atacan, descansan) y se cansan con poca vida. La PRIMAL FORM es el tamaño salvaje. Compila, 239/239 pruebas y probado en el motor real;
+**sin ver en el juego ni en multijugador**. Detalle en `change-log.md` y `beast-tamer-taming.md`; qué mirar, en `PENDIENTES_Y_RIESGOS.md`.
+
+**Siguiente:** que las pruebe; decidir "pocas y grandes" (más huecos, más daño cada una). Después, las tres grandes
+nuevas una a una (Ashfang, Rimeback, Stormhorn), las cuatro de antes del Muro y, al final, montar a la líder.
+
+## Antes: látigos más finos y largos (D-088) y toda bestia rendida cae (D-089) (2026-12-26)
 
 Los 19 látigos, más delgados; 14 llegan más lejos, cerca de vanilla. Una criatura domable cae y se queda quieta en cuanto el látigo la deja al
 20 % de vida, lleves o no su comida; la comida decide si puede morir. Compila, 239/239 pruebas y probado en el motor real con las 23 especies;
 **sin ver en el juego ni en multijugador**. Detalle en `change-log.md`; qué mirar, en `PENDIENTES_Y_RIESGOS.md`.
 
 **Guardado en seis commits el 2026-12-26 (sí del dueño), sin `push`:** campamento de las invocaciones `b87e85e`, medidores y aperturas `360ab78`,
-huecos `a90c828`, látigos `39b1ecc`, domar `49ac001` y los dibujos de las doce bestias. Cada uno compila y pasa sus pruebas por separado.
+huecos `a90c828`, látigos `39b1ecc`, domar `49ac001` y los dibujos de las doce bestias `c05d4ab`. Cada uno compila y pasa sus pruebas por separado.
 
-**Siguiente:** las cinco bestias mitológicas que ya existen, en el juego con su dibujo nuevo; que el dueño pruebe la 0.12 y todo esto; si sale una
-0.12.1. **Ojo: el disco C: tiene menos de 2 GB libres** (lleno, falla git y la compilación).
+**Siguiente:** que el dueño pruebe la 0.12 y todo esto; si sale una 0.12.1. **Ojo: el disco C: tiene menos de 2 GB libres** (lleno, falla git y la compilación).
 
 ## Antes: las bestias del Beast Tamer, en dibujo (2026-12-26)
 

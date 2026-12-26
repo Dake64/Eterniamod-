@@ -16,6 +16,8 @@
 //         resthill  the same with a step of three blocks at your right and a wall at your left (put it last: the step stays)
 //   tame  a whip at every creature that can be tamed, in the air and weak: does it fall, does it lie still, does the whip then
 //         kill it (it must without its food in the bag: tame; it must not with it: tamefed)
+//   hunt  the great beasts let loose on you (BeastWhip|Beast Tamer|0|1500|hunt|Griffin,Hydra; all five with no names): each act
+//         of theirs and how long it took, what they fired, how often they hit you, over a floor with a step and a wall
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -39,6 +41,9 @@ namespace Eternia.Bench
     {
         public static bool Left, Right;
         public static int Slots;
+        public static int Hurts;
+
+        public override void OnHurt(Player.HurtInfo info) => Hurts++;
 
         public override void SetControls()
         {
@@ -429,10 +434,72 @@ namespace Eternia.Bench
             }
         }
 
+        // A great beast against you: whole, then at 40% of its life, then at 15%. You run ten tiles one way and ten the other.
+        private static void Hunt(string only, int ticks)
+        {
+            for (int y = 1; y <= 9; y++)
+            {
+                foreach (int x in y <= 2 ? new[] { 14, 15, 16, 17, -20 } : new[] { -20 })
+                {
+                    Tile tile = Main.tile[Main.spawnTileX + x, Main.spawnTileY - y];
+                    tile.HasTile = true;
+                    tile.TileType = TileID.Stone;
+                }
+            }
+
+            foreach (string name in (only.Length > 0 ? only : "Griffin,Manticore,Phoenix,Hydra,StarDragon").Split(','))
+            {
+                foreach (float life in new[] { 1f, 0.4f, 0.15f })
+                {
+                    errors.Clear();
+                    Set("BeastWhip", "Beast Tamer", 6f);
+                    foe.active = false;
+                    BenchHits.Spawned.Clear();
+                    BenchPlayer.Hurts = 0;
+                    foe = Main.npc[NPC.NewNPC(new EntitySource_Misc("bench"), (int)(floor.X + 480f), (int)floor.Y, ModContent.Find<ModNPC>("ETERNIA", name).Type)];
+                    foe.life = (int)(foe.lifeMax * life);
+                    string acts = "";
+                    float was = -1f, high = 0f, low = 0f;
+                    int since = 0, below = 0;
+
+                    for (int t = 0; t < ticks && foe.active; t++)
+                    {
+                        if (foe.ai[0] != was)
+                        {
+                            acts += was < 0f ? "" : $"{"RGSX"[(int)was % 10]}{(int)was / 10}:{t - since} ";
+                            was = foe.ai[0];
+                            since = t;
+                        }
+
+                        player.position.X = floor.X + (float)Math.Sin(t * 0.012f) * 160f;
+                        player.velocity = Vector2.Zero;
+                        mouse = foe.Center;
+                        Tick();
+                        high = Math.Max(high, floor.Y - foe.Bottom.Y);
+                        low = Math.Max(low, foe.Bottom.Y - floor.Y);
+                        below += foe.Bottom.Y > floor.Y + 2f ? 1 : 0;
+                    }
+
+                    Say($"{name} at {life:0%}: {(foe.active ? "" : "GONE ")}{acts}| fired {List(BenchHits.Spawned)} | hit you {BenchPlayer.Hurts} | up to {high / 16f:0.0} tiles, {low:0} px under the floor for {below} ticks, ends {(foe.Center.X - player.Center.X) / 16f:0} tiles away");
+
+                    foreach (string e in errors)
+                    {
+                        Say("   ERROR " + e);
+                    }
+                }
+            }
+        }
+
         private static void Case(string line)
         {
             string[] a = line.Split('|');
             string mode = a.Length > 4 ? a[4] : "L";
+
+            if (mode == "hunt")
+            {
+                Hunt(a.Length > 5 ? a[5] : "", int.Parse(a[3]));
+                return;
+            }
 
             if (mode is "tame" or "tamefed")
             {

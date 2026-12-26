@@ -12,6 +12,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.UI;
 
+using Eternia.Content.NPCs.Mythic;
 using Eternia.Content.Players;
 using Eternia.Content.Souls;
 using Eternia.Content.Taming;
@@ -643,11 +644,15 @@ namespace Eternia.Content.UI
             int npcType = sample.type;
             Main.instance.LoadNPC(npcType);
 
-            Texture2D texture = TextureAssets.Npc[npcType].Value;
-            int frames = Math.Max(1, Main.npcFrameCount[npcType]);
-            int frameHeight = texture.Height / frames;
             TameSpecies species = creature.Entry;
-            int frame = Math.Clamp(species.IdleFrame >= 0 ? species.IdleFrame : species.AnimStart, 0, frames - 1);
+
+            // A great beast: the small one, as it follows you; lying down while it is fainted.
+            Texture2D texture = species.Small?.Texture ?? TextureAssets.Npc[npcType].Value;
+            int frames = species.Small != null ? BeastSheet.Frames : Math.Max(1, Main.npcFrameCount[npcType]);
+            int frameHeight = texture.Height / frames;
+            int frame = species.Small != null && creature.Fainted
+                ? BeastSheet.FallenFrame
+                : Math.Clamp(species.IdleFrame >= 0 ? species.IdleFrame : species.AnimStart, 0, frames - 1);
             var source = new Rectangle(0, frame * frameHeight, texture.Width, frameHeight);
 
             float scale = Math.Min(1.5f, Math.Min((box.Width - 4) / (float)texture.Width, (box.Height - 4) / (float)frameHeight));

@@ -2,8 +2,9 @@ $ErrorActionPreference="Stop"
 . (Join-Path $PSScriptRoot "sprite-kit.ps1")
 
 # tools/gen_mythics.ps1 -- the Beast Tamer's mythic creatures (D-053 step 5, 2026-12-08):
-#   Content/NPCs/Mythic        the five wild creatures' sheets (Griffin, Manticore, Phoenix,
-#                              Hydra, Star Dragon);
+#   Content/NPCs/Mythic        NO LONGER: since D-090 (2026-12-26) the five beasts (Griffin, Manticore,
+#                              Phoenix, Hydra, Star Dragon) are painted by tools/gen_beasts.js. Their
+#                              first drawings stay below for the record and are never written;
 #   Content/Projectiles/Mythic their four shots (spike, flame, venom, star);
 #   Content/Items/Taming       what they drop (feather, spine, ember, two scales) and their five
 #                              delicacies (the only food each one takes).
@@ -178,7 +179,7 @@ $creatures = @(
 )
 
 $made = @()
-foreach ($def in $creatures) {
+foreach ($def in @()) {   # $creatures: tools/gen_beasts.js paints them now (D-090)
   $frames = @()
   foreach ($p in @($false,$true)) {
     for ($f=0;$f -lt 4;$f++){

@@ -135,9 +135,9 @@ $posters = @{
       @('BeastcallerWhip','Beastcaller Whip','HEALS 8%'), @('FeralLash','Feral Lash','WOUND 6 S'),
       @('SavageLash','Savage Lash','WOUND AND POISON'), @('WildmendLash','Wildmend Lash','HEALS 10%'),
       @('AlphasLash',"Alpha's Lash",'WOUND 8 S'), @('TamerWhistle',"Tamer's Whistle",'CALLS THE PACK'),
-      @('..\NPCs\Mythic\Griffin','Griffin','DIVES',8), @('..\NPCs\Mythic\Manticore','Manticore','TAIL SPIKES',8),
-      @('..\NPCs\Mythic\Phoenix','Phoenix','REBORN ONCE',8), @('..\NPCs\Mythic\Hydra','Hydra','THREE HEADS',8),
-      @('..\NPCs\Mythic\StarDragon','Star Dragon','STAR BREATH',8)
+      @('..\NPCs\Mythic\Griffin_Tamed','Griffin','DIVES',10), @('..\NPCs\Mythic\Manticore_Tamed','Manticore','TAIL SPIKES',10),
+      @('..\NPCs\Mythic\Phoenix_Tamed','Phoenix','REBORN ONCE',10), @('..\NPCs\Mythic\Hydra_Tamed','Hydra','THREE HEADS',10),
+      @('..\NPCs\Mythic\StarDragon_Tamed','Star Dragon','STAR BREATH',10)
     )
     WeaponDir = 'Content\Items\Weapons\Summoner'
     FamilyHead = 'THE PACK FAMILY FUSES INTO ONE'
@@ -222,10 +222,18 @@ function WornFrame($set){
 $extra = [Math]::Max(0, [Math]::Ceiling($P.Weapons.Count / 8) - 2) * 130
 $W = 1280; $H = 1110 + $extra
 # A weapon id with a folder in it ('Weapons\Promotion\TechWhip') lives under Content\Items, not WeaponDir.
-# An icon from a sheet: frame 0 of $frames stacked frames (a drone's 4, a mythic beast's 8).
+# An icon from a sheet: frame 0 of $frames stacked frames (a drone's 4, a great beast's 10).
+# a great beast is large: its frame without the empty margin, at one pixel for each of its art's 2x2 blocks
+function Halved($b){
+  $x0=$b.Width; $y0=$b.Height; $x1=0; $y1=0
+  for ($y=0;$y -lt $b.Height;$y+=2){ for ($x=0;$x -lt $b.Width;$x+=2){ if ($b.GetPixel($x,$y).A -gt 0) { if ($x -lt $x0){$x0=$x}; if ($x -gt $x1){$x1=$x}; if ($y -lt $y0){$y0=$y}; if ($y -gt $y1){$y1=$y} } } }
+  $h = New-Object System.Drawing.Bitmap ([int](($x1-$x0)/2+1)),([int](($y1-$y0)/2+1))
+  for ($y=0;$y -lt $h.Height;$y++){ for ($x=0;$x -lt $h.Width;$x++){ $h.SetPixel($x,$y,$b.GetPixel($x0+2*$x,$y0+2*$y)) } }
+  $b.Dispose(); return $h
+}
 function LoadIcon($path, $frames){
   $b = LoadPng ([IO.Path]::GetFullPath($path))
-  if ($frames -gt 1) { $c = $b.Clone((New-Object System.Drawing.Rectangle 0,0,$b.Width,([int]($b.Height/$frames))), $b.PixelFormat); $b.Dispose(); return $c }
+  if ($frames -gt 1) { $c = $b.Clone((New-Object System.Drawing.Rectangle 0,0,$b.Width,([int]($b.Height/$frames))), $b.PixelFormat); $b.Dispose(); if ($path -match '_Tamed\.png$') { return Halved $c }; return $c }
   return $b
 }
 # D-060: an animated weapon's PNG is a strip of frames, listed in WeaponAnimationSystem.cs;

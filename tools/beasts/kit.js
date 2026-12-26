@@ -14,6 +14,10 @@
 //   teeth(...)        a row of teeth along a lip
 //
 // Colours are ramps, dark to light, turning cool in the shade and warm in the light (ramp()).
+//
+// A beast MOVES by being painted again: c.move({ at, r, sx, sy, dx, dy }, () => ...) turns, stretches and shifts what is
+// painted inside it, about a joint, and every pixel is worked out in its new place (nothing drawn is ever rotated, so a wing
+// at any angle has clean edges and one black line). view(s, pad, draw) paints the whole thing s times its size, with room round it.
 const P = require("C:/Users/USUARIO/.claude/skills/codixel/core/pixel.js");
 
 const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
@@ -46,11 +50,37 @@ const punch = (l) => { const k = l < 0.5 ? 2 * l * l : 1 - 2 * (1 - l) * (1 - l)
 // stripes that come down from the back and end in a point: how deep inside one we are (0 = outside)
 const tiger = (u, v, every, wide, reach = 0.4, seed = 1) => { const k = Math.floor(u / every), c = (k + 0.5 + (hash(k, seed) - 0.5) * 0.5) * every + (v + 1) * 2.5, w = wide * (0.7 + 0.6 * hash(k, seed + 7)) * (1 - (v + 1) / (1 + reach + (hash(k, seed + 3) - 0.5) * 0.5)); return Math.max(0, w - Math.abs(u - c)); };
 
+let VIEW = null;
+function view(s, pad, draw) { VIEW = { s, pad }; try { return draw(); } finally { VIEW = null; } }
+
 class Canvas {
-  constructor(w, h) { this.w = w; this.h = h; this.c = new Array(w * h).fill(null); this.glow = new Array(w * h).fill(null); this.dim = 1; }
+  constructor(w, h) {
+    if (VIEW) { const { s, pad } = VIEW; w = Math.ceil((w + pad * 2) * s); h = Math.ceil((h + pad * 2) * s); this.M = [s, 0, 0, s, pad * s, pad * s]; this.s = s; } else { this.M = null; this.s = 1; }
+    this.w = w; this.h = h; this.c = new Array(w * h).fill(null); this.glow = new Array(w * h).fill(null); this.dim = 1;
+  }
+
+  // Paints what fn paints turned r degrees (clockwise), stretched sx, sy and shifted dx, dy about the joint `at`. Joints inside joints add up.
+  move(o, fn) {
+    const old = this.M, m = old || [1, 0, 0, 1, 0, 0], [px, py] = o.at || [0, 0], a = ((o.r || 0) * Math.PI) / 180, C = Math.cos(a), D = Math.sin(a), sx = o.sx ?? 1, sy = o.sy ?? 1;
+    const q = [C * sx, D * sx, -D * sy, C * sy], tx = px + (o.dx || 0) - q[0] * px - q[2] * py, ty = py + (o.dy || 0) - q[1] * px - q[3] * py;
+    this.M = [m[0] * q[0] + m[2] * q[1], m[1] * q[0] + m[3] * q[1], m[0] * q[2] + m[2] * q[3], m[1] * q[2] + m[3] * q[3], m[0] * tx + m[2] * ty + m[4], m[1] * tx + m[3] * ty + m[5]];
+    try { fn(); } finally { this.M = old; }
+  }
+  // where a point painted here ends up, in pixels of the canvas
+  to(x, y) { const m = this.M; return m ? [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]] : [x, y]; }
+  // remembers where a point of the beast ends up (the mouth, the sting): its shots are born there
+  mark(name, x, y) { (this.marks = this.marks || {})[name] = this.to(x, y); }
+  index(x, y) { const [X, Y] = this.to(Math.round(x) + 0.5, Math.round(y) + 0.5), i = Math.floor(X), j = Math.floor(Y); return i < 0 || j < 0 || i >= this.w || j >= this.h ? -1 : j * this.w + i; }
 
   // Puts down one part: v(x, y) gives { v: 0..1, ramp } or null. Its edge is its darkest tone (its second on the lit side).
   part(box, fn, o = {}) {
+    if (this.M) {
+      const m = this.M, det = m[0] * m[3] - m[1] * m[2], raw = fn, c = [[box[0], box[1]], [box[2], box[1]], [box[0], box[3]], [box[2], box[3]]].map(([x, y]) => this.to(x, y));
+      if (Math.abs(det) < 1e-4) return;
+      box = [Math.max(-2, Math.min(...c.map((q) => q[0]))), Math.max(-2, Math.min(...c.map((q) => q[1]))), Math.min(this.w + 2, Math.max(...c.map((q) => q[0]))), Math.min(this.h + 2, Math.max(...c.map((q) => q[1])))];
+      if (box[2] < box[0] || box[3] < box[1]) return;
+      fn = (X, Y) => { const x = X - m[4], y = Y - m[5]; return raw((m[3] * x - m[2] * y) / det, (m[0] * y - m[1] * x) / det); };
+    }
     const under = this.c.slice();
     const [x0, y0, x1, y1] = box.map(Math.floor), W = x1 - x0 + 3, H = y1 - y0 + 3, m = new Array(W * H).fill(null);
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) m[y * W + x] = fn(x + x0 - 1 + 0.5, y + y0 - 1 + 0.5);
@@ -87,10 +117,10 @@ class Canvas {
   // A tube along a spine. o: ramp, belly (ramp), bellyAt (-1..1: where it starts, on the side `side`), scales (size), rings (every n),
   // stripes: [every, width, ramp], flat (how flat it is lit), gain
   tube(pts, o) {
-    const s = curve(pts, 0.4), box = [1e9, 1e9, -1e9, -1e9];
+    const s = curve(pts, 0.4), box = [1e9, 1e9, -1e9, -1e9], least = Math.max(0.3, this.s < 1 ? 0.52 / this.s : 0);     // (small, a claw's point is still a pixel)
     let u = 0;
     s.forEach((q, i) => {
-      q[2] = Math.max(0.3, q[2]);
+      q[2] = Math.max(least, q[2]);
       const a = s[Math.max(0, i - 1)], b = s[Math.min(s.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
       if (i) u += Math.hypot(q[0] - s[i - 1][0], q[1] - s[i - 1][1]);
       q.t = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; q.u = u;
@@ -188,7 +218,9 @@ class Canvas {
   }
 
   // A leg that walks on its toes: hip, knee, ankle, foot. r: [thigh, knee, ankle]. o: ramp, belly, paint, claw, toe (how long), over(spine) to lay fur or plates on the thigh
+  // o.step [dx, dy]: where the foot goes in a stride; the knee and the ankle follow it.
   leg(hip, knee, ankle, foot, r, o) {
+    if (o.step) { const [dx, dy] = o.step; knee = [knee[0] + dx * 0.42, knee[1] + dy * 0.45]; ankle = [ankle[0] + dx * 0.86 + (dy < 0 ? -dy * 0.25 : 0), ankle[1] + dy * 0.95]; foot = [foot[0] + dx, foot[1] + dy]; }
     const pt = { ramp: o.ramp, scales: o.scales ?? 3, paint: o.paint, belly: o.belly, bellyAt: 0.55, side: o.side ?? 1, plates: 4, gain: o.gain ?? 0.84 };
     this.tube([[ankle[0], ankle[1], r[2] * 1.15], [(ankle[0] + foot[0]) / 2 + 0.5, (ankle[1] + foot[1]) / 2, r[2] * 0.9], [foot[0], foot[1] - 2, r[2] * 1.05]], pt);
     const F = o.toe ?? 9, claw = o.claw;
@@ -227,7 +259,7 @@ class Canvas {
     }
   }
   // a light in the air: no outline
-  spark(x, y, col) { const i = Math.round(y) * this.w + Math.round(x); if (this.c[i] === null) { this.dot(x, y, col, true); (this.loose = this.loose || new Set()).add(i); } }
+  spark(x, y, col) { const i = this.index(x, y); if (this.c[i] === null) { this.dot(x, y, col, true); (this.loose = this.loose || new Set()).add(i); } }
 
   // A wing of skin. shoulder, elbow, wrist; tips: the ends of its fingers, from the leading edge to the body; root: where the skin
   // meets the body. o: ramp (the skin), bone (ramp), sag (how deep the skin hangs between two fingers), veins, holes
@@ -268,7 +300,13 @@ class Canvas {
   }
 
   // One pixel of light, or a few in a row
-  dot(x, y, col, glow) { const k = Math.round(y) * this.w + Math.round(x); if (this.c[k] !== undefined) { this.c[k] = typeof col === "string" ? hex(col) : col; this.glow[k] = glow ? this.c[k] : null; } }
+  dot(x, y, col, glow) {
+    const k = this.index(x, y), q = typeof col === "string" ? hex(col) : col;
+    if (this.c[k] === undefined) return;
+    // painted small, several dots fall on one pixel: the brightest light stays
+    if (this.s < 0.8 && this.glow[k] && (!glow || q[0] + q[1] + q[2] < this.glow[k][0] + this.glow[k][1] + this.glow[k][2])) return;
+    this.c[k] = q; this.glow[k] = glow ? q : null;
+  }
   line(x0, y0, x1, y1, col, glow) { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1); for (let i = 0; i <= n; i++) this.dot(x0 + ((x1 - x0) * i) / n, y0 + ((y1 - y0) * i) / n, col, glow); }
 
   buf(only) { const b = new P.Buf(this.w * 2, this.h * 2), src = only === "glow" ? this.glow : this.c; for (let y = 0; y < this.h; y++) for (let x = 0; x < this.w; x++) { const q = src[y * this.w + x]; if (q) b.rect(x * 2, y * 2, x * 2 + 2, y * 2 + 2, P.rgb(...q)); } return b; }
@@ -277,4 +315,4 @@ class Canvas {
 
 const TOOTH = ramp(["#8a7a68", "#e8dcc0", "#fffdf0"], 5);
 
-module.exports = { P, Canvas, ramp, hex, mix, hash, curve, punch, tiger, TOOTH };
+module.exports = { P, Canvas, view, ramp, hex, mix, hash, curve, punch, tiger, TOOTH };

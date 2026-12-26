@@ -13,6 +13,7 @@ using Terraria.ModLoader;
 using Eternia.Content.Buffs;
 using Eternia.Content.Globals;
 using Eternia.Content.NPCs;
+using Eternia.Content.NPCs.Mythic;
 using Eternia.Content.Particles;
 using Eternia.Content.Players;
 using Eternia.Content.Projectiles.Mythic;
@@ -40,7 +41,10 @@ namespace Eternia.Content.Projectiles.Summoner
     // HARDMODE (step 5): a mythic creature may also SHOOT as it fights (its species' Shot: the
     // Manticore's spikes, the Phoenix's flames, the Hydra's venom, the Star Dragon's breath), a
     // fan of them in its PRIMAL FORM; the Griffin's swoop ends in a SKYFALL; the Phoenix is REBORN
-    // once per call; and the mod's own creatures change LOOK in their form (TameSpecies.PrimalLook).
+    // once per call.
+    // THE GREAT BEASTS (D-090): the mod's own five have sheets of their own (BeastSheet). The small one follows you; in its
+    // PRIMAL FORM the creature is the wild beast again, at its full size. They gather themselves, strike and bite in frames
+    // of their own, and shoot from the mouth (or the sting) that is drawn.
     public class TamedCreatureMinion : ModProjectile
     {
         private const int LookBias = 1000;
@@ -92,6 +96,12 @@ namespace Eternia.Content.Projectiles.Summoner
 
         // Step 6: whether Will to Live (the Beast branch) has held it up this call.
         private bool heldOn;
+
+        // A great beast's strike, on every screen: how long its jaws (or its sting) are still out.
+        private int strikeTimer;
+
+        // The sheet a great beast is drawn from now (null: a vanilla creature).
+        private BeastSheet Sheet => Primal ? Species?.Wild : Species?.Small;
 
         public bool Primal => PrimalTicks > 0;
 
@@ -188,7 +198,11 @@ namespace Eternia.Content.Projectiles.Summoner
             CreatureShots(player, species, target);
 
             Turn(species, target);
-            Animate(species, landed);
+
+            if (!AnimateBeast(species, target))
+            {
+                Animate(species, landed);
+            }
 
             // Last: a blow can make it faint, and a fainted creature leaves (Kill).
             if (Projectile.owner == Main.myPlayer)
@@ -379,8 +393,8 @@ namespace Eternia.Content.Projectiles.Summoner
             if (ContentSamples.NpcsByNetId.TryGetValue(Look, out NPC sample))
             {
                 Vector2 center = Projectile.Center;
-                Projectile.width = Math.Clamp(sample.width, 14, 110);
-                Projectile.height = Math.Clamp(sample.height, 14, 80);
+                Projectile.width = Species.Small?.Width ?? Math.Clamp(sample.width, 14, 110);
+                Projectile.height = Species.Small?.Height ?? Math.Clamp(sample.height, 14, 80);
                 Projectile.Center = center;
             }
 
@@ -404,9 +418,10 @@ namespace Eternia.Content.Projectiles.Summoner
         private void UpdateForm(TameSpecies species)
         {
             bool primal = Primal;
-            float scale = primal ? PrimalFormRules.Scale : 1f;
-            int width = (int)(baseWidth * scale);
-            int height = (int)(baseHeight * scale);
+            // (a great beast does not stretch: it has the wild one's sheet for its form)
+            float scale = primal && species.Wild == null ? PrimalFormRules.Scale : 1f;
+            int width = primal && species.Wild != null ? species.Wild.Width : (int)(baseWidth * scale);
+            int height = primal && species.Wild != null ? species.Wild.Height : (int)(baseHeight * scale);
 
             Projectile.scale = scale;
 
@@ -426,7 +441,7 @@ namespace Eternia.Content.Projectiles.Summoner
 
                     // A walker only grows where there is room: grown into a wall it would stick.
                     // It tries again next tick (it is drawn big either way).
-                    if (width > oldWidth &&
+                    if (width > oldWidth && species.Wild == null &&
                         Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height - 2))
                     {
                         Projectile.width = oldWidth;
@@ -627,7 +642,7 @@ namespace Eternia.Content.Projectiles.Summoner
         // itself, a primal Star Dragon six). Its hits do what its bite does.
         private void CreatureShots(Player player, TameSpecies species, NPC target)
         {
-            if (species.Shot <= 0 || species.Family == TameFamily.Shooter || Projectile.owner != Main.myPlayer)
+            if (species.Shot <= 0 || species.Family == TameFamily.Shooter)
             {
                 return;
             }
@@ -649,7 +664,24 @@ namespace Eternia.Content.Projectiles.Summoner
 
             shotClock = 0;
 
-            Vector2 aim = (target.Center - Projectile.Center).SafeNormalize(Vector2.UnitX) * species.ShotSpeed;
+            // Every screen sees it strike; its owner's fires.
+            strikeTimer = StrikeShown;
+
+            if (Projectile.owner != Main.myPlayer)
+            {
+                return;
+            }
+
+            int facing = Projectile.spriteDirection == 1 ? 1 : -1;
+            Vector2 mouth = Projectile.Center + (Sheet?.Point(shotsFired++, facing) ?? Vector2.Zero);
+
+            // from the middle of it when the wall is nearer than its jaws
+            if (Sheet == null || !Collision.CanHitLine(mouth, 1, 1, target.Center, 1, 1))
+            {
+                mouth = Projectile.Center;
+            }
+
+            Vector2 aim = (target.Center - mouth).SafeNormalize(Vector2.UnitX) * species.ShotSpeed;
             aim.Y -= species.ShotLift;
 
             int damage = Math.Max(1, (int)(Projectile.damage * species.ShotDamage));
@@ -662,7 +694,7 @@ namespace Eternia.Content.Projectiles.Summoner
                     : ring ? MathHelper.TwoPi * i / count
                     : MathHelper.Lerp(-species.PrimalSpread / 2f, species.PrimalSpread / 2f, i / (float)(count - 1));
 
-                MythicShot.Fire(Projectile.GetSource_FromThis(), Projectile.Center, aim.RotatedBy(turn), species.Shot,
+                MythicShot.Fire(Projectile.GetSource_FromThis(), ring ? Projectile.Center : mouth, aim.RotatedBy(turn), species.Shot,
                     damage, Projectile.knockBack * 0.5f, wild: false);
             }
 
@@ -694,8 +726,10 @@ namespace Eternia.Content.Projectiles.Summoner
                 Steer(player.Center + new Vector2(-30f * player.direction, -20f), 12f, 10f);
 
                 // It lands beside you once you stand on the ground and it is clear of the walls.
+                Rectangle feet = Feet;
+
                 if (toPlayer < 100f && player.velocity.Y == 0f &&
-                    !Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height))
+                    !Collision.SolidCollision(feet.TopLeft(), feet.Width, feet.Height))
                 {
                     FlyingHome = false;
                     Projectile.netUpdate = true;
@@ -783,8 +817,11 @@ namespace Eternia.Content.Projectiles.Summoner
                     Projectile.velocity.X *= 0.8f;
                 }
 
-                Collision.StepUp(ref Projectile.position, ref Projectile.velocity, Projectile.width, Projectile.height,
-                    ref Projectile.stepSpeed, ref Projectile.gfxOffY);
+                Rectangle feet = Feet;
+                Vector2 step = Projectile.position + new Vector2((Projectile.width - feet.Width) / 2f, Projectile.height - feet.Height);
+                Vector2 from = step;
+                Collision.StepUp(ref step, ref Projectile.velocity, feet.Width, feet.Height, ref Projectile.stepSpeed, ref Projectile.gfxOffY);
+                Projectile.position += step - from;
 
                 // A wall, or its prey just above: jump.
                 bool preyAbove = target != null && target.Bottom.Y < Projectile.Top.Y && Math.Abs(dx) < 160f;
@@ -887,9 +924,30 @@ namespace Eternia.Content.Projectiles.Summoner
             return target;
         }
 
+        // What of it the ground stops: all of a vanilla creature, the legs of a great beast (its head and its tail pass over
+        // steps and walls, as the wild one's).
+        private Rectangle Feet
+        {
+            get
+            {
+                int width = Species?.Small != null ? Math.Min(Projectile.width, 44) : Projectile.width;
+                int height = Species?.Small != null ? Math.Min(Projectile.height, 48) : Projectile.height;
+                return new Rectangle((int)Projectile.Center.X - width / 2, (int)Projectile.Bottom.Y - height, width, height);
+            }
+        }
+
         public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
         {
             fallThrough = this.fallThrough;
+
+            if (Species?.Small != null)
+            {
+                Rectangle feet = Feet;
+                width = feet.Width;
+                height = feet.Height;
+                hitboxCenterFrac = new Vector2(0.5f, 1f - Projectile.height / (2f * feet.Height));
+            }
+
             return true;
         }
 
@@ -1045,6 +1103,45 @@ namespace Eternia.Content.Projectiles.Summoner
             }
         }
 
+        // How long a strike shows, and the last ticks before a shot, when it gathers itself.
+        private const int StrikeShown = 16;
+        private const int GatherShown = 14;
+        private int shotsFired;
+
+        // A great beast strikes when it shoots, swoops or pounces, and bites what it touches.
+        private bool AnimateBeast(TameSpecies species, NPC target)
+        {
+            if (species.Small == null)
+            {
+                return false;
+            }
+
+            if (strikeTimer > 0)
+            {
+                strikeTimer--;
+            }
+            else if (target != null && Projectile.Hitbox.Intersects(target.Hitbox))
+            {
+                strikeTimer = TamingRules.ContactHitCooldown;
+            }
+
+            int every = species.Shot > 0 ? Primal ? species.PrimalShotTicks : species.ShotTicks : 0;
+
+            if (swoopTimer > 0 || pouncing || strikeTimer > 0)
+            {
+                Projectile.frame = BeastSheet.StrikeFrame + strikeTimer / 8 % 2;
+                return true;
+            }
+
+            if (every > 0 && shotClock > every - GatherShown)
+            {
+                Projectile.frame = BeastSheet.GatherFrame;
+                return true;
+            }
+
+            return false;
+        }
+
         private void Animate(TameSpecies species, bool landed)
         {
             bool walker = species.Family == TameFamily.Walker && !FlyingHome;
@@ -1090,11 +1187,12 @@ namespace Eternia.Content.Projectiles.Summoner
                 Main.instance.LoadNPC(npcType);
             }
 
-            Texture2D texture = TextureAssets.Npc[npcType].Value;
-            int frames = Math.Max(1, Main.npcFrameCount[npcType]);
+            // A great beast: its own sheet, the small one or, in its PRIMAL FORM, the wild one's.
+            BeastSheet sheet = Sheet;
+            Texture2D texture = sheet?.Texture ?? TextureAssets.Npc[npcType].Value;
+            int frames = sheet != null ? BeastSheet.Frames : Math.Max(1, Main.npcFrameCount[npcType]);
             int frameHeight = texture.Height / frames;
-            // The mod's mythic creatures change look in their PRIMAL FORM: the second set of frames.
-            int frame = Math.Clamp(Projectile.frame + (Primal ? species.PrimalLook : 0), 0, frames - 1);
+            int frame = Math.Clamp(Projectile.frame, 0, frames - 1);
             var source = new Rectangle(0, frame * frameHeight, texture.Width, frameHeight);
 
             Color color = lightColor;
@@ -1113,6 +1211,11 @@ namespace Eternia.Content.Projectiles.Summoner
             Vector2 position = species.Family == TameFamily.Walker && !FlyingHome
                 ? new Vector2(Projectile.Center.X, Projectile.Bottom.Y + (4f - frameHeight / 2f) * scale + Projectile.gfxOffY)
                 : Projectile.Center;
+
+            if (sheet != null)
+            {
+                position = sheet.Middle(Projectile.Bottom) + new Vector2(0f, Projectile.gfxOffY);
+            }
 
             SpriteEffects effects = Projectile.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
             Vector2 origin = new Vector2(texture.Width / 2f, frameHeight / 2f);

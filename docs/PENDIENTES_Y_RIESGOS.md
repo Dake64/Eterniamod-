@@ -8,6 +8,15 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P1 · Las cinco bestias grandes (D-090), sin mirar en el juego (2026-12-26).** Vistas en imágenes y probadas en el motor. Mirar, en
+  hardmode: que el aviso se vea con tiempo de apartarse; que la Mantícora y la Hidra no se atasquen en terreno real (cuevas de la jungla,
+  dunas); que la domada pequeña se lea y no estorbe; que la PRIMAL FORM, ahora del tamaño salvaje, no tape la pantalla (la Hidra y el Dragón,
+  y la manada entera tras Moon Lord). Falta en dos jugadores: los actos van en `NPC.ai`, y cada pantalla mueve y dibuja.
+- **P2 · "Pocas y grandes" (parte de la propuesta de las bestias, falta el sí del dueño).** Simulado: Griffin, Manticore y Phoenix a 2 huecos con
+  el doble de daño, Hydra y Star Dragon a 3 con vez y media. Como la PRIMAL FORM transforma por número, la Q valdría más tras Plantera (de +51 %
+  a +72 %, bajando además la forma a x1,7 y x1,6). Sin tocar hasta que lo decida.
+- **P3 · `gen_poster.ps1` dibuja mal los accesorios animados** (sale la tira entera de cuadros). El póster de la 0.12 ya sale de
+  `gen_guides.js news`; arreglar solo si se vuelve a usar el viejo.
 - **P1 · Domar: toda bestia cae (D-089), sin mirar en el juego (2026-12-26).** Con un Invocador, de noche, un Demon Eye: látigo hasta dejarlo
   con poca vida. Debe caer y quedarse quieto, con su barra. Con carne o pescado en la bolsa pone "feed" y no muere aunque le sigas pegando;
   sin ellos pone "bring" y sí puede morir. Repetir con un murciélago y un slime, y con invocaciones fuera. Falta en dos jugadores.

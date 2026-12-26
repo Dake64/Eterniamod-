@@ -469,6 +469,9 @@ cifras son provisionales (pasos 8 y 9).
   | **Hidra** | nueva, jungla, tras Plantera; mini-jefe | camina | su manjar | 2 | 90 | 6 | 25 | veneno (Venom); escupe; forma: 3 cabezas |
   | **Dragón estelar** | nuevo, espacio, tras Moon Lord | vuela | su manjar | 2 | 150 | 6 | 30 | estrellas; forma: cono de 7 |
 
+> **Cambiado el 2026-12-26 (D-090):** las cinco tienen dibujo, vida y pelea nuevos; ver "Las bestias grandes" al final. Lo de abajo es
+> como nacieron.
+
 - **Las criaturas salvajes** (`Content/NPCs/Mythic`, base `MythicCreature`): aparecen para todos
   (`SpawnChance` por bioma y etapa; la Hidra y el Dragón, una a la vez) y sueltan su material
   (`Content/Items/Taming`: Griffin Feather, Manticore Spine, Phoenix Ember, Hydra Scale, Star
@@ -717,3 +720,36 @@ sale de `tools/xnbdump --npcstats` (opción nueva).
     (los de domador curan y no abren herida). Corregido ahí y en dos comentarios.
 - **Para el anuncio:** la guía inglesa espera el sí del dueño para publicarse en #guides
   (`tools/discord.ps1`).
+
+## Las bestias grandes (D-090, 2026-12-26, sin jugar)
+
+**El arte.** Cada bestia es un dibujo articulado en `tools/beasts/<bestia>.js` (`draw(pose)`: la misma pintura, repintada en cada
+postura, nunca píxeles girados). `node tools/gen_beasts.js` escribe:
+
+- `Content/NPCs/Mythic/<Bestia>.png`, la salvaje (también la PRIMAL FORM), y `<Bestia>_Tamed.png`, la que te sigue, de algo más de la
+  mitad;
+- `BeastSheets.cs` (no se toca a mano): de cada hoja, el alto del cuadro, la fila del suelo, el cuerpo que golpea y los puntos de donde
+  salen los disparos (el pico, el aguijón, cada boca de la Hidra).
+
+Diez cuadros mirando a la izquierda (`BeastSheet`): 0-5 se mueve, 6 se recoge (la señal), 7-8 ataca, 9 rendida. `gen_mythics.ps1` ya solo
+dibuja los disparos, los materiales y los manjares.
+
+**La salvaje** (`MythicCreature`): cuatro actos, `ai[0] = acto + 10 x ataque`, `ai[1] = reloj`. Los cambia solo el servidor (`Begin`).
+
+| Bestia | Vida (antes) | Ronda / avisa / ataca / descansa (ticks) | Ataques |
+|---|---|---|---|
+| Griffin | 1200 (700) | 130 / 34 / 36 / 40 | picado; a media vida, dos |
+| Manticore | 2800 (1800) | 100 / 40 / 24 o el salto / 34 | por turnos: 3 o 5 púas, salto |
+| Phoenix | 1800 (1500) | 80 / 36 / 26 o 44 / 30 | abanico; cada tercera, cruza y llueve fuego |
+| Hydra | 9000 (7000) | 90 / 44 / 35 / 44 | las cabezas, una tras otra; cada tercera, si estás cerca, embiste |
+| Star Dragon | 18000 (14000) | 160 / 44 / 50 o 32 / 40 | por turnos: chorro, cometa; a media vida, dos cometas |
+
+Con menos vida de la que rinde el látigo (`Tired`): x0,65 de velocidad y los tiempos de rondar, avisar y descansar, x1,5. Fuera del ataque,
+tocarla quita 0,6. El daño y la defensa no cambian. La Mantícora y la Hidra andan con un cuerpo de pies de 52 x 60: suben escalones, saltan
+y, si se atascan, atraviesan la pared.
+
+**La domada** (`TamedCreatureMinion`): la hoja pequeña, y la salvaje en la PRIMAL FORM (ya no crece un 50 %: crece hasta su tamaño real).
+Enseña la señal antes de disparar, los cuadros de ataque al golpear, y sus disparos salen de la boca o del aguijón. Los huecos y el daño, igual.
+
+**Banco del motor:** `BeastWhip|Beast Tamer|0|900|hunt` suelta a las cinco sobre el jugador (enteras, al 40 % y al 15 %) y dice cada acto,
+lo que dispararon y cuántas veces te dieron.

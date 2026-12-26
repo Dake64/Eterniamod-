@@ -741,6 +741,14 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   *Por qué:* lo publicado no se puede retirar del todo.
 - **D-046** · 2026-10-06 · Nada de enlaces a GitHub para los jugadores; la puerta es el Discord.
   *Por qué:* pedido del dueño, para que los jugadores entren a la comunidad.
+- **D-090** · 2026-12-26 · **Las bestias del mod se cazan: son enormes, avisan antes de cada ataque y descansan después.** Las cinco
+  (Griffin, Manticore, Phoenix, Hydra, Star Dragon) tienen dos hojas de los mismos diez cuadros: la salvaje, que es también su PRIMAL FORM,
+  y una pequeña, la que te sigue. Todas salen de `node tools/gen_beasts.js`; el cuerpo que golpea y el punto de donde sale cada disparo,
+  también. Una salvaje ronda, se recoge (la señal: se para, ruge y le brilla el sitio de donde viene el golpe), ataca y descansa; tocarla
+  fuera del ataque duele menos (0,6). Con poca vida se cansa: babea, va más lenta y avisa más tiempo. Solo hay una de cada a la vez.
+  Lo vigila `BeastTamingSourceSmokeTest`. *Por qué:* el dueño: "te inspires en monster hunter [...] que se sientan que si es un domador de
+  bestias" y "que te de miedo". Pendiente de su sí: partes que se rompen, pocas y grandes (huecos), las tres de la fase 2, las cuatro de
+  antes del Muro y montar a la líder.
 - **D-089** · 2026-12-26 · **Toda criatura domable cae cuando el látigo la deja al 20 % de vida, lleves o no su comida.** Se queda quieta en
   el suelo, sin animación, con su barra y, debajo, lo que come ("feed" si lo llevas, "bring" si te falta). Lo que decide la comida es si
   puede morir: con ella en la bolsa, ni tu látigo ni tus invocaciones la matan; sin ella, solo está a salvo el primer segundo y medio, y

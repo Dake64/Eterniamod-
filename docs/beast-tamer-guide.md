@@ -165,7 +165,8 @@ Con la barra llena, pulsa la Q:
   - **VOLLEY** (el Avispón): cada disparo es un abanico de 5 aguijones.
   - **FRENZY** (el Tiburón): muerde el doble de seguido y sus heridas duran el doble.
   - Las mitológicas, además, disparan **un abanico**: 5 púas la Mantícora, un anillo de 8 llamas el Fénix,
-    3 chorros de veneno la Hidra, 7 estrellas el Dragón. Las cinco nuevas **cambian de dibujo**.
+    3 chorros de veneno la Hidra, 7 estrellas el Dragón. Las cinco **crecen hasta su
+    tamaño salvaje**.
 - La barra vuelve a 0. Al terminar, **la Q descansa 15 s**.
 - **Cuantas menos se transforman, más fuerte cada una:** la líder sola ×2,5; dos (tras Plantera)
   ×1,8 cada una; toda la manada (tras Moon Lord) ×1,1 cada una. El equipo y la rama multiplican
@@ -219,6 +220,18 @@ hada, 2 almas de vuelo), **Manticore's** (pescado, 4 mandíbulas de hormiga leó
 barras de clorofita, 5 esporas de jungla) y **Star Dragon's** (pescado, 5 estrellas caídas, 2 barras
 de luminita). Las mitológicas salvajes aparecen para todos y sueltan su material (Griffin Feather,
 Manticore Spine, Phoenix Ember, Hydra Scale, Star Dragon Scale): con él se hace tu equipo.
+
+**Cazar a las cinco grandes.** Salvajes son enormes, y pelean por turnos: rondan, **avisan**, atacan y descansan. El aviso es siempre
+igual: se paran, rugen y les brilla el sitio de donde viene el golpe. Apártate entonces y pégales mientras descansan. Con poca vida
+se cansan: babean, van más lentas y avisan más tiempo; es el momento del látigo. Solo hay una de cada a la vez.
+
+| Bestia | Vida | Qué hace |
+|---|---|---|
+| **Griffin** | 1200 | se lanza en picado; a media vida, dos veces seguidas |
+| **Manticore** | 2800 | púas de la cola (3; a media vida, 5) y, al turno siguiente, un salto |
+| **Phoenix** | 1800 | un abanico de llamas; cada tercera vez cruza el cielo y las deja caer. Renace una vez |
+| **Hydra** | 9000 | sus tres cabezas escupen una tras otra (a media vida, dos rondas); de cerca, embiste |
+| **Star Dragon** | 18000 | un chorro de estrellas y, al turno siguiente, cae como un cometa (a media vida, dos) |
 
 ## 11. El árbol de pasivas (rama Beast)
 

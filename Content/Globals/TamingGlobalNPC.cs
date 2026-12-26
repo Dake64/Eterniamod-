@@ -12,6 +12,7 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
 using ETERNIA;
+using Eternia.Content.NPCs.Mythic;
 using Eternia.Content.Players;
 using Eternia.Content.Projectiles.Summoner.WhipMoves;
 using Eternia.Content.Souls;
@@ -441,7 +442,8 @@ namespace Eternia.Content.Globals
             }
         }
 
-        // And it lies still for real: no wing beats, no legs run. It keeps the frame it fell in.
+        // And it lies still for real: no wing beats, no legs run. It keeps the frame it fell in; a great beast has one for
+        // this, belly down and its eyes shut.
         public override void FindFrame(NPC npc, int frameHeight)
         {
             if (!Subdued)
@@ -451,7 +453,7 @@ namespace Eternia.Content.Globals
 
             if (fallenFrame < 0)
             {
-                fallenFrame = npc.frame.Y;
+                fallenFrame = npc.ModNPC is MythicCreature ? BeastSheet.FallenFrame * frameHeight : npc.frame.Y;
             }
 
             npc.frame.Y = fallenFrame;

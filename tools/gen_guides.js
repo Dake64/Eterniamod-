@@ -136,7 +136,7 @@ h3{color:var(--l);font-size:16px;letter-spacing:.6px;text-align:center;border-bo
 .sets{display:grid;gap:9px}.s{padding:12px 11px;text-align:center;position:relative}.s .fig{display:flex;justify-content:center;background:radial-gradient(closest-side,color-mix(in srgb,var(--a) 30%,#1d1d23),#1d1d23);height:150px;align-items:flex-end;margin-bottom:7px}
 .s h4{font-size:17px;line-height:1.15}.s .def{color:var(--l);font-weight:700;font-size:13.5px;margin:2px 0 6px}.s p{font-size:14px;color:#e2e2ea;line-height:1.27}.s .src{justify-content:center;font-size:12.5px;margin-top:7px}.pcs{display:flex;justify-content:center;gap:7px;align-items:center;height:36px;margin:4px 0}
 .a{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:11px 14px 11px 8px;align-items:center}.a .ic{display:flex;justify-content:center}.a h4{font-size:18px;margin-bottom:3px}.a p{color:#e2e2ea;font-size:14.5px}.a p.mine{color:var(--l)}.wide,.grid>:last-child:nth-child(odd){grid-column:1/-1}
-.c{padding:9px 12px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;font-size:14px}.c h4{font-size:16px}.c small{color:#a2a2b0;font-size:13px}.creatures{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.c{padding:9px 12px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;font-size:14px}.c h4{font-size:16px}.c small{color:#a2a2b0;font-size:13px}.c.great{grid-template-columns:1fr;justify-items:center;text-align:center;align-items:end}.creatures{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .row.st,.heads.st{grid-template-columns:200px 318px 96px 214px 1fr}.call p{font-size:14.5px;color:#dcdce4;line-height:1.28;margin:2px 0}.call b{color:#fff}.cap{text-align:center}.cap b{display:block;font-size:34px;line-height:1;color:var(--l)}.cap small{color:#a2a2b0;font-size:13px}
 .down{width:0;height:0;border:11px solid transparent;border-top:10px solid var(--a);border-bottom:0;margin:5px auto}
 .forms{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.forms .body{height:360px;display:flex;align-items:center;justify-content:center;background:radial-gradient(closest-side,#3a2360,#1d1d23)}.forms .src{font-size:14px}
@@ -172,7 +172,7 @@ function road(id, hard) {
 // the creatures of the Beast Tamer, out of the guide's own table
 function creatures(hard) {
     const text = fs.readFileSync(path.join(repo, "docs", "en", "beast-tamer-guide.md"), "utf8"), rows = text.slice(text.indexOf("| Creature |")).split(/\r?\n\r?\n/)[0].split(/\r?\n/).slice(2).map(l => l.split("|").slice(1, -1).map(c => c.replace(/\*\*/g, "").trim()));
-    const mythicFrames = 2 * Number(/MoveFrames\s*=>?\s*(\d+)/.exec(fs.readFileSync(path.join(repo, "Content", "NPCs", "Mythic", "MythicCreature.cs"), "utf8"))[1]);
+    const mythicFrames = Number(/ Frames = (\d+)/.exec(fs.readFileSync(path.join(repo, "Content", "NPCs", "Mythic", "BeastSheet.cs"), "utf8"))[1]);
     const sprites = { Griffin: 0, Manticore: 0, Phoenix: 0, Hydra: 0, "Star Dragon": 0 };
     const list = rows.filter(r => (Number(r[6]) > 10) === hard).map(r => {
         const name = r[0].replace(/ \(.*/, ""), own = name in sprites;
@@ -180,9 +180,10 @@ function creatures(hard) {
         if (own) {
             const cls = name.replace(" ", ""), n = mythicFrames;
             const sheet = P.load(path.join(repo, "Content", "NPCs", "Mythic", cls + ".png")), b = P.trim(P.crop(sheet, 0, 0, sheet.w, Math.floor(sheet.h / n)), 0);
-            const s = Math.max(b.w, b.h) > 130 ? 0.5 : 1; pic = `<img class="px" src="${uri(b)}" style="width:${b.w * s}px;height:${b.h * s}px">`;
+            // the wild one, one screen pixel to each art pixel: as large beside the others as in the game
+            const s = 0.5; pic = `<img class="px" src="${uri(b)}" style="width:${b.w * s}px;height:${b.h * s}px">`;
         }
-        return `<div class="c box">${pic || "<i></i>"}<div><h4>${name} <span class="dmg">${r[5]}</span></h4>${esc(r[1])}<br><small>${esc(r[2])} \u00b7 eats ${esc(r[3])} \u00b7 ${r[4]} slot${r[4] === "2" ? "s" : ""}${r[7] ? " \u00b7 " + esc(r[7]) : ""}</small></div></div>`;
+        return `<div class="c${own ? " great" : ""} box">${pic || "<i></i>"}<div><h4>${name} <span class="dmg">${r[5]}</span></h4>${esc(r[1])}<br><small>${esc(r[2])} \u00b7 eats ${esc(r[3])} \u00b7 ${r[4]} slot${r[4] === "2" ? "s" : ""}${r[7] ? " \u00b7 " + esc(r[7]) : ""}</small></div></div>`;
     });
     return `<h3>${hard ? "THE CREATURES ONLY A BEAST TAMER CAN TAME" : "THE CREATURES ANY SUMMONER CAN TAME"}</h3><div class="creatures">${list.join("")}</div>`;
 }

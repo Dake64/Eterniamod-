@@ -326,7 +326,7 @@ $cards = [ordered]@{
     Title='THE BEAST TAMER'; Line='Tame real creatures, raise your pack, and unleash its primal form'; Accent=@(205,105,55)
     Soul='SummonerSoul'; Branch='BEAST'; Who='BEAST TAMER'; Gift='BeastWhip'
     Steps=@(
-      @{ Icon='Griffin'; Head='TAME A CREATURE'; Text='Carry its food, weaken it below 20%, lash it with your whip and feed it. It is yours: name it, level it up.' }
+      @{ Icon='Griffin_Tamed'; Head='TAME A CREATURE'; Text='Carry its food, weaken it below 20%, lash it with your whip and feed it. It is yours: name it, level it up.' }
       @{ Gauge=1.0; GaugeLabel='FULL'; Head='MAKE THEM BLEED'; Text='Your creatures and combat whips open the beast wound. Ferocity fills while your foes bleed, and with every prey that dies.' }
       @{ Icon='Manticore'; Head='Q: PRIMAL FORM'; Text='Your leader grows, glows and hits 2.5 times harder for 12 s, attacking its family''s way: pounce, swoop, volley.' }
     )
@@ -403,20 +403,27 @@ function Res($n){
   if (-not $pngIndex[$n]) { throw "More than one sprite is called $n; this card cannot tell which." }
   return $pngIndex[$n]
 }
-# the mythic creatures are NPC sheets: MoveFrames walking frames and as many more (MythicCreature.cs)
-$mythicSrc = Get-Content -Raw (Join-Path $repoRoot "Content\NPCs\Mythic\MythicCreature.cs")
-$mythicFrames = 2 * [int]([regex]::Match($mythicSrc, 'MoveFrames\s*=\s*(\d+)').Groups[1].Value)
-if ($mythicSrc -notmatch 'npcFrameCount\[Type\]\s*=\s*MoveFrames \* 2' -or $mythicFrames -lt 2) { throw "MythicCreature.cs no longer says how many frames its sheets have." }
+# the great beasts are NPC sheets of BeastSheet.Frames frames (tools/gen_beasts.js); a card shows the first
+$mythicFrames = [int]([regex]::Match((Get-Content -Raw (Join-Path $repoRoot "Content\NPCs\Mythic\BeastSheet.cs")), ' Frames = (\d+)').Groups[1].Value)
+if ($mythicFrames -lt 2) { throw "BeastSheet.cs no longer says how many frames its sheets have." }
 # the Eternal is a town NPC sheet; a card shows its first frame (EternalNPC.cs)
 $eternalFrames = [int]([regex]::Match((Get-Content -Raw (Join-Path $repoRoot "Content\NPCs\EternalNPC.cs")), 'npcFrameCount\[NPC\.type\]\s*=\s*(\d+)').Groups[1].Value)
 if ($eternalFrames -lt 2) { throw "EternalNPC.cs no longer says how many frames its sheet has." }
+# a great beast is large: its frame without the empty margin, at one pixel for each of its art's 2x2 blocks
+function Halved($b){
+  $x0=$b.Width; $y0=$b.Height; $x1=0; $y1=0
+  for ($y=0;$y -lt $b.Height;$y+=2){ for ($x=0;$x -lt $b.Width;$x+=2){ if ($b.GetPixel($x,$y).A -gt 0) { if ($x -lt $x0){$x0=$x}; if ($x -gt $x1){$x1=$x}; if ($y -lt $y0){$y0=$y}; if ($y -gt $y1){$y1=$y} } } }
+  $h = New-Object System.Drawing.Bitmap ([int](($x1-$x0)/2+1)),([int](($y1-$y0)/2+1))
+  for ($y=0;$y -lt $h.Height;$y++){ for ($x=0;$x -lt $h.Width;$x++){ $h.SetPixel($x,$y,$b.GetPixel($x0+2*$x,$y0+2*$y)) } }
+  $b.Dispose(); return $h
+}
 function LoadIcon($n){
   $path = Res $n
   $b = LoadPng $path
   if ($path -match '\\NPCs\\Mythic\\') { $animated[$n] = $mythicFrames }
   if ($n -eq 'EternalNPC') { $animated[$n] = $eternalFrames }
   if ($animated.ContainsKey($n) -and $animated[$n] -gt 1) {
-    $c = $b.Clone((New-Object System.Drawing.Rectangle 0,0,$b.Width,([int]($b.Height/$animated[$n]))), $b.PixelFormat); $b.Dispose(); return $c
+    $c = $b.Clone((New-Object System.Drawing.Rectangle 0,0,$b.Width,([int]($b.Height/$animated[$n]))), $b.PixelFormat); $b.Dispose(); if ($path -match '\\NPCs\\Mythic\\') { return Halved $c }; return $c
   }
   return $b
 }

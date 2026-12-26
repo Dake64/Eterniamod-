@@ -423,8 +423,8 @@ if ($wave -notmatch 'TamedCreatureMinion\.CreatureStruck\(' -or $wave -notmatch 
 # --- Step 5: hardmode (2026-12-08) ----------------------------------------------------------------
 # Only the Beast Tamer tames in hardmode: three vanilla creatures that already look mythic (Unicorn,
 # Pigron, Basilisk) and the mod's five mythic ones, each a wild NPC with its own AI, spawn rules,
-# drop, DELICACY (its only food), art from tools/gen_mythics.ps1, and a PRIMAL look and attack of
-# its own. The Wyvern waits for phase 2. No boss is ever tamed.
+# drop, DELICACY (its only food), its art (tools/gen_beasts.js; the shots, drops and food,
+# tools/gen_mythics.ps1), and a PRIMAL look and attack of its own. The Wyvern waits for phase 2. No boss is ever tamed.
 
 foreach ($id in "Unicorn", "Pigron", "Basilisk", "Griffin", "Manticore", "Phoenix", "Hydra", "StarDragon") {
     if ($registry -notmatch "Id = `"$id`"") { throw "TameSpeciesRegistry should list the hardmode '$id' (step 5)." }
@@ -446,8 +446,8 @@ foreach ($name in $mythics.Keys) {
         throw "$name is a wild mythic creature with spawn rules and its own drop."
     }
     if ($npc -match 'NPC\.boss = true') { throw "$name is never a boss: bosses are never tamed." }
-    foreach ($png in "Content\NPCs\Mythic\$name.png", "Content\Items\Taming\$($mythics[$name]).png", "Content\Items\Taming\$($name)Delicacy.png") {
-        if (-not (Test-Path (Join-Path $repoRoot $png))) { throw "Missing $png (tools/gen_mythics.ps1)." }
+    foreach ($png in "Content\NPCs\Mythic\$name.png", "Content\NPCs\Mythic\$($name)_Tamed.png", "Content\Items\Taming\$($mythics[$name]).png", "Content\Items\Taming\$($name)Delicacy.png") {
+        if (-not (Test-Path (Join-Path $repoRoot $png))) { throw "Missing $png (tools/gen_beasts.js, tools/gen_mythics.ps1)." }
     }
     $delicacy = Read-File "Content\Items\Taming\$($name)Delicacy.cs"
     if ($delicacy -notmatch "class $($name)Delicacy : MythicDelicacy" -or $delicacy -notmatch 'AddTile\(TileID\.CookingPots\)') { throw "$name's delicacy is cooked at a Cooking Pot." }
@@ -458,8 +458,33 @@ foreach ($req in 'SpawnChance', 'downedMechBossAny', 'downedPlantBoss', 'downedM
     if ($all -notmatch $req) { throw "The mythic creatures appear by stage: '$req' is missing." }
 }
 $base = Read-File "Content\NPCs\Mythic\MythicCreature.cs"
-if ($base -notmatch 'Main\.npcFrameCount\[Type\] = MoveFrames \* 2' -or $base -notmatch 'GetAttackDamage_ForProjectiles' -or $base -notmatch 'if \(!Server\)') {
-    throw "A mythic sheet holds its PRIMAL look under its moves, and only the server fires the wild shots."
+if ($base -notmatch 'Main\.npcFrameCount\[Type\] = BeastSheet\.Frames' -or $base -notmatch 'GetAttackDamage_ForProjectiles' -or $base -notmatch 'if \(!Server\)') {
+    throw "A great beast has the frames of its sheet (BeastSheet), and only the server fires the wild shots."
+}
+
+# --- D-090 (2026-12-26): the great beasts ----------------------------------------------------------
+# Each has TWO sheets of the same ten frames: the wild one, which its PRIMAL FORM also wears (until
+# then the PRIMAL look was four frames more under the same small drawing), and a small one that
+# follows you. A wild one gives a SIGNAL before every attack, tires when it is weak, and is alone.
+if ($base -notmatch 'enum Act\s*\{\s*Roam,\s*Gather,\s*Strike,\s*Rest') { throw "A wild great beast roams, gathers itself (the signal), strikes and rests." }
+$sheets = Read-File "Content\NPCs\Mythic\BeastSheets.cs"
+Add-Type -AssemblyName System.Drawing
+$frames = [int][regex]::Match((Read-File "Content\NPCs\Mythic\BeastSheet.cs"), ' Frames = (\d+);').Groups[1].Value
+if ($frames -ne 10) { throw "A great beast's sheet has ten frames: six to move, the signal, two to strike, fallen." }
+foreach ($name in $mythics.Keys) {
+    $npc = Read-File "Content\NPCs\Mythic\$name.cs"
+    foreach ($req in "Sheet => BeastSheets\.$name;", 'Begin\(Act\.Gather', 'Begin\(Act\.Strike', 'Begin\(Act\.Rest', 'NPC\.AnyNPCs\(Type\)', 'TakeBody\(\);') {
+        if ($npc -notmatch $req) { throw "$name is missing '$req' (D-090: a signal before each attack, a rest after it, one at a time)." }
+    }
+    if ($registry -notmatch "Small = BeastSheets\.$($name)Tamed, Wild = BeastSheets\.$name\b") { throw "The tamed $name wears its small sheet, and the wild one in its PRIMAL FORM." }
+    $tall = @{}
+    foreach ($file in $name, "$($name)_Tamed") {
+        $height = [int][regex]::Match($sheets, "new BeastSheet\(`"$file`", (\d+),").Groups[1].Value
+        $picture = [System.Drawing.Image]::FromFile((Join-Path $repoRoot "Content\NPCs\Mythic\$file.png"))
+        $tall[$file] = $picture.Height; $picture.Dispose()
+        if ($height -le 0 -or $tall[$file] -ne $height * $frames) { throw "$file.png is not $frames frames of the height BeastSheets.cs says: run tools/gen_beasts.js." }
+    }
+    if ($tall["$($name)_Tamed"] -ge $tall[$name]) { throw "The tamed $name is smaller than the wild one." }
 }
 $phoenix = Read-File "Content\NPCs\Mythic\Phoenix.cs"
 if ($phoenix -notmatch 'public override bool CheckDead\(\)' -or $phoenix -notmatch 'TamingRules\.RebornLife') { throw "The wild Phoenix is reborn once." }
@@ -471,12 +496,13 @@ foreach ($req in 'public bool Wild => Projectile\.ai\[0\] == 1f', 'Projectile\.h
 }
 foreach ($req in 'private void CreatureShots\(', 'species\.PrimalShots', 'MythicShot\.Fire\(', 'wild: false',
                  'species\.Skyfall', 'PrimalFormRules\.SkyfallRadius', 'Species is \{ Reborn: true \}', 'TamingRules\.RebornLife',
-                 'Primal \? species\.PrimalLook : 0', 'if \(npcType < NPCID\.Count\)') {
+                 'Sheet => Primal \? Species\?\.Wild : Species\?\.Small;', 'if \(npcType < NPCID\.Count\)') {
     if ($minion -notmatch $req) { throw "TamedCreatureMinion is missing '$req' (step 5: the mythic creatures fight their own way)." }
 }
 
 $gen = Read-File "tools\gen_mythics.ps1"
-foreach ($n in "Griffin", "Manticore", "Phoenix", "Hydra", "StarDragon", "ManticoreSpike", "PhoenixFlame", "HydraVenom", "StarBreath") {
+if ($gen -match 'foreach \(\$def in \$creatures\)') { throw "tools/gen_mythics.ps1 would write its first drawings over the great beasts (tools/gen_beasts.js paints them)." }
+foreach ($n in "ManticoreSpike", "PhoenixFlame", "HydraVenom", "StarBreath") {
     if ($gen -notmatch "n='$n'") { throw "tools/gen_mythics.ps1 should draw $n." }
 }
 

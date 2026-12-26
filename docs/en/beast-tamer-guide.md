@@ -167,7 +167,7 @@ With the bar full, press the key:
   - **VOLLEY** (the Hornet): every shot is a fan of 5 stingers.
   - **FRENZY** (the Shark): it bites twice as often and its wounds last twice as long.
   - The mythics also fire **a fan**: 5 spines the Manticore, a ring of 8 flames the Phoenix,
-    3 venom streams the Hydra, 7 stars the Dragon. The five new ones **change their sprite**.
+    3 venom streams the Hydra, 7 stars the Dragon. The five **grow to their wild size**.
 - The bar goes back to 0. When it ends, **the key rests 15 s**.
 - **The fewer transform, the stronger each one:** the leader alone ×2.5; two (after Plantera) ×1.8
   each; the whole pack (after the Moon Lord) ×1.1 each. Gear and the branch multiply on top ("the
@@ -222,6 +222,19 @@ Fireblossom, 2 hellstone bars, a soul of fright), **Hydra's** (2 fish, 2 chlorop
 spores) and **Star Dragon's** (fish, 5 fallen stars, 2 luminite bars). The wild mythics spawn for
 everyone and drop their material (Griffin Feather, Manticore Spine, Phoenix Ember, Hydra Scale,
 Star Dragon Scale): your gear is made from it.
+
+**Hunting the five great ones.** In the wild they are huge, and they fight in turns: they roam, **give a signal**, strike and rest.
+The signal is always the same: they stop, roar, and the place the blow comes from glows. Get out of the way then, and hit them
+while they rest. When weak they tire: they drool, move slower and signal for longer; that is the whip's moment. There is only one of
+each at a time.
+
+| Beast | Life | What it does |
+|---|---|---|
+| **Griffin** | 1200 | dives at you; below half life, twice in a row |
+| **Manticore** | 2800 | spines from its tail (3; below half life, 5) and, the next turn, a pounce |
+| **Phoenix** | 1800 | a fan of flames; every third time it crosses the sky and rains them. Reborn once |
+| **Hydra** | 9000 | its three heads spit one after another (below half life, two rounds); up close, it lunges |
+| **Star Dragon** | 18000 | a stream of stars and, the next turn, it falls like a comet (below half life, two) |
 
 ## 11. The passive tree (Beast branch)
 
