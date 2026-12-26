@@ -29,6 +29,9 @@ namespace Eternia.Content.Projectiles.Summoner
 
         protected abstract int SegmentCount { get; }
 
+        // How far it lashes, in vanilla's measure: shootSpeed x useAnimation x 2 x this, in pixels, at full stretch. A short
+        // use shortens it, so a quick whip needs more. D-088 says between which two marks each stage's whips stay
+        // (WhipReachSourceSmokeTest), and SegmentCount goes with it: a joint every 13 pixels or so.
         protected abstract float RangeMultiplier { get; }
 
         protected abstract Color WhipColor { get; }
@@ -366,9 +369,8 @@ namespace Eternia.Content.Projectiles.Summoner
                 return;
             }
 
-            // A thin cord in the whip's own colour under the sprites. It bridges the gaps
-            // the control points open when the lash is at full stretch, and it is what kept
-            // each whip recognisable while they were all drawn as bare lines.
+            // A thin cord in the whip's own colour under the sprites, never as thick as the lash (D-088): it
+            // bridges the gaps the control points open when the lash is at full stretch.
             DrawCord(controlPoints, cord * opacity, brokenAt);
 
             Main.instance.LoadProjectile(Type);
@@ -522,8 +524,8 @@ namespace Eternia.Content.Projectiles.Summoner
 
                 float thickness =
                     MathHelper.Lerp(
-                        3f,
-                        1.5f,
+                        2f,
+                        1f,
                         progress);
 
                 Main.EntitySpriteDraw(

@@ -13,9 +13,9 @@ namespace Eternia.Content.Projectiles.Summoner
     // The Advanced Summoner's endgame whip. Mark one foe and the entire legion erases it.
     public class LegionWhipProjectile : BaseEterniaWhipProjectile
     {
-        protected override int SegmentCount => 24;
+        protected override int SegmentCount => 32;
 
-        protected override float RangeMultiplier => 1.3f;
+        protected override float RangeMultiplier => 2.2f;
 
         protected override Color WhipColor => new Color(190, 140, 255);
 

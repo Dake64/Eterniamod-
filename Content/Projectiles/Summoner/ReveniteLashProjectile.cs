@@ -12,13 +12,13 @@ namespace Eternia.Content.Projectiles.Summoner
 {
     // The Revenite Lash's own whip (D-065, 2026-12-13): a revenite chain, green metal with a red
     // spike for a tip; its tip sheds red sparks and the crack throws green and red sparks. It
-    // swung the TrainingWhipProjectile until then; it keeps that whip's numbers exactly (its
-    // segments, its reach, its tag) and only looks its own. Sheet from tools/gen_whips.ps1.
+    // swung the TrainingWhipProjectile until then; it keeps that whip's tag, and
+    // has its own look and, since D-088, its own length.
     public class ReveniteLashProjectile : BaseEterniaWhipProjectile
     {
-        protected override int SegmentCount => 14;
+        protected override int SegmentCount => 18;
 
-        protected override float RangeMultiplier => 0.82f;
+        protected override float RangeMultiplier => 1.05f;
 
         protected override Color WhipColor => new Color(70, 160, 100);
 

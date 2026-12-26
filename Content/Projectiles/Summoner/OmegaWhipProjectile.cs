@@ -12,9 +12,9 @@ namespace Eternia.Content.Projectiles.Summoner
     // The Tech Summoner's endgame whip. Paints a target for the whole fleet.
     public class OmegaWhipProjectile : BaseEterniaWhipProjectile
     {
-        protected override int SegmentCount => 24;
+        protected override int SegmentCount => 34;
 
-        protected override float RangeMultiplier => 1.3f;
+        protected override float RangeMultiplier => 2.4f;
 
         protected override Color WhipColor => new Color(120, 230, 255);
 

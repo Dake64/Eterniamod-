@@ -29,9 +29,9 @@ namespace Eternia.Content.Projectiles.Summoner
         private bool thrown;
         private int lashDamage;
 
-        protected override int SegmentCount => 18;
+        protected override int SegmentCount => 20;
 
-        protected override float RangeMultiplier => 1f;
+        protected override float RangeMultiplier => 1.16f;
 
         protected override Color WhipColor => Color.OliveDrab;
 

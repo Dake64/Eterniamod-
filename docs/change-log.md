@@ -17,6 +17,17 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-26 - Látigos más finos y más largos (D-088, después de subir la 0.12)
+
+- **Objetivo:** el dueño: "que los latigos los hicieras un poco mas delgados como los de terraria vanilla [...] y tmb metele mas rango de
+  ataque algunos".
+- **Látigos:** los 19, afinados en `tools/weapon-whip.js` y `tools/weapons/{SummonerWhips,ThornLash}.js`. Más alcance en 14 (en casillas):
+  Thorn 17, Revenite 15,9, Beast 16,9, Beastcaller 19, Fusion Whip 16, Fusion Lash 19, Tech 18, Circuit 21,9, Feral 18,9, Savage 24,1,
+  Wildmend 22,3, Alpha 26,2, Legion 27,5, Omega 30. Iguales: Training, Leather, Bloodfang, Molten y Nullsteel. El daño no cambia.
+- **Pruebas:** nueva `WhipReachSourceSmokeTest`. `WhipPunchLooks`, cambiada porque cambió la regla: los látigos que copian a otro ya no
+  copian su largo.
+- **Verificación:** compila; 239/239; los 19 dan en el motor real, cerca y lejos. **No visto en el juego.**
+
 ## 2026-12-26 - Los huecos de invocación (D-087, después de subir la 0.12)
 
 - **Objetivo:** el dueño: "balancea los espacios de minions y aparte" (el mensaje llegó cortado: falta saber qué era lo otro).

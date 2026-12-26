@@ -8,6 +8,8 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P1 · Los látigos más finos y largos (D-088), sin mirar en el juego (2026-12-26).** Que se lean bien en movimiento, y que el alcance de los
+  de hardmode (Savage, Alpha, Legion, Omega) no se sienta excesivo.
 - **P1 · Los huecos de invocación (D-087), sin mirar en el juego (2026-12-26).** Mirar, con un Invocador:
   - con el Warlord's Banner (o el Wildheart Mantle, o el Assembly Core) puesto, clic derecho al Soul of the Pack: se cambian, no se suman. Lo
     mismo con el Necromantic Scroll y el Papyrus Scarab. El Pygmy Necklace sí se suma;

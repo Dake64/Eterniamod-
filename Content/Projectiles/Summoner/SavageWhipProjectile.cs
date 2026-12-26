@@ -13,9 +13,9 @@ namespace Eternia.Content.Projectiles.Summoner
     // Post-Plantera Beast Tamer whip. Long reach, heavy tag, deep wounds.
     public class SavageWhipProjectile : BaseEterniaWhipProjectile
     {
-        protected override int SegmentCount => 24;
+        protected override int SegmentCount => 28;
 
-        protected override float RangeMultiplier => 1.25f;
+        protected override float RangeMultiplier => 1.95f;
 
         protected override Color WhipColor => Color.DarkOrange;
 

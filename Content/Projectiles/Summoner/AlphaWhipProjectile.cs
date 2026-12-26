@@ -22,9 +22,9 @@ namespace Eternia.Content.Projectiles.Summoner
     // The Beast Tamer's endgame whip: long reach, a heavy summon tag, and the deepest beast wound.
     public class AlphaWhipProjectile : BaseEterniaWhipProjectile
     {
-        protected override int SegmentCount => 24;
+        protected override int SegmentCount => 30;
 
-        protected override float RangeMultiplier => 1.35f;
+        protected override float RangeMultiplier => 2.1f;
 
         protected override Color WhipColor => new Color(255, 140, 40);
 

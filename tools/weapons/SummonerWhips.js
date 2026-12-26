@@ -7,13 +7,14 @@
 // On a flat sheet: u to the right, v down, light from the top left; the grip at the bottom left.
 "use strict";
 const W = require("../weapon-whip.js");
-const { ramp, clamp, mod, cord, chain, lash, roundTone, UP, LW } = W;
+const { ramp, clamp, mod, cord, chain, lash, slim, LINE, roundTone, UP, LW } = W;
 const TAU = Math.PI * 2, N = 26, MID = LW / 2;
+const GRIP = 0.72, TIP = 0.82;                                                                          // (W.slim: how much of their width they keep)
 const sprites = [];
 
 const icon = (at, palette, o, draw) => sprites.push({ ...at, palette, dark: o.dark, glow: o.glow || "", bare: o.bare || [],
   draw: (f) => { const s = W.flat(N, N, palette); draw(s, f); return s.g; } });
-const sheet = (at, palette, o, frames) => sprites.push({ ...at, palette, glow: o.glow || "", outline: false, draw: () => lash(palette, frames) });
+const sheet = (at, palette, o, frames) => sprites.push({ ...at, palette, glow: o.glow || "", outline: false, draw: () => lash(palette, [slim(o.grip || GRIP, frames[0]), ...frames.slice(1, 4), slim(o.tip || TIP, frames[4])]) });
 const free = (s, list, k) => { for (const [x, y, own] of list) s.dot(x + 0.5, y + 0.5, own || k, { free: true }); };
 const ring = (cx, cy, rx, ry, a0, a1, n = 12, lean = 0) => Array.from({ length: n + 1 }, (_, i) => {
   const a = a0 + ((a1 - a0) * i) / n, x = Math.cos(a) * rx, y = Math.sin(a) * ry;
@@ -22,6 +23,7 @@ const ring = (cx, cy, rx, ry, a0, a1, n = 12, lean = 0) => Array.from({ length: 
 const wrapped = (m, turn = 2.4, lo = 1) => ({ t, d, tone }) => m + (mod(t + d * 0.7, turn) < 0.85 ? Math.max(1, lo) : tone);
 const down = (s, v0, v1, r, mat, opt = {}) => s.tube([[MID, v0], [MID, v1]], r, mat, opt);           // a bar down the lash's sheet
 const run = (s, r, mat, opt = {}) => s.tube([[MID, -4], [MID, 9.4]], r, mat, { ...opt });              // a length of it, cut flat at both ends
+const thin = (s, n, mat, opt = {}) => s.tube([[LINE[n].x, -4], [LINE[n].x, 9.4]], LINE[n].r, mat, { ...opt });  // the same, as thick as the lash is there (0, 1, 2)
 
 const WOOD = ["3A1F1A", "643824", "935C30", "BE8846", "E8C484"];
 const BONE = ["4E3A38", "86694F", "BCA077", "E6D6AC", "FFF8DC"];
@@ -44,13 +46,13 @@ const GOLD = ["5C2C1A", "9A6020", "D8982E", "F8D05A", "FFF4B4"];
     s.tube([[2.4, 23.6], [9, 17]], [[0, 1.9], [2, 1.5], [7, 1.7], [9.4, 2]], ({ t, tone }) => "w" + (mod(t, 3.2) < 0.8 ? 1 : tone));
     s.ball(2.7, 23.3, 2.2, "w");
   });
-  const rope = (r) => (s) => run(s, r, ({ t, d, tone }) => "r" + clamp(mod(t + d * 1.2, 3.2) < 1 ? tone - 2 : tone, 1, 5));
+  const rope = (n) => (s) => thin(s, n, ({ t, d, tone }) => "r" + clamp(mod(t + d * 1.2, 3.2) < 1 ? tone - 2 : tone, 1, 5));
   const lp = { ...pal, o: "1E1230" };
   sheet({ path: "Content/Projectiles/Summoner/TrainingWhipProjectile", W: 11, H: 70, frames: 1 }, lp, {}, [
-    (s) => { rope(1.5)(s); down(s, 9, 14, 1.6, ({ t, d, tone }) => "r" + clamp(mod(t + d, 3) < 1 ? tone - 2 : tone, 1, 5));
+    (s) => { down(s, 9, 14, 1.6, ({ t, d, tone }) => "r" + clamp(mod(t + d, 3) < 1 ? tone - 2 : tone, 1, 5));
       down(s, 1.4, 10, [[0, 1.9], [4, 1.7], [9, 2]], ({ t, tone }) => "w" + (mod(t, 2.9) < 0.8 ? 1 : tone)); s.oval(MID, 1.7, 2.6, 1.6, "w"); down(s, 9.6, 11, 2.1, "h"); },
-    rope(2), rope(1.55), rope(1.1),
-    (s) => { rope(1.1)(s); s.ball(MID, 7, 3, ({ u, v, tone }) => "r" + clamp(mod(u + v * 1.1, 2.6) < 0.8 ? tone - 2 : tone, 1, 5)); s.stroke([[4.4, 10], [3.6, 12.6]], "r3", { free: true }); s.stroke([[6.4, 10], [7.4, 12.6]], "r2", { free: true }); },
+    rope(0), rope(1), rope(2),
+    (s) => { rope(2)(s); s.ball(MID, 7, 3, ({ u, v, tone }) => "r" + clamp(mod(u + v * 1.1, 2.6) < 0.8 ? tone - 2 : tone, 1, 5)); s.stroke([[4.4, 10], [3.6, 12.6]], "r3", { free: true }); s.stroke([[6.4, 10], [7.4, 12.6]], "r2", { free: true }); },
   ]); }
 
 // ---- LEATHER LASH -- a lasso: a bullwhip coiled twice on its grip and, above, the noose that catches, running through its ring.
@@ -64,11 +66,11 @@ const GOLD = ["5C2C1A", "9A6020", "D8982E", "F8D05A", "FFF4B4"];
     s.oval(14.9, 11.6, 1.7, 1.7, "i"); s.dot(14.5, 11.5, "i1");                                         // its ring
     s.tube([[2.4, 23.6], [9.2, 16.8]], [[0, 1.8], [9, 1.6]], wrapped("h", 2)); s.ball(2.6, 23.4, 2, "h"); s.tube([[8, 16.6], [9.6, 18.2]], 0.9, "i");
   });
-  const plait = (r) => (s) => run(s, r, ({ t, d, tone }) => "l" + clamp(mod(Math.floor(t / 1.6) + (d > 0 ? 1 : 0), 2) ? tone + (r > 1.4 ? 0 : 1) : tone - 1, 1, 5));
+  const plait = (n) => (s) => thin(s, n, ({ t, d, tone }) => "l" + clamp(mod(Math.floor(t / 1.6) + (d > 0 ? 1 : 0), 2) ? tone + (n ? 1 : 0) : tone - 1, 1, 5));
   sheet({ path: "Content/Projectiles/Summoner/LeatherWhipProjectile", W: 11, H: 70, frames: 1 }, { ...pal, o: "1E0C06" }, {}, [
     (s) => { down(s, 9, 14, 1.9, braid); down(s, 1.4, 10, [[0, 1.7], [9, 1.9]], wrapped("h", 2.2)); s.oval(MID, 1.6, 2.3, 1.5, "h"); down(s, 9.6, 10.4, 2.3, "i"); },
-    plait(2), plait(1.6), plait(1.1),
-    (s) => { plait(1)(s); s.oval(MID, 6.4, 1.9, 1.7, "h"); s.stroke([[5, 8.4], [4, 10.6], [2.5, 13]], "l4", { free: true }); s.stroke([[5.5, 8.4], [5.5, 13.5]], "l5", { free: true }); s.stroke([[6, 8.4], [7.4, 10.6], [8.5, 12.8]], "l3", { free: true }); },
+    plait(0), plait(1), plait(2),
+    (s) => { plait(2)(s); s.oval(MID, 6.4, 1.9, 1.7, "h"); s.stroke([[5, 8.4], [4, 10.6], [2.5, 13]], "l4", { free: true }); s.stroke([[5.5, 8.4], [5.5, 13.5]], "l5", { free: true }); s.stroke([[6, 8.4], [7.4, 10.6], [8.5, 12.8]], "l3", { free: true }); },
   ]); }
 
 // ---- BLOODFANG WHIP -- a spine: bone after bone strung on raw sinew in an S, and the fang it ends in, long and hooked. A drop runs
@@ -84,10 +86,10 @@ const GOLD = ["5C2C1A", "9A6020", "D8982E", "F8D05A", "FFF4B4"];
     const y = [1, 3, 6, 9][f]; free(s, f === 0 ? [[17, 1, "d"], [18, 0, "s4"]] : [[16, y, "d"], [16, y + 1, "s4"]]);
     s.tube([[2.8, 23.2], [8.8, 17.2]], [[0, 1.8], [2.4, 1.4], [6, 1.4], [8.4, 2]], "b"); s.ball(2.9, 23, 2.4, "b"); s.dot(2.5, 22.5, f % 2 ? "R" : "r"); s.dot(3.5, 23.5, f % 2 ? "r" : "s1"); s.dot(2.5, 23.5, "r");
   });
-  const spine = (r, bones) => (s) => { run(s, r, ({ t, tone }) => "s" + clamp(mod(t, 4) < 1 ? tone + 1 : tone, 1, 5)); for (const [v, w] of bones) { s.tube([[MID - w, v - 0.8], [MID, v], [MID + w, v - 0.8]], 1, "b"); s.dot(MID, v - 0.5, "b5"); } };
+  const spine = (r, bones) => (s) => { run(s, r, ({ t, tone }) => "s" + clamp(mod(t, 4) < 1 ? tone + 1 : tone, 1, 5)); for (const [v, w] of bones) { s.tube([[MID - w, v - 0.8], [MID, v], [MID + w, v - 0.8]], 0.62, "b"); s.dot(MID, v + 0.1, "b5"); } };
   sheet({ path: "Content/Projectiles/Summoner/BloodfangWhipProjectile", W: 11, H: 70, frames: 1 }, { ...pal, o: "22040C" }, { glow: "R" }, [
     (s) => { down(s, 9, 14, 1.7, "s"); down(s, 1.8, 9.4, [[0, 1.5], [4, 1.2], [8, 1.7]], "b"); s.oval(3.9, 1.7, 1.8, 1.5, "b"); s.oval(7.1, 1.7, 1.8, 1.5, "b"); s.tube([[3.4, 10], [7.6, 10]], 1.2, "b"); s.dot(5.5, 10, "R"); s.tube([[3.6, 12.8], [5.5, 13.4], [7.4, 12.8]], 0.9, "b"); },
-    spine(1.4, [[2.4, 2.9], [6.2, 2.7]]), spine(1.2, [[2.4, 2.3], [6.2, 2.1]]), spine(0.95, [[2.4, 1.6], [6.2, 1.5]]),
+    spine(0.7, [[2.4, 1.7], [6.2, 1.7]]), spine(0.7, [[2.4, 1], [6.2, 1]]), spine(0.6, [[2.4, 0.4], [6.2, 0.4]]),
     (s) => { run(s, 0.9, "s"); s.tube([[3, 3.6], [8, 3.6]], 1.3, "s"); s.plate([[2.6, 4.2], [8.4, 4.2], [9.4, 7.6], [8.4, 11], [5.4, 13.8], [6.4, 10.4], [5, 7.6], [3.2, 6]], "b", { bevel: 1, face: 4, tones: [5, 5, 2, 2] }); s.dot(6, 13, "d"); },
   ]); }
 
@@ -112,7 +114,7 @@ const GOLD = ["5C2C1A", "9A6020", "D8982E", "F8D05A", "FFF4B4"];
   const linked = (w, r) => (s) => { down(s, -3, 1.2, r, "c"); face(s, 2.8, w, "c"); down(s, 4.6, 9.2, r, ({ t, d, tone }) => (Math.abs(d) < 0.6 && t > 1.4 && t < 3.6 ? "f3" : "c" + tone)); };
   sheet({ path: "Content/Projectiles/Summoner/MoltenWhipProjectile", W: 11, H: 70, frames: 1 }, { ...pal, o: "16060A" }, { glow: ["f2", "f3", "f4", "f5"] }, [
     (s) => { down(s, 10, 14, 1.2, "c"); down(s, 1.6, 9.4, 1.8, wrapped("i", 2.4)); s.oval(MID, 1.7, 2.7, 1.6, "c"); s.dot(5.5, 1.5, "f3"); s.tube([[2.8, 10], [8.2, 10]], 1.3, "c"); s.dot(5.5, 10, "f4"); },
-    linked(2.9, 1.3), linked(2.5, 1.1), linked(2, 0.85),
+    linked(1.95, 1.05), linked(1.7, 0.6), linked(1.35, 0.6),
     (s) => { down(s, -3, 4, 0.9, "c"); for (const [dx, dy] of [[-4.6, 0], [4.6, 0], [-3.2, 3.6], [3.2, 3.6], [0, 5.6]]) s.tube([[MID + dx * 0.4, 7 + dy * 0.4], [MID + dx * 0.96, 7 + dy * 0.96]], [[0, 1.1], [2.8, 0.45]], "i"); s.ball(MID, 7, 3.3, "c"); s.stroke([[3.5, 7.5], [5, 6.4], [5.8, 8.6], [7.6, 7]], "f3"); s.dot(5.5, 7.5, "f4"); s.dot(5.5, 6.5, "f4"); },
   ]); }
 
@@ -129,10 +131,10 @@ const GOLD = ["5C2C1A", "9A6020", "D8982E", "F8D05A", "FFF4B4"];
     free(s, [[Math.round(17.7 + Math.cos(a) * 3.4), Math.round(4.6 + Math.sin(a) * 3)], [Math.round(17.7 - Math.cos(a) * 3.4), Math.round(4.6 - Math.sin(a) * 3)]], "v2");
     s.tube([[2.4, 23.6], [8.8, 17.2]], [[0, 1.6], [4, 1.5], [9, 1.9]], wrapped("m", 2.6)); s.plate([[0.6, 22.6], [3.4, 20.8], [5.2, 22.6], [3.4, 25.4], [1.4, 25]], "g", { bevel: 0.8 }); s.dot(2.5, 23.5, "r3");
   });
-  const links = (r, gem) => (s) => { run(s, r, ({ t, tone }) => "g" + (mod(t, 2.9) < 0.8 ? 1 : tone)); if (gem) { s.ball(MID, 3, gem, ({ tone }) => "r" + clamp(tone, 2, 4), { ink: 3 }); s.stroke([[MID - r - 1, 6.4], [MID - r + 0.6, 7.4]], "g4", { free: true }); s.stroke([[MID + r + 0.6, 6.4], [MID + r - 0.6, 7.4]], "g3", { free: true }); } };
-  sheet({ path: "Content/Projectiles/Summoner/ReveniteLashProjectile", W: 11, H: 70, frames: 1 }, { ...pal, o: "08140E" }, { glow: ["r3", "r4", "v1", "v2", "v3"] }, [
-    (s) => { links(1.6)(s); down(s, 1.4, 10, [[0, 1.5], [8, 1.8]], wrapped("m", 2.6)); s.plate([[2.6, 0.2], [8.4, 0.2], [7.8, 2.6], [MID, 3.8], [3.2, 2.6]], "g", { bevel: 0.8 }); s.dot(5.5, 1.5, "r3"); down(s, 10, 14, 1.8, "g"); s.plate([[2, 9.4], [9, 9.4], [7.6, 12], [3.4, 12]], "g", { bevel: 0.8 }); s.ball(MID, 10.6, 1.1, "r"); },
-    links(1.9, 1.5), links(1.55, 1.3), links(1.15, 1),
+  const links = (n, gem) => (s) => { const r = LINE[n].r; thin(s, n, ({ t, tone }) => "g" + (mod(t, 2.9) < 0.8 ? 1 : tone)); if (gem) { s.ball(MID, 3, gem, ({ tone }) => "r" + clamp(tone, 2, 4), { ink: 3 }); s.stroke([[MID - r - 1, 6.4], [MID - r + 0.6, 7.4]], "g4", { free: true }); s.stroke([[MID + r + 0.6, 6.4], [MID + r - 0.6, 7.4]], "g3", { free: true }); } };
+  sheet({ path: "Content/Projectiles/Summoner/ReveniteLashProjectile", W: 11, H: 70, frames: 1 }, { ...pal, o: "08140E" }, { glow: ["r3", "r4", "v1", "v2", "v3"], tip: 0.9 }, [
+    (s) => { down(s, 1.4, 10, [[0, 1.5], [8, 1.8]], wrapped("m", 2.6)); s.plate([[2.6, 0.2], [8.4, 0.2], [7.8, 2.6], [MID, 3.8], [3.2, 2.6]], "g", { bevel: 0.8 }); s.dot(5.5, 1.5, "r3"); down(s, 10, 14, 1.8, "g"); s.plate([[2, 9.4], [9, 9.4], [7.6, 12], [3.4, 12]], "g", { bevel: 0.8 }); s.ball(MID, 10.6, 1.1, "r"); },
+    links(0, 1.2), links(1, 1.1), links(2, 0.7),
     (s) => { run(s, 1.1, ({ t, tone }) => "g" + tone); s.tube([[MID, 4], [3, 6], [2, 9], [3, 11.8], [5.5, 13]], [[0, 1.3], [11, 0.6]], "m"); s.tube([[MID, 4], [8, 6], [9, 9], [8.4, 11]], [[0, 1.3], [8, 0.6]], "m"); s.ball(5.6, 8.6, 1.8, ({ tone }) => "v" + clamp(tone - 1, 1, 3), { ink: 0 }); },
   ]); }
 
@@ -149,10 +151,10 @@ const GOLD = ["5C2C1A", "9A6020", "D8982E", "F8D05A", "FFF4B4"];
     cord(s, [[8.4, 17.6], [4.4, 14.6], [3.4, 10], [6.4, 7.2], [11.6, 9.4]], [[0, 2.1], [12, 1.9], [20, 1.4]], plated(3));                                                       // what goes in
     s.tube([[2.6, 23.4], [8.6, 17.4]], [[0, 1.5], [8, 1.9]], wrapped("n", 2.2)); s.plate([[0.4, 23], [2.8, 20.6], [5.2, 23.2], [2.8, 25.6]], "n", { bevel: 0.9 }); s.dot(2.5, 23.5, "v3"); s.tube([[6.6, 16.2], [10, 19.4]], 1.1, "n"); s.dot(8.5, 17.5, "v3");
   });
-  const plates = (w, n) => (s) => { run(s, 0.8, "n"); for (let i = 0; i < n; i++) { const v = 0.2 + (i * 9) / n, h = 9 / n; s.plate([[MID - w, v], [MID + w, v], [MID + w * 0.8, v + h * 0.7], [MID, v + h + 0.6], [MID - w * 0.8, v + h * 0.7]], "n", { bevel: 0.9, tones: [5, 4, 2, 1] }); s.dot(MID, v + h * 0.5, "v3"); } };
-  sheet({ path: "Content/Projectiles/Summoner/NullsteelLashProjectile", W: 11, H: 70, frames: 1 }, { ...pal, o: "0A0614" }, { glow: ["v2", "v3", "v4"] }, [
-    (s) => { plates(2.6, 2)(s);      down(s, 9.6, 14, 2, "n"); down(s, 1.4, 9.6, [[0, 1.5], [8, 1.8]], wrapped("n", 2.2)); s.plate([[MID, -0.4], [8, 1.6], [MID, 3.8], [3, 1.6]], "n", { bevel: 0.8 }); s.dot(5.5, 1.5, "v3"); s.plate([[1, 9.2], [10, 9.2], [8, 11.6], [3, 11.6]], "n", { bevel: 0.8 }); s.dot(5.5, 10.5, "v4"); s.dot(4.5, 10.5, "v2"); s.dot(6.5, 10.5, "v2"); },
-    plates(3, 2), plates(2.5, 2), plates(1.9, 3),
+  const plates = (w, n) => (s) => { run(s, 0.6, "n"); for (let i = 0; i < n; i++) { const v = 0.2 + (i * 9) / n, h = 9 / n; s.plate([[MID - w, v], [MID + w, v], [MID + w * 0.8, v + h * 0.7], [MID, v + h + 0.6], [MID - w * 0.8, v + h * 0.7]], "n", { bevel: 0.9, tones: [5, 4, 2, 1] }); s.dot(MID, v + h * 0.5, "v3"); } };
+  sheet({ path: "Content/Projectiles/Summoner/NullsteelLashProjectile", W: 11, H: 70, frames: 1 }, { ...pal, o: "0A0614" }, { glow: ["v2", "v3", "v4"], tip: 0.92 }, [
+    (s) => { down(s, 9.6, 14, 1.6, "n"); down(s, 1.4, 9.6, [[0, 1.5], [8, 1.8]], wrapped("n", 2.2)); s.plate([[MID, -0.4], [8, 1.6], [MID, 3.8], [3, 1.6]], "n", { bevel: 0.8 }); s.dot(5.5, 1.5, "v3"); s.plate([[1, 9.2], [10, 9.2], [8, 11.6], [3, 11.6]], "n", { bevel: 0.8 }); s.dot(5.5, 10.5, "v4"); s.dot(4.5, 10.5, "v2"); s.dot(6.5, 10.5, "v2"); },
+    plates(2.1, 2), plates(1.6, 2), plates(1.1, 3),
     (s) => { run(s, 0.9, "n"); s.plate([[2.6, 2.4], [8.4, 2.4], [8.8, 6], [7.2, 10], [MID, 14], [3.8, 10], [2.2, 6]], "n", { bevel: 1.2, face: 4, tones: [5, 4, 2, 1] }); s.stroke([[5.5, 3.5], [5.5, 12.5]], "v3"); s.dot(5.5, 4.5, "v4"); },
   ]); }
 
@@ -168,11 +170,11 @@ const GOLD = ["5C2C1A", "9A6020", "D8982E", "F8D05A", "FFF4B4"];
     s.lay((u, v) => { const x = u - 18.4, y = v - 7, p = (x + y * 0.9) * 0.74, q = (x * 0.9 - y) * 0.74, e = Math.hypot(p / 5, q / 2.4); return e > 1 ? "" : e > 0.66 ? (p < 0 ? "z5" : "z3") : q < -0.4 ? "k" : "b1"; });
     s.ball(7.4, 14.4, 1.3, "z"); s.dot(7.5, 14.5, f % 2 ? "c3" : "c1");
   });
-  const hide = (r, tufts) => (s) => { run(s, r, ({ t, d, tone }) => "l" + clamp(mod(Math.floor(t / 1.6) + (d > 0 ? 1 : 0), 2) ? tone : tone - 1, 1, 5)); if (tufts) { s.tube([[MID - r, 2.6], [MID + r, 3.6]], 0.8, "z", { ink: 2 }); s.dot(5.5, 3.5, "c2"); } };
+  const hide = (n, tufts) => (s) => { const r = LINE[n].r; thin(s, n, ({ t, d, tone }) => "l" + clamp(mod(Math.floor(t / 1.6) + (d > 0 ? 1 : 0), 2) ? tone : tone - 1, 1, 5)); if (tufts) { s.tube([[MID - r, 2.6], [MID + r, 3.6]], 0.6, "z", { ink: 2 }); s.dot(5.5, 3.5, "c2"); } };
   sheet({ path: "Content/Projectiles/Summoner/BeastcallerWhipProjectile", W: 11, H: 70, frames: 1 }, { ...pal, o: "1C120A" }, { glow: ["c1", "c2", "c3"] }, [
-    (s) => { hide(1.8)(s); down(s, 1, 10.4, [[0, 1.1], [5, 1.9], [9.4, 2.9]], ({ t, tone }) => (mod(t, 4.4) < 1.2 ? "z" : "b") + tone); s.oval(MID, 10.8, 3.4, 1.4, ({ m, tone }) => (m > 0.6 ? "z4" : "k")); down(s, 11, 14, 1.7, "l"); },
-    hide(2, true), hide(1.65, true), hide(1.15),
-    (s) => { hide(1.1)(s); for (const dx of [-3.4, 0, 3.4]) s.tube([[MID + dx * 0.3, 5], [MID + dx, 8], [MID + dx * 1.05, 12.6 + (dx ? -1 : 0.6)]], [[0, 1.4], [8, 0.5]], "b", { ink: 2 }); s.oval(MID, 4.6, 2.6, 1.8, "l"); s.dot(5.5, 4.5, "c2"); },
+    (s) => { down(s, 1, 10.4, [[0, 1.1], [5, 1.9], [9.4, 2.9]], ({ t, tone }) => (mod(t, 4.4) < 1.2 ? "z" : "b") + tone); s.oval(MID, 10.8, 3.4, 1.4, ({ m, tone }) => (m > 0.6 ? "z4" : "k")); down(s, 11, 14, 1.7, "l"); },
+    hide(0, true), hide(1, true), hide(2),
+    (s) => { hide(2)(s); for (const dx of [-3.4, 0, 3.4]) s.tube([[MID + dx * 0.3, 5], [MID + dx, 8], [MID + dx * 1.05, 12.6 + (dx ? -1 : 0.6)]], [[0, 1.4], [8, 0.5]], "b", { ink: 2 }); s.oval(MID, 4.6, 2.6, 1.8, "l"); s.dot(5.5, 4.5, "c2"); },
   ]); }
 
 // ---- FERAL LASH -- two whips, one for each hand, crossed and tied: hides striped like a great cat's, each curling back into a tooth.
@@ -188,11 +190,11 @@ const GOLD = ["5C2C1A", "9A6020", "D8982E", "F8D05A", "FFF4B4"];
     one(true); one(false);
     s.dot(f === 1 ? 17.5 : 9.5, 5.5, f % 2 ? "Z" : "b5"); s.dot(f === 3 ? 8.5 : 16.5, 5.5, f % 2 ? "Z" : "b5");
   });
-  const fur = (r) => (s) => run(s, r, ({ t, d, tone }) => (mod(t + Math.abs(d) * 0.8, 4.6) < 1.5 && d > -r * 0.8 ? "k" + clamp(tone - 1, 1, 4) : "h" + tone));
+  const fur = (n) => (s) => thin(s, n, ({ t, d, r, tone }) => (mod(t + Math.abs(d) * 0.8, 4.6) < 1.5 && d > -r * 0.8 ? "k" + clamp(tone - 1, 1, 4) : "h" + tone));
   sheet({ path: "Content/Projectiles/Summoner/FeralWhipProjectile", W: 11, H: 70, frames: 1 }, { ...pal, o: "200C08" }, {}, [
-    (s) => { fur(2)(s); down(s, 9, 14, 2, stripes); down(s, 1.4, 10, [[0, 1.6], [9, 1.8]], wrapped("l", 2.2)); s.ball(MID, 1.8, 2.2, "b"); s.tube([[2.8, 10], [8.2, 10]], 1, "b"); },
-    fur(2.3), fur(1.8), fur(1.25),
-    (s) => { fur(1.2)(s); s.oval(MID, 4.8, 2.4, 2.2, "h"); s.plate([[3.4, 5.4], [8, 5.4], [8.2, 9], [6.6, 13.8], [5.4, 10.4], [3.4, 8]], "b", { bevel: 0.9, face: 4, tones: [5, 5, 3, 2] }); },
+    (s) => { down(s, 9, 14, 1.7, stripes); down(s, 1.4, 10, [[0, 1.6], [9, 1.8]], wrapped("l", 2.2)); s.ball(MID, 1.8, 2.2, "b"); s.tube([[2.8, 10], [8.2, 10]], 1, "b"); },
+    fur(0), fur(1), fur(2),
+    (s) => { fur(2)(s); s.oval(MID, 4.8, 2.4, 2.2, "h"); s.plate([[3.4, 5.4], [8, 5.4], [8.2, 9], [6.6, 13.8], [5.4, 10.4], [3.4, 8]], "b", { bevel: 0.9, face: 4, tones: [5, 5, 3, 2] }); },
   ]); }
 
 // ---- SAVAGE LASH -- it coils: plates of bone bound in green sinew, wound turn on turn like a python on its grip, and the jaws at
@@ -213,10 +215,10 @@ const GOLD = ["5C2C1A", "9A6020", "D8982E", "F8D05A", "FFF4B4"];
     free(s, [[23, Math.round(5 - o * 0.5)], [21, Math.round(5 - o * 0.4)]], "b5");
     if (f) free(s, [[22, 7 + f, "P"], [22, 8 + f * 2, "p"]]);
   });
-  const bones = (w, n) => (s) => { run(s, w * 0.5, "g"); for (let i = 0; i < n; i++) { const v = 0.4 + (i * 9) / n; s.plate([[MID - w * 0.7, v], [MID + w * 0.7, v], [MID + w, v + 1.8], [MID + w * 0.6, v + 9 / n - 0.9], [MID - w * 0.6, v + 9 / n - 0.9], [MID - w, v + 1.8]], "b", { bevel: 0.9, face: 4, ink: 2 }); s.dot(MID - w + 0.2, v + 1.5, "b5"); } };
+  const bones = (w, n) => (s) => { run(s, 0.6, "g"); for (let i = 0; i < n; i++) { const v = 0.4 + (i * 9) / n; s.plate([[MID - w * 0.7, v], [MID + w * 0.7, v], [MID + w, v + 1.8], [MID + w * 0.6, v + 9 / n - 0.9], [MID - w * 0.6, v + 9 / n - 0.9], [MID - w, v + 1.8]], "b", { bevel: 0.9, face: 4, ink: 2 }); s.dot(MID - w + 0.2, v + 1.5, "b5"); } };
   sheet({ path: "Content/Projectiles/Summoner/SavageWhipProjectile", W: 11, H: 70, frames: 1 }, { ...pal, o: "1E1008" }, { glow: ["P", "E"] }, [
     (s) => { down(s, 9, 14, 1.7, "g"); down(s, 1.6, 10, [[0, 1.5], [9, 1.7]], wrapped("o", 2.2)); s.ball(MID, 1.8, 2.1, "b"); s.plate([[2, 9.4], [9, 9.4], [7.8, 13], [3.2, 13]], "b", { bevel: 0.9 }); s.dot(5.5, 11, "g4"); },
-    bones(3.2, 2), bones(2.6, 2), bones(1.9, 3),
+    bones(2.1, 2), bones(1.6, 2), bones(1.05, 3),
     (s) => { run(s, 1, "g"); s.plate([[3.2, 2.4], [7.8, 2.4], [9.2, 6], [10.4, 12.6], [7.6, 9.6], [MID, 8], [3.4, 9.6], [0.6, 12.6], [1.8, 6]], "b", { bevel: 1, face: 4 }); s.dot(3.5, 5.5, "E"); s.dot(7.5, 5.5, "E"); s.stroke([[5.5, 8.5], [5.5, 11.5]], "P", { free: true }); s.dot(5.5, 12.5, "p", { free: true }); },
   ]); }
 
@@ -234,10 +236,10 @@ const GOLD = ["5C2C1A", "9A6020", "D8982E", "F8D05A", "FFF4B4"];
     free(s, [[23, Math.round(9.6)], [20, Math.round(9.6)], [21, Math.round(9.2 + o * 0.6)]], "b5");
     s.tube([[4, 22], [8.8, 17.2]], [[0, 1.6], [7, 1.9]], wrapped("a", 2.4, 1)); s.plate([[0.4, 21.4], [2.6, 19.4], [5.4, 20], [6.4, 22.8], [4.6, 25.4], [2, 25.4]], "b", { bevel: 0.9, face: 4 }); s.dot(2.5, 22.5, "x"); s.dot(4.5, 22.5, "x"); s.dot(2.5, 24.5, "b2"); s.dot(3.5, 24.5, "b1");
   });
-  const plates = (w, n) => (s) => { run(s, w * 0.42, "d"); for (let i = 0; i < n; i++) { const v = (i * 9) / n, h = 9 / n; s.plate([[MID - w, v + 0.4], [MID, v - 0.4], [MID + w, v + 0.4], [MID + w * 0.7, v + h * 0.78], [MID, v + h * 1.1], [MID - w * 0.7, v + h * 0.78]], "a", { bevel: 0.9, face: 3, tones: [5, 4, 2, 1] }); s.dot(MID, v + h * 0.45, "f4"); } };
-  sheet({ path: "Content/Projectiles/Summoner/AlphaWhipProjectile", W: 11, H: 70, frames: 1 }, { ...pal, o: "200E0A" }, { glow: ["f1", "f2", "f3", "f4", "E"] }, [
+  const plates = (w, n) => (s) => { run(s, 0.6, "d"); for (let i = 0; i < n; i++) { const v = (i * 9) / n, h = 9 / n; s.plate([[MID - w, v + 0.4], [MID, v - 0.4], [MID + w, v + 0.4], [MID + w * 0.7, v + h * 0.78], [MID, v + h * 1.1], [MID - w * 0.7, v + h * 0.78]], "a", { bevel: 0.9, face: 3, tones: [5, 4, 2, 1] }); s.dot(MID, v + h * 0.45, "f4"); } };
+  sheet({ path: "Content/Projectiles/Summoner/AlphaWhipProjectile", W: 11, H: 70, frames: 1 }, { ...pal, o: "200E0A" }, { glow: ["f1", "f2", "f3", "f4", "E"], tip: 1 }, [
     (s) => { down(s, 9, 14, 1.9, "a"); down(s, 3.4, 10, 1.6, wrapped("a", 2.4)); s.plate([[2.6, 1], [4, -0.2], [7, -0.2], [8.4, 1], [8, 3.4], [6.8, 4.6], [4.2, 4.6], [3, 3.4]], "b", { bevel: 0.9, face: 4 }); s.dot(4.5, 2.5, "x"); s.dot(6.5, 2.5, "x"); s.dot(5.5, 4.5, "b1"); s.plate([[1.6, 9.4], [9.4, 9.4], [8, 12], [3, 12]], "a", { bevel: 0.8 }); s.dot(5.5, 10.5, "f4"); },
-    plates(3.3, 2), plates(2.7, 2), plates(2, 3),
+    plates(2.15, 2), plates(1.6, 2), plates(1.1, 3),
     (s) => { run(s, 1, "a"); for (const [x, l] of [[2.4, 9], [4, 12], [5.5, 13.6], [7, 12], [8.6, 9]]) s.tube([[MID + (x - MID) * 0.4, 4], [x, 7], [x + (x - MID) * 0.2, l]], [[0, 1.5], [9, 0.4]], ({ t }) => "f" + (t < 3 ? 4 : t < 6 ? 3 : 2), { ink: 0 }); s.oval(MID, 4.4, 2.8, 2, "a"); },
   ]); }
 
@@ -256,10 +258,10 @@ const GOLD = ["5C2C1A", "9A6020", "D8982E", "F8D05A", "FFF4B4"];
     const m = [[6, 3], [18, 7], [22, 2], [9, 2]][f]; free(s, [m], "H");
     s.tube([[2.4, 23.6], [8.6, 17.4]], [[0, 1.6], [4, 1.4], [8, 1.9]], ({ t, tone }) => "w" + (mod(t, 3.4) < 0.8 ? 1 : tone)); s.ball(2.8, 23.2, 2, "w"); s.plate([[6.4, 17.6], [6, 14.6], [9, 16.4], [11.6, 19.4], [8.6, 19.4]], "v", { bevel: 0.7 });
   });
-  const vine = (r, leaves) => (s) => { run(s, r, ({ t, d, tone }) => "v" + clamp(mod(t + d, 4) < 0.9 ? tone + 1 : tone, 1, 5)); for (const [v, side] of leaves) s.plate([[MID + side * r, v], [MID + side * (r + 2.6), v - 2.2], [MID + side * (r + 3), v + 0.2], [MID + side * (r + 1), v + 1.6]], "v", { bevel: 0.6, face: 4, ink: 1 }); };
+  const vine = (n, leaves) => (s) => { const r = LINE[n].r; thin(s, n, ({ t, d, tone }) => "v" + clamp(mod(t + d, 4) < 0.9 ? tone + 1 : tone, 1, 5)); for (const [v, side] of leaves) s.plate([[MID + side * r, v], [MID + side * (r + 1.9), v - 1.8], [MID + side * (r + 2.1), v + 0.1], [MID + side * (r + 0.7), v + 1.3]], "v", { bevel: 0.5, face: 4, ink: 1 }); };
   sheet({ path: "Content/Projectiles/Summoner/WildmendWhipProjectile", W: 11, H: 70, frames: 1 }, { ...pal, o: "0C2212" }, { glow: "H" }, [
-    (s) => { vine(1.7, [])(s); down(s, 9, 14, 1.8, "v"); down(s, 1.4, 10, [[0, 1.6], [4, 1.4], [9, 2]], ({ t, tone }) => "w" + (mod(t, 3) < 0.8 ? 1 : tone)); s.oval(MID, 1.7, 2.3, 1.6, "w"); s.plate([[1.4, 8.6], [4.4, 9.4], [MID, 8.4], [6.6, 9.4], [9.6, 8.6], [7.6, 12.4], [3.4, 12.4]], "v", { bevel: 0.7 }); },
-    vine(1.8, [[3, 1], [6.8, -1]]), vine(1.4, [[3, -1], [7, 1]]), vine(1, [[4.6, 1]]),
+    (s) => { down(s, 9, 14, 1.7, "v"); down(s, 1.4, 10, [[0, 1.6], [4, 1.4], [9, 2]], ({ t, tone }) => "w" + (mod(t, 3) < 0.8 ? 1 : tone)); s.oval(MID, 1.7, 2.3, 1.6, "w"); s.plate([[1.4, 8.6], [4.4, 9.4], [MID, 8.4], [6.6, 9.4], [9.6, 8.6], [7.6, 12.4], [3.4, 12.4]], "v", { bevel: 0.7 }); },
+    vine(0, [[3, 1], [6.8, -1]]), vine(1, [[3, -1], [7, 1]]), vine(2, [[4.6, 1]]),
     (s) => { run(s, 0.9, "v"); s.plate([[MID, 4.4], [2.2, 2.4], [1.6, 4.6], [4, 6]], "v", { bevel: 0.6 }); s.plate([[MID, 4.4], [8.8, 2.4], [9.4, 4.6], [7, 6]], "v", { bevel: 0.6 }); for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + (i * TAU) / 5; s.ball(5.5 + Math.cos(a) * 2.8, 8.8 + Math.sin(a) * 2.8, 1.9, ({ tone }) => "p" + clamp(tone - 1, 1, 3), { ink: 1 }); } s.ball(5.5, 8.8, 1.4, ({ tone }) => "y" + clamp(tone - 1, 1, 3), { ink: 0 }); s.dot(5.5, 8.5, "H"); },
   ]); }
 
@@ -279,7 +281,7 @@ const GOLD = ["5C2C1A", "9A6020", "D8982E", "F8D05A", "FFF4B4"];
   const beads = (r, at) => (s) => { run(s, 0.5, () => "T"); for (const v of at) s.ball(MID, v, r, ({ tone }) => "e" + clamp(tone, 2, 5), { ink: 0 }); };
   sheet({ path: "Content/Projectiles/Summoner/FusionLashProjectile", W: 11, H: 70, frames: 1 }, { ...pal, o: "0E3A48" }, { glow: ["e3", "e4", "e5", "T"] }, [
     (s) => { down(s, 9, 14, 0.5, () => "T"); s.ball(MID, 12.8, 1.7, "e", { ink: 0 }); down(s, 1.4, 10, [[0, 1.5], [5, 1.4], [9, 2.1]], ({ t, tone }) => (Math.abs(t - 3) < 0.6 || Math.abs(t - 6) < 0.6 ? "e3" : "h" + tone)); s.ball(MID, 1.8, 2, "h"); s.dot(5.5, 1.5, "e4"); s.tube([[2.6, 9.8], [8.4, 9.8]], 1, "h"); },
-    beads(2, [2, 6.4]), beads(1.7, [2, 6.2]), beads(1.3, [1.6, 4.6, 7.6]),
+    beads(1.7, [2, 6.4]), beads(1.3, [2, 6.2]), beads(1.05, [1.5, 5.5]),
     (s) => { down(s, -2, 5, 0.5, () => "T"); s.plate([[MID, 2.6], [8.8, 7], [MID, 13.8], [2.2, 7]], "e", { bevel: 1.2, face: 4, tones: [5, 4, 3, 2], ink: 0 }); s.stroke([[5.5, 4.5], [5.5, 12.5]], "e5"); },
   ]); }
 
@@ -295,10 +297,10 @@ const GOLD = ["5C2C1A", "9A6020", "D8982E", "F8D05A", "FFF4B4"];
     const w = [0, 0.8, 0, -0.8][f]; s.plate([[17.6, 9], [19.4, 7.4], [22.4, 9.8 + w], [25.4, 9.4 - w], [23.6, 12 - w], [25, 14.4 - w], [21, 13 + w]], "v", { bevel: 0.7, face: 3, tones: [4, 4, 2, 2] });
     s.tube([[2.6, 23.4], [8.4, 17.6]], [[0, 1.6], [8, 1.7]], wrapped("h", 2.2)); s.ball(2.7, 23.3, 2.1, "z"); s.dot(2.5, 23.5, "v4"); s.plate([[5, 15.6], [7.2, 16.4], [9.6, 18.8], [10.4, 21], [7.6, 19.4], [6.4, 18.2]], "z", { bevel: 0.8 });
   });
-  const laurel = (r, l, at) => (s) => { run(s, r, "v"); for (const v of at) { leaf(s, MID, v, Math.PI / 2 + 0.75, l, 1.2); leaf(s, MID, v, Math.PI / 2 - 0.75, l, 1.2); s.dot(MID, v + 0.4, "v5"); } };
+  const laurel = (r, l, at) => (s) => { run(s, r, "v"); for (const v of at) { leaf(s, MID, v, Math.PI / 2 + 0.7, l, 0.9); leaf(s, MID, v, Math.PI / 2 - 0.7, l, 0.9); s.dot(MID, v + 0.4, "v5"); } };
   sheet({ path: "Content/Projectiles/Summoner/LegionWhipProjectile", W: 11, H: 70, frames: 1 }, { ...pal, o: "36187A" }, { glow: ["v3", "v4", "v5"] }, [
     (s) => { down(s, 9, 14, 1.2, "v"); down(s, 1.4, 10, 1.6, wrapped("h", 2.2)); s.ball(MID, 1.8, 2, "z"); s.dot(5.5, 1.5, "v4"); s.plate([[0.6, 7.6], [3.6, 9.2], [7.4, 9.2], [10.4, 7.6], [8.4, 11], [MID, 12.2], [2.6, 11]], "z", { bevel: 0.8 }); s.dot(5.5, 10.5, "v5"); },
-    laurel(1, 5.4, [0.6, 4.8]), laurel(0.9, 4.6, [0.8, 4.8]), laurel(0.7, 3.6, [0.6, 3.6, 6.4]),
+    laurel(0.6, 3.7, [0.6, 4.8]), laurel(0.6, 2.9, [0.8, 5]), laurel(0.6, 2.2, [0.6, 3.6, 6.6]),
     (s) => { run(s, 0.7, "v"); s.tube([[2.6, 3.6], [8.4, 3.6]], 0.9, "z"); s.plate([[MID, 2.4], [8.6, 6.4], [MID, 14], [2.4, 6.4]], "v", { bevel: 1.2, face: 4, tones: [5, 4, 3, 2] }); s.stroke([[5.5, 4.5], [5.5, 12.5]], "v5"); },
   ]); }
 
@@ -316,10 +318,10 @@ const GOLD = ["5C2C1A", "9A6020", "D8982E", "F8D05A", "FFF4B4"];
     const Z = [[[20, 21, "l2"]], [[20, 22, "l3"], [21, 24, "l2"]], [[20, 21, "l2"], [20, 24, "l2"], [24, 22, "l1"]], [[20, 23, "l3"], [17, 22, "l2"], [24, 24, "l2"], [16, 23, "l1"]]][f]; free(s, Z);
     s.tube([[2.6, 23.4], [8.4, 17.6]], [[0, 1.7], [8, 1.9]], wrapped("k", 2.2)); s.ball(2.7, 23.3, 1.9, "z"); s.tube([[6.8, 16.6], [9.4, 19.2]], 1, "z"); s.dot(5.5, 20.5, f % 2 ? "l3" : "l1");
   });
-  const cable = (r) => (s) => { run(s, r, ({ t, d, tone }) => (mod(t, 6.7) < 1.4 ? "k" + tone : "c" + tone)); s.dot(MID, 4.5, "l2"); s.dot(MID, 5.5, "l3"); s.dot(MID, 6.5, "l1"); };
+  const cable = (n) => (s) => { thin(s, n, ({ t, d, tone }) => (mod(t, 6.7) < 1.4 ? "k" + tone : "c" + tone)); s.dot(MID, 4.5, "l2"); s.dot(MID, 5.5, "l3"); s.dot(MID, 6.5, "l1"); };
   sheet({ path: "Content/Projectiles/Summoner/CircuitLashProjectile", W: 11, H: 70, frames: 1 }, { ...pal, o: "081410" }, { glow: ["l1", "l2", "l3"] }, [
     (s) => { down(s, 9, 14, 1.8, "c"); down(s, 1.4, 10, [[0, 1.6], [9, 1.9]], wrapped("k", 2.2)); s.oval(MID, 1.6, 2.4, 1.5, "z"); s.tube([[2.8, 9.8], [8.2, 9.8]], 1.1, "z"); s.dot(4.5, 6.5, "l2"); s.dot(6.5, 12.5, "l2"); },
-    cable(1.9), cable(1.6), cable(1.15),
+    cable(0), cable(1), cable(2),
     (s) => { down(s, -3, 3, 1.1, "c"); s.plate([[2.4, 2.6], [8.6, 2.6], [9.4, 6.4], [7.6, 8.6], [3.4, 8.6], [1.6, 6.4]], "k", { bevel: 1, face: 3 }); s.stroke([[4, 4.5], [7, 4.5]], "l2"); for (const x of [3.5, 7.5]) { s.stroke([[x, 8.5], [x, 12.5]], "z4", { free: true }); s.stroke([[x + 1, 8.5], [x + 1, 12.5]], "z2", { free: true }); } s.dot(6, 10.5, "l3", { free: true }); s.dot(6, 12.5, "l2", { free: true }); },
   ]); }
 
@@ -336,10 +338,10 @@ const GOLD = ["5C2C1A", "9A6020", "D8982E", "F8D05A", "FFF4B4"];
     const w = [3.4, 1.6, 0.6, 1.6][f]; for (const x of [15, 23.6]) { s.stroke([[x, 4.5], [x, 2.6]], "k4", { free: true }); s.stroke([[Math.max(0.5, x - w), 1.6], [Math.min(25.5, x + w), 1.6]], f % 2 ? "l2" : "l3", { free: true }); }
     s.tube([[2.6, 23.4], [8.4, 17.6]], [[0, 1.7], [8, 1.9]], ({ t, tone }) => (mod(t, 2.8) < 0.9 ? "z" : "k") + tone); s.ball(2.7, 23.3, 2, "z"); s.dot(2.5, 23.5, "l2"); s.tube([[6.6, 16.4], [9.8, 19.6]], 1.1, "z");
   });
-  const cable = (r) => (s) => { run(s, r, ({ t, tone }) => "k" + tone); s.tube([[MID - r - 0.3, 1.6], [MID + r + 0.3, 1.6]], 1.05, "z", { ink: 2 }); s.stroke([[MID, 4], [MID, 8.4]], (j) => "l" + (j < 2 ? 1 : j < 4 ? 2 : 3)); };
-  sheet({ path: "Content/Projectiles/Summoner/OmegaWhipProjectile", W: 11, H: 70, frames: 1 }, { ...pal, o: "06060C" }, { glow: ["l1", "l2", "l3"] }, [
+  const cable = (n) => (s) => { const r = LINE[n].r; thin(s, n, ({ t, tone }) => "k" + tone); s.tube([[MID - r, 1.6], [MID + r, 1.6]], 0.75, "z", { ink: 2 }); s.stroke([[MID, 4], [MID, 8.4]], (j) => "l" + (j < 2 ? 1 : j < 4 ? 2 : 3)); };
+  sheet({ path: "Content/Projectiles/Summoner/OmegaWhipProjectile", W: 11, H: 70, frames: 1 }, { ...pal, o: "06060C" }, { glow: ["l1", "l2", "l3"], tip: 0.96 }, [
     (s) => { down(s, 9, 14, 1.8, "k"); down(s, 1.4, 10, [[0, 1.6], [9, 1.9]], ({ t, tone }) => (mod(t, 2.8) < 0.9 ? "z" : "k") + tone); s.oval(MID, 1.6, 2.3, 1.6, "z"); s.dot(5.5, 1.5, "l2"); s.plate([[1.6, 9], [9.4, 9], [8.2, 11.6], [2.8, 11.6]], "z", { bevel: 0.8 }); s.dot(5.5, 10.5, "l3"); },
-    cable(2), cable(1.65), cable(1.2),
+    cable(0), cable(1), cable(2),
     (s) => { run(s, 1.1, "k"); s.plate([[3, 2.4], [8, 2.4], [9.6, 5.6], [8.4, 8], [2.6, 8], [1.4, 5.6]], "z", { bevel: 0.9, face: 3 }); s.ball(MID, 5.4, 1.6, ({ tone }) => "l" + clamp(tone - 1, 1, 3), { ink: 0 }); s.tube([[2.6, 7.6], [2, 10], [3.4, 12.6]], [[0, 1], [5, 0.5]], "z"); s.tube([[8.4, 7.6], [9, 10], [7.6, 12.6]], [[0, 1], [5, 0.5]], "z"); s.stroke([[3.5, 11.5], [4.5, 10.5], [5.5, 12.5], [6.5, 10.5], [7.5, 11.5]], "l3", { free: true }); },
   ]); }
 
@@ -359,10 +361,10 @@ const GOLD = ["5C2C1A", "9A6020", "D8982E", "F8D05A", "FFF4B4"];
     s.plate([[17.4 + sw, 14.8], [16.8 + sw, 18], [12 + sw, 20.6], [13.6 + sw, 17.6], [14.4 + sw, 15]], "b", { bevel: 0.8, face: 4 }); if (f === 1) { s.dot(14.5 + sw, 17.5, "Z"); s.dot(15.5 + sw, 16.5, "Z"); }
     s.tube([[3.6, 22.4], [8.6, 17.4]], [[0, 1.5], [7, 1.7]], wrapped("l", 2.2)); s.ball(3.4, 22.6, 2.7, "h"); s.dot(3.5, 23.5, "p"); s.dot(2.5, 23.5, "p"); s.dot(1.5, 21.5, "p"); s.dot(3.5, 21.5, "p"); s.dot(5.5, 22.5, "p"); s.tube([[7, 16.6], [9.8, 19]], 1, "b");
   });
-  const fur = (r) => (s) => { for (let i = 0; i < 4; i++) for (const side of [-1, 1]) { const v = 0.6 + i * 2.3 + (side > 0 ? 1 : 0); s.tube([[MID + side * r * 0.5, v], [MID + side * (r + 1), v + 2]], [[0, 1.1], [4, 0.4]], "h", { ink: 0 }); } run(s, r, ({ t, d, tone }) => "h" + clamp(tone + (mod(t * 0.8 + d, 3) < 0.9 ? -1 : 0), 1, 5), { ink: 0 }); };
+  const fur = (r) => (s) => { for (let i = 0; i < 4; i++) for (const side of [-1, 1]) { const v = 0.6 + i * 2.3 + (side > 0 ? 1 : 0); s.tube([[MID + side * r * 0.5, v], [MID + side * (r + 0.7), v + 2]], [[0, 0.7], [3, 0.4]], "h", { ink: 0 }); } run(s, r, ({ t, d, tone }) => "h" + clamp(tone + (mod(t * 0.8 + d, 3) < 0.9 ? -1 : 0), 1, 5), { ink: 0 }); };
   sheet({ path: "Content/Projectiles/Summoner/BeastWhipProjectile", W: 11, H: 70, frames: 1 }, { ...pal, o: "24120A" }, {}, [
-    (s) => { fur(1.8)(s); down(s, 9, 14, 2, "h"); down(s, 2, 10, 1.6, wrapped("l", 2.2)); s.oval(MID, 1.9, 2.9, 2, "h"); s.dot(5.5, 2.5, "p"); s.dot(3.5, 1.5, "p"); s.dot(5.5, 0.5, "p"); s.dot(7.5, 1.5, "p"); s.tube([[2.8, 9.8], [8.2, 9.8]], 1.1, "b"); },
-    fur(2.4), fur(2), fur(1.4),
+    (s) => { down(s, 9, 14, 1.7, "h"); down(s, 2, 10, 1.6, wrapped("l", 2.2)); s.oval(MID, 1.9, 2.9, 2, "h"); s.dot(5.5, 2.5, "p"); s.dot(3.5, 1.5, "p"); s.dot(5.5, 0.5, "p"); s.dot(7.5, 1.5, "p"); s.tube([[2.8, 9.8], [8.2, 9.8]], 1.1, "b"); },
+    fur(1.2), fur(0.8), fur(0.4),
     (s) => { for (let i = 0; i < 4; i++) for (const side of [-1, 1]) s.tube([[MID + side * 1.2, 1 + i * 1.6], [MID + side * (3.6 - i * 0.4), 4 + i * 1.7]], [[0, 1.3], [5, 0.4]], ({ tone }) => "w" + clamp(tone - 1, 1, 4), { ink: 0 }); s.tube([[MID, -3], [MID, 8]], [[0, 1.4], [5, 2.5], [11, 1.4]], ({ t, tone }) => (t < 4 ? "h" + tone : "w" + clamp(tone, 1, 4)), { ink: 0 }); s.plate([[4, 7], [7.4, 7], [8, 10], [6.4, 13.8], [5.6, 11], [4, 9.6]], "b", { bevel: 0.8, face: 4 }); },
   ]); }
 
@@ -385,7 +387,7 @@ const GOLD = ["5C2C1A", "9A6020", "D8982E", "F8D05A", "FFF4B4"];
     cord(s, st(0), r, cut(({ tone }) => "u" + clamp(tone, 2, 4)), { ink: 0 }); cord(s, st(Math.PI), r, cut(({ tone }) => "r" + clamp(tone, 2, 4)), { ink: 1 }); };
   sheet({ path: "Content/Projectiles/Summoner/FusionWhipProjectile", W: 11, H: 70, frames: 1 }, { ...pal, o: "1E2A5C" }, { glow: ["u3", "u4", "u5", "r3", "r4", "r5"] }, [
     (s) => { s.tube([[4.4, 10], [6.8, 14]], 1, "u"); s.tube([[6.6, 10], [4.2, 14]], 1, "r"); down(s, 1.4, 10, [[0, 1.5], [9, 1.8]], wrapped("h", 2.2)); s.ball(MID, 1.8, 2.1, ({ du, tone }) => (du < 0 ? "u" : "r") + clamp(tone, 1, 4)); s.tube([[2.4, 9.8], [5.4, 9.8]], 1.1, "u"); s.tube([[5.8, 9.8], [8.6, 9.8]], 1.1, "r"); },
-    helix(2.1, 1.05), helix(1.7, 0.95), helix(1.2, 0.8),
+    helix(1.35, 0.75), helix(1.05, 0.7), helix(0.75, 0.62),
     (s) => { s.tube([[4.4, -3], [6.6, 1], [4.6, 4]], 0.9, "u"); s.tube([[6.6, -3], [4.4, 1], [6.4, 4]], 0.9, "r"); s.plate([[MID, 2.8], [MID, 14], [2, 7]], "u", { bevel: 1, face: 4, ink: 1 }); s.plate([[MID, 2.8], [9, 7], [MID, 14]], "r", { bevel: 1, face: 3, ink: 1 }); },
   ]); }
 
@@ -403,10 +405,10 @@ const GOLD = ["5C2C1A", "9A6020", "D8982E", "F8D05A", "FFF4B4"];
     s.ball(cx, cy, 3, "s"); s.ball(cx + 0.3, cy + 0.3, 1.3, ({ tone }) => (tone > 3 ? "l3" : "R"), { ink: 2 });
     s.tube([[2.6, 23.4], [8.4, 17.6]], [[0, 1.8], [8, 2]], wrapped("k", 2.2)); s.ball(2.7, 23.3, 1.9, "s"); s.tube([[6.6, 16.2], [9.8, 19.4]], 1.1, "s"); s.dot(5.5, 20.5, f % 2 ? "l3" : "l1"); s.dot(4.5, 21.5, "l1");
   });
-  const rings = (r, at) => (s) => { run(s, r * 0.55, "k"); for (const v of at) { s.tube([[MID - r, v], [MID + r, v]], 0.95, "s", { ink: 2 }); } s.dot(MID, at[0] + (at[1] - at[0]) / 2 + 0.2, "l2"); };
-  sheet({ path: "Content/Projectiles/Summoner/TechWhipProjectile", W: 11, H: 70, frames: 1 }, { ...pal, o: "080C14" }, { glow: ["l1", "l2", "l3", "R"] }, [
+  const rings = (r, at) => (s) => { run(s, 0.6, "k"); for (const v of at) { s.tube([[MID - r, v], [MID + r, v]], 0.72, "s", { ink: 2 }); } s.dot(MID, at[0] + (at[1] - at[0]) / 2 + 0.2, "l2"); };
+  sheet({ path: "Content/Projectiles/Summoner/TechWhipProjectile", W: 11, H: 70, frames: 1 }, { ...pal, o: "080C14" }, { glow: ["l1", "l2", "l3", "R"], tip: 0.9 }, [
     (s) => { down(s, 9, 14, 1.4, "k"); down(s, 1.4, 10, [[0, 1.7], [9, 1.9]], wrapped("k", 2.2)); s.oval(MID, 1.6, 2.4, 1.5, "s"); s.tube([[2.4, 9.8], [8.6, 9.8]], 1.2, "s"); s.dot(5.5, 5.5, "l2"); s.dot(5.5, 6.5, "l1"); s.tube([[3.4, 13], [7.6, 13]], 0.9, "s"); },
-    rings(2.8, [1, 4, 7]), rings(2.3, [1, 4, 7]), rings(1.7, [1, 4, 7]),
+    rings(1.6, [1, 4, 7]), rings(1, [1, 4, 7]), rings(0.4, [1, 4, 7]),
     (s) => { run(s, 1, "k"); for (const side of [-1, 1]) { s.tube([[MID, 4.4], [MID + side * 3.6, 6.6]], 1.2, "s"); s.plate([[MID + side * 2.6, 6.4], [MID + side * 4.8, 6.6], [MID + side * 4.6, 10], [MID + side * 1.6, 13.4], [MID + side * 2.8, 9.8]], "s", { bevel: 0.7, face: 4 }); s.ball(MID + side * 3.7, 6.8, 1.1, "z"); } s.ball(MID, 4.4, 2.5, "s"); s.dot(5.5, 4.5, "R"); s.dot(5.5, 5.5, "l2"); },
   ]); }
 

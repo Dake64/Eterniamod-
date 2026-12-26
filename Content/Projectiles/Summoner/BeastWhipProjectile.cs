@@ -12,9 +12,9 @@ namespace Eternia.Content.Projectiles.Summoner
 {
     public class BeastWhipProjectile : BaseEterniaWhipProjectile
     {
-        protected override int SegmentCount => 18;
+        protected override int SegmentCount => 20;
 
-        protected override float RangeMultiplier => 0.95f;
+        protected override float RangeMultiplier => 1.3f;
 
         protected override Color WhipColor => Color.SandyBrown;
 

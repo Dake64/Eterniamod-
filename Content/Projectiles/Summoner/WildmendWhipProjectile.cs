@@ -14,9 +14,9 @@ namespace Eternia.Content.Projectiles.Summoner
     // it). A light tag: it is a shepherd's whip, not a weapon first.
     public class WildmendWhipProjectile : BaseEterniaWhipProjectile
     {
-        protected override int SegmentCount => 22;
+        protected override int SegmentCount => 26;
 
-        protected override float RangeMultiplier => 1.15f;
+        protected override float RangeMultiplier => 1.65f;
 
         protected override Color WhipColor => new Color(120, 210, 110);
 

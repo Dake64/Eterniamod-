@@ -6,15 +6,16 @@ $ErrorActionPreference = "Stop"
 # Whips. Five whips swung another's lash: the Revenite and Nullsteel Lashes the Training Whip's,
 # the Beastcaller Whip the Beast Whip's, the Fusion Lash the Fusion Whip's, the Circuit Lash the
 # Tech Whip's. Each has its own now -- its own sheet from tools/gen_whips.ps1 -- and keeps the
-# numbers of the lash it swung EXACTLY (segments, reach, tag, subclass): the look changed, the
-# strength did not. And every whip's tip leaves its own trail and CRACKS its own way where it
+# tag and the subclass of the lash it swung EXACTLY: the look changed, the strength did not. (Its
+# length too, until D-088, 2026-12-26: the owner asked for more reach on some;
+# WhipReachSourceSmokeTest weighs it.) And every whip's tip leaves its own trail and CRACKS its own way where it
 # reaches farthest (BaseEterniaWhipProjectile.TipTrail / Crack), visual only.
 #
 # Fists. The thirteen fists threw their own hand already, but every one LANDED the same spray of
 # torch dust. PunchLook gives each its swoosh colour and its own impact, visual only.
 #
 # This test checks:
-#   1. each new whip exists, derives from the base, carries the shared whip's numbers, has its
+#   1. each new whip exists, derives from the base, carries the shared whip's tag and subclass, has its
 #      sheet (drawn by gen_whips, the vanilla whip layout) and its name, and its item swings it;
 #   2. no whip projectile is swung by two items;
 #   3. the base draws the tip only off a server, and every whip cracks its own way (19 different
@@ -73,7 +74,7 @@ foreach ($w in $newWhips) {
 
     $mine = Numbers $src
     $was = Numbers (Read-File "$summoner\$($w.Was).cs")
-    foreach ($k in "Segments", "Range", "Tag", "Subclass") {
+    foreach ($k in "Tag", "Subclass") {
         if ($mine[$k] -ne $was[$k]) {
             throw "$($w.Proj) changed the $k of the whip it shared ($($w.Was): '$($was[$k])', now '$($mine[$k])'); D-065 changes the look only."
         }

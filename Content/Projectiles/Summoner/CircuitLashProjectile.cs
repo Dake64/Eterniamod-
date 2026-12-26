@@ -11,13 +11,12 @@ namespace Eternia.Content.Projectiles.Summoner
 {
     // The Circuit Lash's own whip (D-065, 2026-12-13): a green circuit cable with a spike; the
     // crack arcs like a shorted board. It swung the TechWhipProjectile until then; it keeps that
-    // whip's numbers exactly (its segments, its reach, its tag, its subclass) and only looks its
-    // own. Sheet from tools/gen_whips.ps1.
+    // whip's tag and subclass, and has its own look and, since D-088, its own length.
     public class CircuitLashProjectile : BaseEterniaWhipProjectile
     {
-        protected override int SegmentCount => 22;
+        protected override int SegmentCount => 26;
 
-        protected override float RangeMultiplier => 1.15f;
+        protected override float RangeMultiplier => 1.5f;
 
         protected override Color WhipColor => new Color(90, 230, 140);
 

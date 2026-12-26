@@ -741,6 +741,10 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   *Por qué:* lo publicado no se puede retirar del todo.
 - **D-046** · 2026-10-06 · Nada de enlaces a GitHub para los jugadores; la puerta es el Discord.
   *Por qué:* pedido del dueño, para que los jugadores entren a la comunidad.
+- **D-088** · 2026-12-26 · **Un látigo es una cuerda fina, y llega como uno de vanilla.** De 5 píxeles de arte junto al mango a 3 en la punta,
+  con mango y remate más pequeños; el alcance, entre 0,7 y 1,05 veces el del látigo de vanilla de su etapa (antes, en hardmode, la mitad).
+  Los que copian el efecto de otro látigo ya no copian su largo. Lo vigila `WhipReachSourceSmokeTest`. *Por qué:* el dueño: "un poco mas
+  delgados como los de terraria vanilla [...] y tmb metele mas rango de ataque algunos".
 - **D-086** · 2026-12-26 · **Cada subclase tiene su medidor y su apertura, y ninguno se repite.** El medidor es el objeto del que está hecha
   su Q (ojo, tambor, celda, corona, zarpa, engranaje, puño, elemento, escudo, gota de maná y frasco; la gota de sangre ya lo era), dibujado
   con `node tools/gen_gauges.js` y puesto al lado del personaje, no sobre él; ninguna vuelve a la barra plana. La Q se abre con una imagen

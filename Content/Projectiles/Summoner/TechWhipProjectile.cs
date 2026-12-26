@@ -20,7 +20,7 @@ namespace Eternia.Content.Projectiles.Summoner
     {
         protected override int SegmentCount => 22;
 
-        protected override float RangeMultiplier => 1.15f;
+        protected override float RangeMultiplier => 1.5f;
 
         protected override Color WhipColor => Color.Cyan;
 

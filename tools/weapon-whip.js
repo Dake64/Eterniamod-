@@ -62,6 +62,23 @@ function chain(s, path, gap, link) {
 }
 
 const LW = 11, LH = 14;
+
+// HOW THICK A LASH IS (D-088, 2026-12-26: the owner found them too thick). Vanilla's whips are 3 to 5 art px across with their
+// outline and ours were 7: the cord of the three lengths is 3, 2 and 1 px now, and the outline makes them 5, 4 and 3. The one of
+// 2 px runs half a pixel to the left, or it would be 1 or 3.
+const LINE = [{ x: LW / 2, r: 1.2 }, { x: LW / 2 - 0.5, r: 0.7 }, { x: LW / 2, r: 0.6 }];
+// The same drawing with its sides drawn in towards the middle: a grip and a tip to the measure of the lash between them.
+const slim = (k, draw) => (s) => {
+  const X = (u) => LW / 2 + (u - LW / 2) * k, P = (list) => list.map(([u, v]) => [X(u), v]), R = (r) => (typeof r === "number" ? r * k : r.map(([t, w]) => [t, w * k]));
+  const q = Object.create(s);
+  q.tube = (p, r, ...rest) => s.tube(P(p), R(r), ...rest);
+  q.oval = (u, v, a, b, ...rest) => s.oval(X(u), v, a * k, b * (1 + k) / 2, ...rest);
+  q.ball = (u, v, r, ...rest) => q.oval(u, v, r, r, ...rest);
+  q.plate = (p, ...rest) => s.plate(P(p), ...rest);
+  q.stroke = (p, ...rest) => s.stroke(P(p), ...rest);
+  q.dot = (u, v, ...rest) => s.dot(X(u), v, ...rest);
+  draw(q);
+};
 function lash(pal, frames) {
   const whole = K.grid(LW, LH * 5);
   frames.forEach((draw, f) => {
@@ -80,4 +97,4 @@ function lash(pal, frames) {
   return whole;
 }
 
-module.exports = { ...F, cord, chain, place, lash, LW, LH, UP };
+module.exports = { ...F, cord, chain, place, lash, slim, LINE, LW, LH, UP };

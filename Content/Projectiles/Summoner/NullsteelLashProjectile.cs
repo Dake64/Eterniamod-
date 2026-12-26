@@ -14,11 +14,11 @@ namespace Eternia.Content.Projectiles.Summoner
 {
     // The Nullsteel Lash's own whip (D-065, 2026-12-13): a cord of void-steel plates with a violet
     // blade; its tip leaves violet motes and the crack collapses into itself. It swung the
-    // TrainingWhipProjectile until then; it keeps that whip's numbers exactly (its segments, its
-    // reach, its tag) and only looks its own. Sheet from tools/gen_whips.ps1.
+    // TrainingWhipProjectile until then; it keeps that whip's tag and its short cord -- what
+    // reaches far is its rift (D-088) -- and has its own look.
     public class NullsteelLashProjectile : BaseEterniaWhipProjectile
     {
-        protected override int SegmentCount => 14;
+        protected override int SegmentCount => 15;
 
         protected override float RangeMultiplier => 0.82f;
 

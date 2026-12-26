@@ -6,7 +6,7 @@
 //     code with these colours).
 "use strict";
 const W = require("../weapon-whip.js");
-const { ramp, clamp, mod, cord, lash, LW } = W;
+const { ramp, clamp, mod, cord, lash, slim, LINE, LW } = W;
 const N = 26, MID = LW / 2, K = W.K;
 const palette = {
   ...ramp("v", ["12300E", "2A5C1A", "4C8E2A", "86C846", "D4F488"]),
@@ -35,14 +35,14 @@ function icon(f) {
 }
 
 const down = (s, a, b, r, mat) => s.tube([[MID, a], [MID, b]], r, mat);
-const vine = (r, thorns) => (s) => { for (const [v, side, l] of thorns) thorn(s, MID + side * r * 0.6, v, MID + side * (r + l), v - 2.4, 1.1);
-  s.tube([[MID, -4], [MID, 9.4]], r, ({ t, d, tone }) => "v" + clamp(mod(t + d * 1.1, 4.4) < 1 ? tone + 1 : tone, 1, 5), { ink: 0 }); };
+const vine = (n, thorns) => (s) => { const { x, r } = LINE[n]; for (const [v, side, l] of thorns) thorn(s, MID + side * r * 0.6, v, MID + side * (r + l), v - 2.2, 0.8);
+  s.tube([[x, -4], [x, 9.4]], r, ({ t, d, tone }) => "v" + clamp(mod(t + d * 1.1, 4.4) < 1 ? tone + 1 : tone, 1, 5), { ink: 0 }); };
 const frames = [
-  (s) => { down(s, 9, 14, 1.9, "v"); down(s, 1.4, 10, [[0, 1.7], [4, 1.4], [9, 2]], ({ t, tone }) => "w" + (mod(t, 3) < 0.8 ? 1 : tone)); s.oval(MID, 1.8, 2.5, 1.8, "w"); s.dot(5.5, 1.5, "w1");
-    s.plate([[MID, 9], [3, 8.2], [0.4, 9.6], [2.6, 11.4], [MID, 12]], "v", { bevel: 0.7 }); s.plate([[MID, 9], [8, 8.2], [10.6, 9.6], [8.4, 11.4], [MID, 12]], "v", { bevel: 0.7, face: 2 }); },
-  vine(2, [[4, -1, 2.8], [7.6, 1, 2.8]]), vine(1.6, [[3.4, 1, 2.6], [7.4, -1, 2.6]]), vine(1.15, [[5, -1, 2.2]]),
-  (s) => { down(s, -3, 4, 1.2, "v"); s.plate([[MID, 3], [2.6, 1.6], [1.6, 3.6], [4, 5]], "v", { bevel: 0.6 }); s.plate([[MID, 3], [8.4, 1.6], [9.4, 3.6], [7, 5]], "v", { bevel: 0.6 });
-    s.oval(MID, 7, 2.9, 3.2, ({ tone, dv }) => (Math.abs(dv - 0.15) < 0.16 ? "n" : "s" + tone)); s.tube([[MID, 9.6], [MID, 13.4]], [[0, 0.9], [4, 0.5]], () => "n"); s.dot(5.5, 13.5, "V", { free: true }); s.dot(5.5, 12.5, "U"); },
+  slim(0.72, (s) => { down(s, 9, 14, 1.7, "v"); down(s, 1.4, 10, [[0, 1.7], [4, 1.4], [9, 2]], ({ t, tone }) => "w" + (mod(t, 3) < 0.8 ? 1 : tone)); s.oval(MID, 1.8, 2.5, 1.8, "w"); s.dot(5.5, 1.5, "w1");
+    s.plate([[MID, 9], [3, 8.2], [0.4, 9.6], [2.6, 11.4], [MID, 12]], "v", { bevel: 0.7 }); s.plate([[MID, 9], [8, 8.2], [10.6, 9.6], [8.4, 11.4], [MID, 12]], "v", { bevel: 0.7, face: 2 }); }),
+  vine(0, [[4, -1, 2], [7.6, 1, 2]]), vine(1, [[3.4, 1, 2], [7.4, -1, 2]]), vine(2, [[5, -1, 1.8]]),
+  slim(0.86, (s) => { down(s, -3, 4, 1.2, "v"); s.plate([[MID, 3], [2.6, 1.6], [1.6, 3.6], [4, 5]], "v", { bevel: 0.6 }); s.plate([[MID, 3], [8.4, 1.6], [9.4, 3.6], [7, 5]], "v", { bevel: 0.6 });
+    s.oval(MID, 7, 2.9, 3.2, ({ tone, dv }) => (Math.abs(dv - 0.15) < 0.16 ? "n" : "s" + tone)); s.tube([[MID, 9.6], [MID, 13.4]], [[0, 0.9], [4, 0.5]], () => "n"); s.dot(5.5, 13.5, "V", { free: true }); s.dot(5.5, 12.5, "U"); }),
 ];
 
 // the barb: a stub of green vine, two hooks at its base, the thorn, its black needle and the venom on it

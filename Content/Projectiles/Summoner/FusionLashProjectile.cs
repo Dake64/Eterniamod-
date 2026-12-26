@@ -16,13 +16,13 @@ namespace Eternia.Content.Projectiles.Summoner
 {
     // The Fusion Lash's own whip (D-065, 2026-12-13): a lash of teal energy with a spike; its tip
     // twinkles and the crack opens a ring for the legion. It swung the FusionWhipProjectile until
-    // then; it keeps that whip's numbers exactly (its segments, its reach, its tag, its subclass)
-    // and only looks its own. Sheet from tools/gen_whips.ps1.
+    // then; it keeps that whip's tag and subclass, and has its own look and, since D-088, its
+    // own length.
     public class FusionLashProjectile : BaseEterniaWhipProjectile
     {
-        protected override int SegmentCount => 20;
+        protected override int SegmentCount => 22;
 
-        protected override float RangeMultiplier => 1.05f;
+        protected override float RangeMultiplier => 1.3f;
 
         protected override Color WhipColor => new Color(110, 210, 200);
 
