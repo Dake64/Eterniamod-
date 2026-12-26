@@ -686,6 +686,13 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   teñidas. La pantalla deja ver la pelea: la oscuridad se va con el nombre. Si llegan varios jefes, manda el más raro. Los
   colores no cambian. *Por qué:* el dueño: "quiero que mejores la animacion de rarezas y la animacion de pantalla cuando
   sale un boss de cierta rareza"; antes eran el mismo anillo y el mismo cartel en siete colores.
+- **D-082** · 2026-12-25 · **Un mineral se reconoce por cómo crece, y una veta tiene contorno.** Cada uno tiene su formación
+  (cantos con oro, cubos de latón, anillos verdes con costura roja, cintas carmesí, cristales, placas agrietadas) en el bloque,
+  en la mena, y el lingote conserva una seña suya. El bloque muerde el borde y se mezcla con la tierra según sus vecinos, con
+  la tabla sacada del propio juego (`tools/ore-frames.js`); **reemplaza** la regla de `ore-design.md` de "cada fotograma es
+  un bloque entero". El polvo y el color del mapa son los del metal. La paleta sigue siendo la de la armadura del mismo nombre.
+  *Por qué:* el dueño: "tambien sprites ed los minerales"; antes las vetas parecían baldosas y las seis menas eran el mismo
+  dibujo en seis colores.
 
 ## Técnica
 

@@ -93,7 +93,7 @@ description: Reglas y flujo para crear, redibujar o revisar cualquier sprite de 
 | Engastes del árbol de pasivas (`PassiveTree.png`, en gris: el juego los tiñe) | `node tools/gen_passive_tree.js` |
 | Iconos de buffs | `gen_buffs.ps1` |
 | Rarezas (emblemas, sellos, runas, ojos, la piedra del jefe) | `node tools/gen_rarity.js` (D-081) |
-| Menas, lingotes y sus bloques | `gen_ores.ps1` |
+| Menas, lingotes y sus bloques; Soul Alloy, Energy Crystal y Energetic Fragment | `node tools/gen_ores.js` (D-082; qué vecinos tiene cada celda del bloque: `tools/ore-frames.js`) |
 | Partículas | `gen_particles.ps1` |
 | Energía Maldita en el HUD | `gen_energy_hud.ps1` |
 | Icono del mod | `gen_icon.ps1` |

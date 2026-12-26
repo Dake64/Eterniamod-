@@ -7,78 +7,54 @@ el Cobalto.
 | Nivel | Qué es | Dónde | Formato |
 |---|---|---|---|
 | **Bloque** | La veta en el mundo | `Content/Tiles/Ores/<N>OreTile.png` | **288×270** |
-| **Mena** | Lo que cae al picar | `Content/Items/Placeable/<N>Ore.png` | 20×20 |
-| **Lingote** | Lo que sale del horno | `Content/Items/Materials/<N>Bar.png` | 20×20 |
+| **Mena** | Lo que cae al picar | `Content/Items/Placeable/<N>Ore.png` | según su forma (24-26 px) |
+| **Lingote** | Lo que sale del horno | `Content/Items/Materials/<N>Bar.png` | 36×26 |
+
+---
+
+Los dibuja `node tools/gen_ores.js` (con `--out <carpeta>` para verlos antes). Segunda vuelta: 2026-12-25, D-082.
 
 ---
 
 ## 1. La regla que lo ordena todo
 
-**Cada mineral comparte paleta con el set de armadura de su mismo nombre.** La roca que picas se
-parece al metal del que está hecha la armadura que vas a llevar. Se usa el mismo motor de rampas
-que las armaduras: tres semillas → quince tonos con desplazamiento de matiz.
+**Cada mineral comparte paleta con el set de armadura de su mismo nombre**, y **crece a su manera**: se reconoce por la forma antes
+que por el color.
 
-**La roca es la misma para los seis**, y es deliberadamente desaturada. Lo único que distingue a
-dos minerales es siempre el metal que llevan dentro, nunca la piedra que los rodea.
-
-| Mineral | Principal | Acento | Idea |
+| Mineral | Metal | Seña | Cómo crece |
 |---|---|---|---|
-| **Soulstone** | `9AA0AA` | `B8A24A` | Residuo de alma en roca común. Gris con vetas de oro |
-| **Animite** | `C0902E` | `E8E0C0` | Latón. El primer metal con brillo del mod |
-| **Revenite** | `2E6A44` | `C43838` | Mineral verde con costuras rojas |
-| **Wraithite** | `7A2030` | `F0A0AC` | Carmesí; el metal que envuelve en vez de proteger |
-| **Nullsteel** | `3A2A58` | `B060FF` | Acero del vacío, grieta violeta |
-| **Aetherium** | `4A8AC8` | `F0F4FF` | Celeste. Cima del mineral |
+| **Soulstone** | plata azulada | oro | Cantos redondos y pálidos con hilos de oro entre ellos |
+| **Animite** | latón | brillo crema | Cubos de tres tamaños, como la pirita |
+| **Revenite** | verde | rojo | Anillos dentro de anillos, como la malaquita, con costuras rojas |
+| **Wraithite** | carmesí | rosa | Cintas que ondulan lado a lado, con un nudo claro |
+| **Aetherium** | celeste | blanco | Cristales largos inclinados, con cara de luz y cara de sombra |
+| **Nullsteel** | violeta casi negro | violeta encendido | Placas planas; algunas grietas brillan |
 
 ## 2. El bloque
 
-**288×270 = 16 columnas × 15 filas de celdas de 18 px**, la rejilla estándar completa de un
-bloque sólido, para que exista **todo** fotograma que el motor pueda pedir.
+**288×270 = 16 columnas × 15 filas de celdas de 18 px.** Cada celda es para unos vecinos concretos. Cuáles son está en
+`tools/ore-frames.js`, sacado del juego: se ejecutó el `WorldGen.TileFrame` del tModLoader instalado sobre 400 000 entornos al azar
+y se apuntaron los vecinos de cada celda que eligió. (La primera versión de este documento decía que ese patrón no era deducible,
+porque dos mods lo dibujan distinto. Lo que varía entre mods es el dibujo, no el significado.)
 
-Cada fotograma es un bloque **entero de 16×16**. Las menas reales le muerden unos píxeles a
-algunas esquinas según qué vecinos tenga el bloque; ese patrón resultó **no ser una regla
-derivable** — se midieron dos menas distintas de Calamity y sólo coinciden en 46 de 60
-fotogramas, así que en parte es decisión artística. Adivinar un mapeo y equivocarse abre agujeros
-**en medio** de una veta, que es mucho peor que el coste real de no hacerlo: esquinas algo más
-cuadradas en el borde de la veta. Nada se dibuja mal.
-
-Dentro del fotograma:
-
-- **La piedra primero**, con una sola fila de sombreado en los bordes y un solo paso de
-  contraste. Dos filas a contraste completo dibujaban una **rejilla** sobre toda la veta: se
-  podían contar los bloques.
-- **Después el metal**: tres o cuatro manchas, cada una con su luz arriba-izquierda, su sombra
-  debajo, y una de ellas con el destello que recoge el Espeleólogo.
-- **El metal siempre en la mitad clara de su rampa**, la piedra en la oscura. La separación no
-  puede depender del matiz, porque dos de los seis son casi neutros.
-- Las manchas varían fotograma a fotograma con un generador **determinista**: una veta son
-  decenas de bloques y si todos son el mismo sello se nota — pero tiene que ser reproducible, o
-  cada regeneración mete 4.000 fotogramas en el diff.
+- **Lado que toca su misma mena:** macizo hasta el borde. Un hueco ahí dejaría ver la pared en medio de la veta.
+- **Lado abierto** (aire, piedra, otro bloque): línea oscura de un píxel de arte con mordiscos pequeños, esquinas cortadas, luz bajo
+  el borde de arriba y sombra sobre el de abajo.
+- **Lado de tierra:** uno o dos píxeles de tierra que entran, con borde irregular, en los tonos de la tierra de vanilla.
+- **Tres variantes** por caso. Lo que está cerca del borde es igual en las tres, para que el dibujo siga en el bloque de al lado.
 
 ## 3. La mena y el lingote
 
-- **Mena**: tres trozos de tamaños distintos. Cada uno es metal con una media luna de roca abajo
-  a la derecha — metal **incrustado** en piedra, no una pepita maciza. Encima, una **veta del
-  color de acento** cruzando el trozo.
-- **Lingote**: en tres cuartos, con cara superior, cara frontal y un lado en sombra. Un
-  rectángulo plano se lee como un ladrillo.
+- **Mena:** un trozo de la veta, con la silueta de su formación (canto, cubos sueltos, racimo, anillo, cristales, placa).
+- **Lingote:** los seis comparten el molde (cara de arriba, lado en sombra, extremo a la luz y la arista brillante entre ellos) y
+  cada uno guarda la seña de su veta: hilos de oro, sello, anillos y costura, dos bandas, facetas, grieta encendida.
 
-## 4. Dos correcciones que costaron encontrar
+## 4. Polvo y mapa
 
-1. **La rampa de armadura no sirve tal cual para minerales.** Desatura mucho al aclarar, que es
-   lo correcto para un brillo sobre una placa, pero aquí el metal *es* el tema: en la punta de la
-   rampa los seis minerales se lavaban hacia el mismo casi-blanco. Revenite y Soulstone acabaron
-   a 31 de distancia. La rampa de mineral conserva mucha más saturación arriba.
-2. **La primera mena era roca gris con un destello de dos píxeles**, así que las seis parecían el
-   mismo guijarro en la barra rápida. Una mena caída tiene que reconocerse **por su color**.
+El polvo al picar y el color en el mapa son los del metal. Hasta la 0.11 eran los de la mena de vanilla que se tomó prestada al
+principio: Animite soltaba polvo verde.
 
-Ambas las cazó `tests/OreSpriteSourceSmokeTest.ps1`, que además comprueba que toda ruta de
-textura declarada tiene archivo — una ruta sin archivo hace que **el mod no cargue**.
+## 5. Qué lo vigila y qué no está verificado
 
-El test descuenta primero los tonos que aparecen en las seis menas (eso es la roca compartida) y
-sólo después compara. Sin ese paso, seis guijarros grises idénticos pasaban el test.
-
-## 5. Qué no está verificado
-
-Cómo se ve una veta real generada en el mundo, con la mezcla con tierra y piedra alrededor. Ni el
-compilador ni los tests ven el juego.
+`tests/OreSpriteSourceSmokeTest.ps1`: tamaños, 2x2, que las seis menas y los seis lingotes se distingan, borde macizo donde la celda
+toca su mena o tierra, y contorno oscuro donde no. Falta verlo en el juego.

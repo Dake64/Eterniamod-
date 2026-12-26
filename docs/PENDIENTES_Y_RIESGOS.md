@@ -8,6 +8,17 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P1 · Los minerales dibujados otra vez (D-082), sin jugar (2026-12-25).** Un mundo que ya tenga vetas sirve: se ven con el dibujo
+  nuevo sin crear otro.
+  - **Antes del Muro:** Soulstone (bajo tierra, pico 40), Animite (cavernas, pico 55), Revenite (cavernas hondas, pico 65).
+    **Después:** Wraithite (cavernas, pico 100), Aetherium (hondo, pico 150), Nullsteel (junto al Inframundo, pico 200).
+  - **La veta:** ¿tiene contorno contra piedra y aire, y se mezcla con la tierra? ¿Se ve algún agujero en medio? Picar un bloque
+    del centro: los de alrededor cambian de borde.
+  - **El color:** ¿alguno llama demasiado la atención o cansa la vista? (Revenite es el más movido.) Decir cuál.
+  - **Al picar:** el polvo es del color del metal. **En el mapa:** cada veta tiene su color.
+  - **En la barra rápida:** las seis menas y los seis lingotes se distinguen a tamaño normal. También Soul Alloy, Energy Crystal
+    y Energetic Fragment.
+  - **Colocar una mena** en la pared de una casa y junto a otros bloques.
 - **P1 · Las rarezas y la llegada de un jefe raro (D-081), sin jugar (2026-12-25).** La rareza sale al azar: invocar varias veces un
   jefe fácil (King Slime, Eye of Cthulhu) hasta ver varias. Rare sale 1 de cada 5; Nightmare, 1 de cada 200.
   - **La escena:** ¿se ve la pelea debajo? ¿Dura mucho, poco o bien? ¿El sonido cae a la vez que el nombre?
@@ -745,6 +756,9 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Por hacer
 
+- **P3 · `gen_items.ps1` crearía `StaffCast.png`**, un icono que nadie usa: toma `StaffCast.cs` (no es un objeto) por un arma
+  (desde el 2026-12-24). Si sale un `??` con ese nombre al correrlo, no meterlo en el commit. Arreglo: que se salte las clases que
+  no son objetos.
 - ~~**P1 · Publicar la 0.9**~~ **HECHO (2026-12-05):** subida por el dueño y verificada
   (SHA-256 igual al build local); anunciada; guías, #mod-news y el hilo "Level caps" (Added) al
   día. Detalle en `change-log.md`.

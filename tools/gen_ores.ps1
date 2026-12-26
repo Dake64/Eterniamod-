@@ -1,4 +1,7 @@
 $ErrorActionPreference="Stop"
+# REPLACED by  node tools/gen_ores.js  (D-082, 2026-12-25). Kept for its history: running it would write
+# the old art over the new, so it stops here.
+throw "gen_ores.ps1 was replaced: run  node tools/gen_ores.js"
 . (Join-Path $PSScriptRoot "sprite-kit.ps1")
 
 # tools/gen_ores.ps1 -- the six soul-metal ores at Terraria's 2x2 pixel scale: tile sheets,

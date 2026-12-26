@@ -18,8 +18,9 @@ namespace Eternia.Content.Tiles.Ores
     // same name, so the rock a player mines looks like the metal the armour is made of.
     //
     // The tile sheets are 288x270: 16 columns by 15 rows of 18px cells, the full standard
-    // solid-tile grid, so every frame the engine can ask for exists. See docs/ore-design.md for
-    // why every frame is a full 16x16 block rather than chipping corners the way vanilla does.
+    // solid-tile grid. Each cell is drawn for the neighbours the engine picks it for, so a vein has
+    // a contour against stone and air and earth creeping in from the dirt around it (D-082,
+    // tools/ore-frames.js). The dust and the colour on the map are the metal's own.
     public abstract class EterniaOreTile : ModTile
     {
         protected abstract int MinPickPower { get; }

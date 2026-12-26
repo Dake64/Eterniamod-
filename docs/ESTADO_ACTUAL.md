@@ -2,14 +2,19 @@
 
 Última actualización: **2026-12-25**. Se reescribe al final de cada sesión.
 
-## Lo último: las rarezas y la llegada de un jefe raro (2026-12-25, D-081), sin commit
+## Lo último: los minerales dibujados otra vez (2026-12-25, D-082), sin commit
+
+Compila, 232/232 pruebas; **sin probar en el juego**. Los seis minerales (bloque, mena y lingote), más Soul Alloy, Energy Crystal y
+Energetic Fragment. Cada mineral crece a su manera y la veta tiene contorno; el polvo y el mapa ya son de su color. Se dibujan con
+`node tools/gen_ores.js` (NO correr `gen_ores.ps1`). Qué mirar: `PENDIENTES_Y_RIESGOS.md`. Falta el sí del dueño para el commit.
+
+**Siguiente, en el orden del dueño (2026-12-25):** recetas que partan de objetos anteriores, "que no todo sea puro item nuevo".
+
+## Antes: las rarezas y la llegada de un jefe raro (2026-12-25, D-081, commit `ae61c2f`)
 
 Compila, 232/232 pruebas; **sin probar en el juego ni en multijugador**. Cada rareza tiene su propio motivo en el aura, la placa,
 el nombre, el arma del suelo y la escena de pantalla del jefe. Código en `Content/Rarities` y `Content/UI/BossRarityBannerUI.cs`;
-arte con `node tools/gen_rarity.js`. Qué mirar: `PENDIENTES_Y_RIESGOS.md`. Falta el sí del dueño para el commit (de
-`en-US.hjson` solo va la línea `BossRarity.Fact`).
-
-**Siguiente, en el orden del dueño (2026-12-25):** 1) sprites de los minerales; 2) recetas que partan de objetos anteriores.
+arte con `node tools/gen_rarity.js`. Qué mirar: `PENDIENTES_Y_RIESGOS.md`.
 
 ## Antes: las 48 armaduras dibujadas otra vez (2026-12-25, D-080, commit `06d9281`)
 

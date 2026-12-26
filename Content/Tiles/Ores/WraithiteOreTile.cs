@@ -15,9 +15,9 @@ namespace Eternia.Content.Tiles.Ores
 
         protected override int MinPickPower => 100;
 
-        protected override Color MapColor => new Color(190, 130, 220);
+        protected override Color MapColor => new Color(196, 68, 96);
 
-        protected override int OreDust => DustID.Palladium;
+        protected override int OreDust => DustID.Adamantite;
 
         protected override int DropItem => ModContent.ItemType<WraithiteOre>();
     }

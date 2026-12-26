@@ -17,6 +17,23 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-25 - Los minerales dibujados otra vez (D-082)
+
+- **Objetivo:** el dueño: "guarda el commit y sigue con los minerales".
+- **Archivos principales:** `tools/gen_ores.js` y `tools/ore-frames.js` (nuevos); 21 PNG: seis bloques, seis menas, seis lingotes,
+  Soul Alloy, Energy Crystal y Energetic Fragment; `Content/Tiles/Ores/*.cs` (polvo y color del mapa).
+- **Cambios:** cada mineral tiene su formación y su silueta. La veta tiene contorno contra piedra y aire, y tierra que entra por los
+  lados de tierra. `gen_ores.ps1` se para con un aviso (borraría el arte nuevo); `gen_items.ps1` ya no dibuja esos tres objetos.
+- **Cómo se supo qué es cada celda:** ejecutando el `WorldGen.TileFrame` real del tModLoader instalado sobre 400 000 entornos al azar
+  y apuntando los vecinos de cada celda elegida. `ore-design.md` decía que no era deducible: lo es.
+- **Fallos corregidos de paso:** el polvo y el mapa seguían siendo los de las menas de vanilla prestadas (Animite, de latón, soltaba
+  polvo verde y salía verde en el mapa; Revenite, verde, rojo; Wraithite, carmesí, naranja y violeta).
+- **Sin cambios:** dónde salen, cuánto, qué pico piden, precios y recetas.
+- **Pruebas cuya regla cambió:** `OreSprite` exigía que cada fotograma fuera un bloque entero; ahora exige borde macizo donde toca su
+  mena o tierra, y contorno oscuro donde no.
+- **Verificación:** compila; 232/232 pruebas; visto en un trozo de mundo pintado con las celdas que elige el juego. **No probado en
+  el juego.**
+
 ## 2026-12-25 - Las rarezas y la llegada de un jefe raro (D-081)
 
 - **Objetivo:** el dueño: "quiero que mejores la animacion de rarezas y la animacion de pantalla cuando sale un boss de cierta rareza".

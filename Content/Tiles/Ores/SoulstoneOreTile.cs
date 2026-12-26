@@ -15,9 +15,9 @@ namespace Eternia.Content.Tiles.Ores
 
         protected override int MinPickPower => 40;
 
-        protected override Color MapColor => new Color(120, 170, 220);
+        protected override Color MapColor => new Color(180, 191, 204);
 
-        protected override int OreDust => DustID.Cobalt;
+        protected override int OreDust => DustID.Silver;
 
         protected override int DropItem => ModContent.ItemType<SoulstoneOre>();
     }

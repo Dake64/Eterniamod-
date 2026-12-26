@@ -157,7 +157,7 @@ foreach ($a in $ores) {
 }
 
 # Terraria's pixel scale is 2x2 (decision-log, 2026-09-11): every art pixel is a 2x2 block, in
-# the tile frames too (vanilla Tiles_0 measured 100 % uniform). tools/gen_ores.ps1 writes all
+# the tile frames too (vanilla Tiles_0 measured 100 % uniform). tools/gen_ores.js writes all
 # three levels that way; the frames sit on an 18 px pitch, so blocks are checked per frame.
 foreach ($ore in $ores) {
     foreach ($kind in @("Items\Placeable\${ore}Ore", "Items\Materials\${ore}Bar")) {
@@ -171,14 +171,46 @@ foreach ($ore in $ores) {
             } }
         } finally { $bmp.Dispose() }
     }
+}
+
+# --- The frames say what surrounds them (D-082, 2026-12-25) ------------------
+# Until now every frame was one whole square, on the belief that vanilla's edges follow no rule. They
+# do: tools/ore-frames.js holds, for each cell, the neighbours the real WorldGen.TileFrame picks it
+# for. So a hole is right on an open side and wrong anywhere else, which is what is checked: where a
+# block touches its own ore or dirt the border is solid (or a vein would show the wall through it),
+# and where it does not, the first pixel from the outside is the dark contour.
+$cells = @()
+foreach ($line in (Get-Content (Join-Path $repoRoot "tools\ore-frames.js"))) {
+    if ($line -match '^\s*\["') { $cells += , @([regex]::Matches($line, '"([^"]+)"') | ForEach-Object { $_.Groups[1].Value }) }
+}
+if ($cells.Count -ne 15 -or $cells[0].Count -ne 16) { throw "tools/ore-frames.js should hold 15 rows of 16 cells." }
+
+foreach ($ore in $ores) {
     $bmp = Read-Bitmap (Join-Path $repoRoot "Content\Tiles\Ores\${ore}OreTile.png")
     try {
         for ($row = 0; $row -lt 15; $row++) { for ($col = 0; $col -lt 16; $col++) {
-            for ($y = 0; $y -lt 16; $y += 2) { for ($x = 0; $x -lt 16; $x += 2) {
-                $px = $col * 18 + $x; $py = $row * 18 + $y
-                $a = $bmp.GetPixel($px, $py); $b2 = $bmp.GetPixel($px + 1, $py); $c2 = $bmp.GetPixel($px, $py + 1); $d2 = $bmp.GetPixel($px + 1, $py + 1)
-                if ($a.A -eq 0) { throw "${ore}OreTile.png frame ($col,$row) has a hole at ($x,$y); every frame is a whole block." }
-                if ($a.ToArgb() -ne $b2.ToArgb() -or $a.ToArgb() -ne $c2.ToArgb() -or $a.ToArgb() -ne $d2.ToArgb()) { throw "${ore}OreTile.png frame ($col,$row) is not 2x2-pure at ($x,$y)." }
+            $art = New-Object 'object[,]' 8,8
+            for ($y = 0; $y -lt 8; $y++) { for ($x = 0; $x -lt 8; $x++) {
+                $px = $col * 18 + $x * 2; $py = $row * 18 + $y * 2
+                $a = $bmp.GetPixel($px, $py)
+                foreach ($o in @(@(1,0),@(0,1),@(1,1))) {
+                    if ($bmp.GetPixel($px + $o[0], $py + $o[1]).ToArgb() -ne $a.ToArgb()) { throw "${ore}OreTile.png frame ($col,$row) is not 2x2-pure at ($x,$y)." }
+                }
+                $art[$x,$y] = $a
+            } }
+            $spec = $cells[$row][$col]
+            if ($spec -eq "----") { continue }
+            for ($k = 0; $k -lt 4; $k++) { for ($p = 2; $p -lt 6; $p++) {
+                $first = $null
+                for ($d = 0; $d -lt 3 -and $null -eq $first; $d++) {
+                    $q = switch ($k) { 0 { $art[$p,$d] } 1 { $art[(7-$d),$p] } 2 { $art[$p,(7-$d)] } 3 { $art[$d,$p] } }
+                    if ($q.A -gt 0) { $first = $q; $at = $d }
+                }
+                if ($spec[$k] -ne '.') {
+                    if ($null -eq $first -or $at -gt 0) { throw "${ore}OreTile.png frame ($col,$row) has a hole on a side that touches its own ore or dirt." }
+                } elseif ($null -eq $first -or ($first.R + $first.G + $first.B) -gt 150) {
+                    throw "${ore}OreTile.png frame ($col,$row) should show its dark contour on its open side."
+                }
             } }
         } }
     } finally { $bmp.Dispose() }

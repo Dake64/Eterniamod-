@@ -947,7 +947,7 @@ foreach ($folder in $folders) {
     if ($skip -contains $n) { continue }
     $src = Get-Content -Raw $f.FullName
     if ($src -match "abstract class $n\b" -or $src -match "interface $n\b" -or $src -match "static class $n\b") { continue }
-    if ($folder -eq 'Materials' -and $n -match 'Bar$') { continue }    # the bars are gen_ores.ps1's
+    if ($folder -eq 'Materials' -and $n -match 'Bar$|^(SoulAlloy|EnergyCrystal|EnergeticFragment)$') { continue }    # gen_ores.js's (D-082)
     $base = if ($src -match "class $n\s*:\s*(\w+)") { $Matches[1] } else { 'ModItem' }
     $script:gunFamily = if ($base -eq 'GunnerGun' -and $src -match 'Family => GunFamily\.(\w+);') { $Matches[1] } else { $null }
     $classHint = if ($folder -match 'Ranger') { 'Ranger' } elseif ($folder -match 'Summoner') { 'Summoner' } elseif ($folder -match 'Magic') { 'Magic' } elseif ($folder -match 'Fighter') { 'Fighter' } elseif ($folder -match 'Guardian') { 'Guardian' } elseif ($base -match '^(Warrior|Ranger|Mage|Summoner)Accessory') { $Matches[1] } else { 'Other' }
