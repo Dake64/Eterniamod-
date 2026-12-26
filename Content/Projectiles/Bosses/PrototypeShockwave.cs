@@ -99,7 +99,7 @@ namespace Eternia.Content.Projectiles.Bosses
                 Main.spriteBatch.Draw(
                     pixel,
                     pos,
-                    null,
+                    new Rectangle(0, 0, 1, 1),
                     color,
                     angle,
                     new Vector2(0.5f),

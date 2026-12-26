@@ -17,6 +17,15 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-26 - La cortina bajo los látigos (después de subir la 0.12)
+
+- **Objetivo:** captura del dueño: "asi se ve los latigos, varios tienen ese efecto checalo".
+- **Causa:** `TextureAssets.MagicPixel` mide 1x1000, no 1x1. El cordón del látigo (`DrawCord`) y la onda de choque de los Prototipos la
+  pintaban entera: 3 píxeles de grosor eran 3000. En los látigos, desde julio.
+- **Archivos principales:** `BaseEterniaWhipProjectile.cs`, `PrototypeShockwave.cs` y la prueba nueva `MagicPixelSourceSmokeTest` (mira los
+  151 sitios que usan esa textura).
+- **Verificación:** compila; 235/235 pruebas; la nueva falla con el código de antes. **No visto en el juego.**
+
 ## 2026-12-26 - La versión 0.12 y las guías en imágenes (D-085)
 
 - **Objetivo:** el dueño: "metelo como 0.12 y prepara todo de discord con las nuevas cosas y tambien mejora las guias, muestra todas

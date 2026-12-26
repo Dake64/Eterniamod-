@@ -8,6 +8,9 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P1 · La cortina bajo los látigos, arreglada y sin mirar (2026-12-26).** El dueño la vio jugando la 0.12: una franja marrón enorme colgaba
+  del látigo. La tenían los 19 látigos y la onda de choque de los Prototipos. **La 0.12 subida la lleva**: el arreglo va en la siguiente.
+  Mirar: agitar dos o tres látigos; se ve el látigo con un cordón fino y nada debajo.
 - **P1 · Las invocaciones y los látigos arreglados (D-084), sin jugar (2026-12-26).** Con el personaje `invocador`:
   - **Wisp Lantern y Spirit Banner:** clic izquierdo; las criaturas se quedan, te siguen y pelean. Llamar varias hasta llenar los huecos.
   - **Omega Lash sin subclase:** no se agita y sale "Needs the Tech Summoner" sobre ti; su descripción también lo dice.

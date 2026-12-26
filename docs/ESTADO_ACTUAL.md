@@ -2,7 +2,13 @@
 
 Última actualización: **2026-12-26**. Se reescribe al final de cada sesión.
 
-## Lo último: la versión 0.12, SUBIDA y anunciada, y las guías en imágenes (2026-12-26, D-085, commit `2713fa9`)
+## Lo último: la cortina bajo los látigos (2026-12-26)
+
+El dueño la vio jugando la 0.12: una franja enorme colgaba de cada látigo. Arreglada (también en la onda de choque de los Prototipos);
+compila, 235/235 pruebas, **sin ver en el juego**. **La 0.12 subida la lleva:** el arreglo va en la próxima versión (falta que el dueño diga
+cuándo). Detalle en `change-log.md`.
+
+## Antes: la versión 0.12, SUBIDA y anunciada, y las guías en imágenes (2026-12-26, D-085, commit `2713fa9`)
 
 El dueño: "metelo como 0.12 y prepara todo de discord con las nuevas cosas y tambien mejora las guias". Todo el código en curso es la
 **0.12**; la 0.11.2 ya no hace falta (la 0.12 lleva el icono del Eterno y las invocaciones). Compila, 234/234 pruebas y el `.tmod`

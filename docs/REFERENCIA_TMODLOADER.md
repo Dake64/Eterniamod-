@@ -139,6 +139,8 @@ entra: va a `PENDIENTES_Y_RIESGOS.md` como duda.
   tick anterior (`BeastMinionPlayer`, `DroneMinionPlayer`, `LegionMinionPlayer`). Las pruebas que leen el código no lo ven.
 - **Proyectil más rápido que su tamaño:** el motor solo mira dónde está en cada paso, no por dónde pasó. Si el paso es más largo que el
   proyectil y el enemigo juntos, se lo salta a ciertas distancias. Se arregla en `Colliding` con la línea recorrida (`GunRound`).
+- **`TextureAssets.MagicPixel` mide 1x1000, no 1x1** (2026-12-26, medido con `tools/xnbdump`): al pintarla en una posición con escala hay
+  que darle el trozo `new Rectangle(0, 0, 1, 1)`; dentro de un rectángulo de destino da igual. Lo vigila `MagicPixelSourceSmokeTest`.
 - **Usar un arma en el motor real sin abrir el juego:** `tools/engine-bench.ps1` (la cabecera explica los casos).
 
 ## Workshop

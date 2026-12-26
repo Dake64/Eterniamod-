@@ -486,6 +486,10 @@ namespace Eternia.Content.Projectiles.Summoner
 
         public override void Unload() => GlowOf.Clear();
 
+        // One pixel of MagicPixel: the texture is 1 wide and 1000 TALL, so drawn whole the cord hung to the
+        // ground as a curtain (2026-12-26, the owner's screenshot; since July on every whip).
+        private static readonly Rectangle OnePixel = new Rectangle(0, 0, 1, 1);
+
         private static void DrawCord(List<Vector2> controlPoints, Color cord, int brokenAt)
         {
             Texture2D pixel =
@@ -525,10 +529,10 @@ namespace Eternia.Content.Projectiles.Summoner
                 Main.EntitySpriteDraw(
                     pixel,
                     start,
-                    null,
+                    OnePixel,
                     color,
                     diff.ToRotation(),
-                    Vector2.Zero,
+                    new Vector2(0f, 0.5f),
                     new Vector2(diff.Length(), thickness),
                     SpriteEffects.None,
                     0);
