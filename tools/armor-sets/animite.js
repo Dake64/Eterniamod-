@@ -1,91 +1,31 @@
 // tools/armor-sets/animite.js -- the Animite set, tier 2 soul-metal (mid pre-Hardmode). Redrawn
-// 2026-12-16 as its own set (D-067), not a family; the owner approved the concept the same day.
+// Its own set since D-067; drawn a second time with armor-forge.js on 2026-12-25.
 //
-// "Brass, the first metal with shine": a legionary of the Soul. An open brass galea with an ivory
-// plume that runs front to back and falls down the back like a tail, an ivory brow band with a
-// lit rune; a brass cuirass with an ivory rune on the chest, a leather belt and pteruges (leather
-// strips) over the thighs; a pauldron of brass lames; leather sleeves, brass vambraces with an
-// ivory band; brass greaves with a polished knee, leather boots.
+// Brass, the first metal with shine: a legionary of the Soul. An open brass galea under a great fan of
+// ivory horsehair that runs from brow to nape, a lit rune on the brow; a brass muscle cuirass with an
+// ivory rune; leather straps with brass tips over the thighs; ivory laurel at the shoulder; a red
+// soldier's cloak pinned on one side.
 "use strict";
-const K = require("../armor-kit.js");
+const A = require("../armor-forge.js");
 
-const palette = {
-  o: [40, 22, 12],
-  1: [80, 46, 26], 2: [134, 86, 38], 3: [192, 144, 46], 4: [226, 190, 96], 5: [250, 236, 176], // brass, red-brown -> yellow-white
-  l: [56, 32, 22], L: [94, 58, 36], M: [136, 92, 56],                                          // leather
-  i: [150, 136, 112], I: [222, 212, 182], J: [250, 246, 228],                                  // ivory
-  W: [255, 250, 200],                                                                          // the rune's light
-};
+const pal = A.palette({ g: A.mat("54280E", "C88828", "FFE68C"), v: A.mat("6C5648", "E0D0AC", "FFFFF0"), l: A.mat("341818", "84482C", "D08C54"), r: A.mat("3C0C18", "A02C30", "EC7450"), W: "BFFFF4", k: A.mat("1C1014", "3A2420", "6A4834") });
 
-const HELM = K.rows({
-  1: "......oooooo........",
-  2: ".....oJIJIJIJo......",
-  3: "....oIiIiIiIiIo.....",
-  4: "...oIooo4554ooo.....",
-  5: "...oIoo345543o......",
-  6: "...oio34433221o.....",
-  7: "...oIo23332211o.....",
-  8: "...oio2iIIIIJWo.....",
-  9: "...oIo2o34o.........",
-  10: "...oio1o3Io.........",
-  11: "....oo1o34o.........",
-  12: "....o321o2o.........",
-  13: ".....oooooo.........",
-});
-const TORSO = K.rows({
-  13: "......oo.....o......",
-  14: "......o1o34554o.....",
-  15: "......o1234I43o.....",
-  16: "......o123IWI3o.....",
-  17: "......o1233I2o......",
-  18: "......o12o232o......",
-  19: "......olLoL5Lo......",
-  20: "......oloLMLMo......",
-});
-const PTERUGES = K.rows({
-  21: "........oLoMoLo.....",
-  22: "........oLoMoLo.....",
-  23: "........ooooooo.....",
-});
-const torso = (m) => K.stampTorso(m, TORSO, PTERUGES);
-
-const PAULDRON = K.rows({
-  12: "....oooo............",
-  13: "...o4554o...........",
-  14: "...o3443o...........",
-  15: "...o1221o...........",
-  16: "...oiIIio...........",
-  17: "....oooo............",
-});
-
-const arm = (armM, handM) => K.limb(armM, handM, ["M", "L", "l"], [[0.34, ["5", "4", "3"]], [0.6, "I"], [1.01, ["M", "L", "l"]]]);
-
-function legs(m, copperLum) {
-  const { c, inner, box: b, legs: each } = K.legBase(m, copperLum);
-  for (let y = 0; y < K.H; y++) for (let x = 0; x < K.W; x++) {
-    const i = K.at(x, y);
-    if (!inner[i]) continue;
-    c[i] = y >= b.y1 - 1 ? K.light(c, inner, x, y, ["M", "L", "l"]) : K.light(c, inner, x, y, ["4", "3", "2"]);
-  }
-  for (const leg of each) {
-    const top = Math.min(...leg.map((p) => p[1])), bottom = Math.max(...leg.map((p) => p[1]));
-    if (bottom - top < 2) continue;
-    const kneeRow = leg.filter((p) => p[1] === top + 1);
-    if (!kneeRow.length) continue;
-    const front = kneeRow.reduce((a, p) => (p[0] > a[0] ? p : a));
-    c[K.at(front[0], front[1])] = "5";
-  }
-  return c;
-}
-
-module.exports = {
+module.exports = A.set({
   name: "Animite",
   helmItem: "AnimiteHelm", bodyItem: "AnimiteChest", legsItem: "AnimiteGreaves",
-  palette,
-  glow: "W", // what shines in the dark (the _Glow sheets)
-  helm: () => HELM,
-  torso,
-  shoulder: () => PAULDRON,
-  arm,
-  legs,
-};
+  pal,
+  glow: "W", bare: "W",
+  helm: (s) => {
+    s.lay((u, v) => { const du = u - 8.6, dv = v - 8, q = Math.hypot(du / 1.15, dv), a = Math.atan2(dv, du); return q > 4.6 && q < 7.8 && a > -Math.PI - 0.1 && (a < -0.75 || a > 2.5) ? "v" + (q > 6.8 ? 5 : Math.floor((a + 6) * 5) % 2 ? 4 : 2) : ""; });
+    s.oval(9.6, 9.2, 4.6, 4.8, "g"); s.face(8.6, 9, 15.8, 14);
+    s.plate([[6, 9.4], [9.4, 9.4], [9.8, 13.6], [7.6, 14.6], [6, 13]], "g", { face: 4, bevel: 0.8 });
+    s.tube([[5.4, 8.6], [10, 7.8], [15, 8.8]], 0.8, "v"); s.dot(12.5, 8.5, "W");
+  },
+  torso: (s) => { s.fill("l", 3); s.chest("g"); s.stroke([[11.5, 14.5], [11.5, 17.5]], "g2"); s.stroke([[9.5, 15.5], [10.5, 15.5]], "v5"); s.stroke([[12.5, 15.5], [13.5, 15.5]], "v5"); s.dot(11.5, 15.5, "W"); s.belt("k"); s.dot(11.5, 19.5, "g5"); },
+  hang: (s) => { for (const [u, t] of [[6.8, 3], [9, 4], [11.2, 3], [13.4, 4]]) { s.plate([[u, 20.4], [u + 1.9, 20.4], [u + 1.9, 24.4], [u, 24.4]], "l", { face: t, bevel: 0.6 }); s.dot(Math.floor(u) + 1.5, 23.5, "g5"); } },
+  shoulder: (s) => { for (const [v, r] of [[16.4, 2.3], [14.8, 2.8], [13, 2.9]]) s.oval(5, v, r, 1.9, "g"); s.dots("v5", [3.5, 12.5], [4.5, 11.5]); },
+  far: (s) => { s.oval(15.2, 15.6, 1.7, 1.3, "g"); s.oval(15.2, 14.2, 1.9, 1.4, "g"); },
+  arm: [[0.44, "l", { t: [5, 4, 2] }], [0.56, "v", { t: [5, 4, 3], wide: 1 }], [0.78, "g", { wide: 1 }], [1, "g", { t: [4, 3, 2] }]],
+  legs: [[0.36, "l", { t: [4, 3, 2] }], [0.54, "g", { wide: "front" }], [0.82, "g", { t: [5, 4, 2] }], [1, "l", { t: [4, 3, 2] }]],
+  behind: (s, sw) => A.cloth(s, sw, { m: "r", top: 13, long: 24.6, wide: 3.4, x0: 5, torn: 0 }),
+});

@@ -1,67 +1,30 @@
 // tools/armor-sets/ritualist.js -- Ritualist, the Cursed Mage's pre-Hardmode rung (the Dark Ritual).
-// Redrawn 2026-12-16 as its own set (D-067).
+// Its own set since D-067; drawn a second time with armor-forge.js on 2026-12-25.
 //
-// A charcoal hood with a string of bone beads across the brow, one violet eye in its shadow, and a
-// veil hanging from it over the face and past the chin, fringed with bone; a charcoal robe under a
-// bone-trimmed mantle, a violet sigil glowing on the chest, a bone belt; a mantle shoulder with a
-// bone charm; bone cuffs; a charcoal skirt with a bone hem and a violet line.
+// A charcoal hood with a string of bone beads across the brow and one violet eye in its shadow, and a
+// long veil fringed with bone that falls from it over the face; a violet sigil burning on the chest;
+// a skull for a shoulder; candles lit along the back of the mantle; a skirt with a hem of bone.
 "use strict";
-const K = require("../armor-kit.js");
+const A = require("../armor-forge.js");
 
-const palette = {
-  o: K.ink("3A3440", 0.06),
-  ...K.ramp("3A3440", "12345", { mid: 1 }),
-  ...K.ramp("C8B898", "bBC"),
-  n: [52, 44, 62], N: [78, 68, 92], x: [16, 12, 20],
-  v: [176, 112, 240], V: [224, 190, 255],
-};
+const pal = A.palette({ k: A.mat("121018", "3C3848", "84809C"), b: A.mat("5C4840", "D4BC98", "FFFAE8"), v: A.mat("6414B4", "B850FF", "F4D0FF"), x: A.mat("08060E", "1A1624", "322C44"), f: A.mat("F07818", "FFC848", "FFFFD8") });
 
-const HELM = K.art({
-  3: [6, "oooooo"],
-  4: [4, "oo345543oo"],
-  5: [3, "o2345555432o"],
-  6: [3, "o2345555443o"],
-  7: [3, "o1CoCoCoCoCo"],
-  8: [3, "o123332xvVxo"],
-  9: [3, "o12221nnnnno"],
-  10: [3, "o1221nNnnNno"],
-  11: [3, "o121nnnnnnno"],
-  12: [4, "o1nNnnNnno"],
-  13: [5, "onnnnnno"],
-  14: [6, "onNnno"],
-  15: [7, "oCoCo"],
-});
-
-const TORSO = K.art({
-  13: [[6, "oo"], [13, "o"]],
-  14: [6, "o2344443o"],
-  15: [6, "obBCCBbbo"],
-  16: [6, "o234v432o"],
-  17: [6, "o23vVv2o"],
-  18: [6, "o234v32o"],
-  19: [6, "obBCCBbo"],
-  20: [6, "o122221o"],
-});
-
-const PAULDRON = K.art({
-  12: [4, "ooo"],
-  13: [3, "o345o"],
-  14: [3, "o2344o"],
-  15: [3, "obBCbo"],
-  16: [4, "oooo"],
-  17: [5, "oCo"],
-});
-
-module.exports = {
-  name: "Ritualist",
+module.exports = A.set({
+  name: "Ritualist", main: "3A3440", accent: "B070F0",
   helmItem: "RitualistHood", bodyItem: "RitualistRobe", legsItem: "RitualistLeggings",
-  main: "3A3440", accent: "B070F0",
-  robe: true,
-  palette,
-  glow: "vV", // what shines in the dark (the _Glow sheets)
-  helm: () => HELM,
-  torso: (m) => K.stampTorso(m, TORSO),
-  shoulder: () => PAULDRON,
-  arm: (a, h) => K.limb(a, h, ["3", "2", "1"], [[0.45, ["C", "B", "b"]], [1.01, ["3", "2", "1"]]]),
-  legs: (m, l) => K.robeLegs(m, l, { cloth: ["3", "2", "1"], hem: ["C", "B", "b"], feet: "1", centre: "v" }),
-};
+  pal,
+  glow: "vf", bare: "vf",
+  helm: (s) => {
+    s.plate([[14.8, 8.4], [12.4, 4.4], [8.4, 2.6], [5, 5], [3.4, 9.4], [3.6, 14.6], [8, 16], [9, 9]], "k", { bevel: 1.2, face: ({ u }) => "k" + (u < 7 ? 3 : 4) }); s.stroke([[6.5, 5.5], [5.5, 12.5]], "k2");
+    s.plate([[8.6, 8.4], [15, 8.2], [14.8, 12], [8.6, 12]], "x", { face: 1, bevel: 0 }); s.stroke([[11.5, 10.5], [13.5, 10.5]], "v3"); s.dot(12.5, 10.5, "v5");
+    s.plate([[7.8, 11.8], [15.2, 11.8], [14.8, 18.4], [8.4, 18.4]], "k", { face: ({ u }) => "k" + (Math.floor(u) % 2 ? 4 : 2), bevel: 0 }); for (const u of [8.5, 10.5, 12.5, 14.5]) s.dot(u, 18.5, "b5");
+    for (const u of [7.5, 9.5, 11.5, 13.5]) s.dot(u, 7.5, "b5"); for (const u of [8.5, 10.5, 12.5]) s.dot(u, 7.5, "b2");
+  },
+  torso: (s) => { s.fill("k", 3); s.ring(11.5, 16.4, 2.2, 0.6, "v4"); s.stroke([[11.5, 14.5], [11.5, 18.5]], "v5"); s.belt("b"); },
+  hang: (s) => { s.stroke([[9.5, 20.5], [9.5, 23.5]], "b4", { free: true }); s.oval(9.6, 24, 1, 1, "b"); },
+  shoulder: (s) => { s.plate([[1, 15.6], [3, 12.4], [7, 12], [8.6, 15.2], [7.6, 17.6], [2, 17.6]], "k", { face: 3, bevel: 0.9 }); s.oval(4.8, 13.6, 2.6, 2.3, "b"); s.plate([[4, 15], [6.8, 15], [6.4, 17], [4.4, 17]], "b", { face: 4, bevel: 0 }); s.dots("x1", [4.5, 13.5], [6.5, 13.5], [5.5, 15.5]); s.dot(6.5, 13.5, "v4"); s.dot(4.5, 13.5, "v4"); },
+  far: (s) => { s.plate([[13.6, 13], [16.8, 13.4], [17.4, 16.6], [13.8, 17]], "k", { face: 3, bevel: 0.8 }); s.dots("b5", [14.5, 16.5], [16.5, 16.5]); },
+  arm: [[0.54, "k", { t: [4, 3, 2] }], [0.78, "b", { wide: 1 }], [1, "x", { t: [5, 4, 2] }]],
+  skirt: { cloth: "k", hem: ["b", 1], front: "v4", flare: 1.6, feet: "x", waist: "x" },
+  behind: (s, sw, f) => { A.cloth(s, sw, { m: "k", hem: "b", top: 13, long: 25, wide: 3.4, x0: 5, hemRows: 1, torn: 1.2 }); [[1.4, 11], [3.8, 9.4]].forEach(([u, v], i) => { s.plate([[u - 0.9, v], [u + 1, v], [u + 1, 15], [u - 0.9, 15]], "b", { face: 4, bevel: 0.5 }); s.leaf([u, v], [u + (((f + i) % 3) - 1) * 0.5, v - 2.8], 0.8, "f", 4); }); },
+});

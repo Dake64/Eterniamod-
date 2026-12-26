@@ -2,7 +2,16 @@
 
 Última actualización: **2026-12-25**. Se reescribe al final de cada sesión.
 
-## Lo último: el Prototype-01 rehecho (2026-12-25, D-079)
+## Lo último: las 48 armaduras dibujadas otra vez (2026-12-25, D-080)
+
+Compila, 231/231 pruebas; **sin probar en el juego**. Cada set tiene un casco que se reconoce por su contorno y algo propio a la
+espalda que se mueve al andar (carcaj, tanques, estandarte, alas, cañones). Se dibujan con `node tools/gen_armor_sets.js` y las
+piezas de `tools/armor-forge.js`. Qué mirar: `PENDIENTES_Y_RIESGOS.md` (sobre todo con alas puestas).
+
+**Siguiente, en el orden del dueño (2026-12-25):** 1) la animación de rarezas y la de pantalla cuando sale un jefe de cierta
+rareza; 2) sprites de los minerales; 3) recetas que partan de objetos anteriores.
+
+## Antes: el Prototype-01 rehecho (2026-12-25, D-079, commit `2767297`)
 
 Orden nueva del dueño: "primero que todo mejora el boss prototipo 1, en cuestion de patron de ataques y diseño y todo".
 Compila, 231/231 pruebas; **sin probar en el juego ni en multijugador**. Todo en `prototype01-forms.md`, sección 8.
@@ -12,10 +21,6 @@ Compila, 231/231 pruebas; **sin probar en el juego ni en multijugador**. Todo en
 - **Pelea:** series fijas por fase y, al final de cada una, un descanso con el núcleo al aire y defensa 0.
 - **Ataques nuevos:** Péndulo y Caída libre (sin Alma), espada lanzada y la corte (Guerrero), el espejo y la esfera (Mago), la
   voltereta y la larga noche (Tirador), el garfio y la jaula (Invocador).
-
-**Siguiente, en el orden del dueño (2026-12-25):** 1) seguir con los sprites de las 48 armaduras (en pausa: `tools/armor-forge.js` y
-5 conjuntos de muestra); 2) la animación de rarezas y la de pantalla cuando sale un jefe de cierta rareza; 3) sprites de los
-minerales; 4) recetas que partan de objetos anteriores.
 
 ## Antes: TODAS las armas terminadas (2026-12-25, D-077 y D-078)
 

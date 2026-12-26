@@ -1,70 +1,31 @@
 // tools/armor-sets/aegisbulwark.js -- Aegis Bulwark, the Guardian's second Hardmode rung (Hallowed).
-// Redrawn 2026-12-16 as its own set (D-067).
+// Its own set since D-067; drawn a second time with armor-forge.js on 2026-12-25.
 //
-// "Ceremonial gold over deep blue steel": a gold helm with great gold wings swept back from the
-// temple, a cyan stone on the brow and a deep blue face plate with one cyan eye; a deep blue
-// breastplate under a gold collar, carrying the aegis (a gold sun disc with a cyan heart), a gold
-// belt and gold tassets; a gold pauldron with a cyan stone over a blue lame; blue sleeves, gold
-// gauntlets; blue greaves under gold thighs, a gold knee, cyan toes.
+// Ceremonial gold over deep blue steel: a gold helm with a great wing swept back from each temple, a
+// cyan stone on the brow and one cyan eye in its blue face plate; a gold collar over a blue cuirass
+// with a cyan heart; gold pauldrons; and on the back, the aegis itself, a rayed sun of gold.
 "use strict";
-const K = require("../armor-kit.js");
+const A = require("../armor-forge.js");
 
-const palette = {
-  o: K.ink("24406A"),
-  ...K.ramp("C8A24A", "12345"),
-  ...K.ramp("24406A", "dDE", { mid: 1 }),
-  c: [70, 170, 210], C: [140, 228, 250], W: [235, 252, 255],
-};
+const pal = A.palette({ g: A.mat("6A3410", "E8A830", "FFF4B4"), b: A.mat("0E1C50", "2C54A8", "8CBCF4"), c: A.mat("0C6C90", "3CD8F0", "E0FFFF"), k: A.mat("0A1030", "16245A", "2C4488"), W: "FFFFFF" });
 
-const HELM = K.art({
-  2: [1, "ooo"],
-  3: [[6, "oooooo"], [0, "o554o"]],
-  4: [[5, "o3455543o"], [0, "o4543oo"]],
-  5: [[4, "o234555543o"], [1, "o3432o"]],
-  6: [[3, "o123455Cc32o"], [1, "oo321o"]],
-  7: [[3, "o12334DEEEDo"], [3, "ooo"]],
-  8: [3, "o1223DDDCCDo"],
-  9: [3, "o1222DDDDDdo"],
-  10: [3, "o1122dDDDdo"],
-  11: [4, "o112ddddo"],
-  12: [5, "o11oooo"],
-  13: [6, "ooo"],
-});
-
-const TORSO = K.art({
-  13: [[6, "oo"], [13, "o"]],
-  14: [6, "o3455543o"],
-  15: [6, "odDE454Do"],
-  16: [6, "odD45C5Do"],
-  17: [6, "odDE343o"],
-  18: [6, "o345543o"],
-  19: [6, "odDDDDdo"],
-  20: [6, "oddDDddo"],
-});
-const TASSETS = K.art({
-  21: [8, "o4554o"],
-  22: [8, "o2332o"],
-  23: [9, "oooo"],
-});
-
-const PAULDRON = K.art({
-  11: [4, "oooo"],
-  12: [3, "o4554o"],
-  13: [2, "o345C43o"],
-  14: [2, "o234432o"],
-  15: [2, "oDEEEEDo"],
-  16: [3, "oooooo"],
-});
-
-module.exports = {
-  name: "AegisBulwark",
+module.exports = A.set({
+  name: "AegisBulwark", main: "C8A24A", accent: "6ED0F0",
   helmItem: "AegisBulwarkHelm", bodyItem: "AegisBulwarkChest", legsItem: "AegisBulwarkGreaves",
-  main: "C8A24A", accent: "6ED0F0",
-  palette,
-  glow: "cCW", // what shines in the dark (the _Glow sheets)
-  helm: () => HELM,
-  torso: (m) => K.stampTorso(m, TORSO, TASSETS),
-  shoulder: () => PAULDRON,
-  arm: (a, h) => K.limb(a, h, ["E", "D", "d"], [[0.3, ["5", "4", "3"]], [1.01, ["4", "3", "2"]]]),
-  legs: (m, l) => K.greaves(m, l, { thigh: ["4", "3", "2"], shin: ["E", "D", "d"], boot: ["4", "3", "2"], knee: "5", toe: "C" }),
-};
+  pal,
+  glow: "cW", bare: "cW",
+  helm: (s) => {
+    s.oval(10, 9.4, 4.7, 5, "g");
+    s.plate([[8.8, 9.2], [15, 9], [14.4, 13], [12.6, 15.2], [9.6, 14]], "b", { face: 3, bevel: 0.8 }); s.stroke([[10.5, 10.5], [14, 10.5]], "k1"); s.stroke([[11.5, 10.5], [13.5, 10.5]], "c4"); s.dot(12.5, 10.5, "W");
+    s.stroke([[12.5, 12.5], [12.5, 14]], "b5");
+    s.plate([[8.6, 10.6], [7, 7.6], [0.4, -0.4], [1.4, 3.6], [0, 3.8], [2.2, 6.6], [1, 7.2], [3.6, 9.4], [2.8, 10.4], [7, 12.4]], "g", { face: ({ u, v }) => "g" + (Math.floor(u * 0.7 - v + 20) % 3 ? 4 : 3), bevel: 0.7 });
+    s.oval(11.6, 6.6, 1.2, 1.3, "c"); s.dot(11.5, 6.5, "W");
+  },
+  torso: (s) => { s.fill("k", 3); s.chest("b"); s.plate([[7, 12.8], [15.6, 12.8], [13.6, 15.4], [11.6, 16.6], [9, 15.4]], "g", { face: 4, bevel: 0.8 }); s.dot(11.5, 15.5, "c5"); s.belt("g"); },
+  hang: (s) => { s.tassets("g", 24.4, { a: 3, b: 4 }); s.tabard("b", 25.4, 1); },
+  shoulder: (s) => { s.oval(5, 16.2, 2.6, 2, "b"); s.plate([[1, 14.4], [2.6, 11.2], [6.4, 10.8], [8.6, 13.4], [7.6, 15.6], [3, 16]], "g", { face: 4, bevel: 1 }); s.dot(5.5, 13.5, "c4"); s.dot(4.5, 13.5, "c5"); },
+  far: (s) => { s.plate([[13.6, 15], [14.6, 12], [17.4, 12], [18, 14.8]], "g", { face: 3, bevel: 0.8 }); },
+  arm: [[0.44, "b", { t: [5, 4, 2] }], [0.78, "g", { wide: 1, t: [5, 4, 2] }], [1, "g", { t: [5, 4, 3] }]],
+  legs: [[0.32, "g", { t: [4, 3, 2] }], [0.5, "b", { t: [4, 3, 2] }], [0.64, "g", { wide: "front", t: [5, 4, 2] }], [0.86, "b", { t: [5, 4, 2] }], [1, "c", { t: [4, 3, 2] }]],
+  behind: (s, sw) => { const u0 = 3.6 + sw(0.6) * 0.3, v0 = 20; for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; s.spike([u0 + Math.cos(a) * 3.4, v0 + Math.sin(a) * 3.4], [u0 + Math.cos(a) * (i % 2 ? 5.4 : 6.6), v0 + Math.sin(a) * (i % 2 ? 5.4 : 6.6)], 1.1, "g", i % 2 ? 4 : 5); } s.oval(u0, v0, 4.2, 4.2, "g", { bulge: 0.6 }); s.oval(u0, v0, 2.8, 2.8, "b"); s.oval(u0, v0, 1.3, 1.3, "c"); },
+});

@@ -8,6 +8,13 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P1 · Las 48 armaduras, segunda vuelta (D-080), sin jugar (2026-12-25).** Con un personaje de prueba y los sets a mano:
+  - **De pie, andando, saltando, golpeando y con las dos direcciones:** nada se separa del cuerpo; lo de la espalda se mueve.
+  - **Con alas o una capa de accesorio puestas:** ¿lo de la espalda de la armadura estorba o desaparece? (47 sets lo llevan; antes, 11).
+  - **De noche o en una cueva:** solo brilla lo que es luz (visores, llamas, cristales), sin manchas del dibujo de antes.
+  - **Con tinte** en casco, peto y grebas. **En el inventario:** se reconoce cada casco a tamaño normal.
+  - **Cara y pelo:** en los sombreros y diademas se ve el pelo del personaje y no lo tapa el ala.
+  - Lo que diga "demasiado grande" o "no se entiende": decir el nombre del set y qué parte.
 - **P1 · Prototype-01, segunda vuelta (D-079), sin jugar (2026-12-25).** Un mundo con el Corrupted Soul Core; se usa una vez por
   cada Alma (Guerrero, Mago, Tirador, Invocador) y otra sin Alma. Mirar en cada una:
   - **El cuerpo:** se inclina y coge impulso con cada golpe, mira hacia ti al cambiar de lado, y ninguna pieza se separa. Su

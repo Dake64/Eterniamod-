@@ -1,69 +1,29 @@
 // tools/armor-sets/ruinsworn.js -- Ruinsworn, the Cursed Mage's definitive rung.
-// Redrawn 2026-12-16 as its own set (D-067).
+// Its own set since D-067; drawn a second time with armor-forge.js on 2026-12-25.
 //
-// "A black-crimson cowl the horns have grown through": two bone horns breaking out of the cowl's
-// top, the face lost in shadow with one violet eye; a black-crimson robe held by a bone clasp, a
-// violet rune running down the front from a bone belt; a shoulder with a bone spike; bone cuffs
-// over dark gloves; a dark skirt with a violet line; a ragged cape.
+// A black-crimson cowl the horns have grown through: two bone horns breaking out of it, the face lost
+// in shadow with one violet eye; a robe held shut by a hand of bone, a violet rune down the front; more
+// horn growing out of the shoulders; and from the back, the wings of what is coming, still only bone.
 "use strict";
-const K = require("../armor-kit.js");
+const A = require("../armor-forge.js");
 
-const palette = {
-  o: K.ink("3A1020", 0.05),
-  ...K.ramp("3A1020", "12345", { mid: 1 }),
-  ...K.ramp("D8C8B0", "bBC"),
-  x: [18, 6, 10], v: [176, 96, 255], V: [226, 190, 255],
-};
+const pal = A.palette({ r: A.mat("200612", "6C1430", "C44864"), b: A.mat("503C40", "CCB494", "FFF6DC"), v: A.mat("6414B4", "B850FF", "F4D0FF"), k: A.mat("08040A", "200C1A", "48203A") });
 
-const HELM = K.art({
-  0: [[4, "oo"], [12, "oo"]],
-  1: [[3, "oCo"], [11, "oCo"]],
-  2: [[3, "oBo"], [11, "oBo"]],
-  3: [4, "oBoooooBo"],
-  4: [4, "obB3443Bbo"],
-  5: [3, "o2345555432o"],
-  6: [3, "o2345555443o"],
-  7: [2, "o12344444432o"],
-  8: [2, "o1233333xxxxo"],
-  9: [2, "o1223332xvVxo"],
-  10: [2, "o1222222xxxxo"],
-  11: [2, "o1122222xxxo"],
-  12: [3, "o11222oooo"],
-  13: [4, "o111o"],
-  14: [5, "ooo"],
-});
-
-const TORSO = K.art({
-  13: [[6, "oo"], [13, "o"]],
-  14: [6, "o2345543o"],
-  15: [6, "o234CCB3o"],
-  16: [6, "o2343v43o"],
-  17: [6, "o2343V3o"],
-  18: [6, "obBCCBbo"],
-  19: [6, "o1232v2o"],
-  20: [6, "o1121v1o"],
-});
-
-const PAULDRON = K.art({
-  11: [5, "o"],
-  12: [4, "oCo"],
-  13: [3, "o4B4o"],
-  14: [3, "o3443o"],
-  15: [3, "o2332o"],
-  16: [4, "oooo"],
-});
-
-module.exports = {
-  name: "Ruinsworn",
+module.exports = A.set({
+  name: "Ruinsworn", main: "3A1020", accent: "B060FF",
   helmItem: "RuinswornHood", bodyItem: "RuinswornRobe", legsItem: "RuinswornLeggings",
-  main: "3A1020", accent: "B060FF",
-  robe: true,
-  palette,
-  glow: "vV", // what shines in the dark (the _Glow sheets)
-  helm: () => HELM,
-  torso: (m) => K.stampTorso(m, TORSO),
-  shoulder: () => PAULDRON,
-  arm: (a, h) => K.limb(a, h, ["3", "2", "1"], [[0.45, ["C", "B", "b"]], [1.01, ["2", "1", "1"]]]),
-  legs: (m, l) => K.robeLegs(m, l, { cloth: ["4", "2", "1"], hem: ["C", "B", "b"], feet: "1", centre: "v" }),
-  cape: (f) => K.cape(f, { cloth: ["3", "2", "1"], collar: ["C", "B", "b"], hem: "v", fold: "1", bottom: 25, cut: (x, y, t) => (t >= 1 && x % 2 === 0) || (t > 0.9 && x % 3 === 0) }),
-};
+  pal,
+  glow: "v", bare: "v",
+  helm: (s) => {
+    s.horn([[12.4, 6], [15.6, 4.4], [17.4, 1.8], [16.6, -0.8]], 1.2, "b", {});
+    s.plate([[15, 8.4], [12.6, 4.6], [8.4, 3], [5, 5], [3.6, 9.4], [3.4, 14.6], [6, 16.4], [9, 16.6], [13.4, 15.8], [15, 12]], "r", { bevel: 1.2, face: ({ u }) => "r" + (u < 7 ? 3 : 4) }); s.stroke([[6.5, 5.5], [5.5, 13.5]], "r2");
+    s.plate([[8.6, 8.4], [15.4, 8.2], [15, 13.8], [9.4, 14.2]], "k", { face: 1, bevel: 0 }); s.stroke([[11.5, 10.5], [13.5, 10.5]], "v4"); s.dot(12.5, 10.5, "v6"); s.dot(10.5, 10.5, "v2");
+    s.horn([[8.4, 5.8], [5, 4.8], [2.2, 2.2], [2.6, -0.8]], 1.5, "b"); s.dots("b2", [5.5, 4.5], [3.5, 3.5]);
+  },
+  torso: (s) => { s.fill("r", 3); s.stroke([[11.5, 13.5], [11.5, 19]], "v3"); s.dots("v5", [11.5, 15.5], [11.5, 18.5]); for (const [u, v] of [[8.5, 14.5], [8.5, 16.5]]) s.stroke([[u, v], [u + 2, v]], "b4"); for (const [u, v] of [[12.5, 14.5], [12.5, 16.5]]) s.stroke([[u, v], [u + 2, v]], "b5"); s.belt("b", 19.8); },
+  shoulder: (s) => { s.spike([3, 13.6], [-0.2, 9.4], 1.2, "b"); s.spike([5.6, 12.6], [4.8, 7.4], 1.1, "b", 5); s.plate([[1, 16.6], [2.4, 13], [6.8, 12.2], [8.6, 15], [7.6, 17.6], [5.4, 16.6], [3.6, 18.2]], "r", { face: 4, bevel: 1 }); s.stroke([[4.5, 14.5], [4.5, 15.5]], "v4"); },
+  far: (s) => { s.spike([15.2, 13.8], [18.8, 9.4], 1, "b", 3); s.plate([[13.6, 13], [16.8, 13.4], [17.2, 17], [13.8, 16.8]], "r", { face: 3, bevel: 0.8 }); },
+  arm: [[0.54, "r", { t: [5, 4, 2] }], [0.78, "b", { wide: 1 }], [1, "k", { t: [5, 4, 3] }]],
+  skirt: { cloth: "r", front: "v3", flare: 1.8, feet: "b", waist: "b", hem: ["k", 1], cut: (x, f) => ((x + (f > 5 ? 1 : 0)) >> 1) % 4 === 1 },
+  behind: (s, sw) => { A.cloth(s, sw, { m: "r", top: 14, long: 26.6, wide: 3.6, x0: 5.4, torn: 4 }); const k = sw(0.6) * 0.5; s.tube([[7, 14], [3, 11.6], [0.6 + k, 14.6]], 0.8, "b"); s.tube([[2.4, 12], [2 + k, 18.4]], [[0, 0.7], [6, 0.35]], "b"); s.tube([[0.6 + k, 14.4], [0.4 + k, 21]], [[0, 0.7], [6, 0.35]], "b"); s.tube([[4.6, 12.6], [4.6 + k, 20.6]], [[0, 0.7], [7, 0.35]], "b"); },
+});

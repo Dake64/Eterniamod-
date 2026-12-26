@@ -1,105 +1,34 @@
 // tools/armor-sets/soulstone.js -- the Soulstone set (tier 1 soul-metal, early pre-Hardmode):
-// "the metal answers to your Soul". Redrawn 2026-12-16 as its own set (D-067), not a family.
+// "the metal answers to your Soul".
+// Its own set since D-067; drawn a second time with armor-forge.js on 2026-12-25.
 //
-// The idea, piece by piece (owner-approved concept, slimmed to the vanilla body the same day):
-//   helm      a closed knight's helm with a T visor lit by the Soul, the logo's four-colour
-//             crystal on the brow and a blade-like crest swept back
-//   chest     dark steel with a V of soul light across the chest, a gold belt holding a white
-//             soul crystal and a short tabard; one gold-rimmed pauldron on the front shoulder
-//   arms      steel, a bracer crossed by a band of soul light, a steel gauntlet
-//   greaves   steel with a light at each knee, dark boots
-// Its colours: cool dark steel (hue shifting toward blue in the shadows, warm in the light),
-// cyan soul light, a deep blue tabard, gold trim.
+// The metal answers to your Soul: a closed knight's helm in moon-blue steel, a T of soul light for its
+// visor, a shard of soul stone swept back as its crest and the four-colour crystal of the logo on the
+// brow; a steel breastplate with a V of soul light over deep blue; soul stone growing out of both
+// shoulders; a gold belt with a white crystal; a deep blue tabard; steel gauntlets, a bracer of light.
 "use strict";
-const K = require("../armor-kit.js");
+const A = require("../armor-forge.js");
 
-const palette = {
-  o: [18, 20, 34],                                                                   // outline: the darkest steel
-  1: [34, 40, 62], 2: [55, 64, 92], 3: [84, 96, 128], 4: [128, 140, 168], 5: [196, 202, 214], // steel, cool -> warm
-  g: [30, 110, 150], G: [90, 214, 244], W: [222, 252, 255],                         // soul light
-  c: [24, 22, 56], C: [44, 40, 96], D: [72, 62, 140],                               // tabard and sleeve cloth
-  a: [118, 76, 26], A: [200, 152, 58], Y: [246, 216, 124],                          // gold trim
-  r: [226, 74, 74], b: [90, 140, 255], n: [76, 207, 106], y: [240, 192, 64], w: [255, 255, 255], // the Soul crystal
-};
+const pal = A.palette({ s: A.mat("26304C", "6A7CA0", "E4ECF2"), k: A.mat("10142A", "20283F", "46546E"), g: A.mat("6A3A14", "D09A34", "FFEC9C"), c: A.mat("0C5478", "2CB8E0", "D8FCFF"), t: A.mat("1C1850", "443C9C", "8C84E4"), r: "FF5A5A", b: "5A8CFF", n: "4CDC74", y: "FFD23C", w: "FFFFFF" });
 
-// ---- helm: frame 0; the kit moves it with the head bob ----
-const HELM = K.rows({
-  3: "...o................",
-  4: "...o5o..............",
-  5: "....o45oooooo.......",
-  6: ".....o2345554o......",
-  7: ".....o12345554o.....",
-  8: ".....o2234byw5o.....",
-  9: ".....o12234444o.....",
-  10: ".....o1223GGGWo.....",
-  11: ".....o112334G4o.....",
-  12: "....o2o1122334o.....",
-  13: "....o21oo1223o......",
-  14: ".....oo..oooo.......",
-});
-
-// ---- chest: drawn on the copper torso of cell (0,0); cols 6-8 are the back, hidden behind the
-// front arm until it swings. Rows 21-23 are the tabard hanging over the legs. ----
-const TORSO = K.rows({
-  13: "......oo.....o......",
-  14: "......o1o23445o.....",
-  15: "......o12G345Go.....",
-  16: "......o121G4G4o.....",
-  17: "......o1212G3o......",
-  18: "......o12o123o......",
-  19: "......o12oAwAo......",
-  20: "......o11ocDco......",
-});
-const TABARD = K.rows({
-  21: "..........oDo.......",
-  22: "..........oCo.......",
-  23: "...........o........",
-});
-
-const torso = (m) => K.stampTorso(m, TORSO, TABARD);
-
-// ---- the front shoulder: one gold-rimmed pauldron ----
-const PAULDRON = K.rows({
-  12: "....ooo.............",
-  13: "...o345o............",
-  14: "...o234Yo...........",
-  15: "...o123ao...........",
-  16: "....oaao............",
-});
-
-// ---- arms, in every pose the game has: a steel arm a tone lighter than the chest (so a swing
-// reads in front of it), then bracer -> soul band -> gauntlet ----
-function arm(armM, handM) {
-  return K.limb(armM, handM, ["5", "4", "3"], [[0.34, ["4", "3", "2"]], [0.67, "G"], [1.01, ["4", "3", "2"]]]);
-}
-
-// ---- greaves, in all 20 leg frames: steel, dark boots, a light at each knee ----
-function legs(m, copperLum) {
-  const { c, inner, box: b, legs: each } = K.legBase(m, copperLum);
-  for (let y = 0; y < K.H; y++) for (let x = 0; x < K.W; x++) {
-    const i = K.at(x, y);
-    if (!inner[i]) continue;
-    c[i] = y >= b.y1 - 1 ? K.light(c, inner, x, y, ["3", "2", "1"]) : K.light(c, inner, x, y, ["5", "3", "2"]);
-  }
-  // the knee: the front pixel of every leg, one row under the top of its greave
-  for (const leg of each) {
-    const top = Math.min(...leg.map((p) => p[1])), bottom = Math.max(...leg.map((p) => p[1]));
-    if (bottom - top < 2) continue;
-    const kneeRow = leg.filter((p) => p[1] === top + 1);
-    if (!kneeRow.length) continue;
-    const front = kneeRow.reduce((a, p) => (p[0] > a[0] ? p : a));
-    c[K.at(front[0], front[1])] = "G";
-  }
-  return c;
-}
-module.exports = {
+module.exports = A.set({
   name: "Soulstone",
   helmItem: "SoulstoneHelm", bodyItem: "SoulstoneChest", legsItem: "SoulstoneGreaves",
-  palette,
-  glow: "gGWrbnyw", // what shines in the dark (the _Glow sheets)
-  helm: () => HELM,
-  torso,
-  shoulder: () => PAULDRON,
-  arm,
-  legs,
-};
+  pal,
+  glow: "crbnyw", bare: "crbnyw",
+  helm: (s) => {
+    s.plate([[8, 5.4], [1.6, 0.6], [3.2, 4.4], [0.8, 4.6], [5.2, 9]], "c", { face: 3, bevel: 0.7 });
+    s.oval(9.8, 9.4, 4.7, 5.2, "s");
+    s.plate([[5.4, 10.4], [8.8, 10.4], [8.4, 14.8], [6, 14]], "s", { face: 2, bevel: 0.8 });
+    s.plate([[9, 9], [14.8, 8.8], [14.6, 11], [13.2, 11.2], [13.2, 14.6], [11, 14.6], [11, 11.2], [9.2, 11.2]], "k", { face: 2, bevel: 0 });
+    s.stroke([[10.5, 10.5], [13.5, 10.5]], "c4"); s.dot(12.5, 10.5, "w"); s.stroke([[12.5, 11.5], [12.5, 13.5]], "c3");
+    s.plate([[8.4, 11.6], [11, 11.6], [11, 14.8], [9, 14.2]], "s", { face: 4, bevel: 0.8 });
+    s.stroke([[7.5, 5.5], [7.5, 8.5]], "s5"); s.dot(11.5, 5.5, "r"); s.dot(12.5, 6.5, "y"); s.dot(11.5, 7.5, "n"); s.dot(10.5, 6.5, "b"); s.dot(11.5, 6.5, "w");
+  },
+  torso: (s) => { s.fill("k", 3); s.chest("s"); s.stroke([[9.5, 14.5], [11.5, 16.5], [13.5, 14.5]], "c4"); s.dot(11.5, 16.5, "w"); s.dot(11.5, 17.5, "c3"); s.belt("g"); },
+  hang: (s) => { s.tabard("t", 25.6, 1.9); s.stroke([[11.5, 21.5], [11.5, 24]], "t5"); s.dot(11.5, 19.5, "w"); },
+  shoulder: (s) => { s.plate([[3.4, 13.4], [1, 8.8], [3, 11], [3.6, 9.2], [5.8, 12.6]], "c", { face: 4, bevel: 0.6 }); s.oval(5, 14.6, 2.8, 2.5, "s"); s.tube([[2.4, 16.2], [5, 17], [7.6, 16.2]], 0.6, "g"); },
+  far: (s) => { s.plate([[14.6, 14], [17.6, 10.6], [17.2, 14.4]], "c", { face: 3, bevel: 0.5 }); s.oval(15, 15, 1.6, 1.5, "s"); },
+  arm: [[0.4, "k", { t: [5, 4, 3] }], [0.52, "c", { t: [5, 4, 3], wide: 1 }], [0.76, "s", { wide: 1 }], [1, "s", { t: [5, 4, 2] }]],
+  legs: [[0.28, "t", { t: [4, 3, 2] }], [0.5, "g", { wide: "front", t: [5, 4, 2] }], [0.6, "c", { t: [5, 4, 3] }], [0.8, "s", { t: [5, 4, 2] }], [1, "s", { t: [4, 2, 1] }]],
+});

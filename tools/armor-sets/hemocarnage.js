@@ -1,70 +1,32 @@
 // tools/armor-sets/hemocarnage.js -- Hemocarnage, the Swordsman's first Hardmode rung (Adamantite).
-// Redrawn 2026-12-16 as its own set (D-067).
+// Its own set since D-067; drawn a second time with armor-forge.js on 2026-12-25.
 //
-// "Armour that bleeds: plates like a ribcage over bone": a blood-red sallet with one bone horn swept
-// back from the temple, a burning red slit and a bone jaw of fangs; a ribcage of bone across the
-// chest with the red glowing between the ribs; a blood pauldron with two bone spikes; bone bracers;
-// greaves with a red seam, a bone knee and bone toes.
+// Armour that bleeds: a blood-red sallet between two great bone horns, a burning slit and a jaw of
+// fangs; a ribcage of bone closed over a glowing chest; bone spikes on both shoulders and a spine
+// of them down the back; bone bracers; greaves with a bone knee and claws for toes.
 "use strict";
-const K = require("../armor-kit.js");
+const A = require("../armor-forge.js");
 
-const palette = {
-  o: K.ink("8A1420"),
-  ...K.ramp("8A1420", "12345"),
-  ...K.ramp("B0A488", "bBC"),
-  R: [255, 96, 112], W: [255, 208, 200],
-};
+const pal = A.palette({ r: A.mat("38081C", "B41C30", "FF7A5C"), b: A.mat("5A3C40", "D8C09C", "FFFAE4"), k: A.mat("1C0410", "440C1C", "7C1C2C"), R: "FF3A3A", W: "FFE0A0" });
 
-const HELM = K.art({
-  1: [3, "oo"],
-  2: [2, "oCo"],
-  3: [[5, "oooooo"], [2, "oCBo"]],
-  4: [[4, "oo3455543oo"], [3, "oBbo"]],
-  5: [[3, "o2345555432o"], [4, "oBb"]],
-  6: [3, "o12344444321o"],
-  7: [3, "o1233333333o"],
-  8: [3, "o123333RRWRo"],
-  9: [3, "o1223333333o"],
-  10: [3, "o1222CCCCCo"],
-  11: [3, "o1122CoCoCo"],
-  12: [4, "o112ooooo"],
-  13: [5, "oooo"],
-});
-
-const TORSO = K.art({
-  13: [[6, "oo"], [13, "o"]],
-  14: [6, "o234CC43o"],
-  15: [6, "o2BBCBB3o"],
-  16: [6, "o23RCR32o"],
-  17: [6, "o2BBCBBo"],
-  18: [6, "o2bbCbbo"],
-  19: [6, "o122R21o"],
-  20: [6, "o112221o"],
-});
-const TASSETS = K.art({
-  21: [8, "o2BB2o"],
-  22: [8, "oooooo"],
-});
-
-const PAULDRON = K.art({
-  10: [[3, "o"], [6, "o"]],
-  11: [[2, "oCo"], [5, "oCo"]],
-  12: [2, "oBooBo"],
-  13: [2, "o45554o"],
-  14: [2, "o34443o"],
-  15: [2, "o2RRR2o"],
-  16: [3, "ooooo"],
-});
-
-module.exports = {
-  name: "Hemocarnage",
+module.exports = A.set({
+  name: "Hemocarnage", main: "8A1420", accent: "FF6070",
   helmItem: "HemocarnageHelm", bodyItem: "HemocarnageChest", legsItem: "HemocarnageGreaves",
-  main: "8A1420", accent: "FF6070",
-  palette,
-  glow: "RW", // what shines in the dark (the _Glow sheets)
-  helm: () => HELM,
-  torso: (m) => K.stampTorso(m, TORSO, TASSETS),
-  shoulder: () => PAULDRON,
-  arm: (a, h) => K.limb(a, h, ["4", "3", "2"], [[0.35, ["C", "B", "b"]], [1.01, ["3", "2", "1"]]]),
-  legs: (m, l) => K.greaves(m, l, { shin: ["4", "3", "2"], boot: ["2", "1", "1"], knee: "C", toe: "B", shinLine: "R" }),
-};
+  pal,
+  glow: "RW", bare: "RW",
+  helm: (s) => {
+    s.horn([[12, 7], [15.6, 5.4], [16.6, 2.4], [15.2, 0.6]], 1.2, "b");
+    s.oval(9.8, 9.6, 4.8, 5.2, "r");
+    s.plate([[8.8, 9.4], [15, 8.8], [14.8, 11.6], [9.2, 11.6]], "k", { face: 1, bevel: 0 }); s.stroke([[10.5, 10.5], [14, 10.5]], "R"); s.dot(12.5, 10.5, "W");
+    s.plate([[8, 11.6], [14.6, 11.6], [13.4, 15], [9.4, 15]], "b", { face: 4, bevel: 0.6 }); for (const u of [9.5, 11.5, 13.5]) s.stroke([[u, 12.5], [u, 13.5]], "k2");
+    s.plate([[9, 4.6], [11.2, 4.4], [12.4, 9.2], [10.6, 9.4]], "r", { face: 5, bevel: 0.5 });
+    s.horn([[7.6, 7.6], [3.4, 6.8], [1.2, 3.6], [2.4, 0.6]], 1.7, "b"); s.dots("b2", [4.5, 7.5], [2.5, 5.5]);
+  },
+  torso: (s) => { s.fill("k", 2); s.plate([[8.6, 14], [14.6, 14], [13.6, 19], [9.4, 19]], "R", { face: "", bevel: 0 }); s.stroke([[11.5, 14.5], [11.5, 18.5]], "R"); for (const v of [14.5, 16.5, 18.5]) { s.stroke([[8.5, v], [10.5, v]], "b4"); s.stroke([[12.5, v], [14.5, v]], "b5"); } s.dots("R", [9.5, 15.5], [13.5, 15.5], [9.5, 17.5], [13.5, 17.5]); },
+  hang: (s) => { s.belt("b", 20); s.tassets("r", 24.2); },
+  shoulder: (s) => { s.spike([3.2, 13.4], [0.6, 8.4], 1.1, "b"); s.spike([5.6, 12.6], [5.4, 8], 1, "b", 5); s.oval(5, 14.8, 2.9, 2.5, "r"); s.stroke([[3.5, 16.5], [6.5, 16.5]], "r2"); },
+  far: (s) => { s.spike([15, 14], [18, 9.8], 0.9, "b", 3); s.oval(15, 15, 1.6, 1.5, "r"); },
+  arm: [[0.42, "r", { t: [4, 3, 2] }], [0.74, "b", { wide: 1 }], [1, "r", { t: [5, 4, 2] }]],
+  legs: [[0.32, "r", { t: [4, 3, 2] }], [0.52, "b", { wide: "front" }], [0.72, "R", { t: ["", "", ""] }], [0.82, "r", { t: [5, 3, 2] }], [1, "b", { t: [5, 4, 2] }]],
+  behind: (s, sw) => { [[13.4, 0.2, 10.6], [16.4, -0.8, 14.4], [19.4, 0, 18.4], [22, 1.6, 22.4]].forEach(([v, u, tv], i) => s.spike([6, v], [u + sw((i + 1) / 5) * 0.6, tv], 1.3, "b", i % 2 ? 3 : 4)); s.tube([[6, 12.4], [5.4, 23]], 1, "r"); },
+});

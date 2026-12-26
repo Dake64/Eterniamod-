@@ -1,73 +1,31 @@
 // tools/armor-sets/carnifex.js -- Carnifex, the Swordsman's definitive rung (Beetle Husk + Nullsteel).
-// Redrawn 2026-12-16 as its own set (D-067).
+// Its own set since D-067; drawn a second time with armor-forge.js on 2026-12-25.
 //
-// The executioner: a tall pointed black hood over an iron mask with one burning slit; black plate
-// crossed by a blood sash, an iron belt with a red stone, a blood tabard; a black pauldron edged in
-// iron; iron gauntlets; black greaves with a red knee; a blood cape.
+// The executioner: a tall black hood drawn to a point over an iron mask with one burning slit; black
+// plate crossed by a blood sash; an iron spike on each shoulder; iron gauntlets; a blood tabard and a
+// blood cape torn at the hem, and slung under it, the head of the axe.
 "use strict";
-const K = require("../armor-kit.js");
+const A = require("../armor-forge.js");
 
-const palette = {
-  o: K.ink("463C48", 0.06),
-  ...K.ramp("463C48", "12345", { mid: 1 }),
-  ...K.ramp("7A7480", "gGH"),
-  ...K.ramp("7A0C18", "rsS"),
-  R: [255, 32, 56], W: [255, 190, 180],
-};
+const pal = A.palette({ k: A.mat("1C1424", "4A3C54", "9C8CA4"), i: A.mat("2C2A38", "78748A", "E4E0E8"), b: A.mat("3A0414", "A8182C", "FF5A4A"), R: "FF2A3C", W: "FFD0C0" });
 
-const HELM = K.art({
-  0: [5, "oo"],
-  1: [5, "o4o"],
-  2: [5, "o34o"],
-  3: [5, "o344o"],
-  4: [4, "o23443o"],
-  5: [4, "o2345543o"],
-  6: [3, "o123455432o"],
-  7: [3, "o1234oGHHHGo"],
-  8: [3, "o1233oGGGGGo"],
-  9: [3, "o1223ogRRWRo"],
-  10: [3, "o1222oggGGGo"],
-  11: [3, "o1122ogggGo"],
-  12: [4, "o1112ooooo"],
-  13: [5, "o111o"],
-  14: [6, "ooo"],
-});
-
-const TORSO = K.art({
-  13: [[6, "oo"], [13, "o"]],
-  14: [6, "o234553So"],
-  15: [6, "o2344Ss3o"],
-  16: [6, "o233Ss32o"],
-  17: [6, "o22Ss32o"],
-  18: [6, "oggGRGgo"],
-  19: [6, "o12rs21o"],
-  20: [6, "o11rs11o"],
-});
-const TABARD = K.art({
-  21: [9, "orSso"],
-  22: [9, "orsso"],
-  23: [9, "oo.oo"],
-});
-
-const PAULDRON = K.art({
-  11: [4, "ooo"],
-  12: [3, "o455o"],
-  13: [2, "o34554o"],
-  14: [2, "o23443o"],
-  15: [2, "ogGGGgo"],
-  16: [3, "ooooo"],
-});
-
-module.exports = {
-  name: "Carnifex",
+module.exports = A.set({
+  name: "Carnifex", main: "463C48", accent: "FF2038",
   helmItem: "CarnifexHood", bodyItem: "CarnifexPlate", legsItem: "CarnifexGreaves",
-  main: "463C48", accent: "FF2038",
-  palette,
-  glow: "RW", // what shines in the dark (the _Glow sheets)
-  helm: () => HELM,
-  torso: (m) => K.stampTorso(m, TORSO, TABARD),
-  shoulder: () => PAULDRON,
-  arm: (a, h) => K.limb(a, h, ["3", "2", "1"], [[0.35, ["H", "G", "g"]], [1.01, ["3", "2", "1"]]]),
-  legs: (m, l) => K.greaves(m, l, { shin: ["4", "2", "1"], boot: ["H", "G", "g"], knee: "R", toe: "H" }),
-  cape: (f) => K.cape(f, { cloth: ["S", "s", "r"], collar: ["3", "2", "1"], hem: "r", fold: "r", bottom: 25 }),
-};
+  pal,
+  glow: "RW", bare: "RW",
+  helm: (s) => {
+    s.plate([[3.8, 15], [4.6, 7], [6.4, -0.4], [9.6, 3], [14.6, 8.4], [13.4, 10.2], [7.8, 10.4], [7.2, 15.4]], "k", { bevel: 1.3, face: ({ u }) => "k" + (u < 7 ? 3 : 4) });
+    s.stroke([[6.5, 2.5], [7.5, 9]], "k5"); s.stroke([[5.5, 8], [5.5, 13]], "k2");
+    s.plate([[7.8, 9.2], [14.8, 8.2], [14.8, 12.4], [12.6, 15.2], [8.6, 14.6]], "i", { bevel: 1, face: 3 });
+    s.stroke([[8.5, 10.5], [14, 10.5]], "k1"); s.stroke([[10.5, 10.5], [13.5, 10.5]], "R"); s.dot(12.5, 10.5, "W");
+    for (const u of [10.5, 12.5]) s.stroke([[u, 12.5], [u, 13.5]], "k1");
+  },
+  torso: (s) => { s.fill("k", 2); s.chest("i", 3); s.tube([[7, 13], [14.6, 18.8]], 1, "b"); s.belt("i"); s.stroke([[12.5, 15.5], [13.5, 14.5]], "R"); s.dot(10.5, 18.5, "R"); },
+  hang: (s) => { s.tabard("b", 26.2, 2.1); s.stroke([[11.5, 21], [11.5, 24.6]], "b4"); s.dot(11.5, 19.5, "R"); },
+  shoulder: (s) => { s.spike([3.6, 13], [1.4, 7.4], 1.2, "i"); s.plate([[1.4, 12.6], [5, 11.6], [8, 13], [7.8, 16], [5, 17], [2.4, 16]], "k", { face: 4, bevel: 1 }); s.tube([[2.4, 16.4], [7.6, 16.2]], 0.6, "i"); },
+  far: (s) => { s.spike([15, 14], [17.6, 9.4], 0.9, "i", 3); s.oval(15, 15, 1.7, 1.5, "k"); },
+  arm: [[0.42, "k", { t: [4, 3, 2] }], [0.56, "b", { t: [5, 4, 2] }], [0.8, "i", { wide: 1 }], [1, "i", { t: [4, 3, 2] }]],
+  legs: [[0.3, "k", { t: [4, 3, 2] }], [0.5, "i", { wide: "front" }], [0.6, "R", { t: ["", "", ""] }], [0.8, "k", { t: [5, 3, 2] }], [1, "i", { t: [4, 3, 2] }]],
+  behind: (s, sw) => { s.plate([[7, 12.2], [3.4, 8.2], [0.4, 10.4], [0.2, 14.4], [3.2, 14.6]], "i", { face: 4, bevel: 1 }); A.cloth(s, sw, { m: "b", top: 13, long: 26.6, wide: 4.4, x0: 5, torn: 2.8 }); },
+});

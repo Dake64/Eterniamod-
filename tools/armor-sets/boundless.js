@@ -1,62 +1,28 @@
 // tools/armor-sets/boundless.js -- Boundless, the Infinity Mage's definitive rung.
-// Redrawn 2026-12-16 as its own set (D-067). The head is a DIADEM: the whole hair shows (DrawFullHair).
+// Its own set since D-067; drawn a second time with armor-forge.js on 2026-12-25.
 //
-// The overload: a floating ring of light over the head and a white circlet with a four-pointed star
-// on the brow; a white collar over a blue robe scattered with stars, a white belt; a white mantle
-// edged in blue; white sleeves with a blue cuff and a lit ring; a blue skirt with a white hem; a
-// blue cape full of stars.
+// The overload: a ring of light turning over the head and a white circlet with a four-pointed star; a
+// white high collar over a robe of night sky; a white mantle edged in blue; rings of light round both
+// wrists; and a cape cut out of the night itself, full of stars, that ends in light.
 "use strict";
-const K = require("../armor-kit.js");
+const A = require("../armor-forge.js");
 
-const palette = {
-  o: K.ink("3E50B0"),
-  ...K.ramp("6A80E0", "12345"),
-  w: [200, 204, 236], W: [240, 236, 255],
-  h: [200, 212, 255], H: [255, 255, 255],
-};
+const pal = A.palette({ u: A.mat("101858", "3450C8", "8CB8FF"), w: A.mat("7078B4", "D8E0FF", "FFFFFF"), n: A.mat("080C2C", "181C5C", "343C94"), h: A.mat("5CA8FF", "C8F0FF", "FFFFFF") });
+const star = (u, v) => { const n = (Math.floor(u) * 7 + Math.floor(v) * 13) % 19; return n === 3 ? "h4" : n === 11 ? "h2" : ""; };
 
-const HELM = K.art({
-  0: [6, "hHHHHh"],
-  1: [[5, "H"], [12, "H"]],
-  2: [6, "hHHHHh"],
-  6: [[4, "oooooooo"], [12, "oHo"]],
-  7: [3, "owWWWWWWWHHHo"],
-  8: [[4, "oooooooo"], [12, "oHo"]],
-});
-
-const TORSO = K.art({
-  13: [[6, "oo"], [13, "o"]],
-  14: [6, "owWWWWWwo"],
-  15: [6, "o2345H43o"],
-  16: [6, "o2H44443o"],
-  17: [6, "o234H32o"],
-  18: [6, "owWWWWwo"],
-  19: [6, "o2344H2o"],
-  20: [6, "o1H2321o"],
-});
-
-const PAULDRON = K.art({
-  12: [4, "ooo"],
-  13: [3, "oWWwo"],
-  14: [3, "owWwwo"],
-  15: [3, "o4554o"],
-  16: [4, "oooo"],
-});
-
-const STARS = (c, { inner }) => { for (let i = 0; i < c.length; i++) if (inner[i] && ((i % K.W) * 7 + Math.floor(i / K.W) * 3) % 11 === 0) c[i] = "H"; };
-
-module.exports = {
-  name: "Boundless",
+module.exports = A.set({
+  name: "Boundless", main: "6A80E0", accent: "C8D4FF", hair: "full",
   helmItem: "BoundlessCrown", bodyItem: "BoundlessRobe", legsItem: "BoundlessLeggings",
-  main: "6A80E0", accent: "C8D4FF",
-  hair: "full",
-  robe: true,
-  palette,
-  glow: "hH", // what shines in the dark (the _Glow sheets)
-  helm: () => HELM,
-  torso: (m) => K.stampTorso(m, TORSO),
-  shoulder: () => PAULDRON,
-  arm: (a, h) => K.limb(a, h, ["W", "W", "w"], [[0.45, ["4", "3", "2"]], [0.55, "H"], [1.01, ["W", "w", "w"]]]),
-  legs: (m, l) => K.robeLegs(m, l, { cloth: ["4", "3", "2"], hem: ["W", "w", "w"], feet: "2", centre: "H" }),
-  cape: (f) => K.cape(f, { cloth: ["3", "2", "1"], collar: ["W", "w", "w"], hem: "w", extra: STARS }),
-};
+  pal,
+  glow: "h", bare: "h",
+  helm: (s) => {
+    s.stroke([[4.5, 1.5], [5.5, 0.5], [8.5, 0.5], [13.5, 0.5], [14.5, 1.5]], "h3", { free: true }); s.stroke([[3.5, 1.5], [3.5, 2.5], [5.5, 3.5], [13.5, 3.5], [15.5, 2.5], [15.5, 1.5]], "h5", { free: true });
+    s.tube([[4.6, 8.2], [9.8, 7], [15, 8.2]], 0.8, "w"); s.stroke([[12.5, 5.5], [12.5, 9.5]], "h4", { free: true }); s.stroke([[10.5, 7.5], [14.5, 7.5]], "h4", { free: true }); s.dot(12.5, 7.5, "h6");
+  },
+  torso: (s) => { s.fill("n", (q) => star(q.u, q.v) || "n3"); s.plate([[6.8, 11.6], [9, 13], [11.6, 15.6], [14, 13], [16, 11.8], [15.6, 15], [11.6, 18], [7.4, 15.4]], "w", { face: 4, bevel: 0.7 }); s.oval(11.6, 17.4, 1, 1, "h"); s.belt("w"); },
+  shoulder: (s) => { s.plate([[0.8, 15.4], [2, 12], [5, 10.8], [8.4, 12.6], [8.8, 15.6], [5, 17.4]], "w", { face: 4, bevel: 1 }); s.stroke([[1.5, 15.5], [4.5, 16.5], [8, 15.5]], "u4"); s.stroke([[4.5, 12.5], [4.5, 14.5]], "h4"); s.stroke([[3.5, 13.5], [5.5, 13.5]], "h4"); },
+  far: (s) => { s.plate([[13.6, 12.6], [17, 12.4], [18, 15.6], [13.8, 16.4]], "w", { face: 3, bevel: 0.8 }); s.stroke([[14, 16], [17, 15.6]], "u4"); },
+  arm: [[0.5, "w", { t: [5, 4, 3] }], [0.6, "u", { t: [5, 4, 2] }], [0.7, "h", { t: [5, 4, 3], wide: 1 }], [0.82, "u", { t: [5, 4, 2] }], [1, "w", { t: [5, 4, 2] }]],
+  skirt: { cloth: "u", hem: ["w", 1], front: (i) => (i % 2 ? "h4" : "w4"), flare: 2, feet: "w", waist: "w" },
+  behind: (s, sw) => { A.cloth(s, sw, { m: "n", hem: "h", top: 12.6, long: 27, wide: 5, x0: 5, hemRows: 1.2 }); for (let y = 0; y < A.K.H; y++) for (let x = 0; x < A.K.W; x++) { const i = y * A.K.W + x, k = s.g.k[i]; if (k && k[0] === "n") { const t = star(x - Math.round(sw(y / 27)), y); if (t) s.g.k[i] = t; } } },
+});

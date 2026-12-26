@@ -1,63 +1,28 @@
 // tools/armor-sets/hawkeyegarb.js -- the Hawkeye Garb, the Archer's second Hardmode rung (the RHYTHM).
-// Redrawn 2026-12-16 as its own set (D-067).
+// Its own set since D-067; drawn a second time with armor-forge.js on 2026-12-25.
 //
-// A green hood whose long tail hangs down the back, a gold monocle over the eye on a little chain;
-// a tan leather vest over a green shirt, gold buttons, a gold-buckled belt; the short cloak's
-// shoulder with a gold clasp; tan gloves; green trousers into tan boots with gold toes; a short
-// green cloak.
+// The hawk's eye: a green hood over a bare face, a gold monocle with a green lens on its chain; a tan
+// leather vest with gold buttons; a feathered mantle on both shoulders, its feathers barred like a
+// hawk's; and a short cloak made of the same long feathers.
 "use strict";
-const K = require("../armor-kit.js");
+const A = require("../armor-forge.js");
 
-const palette = {
-  o: K.ink("3A6A4A"),
-  ...K.ramp("3A6A4A", "12345"),
-  ...K.ramp("8A6A44", "kKL", { mid: 1 }),
-  ...K.ramp("E8C040", "aAY", { mid: 1 }),
-  l: [190, 236, 255],
-};
+const pal = A.palette({ e: A.mat("0C3424", "2C8450", "9CDC74"), t: A.mat("4C2818", "B47C44", "F4CC88"), g: A.mat("6C3810", "ECAC30", "FFF8B8"), f: A.mat("40281C", "9C7448", "F0DCA8"), k: A.mat("0C1C14", "1C4030", "346848"), W: "E8FFD0" });
 
-const HELM = K.art({
-  3: [6, "oooooo"],
-  4: [4, "oo345543oo"],
-  5: [3, "o2345555432o"],
-  6: [3, "o234555443o"],
-  7: [2, "o123444443o"],
-  8: [[1, "oo123332o"], [12, "A"]],
-  9: [[0, "o2o12221o"], [11, "AlA"]],
-  10: [[0, "o2o1221o"], [8, "aaaaa"]],
-  11: [0, "o1o121o"],
-  12: [1, "o1o1o"],
-  13: [2, "o"],
-});
-
-const TORSO = K.art({
-  13: [[6, "oo"], [13, "o"]],
-  14: [6, "oKL343LKo"],
-  15: [6, "oKL3a3LKo"],
-  16: [6, "oKK343KKo"],
-  17: [6, "oKK3aKko"],
-  18: [6, "okaAAako"],
-  19: [6, "o234432o"],
-  20: [6, "o123321o"],
-});
-
-const PAULDRON = K.art({
-  12: [4, "ooo"],
-  13: [3, "o455o"],
-  14: [3, "o3443o"],
-  15: [3, "o2aA2o"],
-  16: [4, "oooo"],
-});
-
-module.exports = {
-  name: "HawkeyeGarb",
+module.exports = A.set({
+  name: "HawkeyeGarb", main: "3A6A4A", accent: "E8C040",
   helmItem: "HawkeyeGarbHood", bodyItem: "HawkeyeGarbChest", legsItem: "HawkeyeGarbLeggings",
-  main: "3A6A4A", accent: "E8C040",
-  palette,
-  helm: () => HELM,
-  torso: (m) => K.stampTorso(m, TORSO),
-  shoulder: () => PAULDRON,
-  arm: (a, h) => K.limb(a, h, ["4", "3", "2"], [[0.4, ["L", "K", "k"]], [1.01, ["L", "K", "k"]]]),
-  legs: (m, l) => K.greaves(m, l, { shin: ["3", "2", "1"], boot: ["L", "K", "k"], bootRows: 3, toe: "a" }),
-  cape: (f) => K.cape(f, { cloth: ["4", "3", "2"], collar: ["A", "a", "a"], hem: "1", bottom: 20 }),
-};
+  pal,
+  helm: (s) => {
+    s.plate([[14.6, 7], [12.6, 4], [9.6, 2.6], [7, 1], [5.8, 4.4], [4, 8], [4, 13], [6, 15.6], [14, 15.4], [15, 10]], "e", { bevel: 1.2, face: ({ u }) => "e" + (u < 7.4 ? 3 : 4) }); s.face(8, 8.2, 16, 14.2);
+    s.stroke([[6.5, 5.5], [5.5, 12.5]], "e2"); s.stroke([[7.5, 8.5], [7.5, 12.5]], "g3"); s.stroke([[8.5, 7.5], [14, 6.5]], "g4");
+    s.stroke([[13.5, 9.5], [13.5, 11.5]], "g5", { free: true }); s.dot(12.5, 10.5, "e5"); s.stroke([[12.5, 12.5], [10.5, 13.5]], "g4", { free: true });
+  },
+  torso: (s) => { s.fill("e", 3); s.plate([[7.6, 13.4], [15, 13.4], [14.6, 19], [8, 19]], "t", { face: 4, bevel: 0.9 }); s.stroke([[11.5, 13.5], [11.5, 18.5]], "t2"); s.dots("g5", [12.5, 14.5], [12.5, 16.5], [12.5, 18.5]); s.belt("k"); s.dot(11.5, 19.5, "g5"); s.dot(12.5, 19.5, "g4"); },
+  hang: (s) => { s.coat("t", 24); },
+  shoulder: (s) => { s.tufts([[[3.4, 13.4], [0.4, 16.4]], [[4.6, 14], [2.6, 18.4]], [[6, 14], [5, 18.8]], [[7, 13.6], [7.4, 18]]], "f", 1.3, 4); s.dots("f2", [2.5, 15.5], [3.5, 16.5], [5.5, 16.5], [7.5, 16.5]); s.oval(5, 13.2, 2.8, 1.9, "e"); s.dot(5.5, 13.5, "g5"); },
+  far: (s) => { s.tufts([[[14.6, 14], [14.4, 17.6]], [[15.6, 13.6], [17, 17.4]]], "f", 1.1, 3); s.oval(15, 13.8, 1.6, 1.2, "e"); },
+  arm: [[0.46, "e", { t: [5, 4, 2] }], [0.76, "t", { wide: 1 }], [1, "t", { t: [4, 3, 2] }]],
+  legs: [[0.42, "e", { t: [4, 3, 2] }], [0.56, "g", { wide: "front", t: [5, 4, 2] }], [0.86, "t", { t: [5, 4, 2] }], [1, "t", { t: [4, 3, 2] }]],
+  behind: (s, sw) => { [[1.4, 23.6], [3.2, 25], [5.2, 25.6], [7, 24.6]].forEach(([u, v], i) => s.leaf([5.4 + i * 0.6, 14], [u + sw(0.9), v], 1.7, "f", i % 2 ? 4 : 3)); [[0.4, 17.4], [1.4, 20], [3.6, 21.4], [6, 21]].forEach(([u, v], i) => s.leaf([5 + i * 0.6, 12.8], [u + sw(0.6), v], 1.7, "e", i % 2 ? 4 : 3)); },
+});

@@ -672,6 +672,13 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   estrena ataques; la 3 no es "lo mismo más rápido". Cambia la regla de D-070 de elegir ataque al azar sin
   repetir. *Por qué:* el dueño: "primero que todo mejora el boss prototipo 1, en cuestion de patron de
   ataques y diseño y todo".
+- **D-080** · 2026-12-25 · **Una armadura es una silueta, también por la espalda.** Las 48 se dibujan otra vez, cada
+  una con (1) un casco que se reconoce solo por su contorno (lobo, seta, torre, halcón, almenas), (2) algo propio a la
+  espalda que se mueve al andar (carcaj, tanques, estandarte, libro, alas, cañones) en su hoja `_Back`, y (3) tres
+  materiales con su propia luz, para que no quede en un color. Todas salen de `tools/armor-forge.js` (piezas con volumen,
+  como las armas) y siguen a un archivo por set (D-067) con sus luces (D-068). El tope de tamaño lo pone la hoja del
+  jugador (20x28). *Por qué:* el dueño: "quuiero que mejores los sprites de las armaduras"; las de antes compartían
+  bulto y se distinguían sobre todo por el color.
 
 ## Técnica
 

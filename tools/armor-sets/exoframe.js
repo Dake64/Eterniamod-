@@ -1,63 +1,32 @@
 // tools/armor-sets/exoframe.js -- the Exoframe, the Tech Summoner's second rung.
-// Redrawn 2026-12-16 as its own set (D-067).
+// Its own set since D-067; drawn a second time with armor-forge.js on 2026-12-25.
 //
-// A frame grown like an insect's shell: a closed teal chitin helm ridged in pale grey, a round optic
-// set in its temple and a green visor slit across the eyes, a ridged jaw; teal chitin segments
-// banded with pale ridges and a green core; a layered chitin pauldron; pale cuffs; teal greaves
-// with a green knee and seam.
+// A frame grown like an insect's shell: a closed teal chitin helm ridged in pale grey, a pair of
+// feelers, a great green compound eye set in it and pincers for a jaw; chitin segments with a green core; a
+// layered pauldron; pale cuffs and knees; and on the back, two folded wing cases with a jet of green
+// light between them.
 "use strict";
-const K = require("../armor-kit.js");
+const A = require("../armor-forge.js");
 
-const palette = {
-  o: K.ink("2A5A54", 0.06),
-  ...K.ramp("2A5A54", "12345"),
-  ...K.ramp("A8B49C", "pP", { mid: 1 }),
-  g: [100, 200, 60], G: [160, 255, 96],
-};
+const pal = A.palette({ t: A.mat("08303C", "1C7C84", "78E0D0"), i: A.mat("405060", "A8B8C0", "FFFFFF"), g: A.mat("1C9C20", "7CFF40", "F8FFD0"), k: A.mat("060E18", "142834", "2C4C5C") });
 
-const HELM = K.art({
-  3: [6, "oooooo"],
-  4: [4, "oo345543oo"],
-  5: [3, "o2PPPPPPPPpo"],
-  6: [3, "o2345555443o"],
-  7: [3, "o1234ooo4433o"],
-  8: [3, "o123opGpogGGGo"],
-  9: [3, "o1233ooo2gGGo"],
-  10: [3, "o12222222222o"],
-  11: [3, "o11pPPPPPP1o"],
-  12: [4, "o111111o"],
-  13: [5, "oooooo"],
-});
-
-const TORSO = K.art({
-  13: [[6, "oo"], [13, "o"]],
-  14: [6, "opPPPPPpo"],
-  15: [6, "o234G543o"],
-  16: [6, "opPPgPPpo"],
-  17: [6, "o234432o"],
-  18: [6, "opPPPPpo"],
-  19: [6, "o234432o"],
-  20: [6, "o123321o"],
-});
-
-const PAULDRON = K.art({
-  11: [4, "oooo"],
-  12: [3, "o4554o"],
-  13: [2, "opPPPpo"],
-  14: [2, "o34443o"],
-  15: [2, "opPPpo"],
-  16: [3, "oooo"],
-});
-
-module.exports = {
-  name: "Exoframe",
+module.exports = A.set({
+  name: "Exoframe", main: "2A5A54", accent: "A0FF60",
   helmItem: "ExoframeHelm", bodyItem: "ExoframeChest", legsItem: "ExoframeGreaves",
-  main: "2A5A54", accent: "A0FF60",
-  palette,
-  glow: "gG", // what shines in the dark (the _Glow sheets)
-  helm: () => HELM,
-  torso: (m) => K.stampTorso(m, TORSO),
-  shoulder: () => PAULDRON,
-  arm: (a, h) => K.limb(a, h, ["4", "3", "2"], [[0.4, ["P", "p", "p"]], [1.01, ["4", "3", "2"]]]),
-  legs: (m, l) => K.greaves(m, l, { shin: ["4", "3", "2"], boot: ["P", "p", "p"], knee: "G", shinLine: "g", toe: "G" }),
-};
+  pal,
+  glow: "g", bare: "g",
+  helm: (s) => {
+    s.tube([[11.4, 5.4], [13, 1.6], [16.8, 0.2]], [[0, 0.6], [7, 0.45]], "i"); s.dot(17.5, 0.5, "g5"); s.tube([[8.4, 5.4], [6.6, 1.4], [2.4, 0.4]], [[0, 0.6], [7, 0.45]], "i"); s.dot(1.5, 0.5, "g4");
+    s.plate([[7, 4.8], [11.6, 4], [15, 6.6], [15.6, 10], [13.6, 14], [8.4, 15.4], [4.8, 13], [3.4, 9.4], [4.6, 6.4]], "t", { bevel: 1.2, face: ({ u }) => "t" + (u < 7.6 ? 3 : 4) });
+    s.stroke([[7.5, 4.5], [5.5, 8.5], [6.5, 13.5]], "i4"); s.stroke([[9.5, 4.5], [8.5, 6.5]], "t2");
+    s.oval(12, 9.4, 3.4, 2.9, "k"); s.oval(12.2, 9.4, 2.6, 2.1, "g"); s.dots("g6", [11.5, 8.5], [12.5, 8.5]); s.dots("g2", [11.5, 10.5], [13.5, 10.5]);
+    s.spike([12.6, 12.8], [16.4, 14.6], 1, "i", 5); s.spike([11, 13.4], [13.6, 16.4], 1, "i", 4);
+  },
+  torso: (s) => { s.fill("k", 3); for (const [v, w] of [[13.8, 3.6], [15.8, 3.3], [17.8, 2.8]]) { s.plate([[11.5 - w, v - 0.8], [11.5 + w, v - 0.8], [11.2 + w, v + 0.8], [11.8 - w, v + 0.8]], "t", { face: 4, bevel: 0.6 }); s.dots("i4", [Math.floor(11.8 - w) + 0.5, v], [Math.floor(10.8 + w) + 0.5, v]); } s.oval(11.6, 15.6, 1.3, 1.5, "g"); s.dot(11.5, 15.5, "g6"); s.belt("i"); },
+  hang: (s) => { s.tassets("t", 24.6); s.stroke([[7.5, 23.5], [9.5, 23.5]], "i4"); s.stroke([[12.5, 23.5], [13.5, 23.5]], "i4"); },
+  shoulder: (s) => { for (const [v, r] of [[16.4, 2.4], [14.6, 3], [12.6, 3.2]]) { s.oval(5, v, r, 2, "t"); s.stroke([[5 - r + 0.8, v + 1], [5 + r - 0.8, v + 1]], "i4"); } s.dot(4.5, 11.5, "g5"); s.spike([3, 12], [0.6, 8.6], 0.9, "i"); },
+  far: (s) => { for (const v of [15.8, 13.8]) { s.oval(15.4, v, 1.9, 1.5, "t"); s.stroke([[14.5, v + 0.8], [16.5, v + 0.8]], "i3"); } },
+  arm: [[0.4, "k", { t: [5, 4, 2] }], [0.5, "g", { t: [4, 3, 2] }], [0.6, "t", { t: [5, 4, 2] }], [0.78, "i", { wide: 1 }], [1, "t", { t: [5, 4, 2] }]],
+  legs: [[0.32, "t", { t: [4, 3, 2] }], [0.5, "i", { wide: "front", t: [5, 4, 2] }], [0.58, "g", { t: [4, 3, 2] }], [0.86, "t", { t: [5, 4, 2], wide: "both" }], [1, "i", { t: [5, 4, 2] }]],
+  behind: (s, sw, f) => { const k = sw(0.8) * 0.7, L = (f * 5) % 3; s.plate([[4.6, 18], [6.6, 18], [6 + k * 0.4, 25 + L], [4.8 + k * 0.4, 23 + L]], "g", { face: 4, bevel: 0.4 }); s.plate([[7.4, 11.4], [3.4, 10.6], [-0.2 + k, 14.4], [-0.4 + k, 19.6], [2 + k, 23.6], [4.4, 18.6]], "t", { face: 4, bevel: 1.1 }); s.stroke([[5.5, 12.5], [2.5 + k, 15.5], [1.5 + k, 21.5]], "i4"); s.stroke([[3.5, 12.5], [0.5 + k, 17.5]], "t5"); s.plate([[8.4, 13], [6, 14], [5, 19], [7, 23], [8.4, 20]], "t", { face: 3, bevel: 0.8 }); },
+});

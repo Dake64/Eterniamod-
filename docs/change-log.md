@@ -17,6 +17,20 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-25 - Las 48 armaduras dibujadas otra vez (D-080)
+
+- **Objetivo:** el dueño: "quuiero que mejores los sprites de las armaduras"; "guarda el commit y sigue con las armaduras".
+- **Archivos principales:** `tools/armor-forge.js` (nuevo: piezas con volumen, telas, brazos, piernas, falda y espalda), los 48
+  de `tools/armor-sets/`, `tools/armor-kit.js` y `tools/gen_armor_sets.js`; sus PNG en `Content/Items/Armor` y la copia de
+  iconos en `docs/armor-reference`.
+- **Cambios:** cada set tiene un casco con contorno propio, tres materiales y algo en la espalda que se mueve al andar
+  (hoja `_Back` en 47 de 48; antes 11). El icono de las faldas de mago ya parece una falda. Ningún número ni bono cambia.
+- **Pruebas:** ninguna regla cambió. Las hojas `_Glow` viejas de 11 piezas habrían quedado encima del dibujo nuevo: esas piezas
+  tienen ahora su propia luz, así que no hubo que borrar nada.
+- **Verificación:** compila; 231/231 pruebas; vistas puestas (de pie, salto, golpe, andando, de noche) en la vista previa. **No
+  probado en el juego.**
+- **Pendientes:** `PENDIENTES_Y_RIESGOS.md` ("Las 48 armaduras, segunda vuelta"): sobre todo, con alas puestas.
+
 ## 2026-12-25 - Prototype-01, segunda vuelta: cuerpo con articulaciones, series y ataques nuevos (D-079)
 
 - **Objetivo:** el dueño: "primero que todo mejora el boss prototipo 1, en cuestion de patron de ataques y diseño y todo".

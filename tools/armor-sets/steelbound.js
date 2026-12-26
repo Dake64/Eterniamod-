@@ -1,68 +1,32 @@
 // tools/armor-sets/steelbound.js -- Steelbound, the Warrior's pre-Hardmode set (the Fighter's and the
-// Guardian's first rung). Redrawn 2026-12-16 as its own set (D-067).
+// Guardian's first rung).
+// Its own set since D-067; drawn a second time with armor-forge.js on 2026-12-25.
 //
-// "Riveted iron, leather straps": a riveted iron kettle hat with a wide brim and a leather band
-// over a leather coif that hides the hair; a leather jerkin with an iron breastplate held by gold rivets, a buckled
-// belt and a riveted leather skirt; a round riveted pauldron over a strap; leather sleeves with an
-// iron bracer and riveted iron gauntlets; leather trousers into iron-shod boots.
+// Riveted iron, leather straps: a soldier's kit. A wide iron kettle hat with a ridge and a riveted brim
+// over a leather coif, the face bare; an iron plate riveted over a leather jerkin; a round iron
+// pauldron on a strap; a bedroll tied across the back; a riveted leather skirt; iron-shod boots.
 "use strict";
-const K = require("../armor-kit.js");
+const A = require("../armor-forge.js");
 
-const palette = {
-  o: K.ink("4A3524"),
-  ...K.ramp("6E6A66", "12345"),
-  ...K.ramp("8A5030", "kbB"),
-  ...K.ramp("D8A030", "aAr"),
-};
+const pal = A.palette({ i: A.mat("2C3040", "7C8494", "E6E8E4"), l: A.mat("3A1E18", "8A5230", "D89C5C"), b: A.mat("3C2C20", "A08058", "E8CC98"), y: "FFD070", k: A.mat("1C1418", "3A2824", "6A4C3C") });
 
-const HELM = K.art({
-  2: [7, "oooo"],
-  3: [5, "oo4554oo"],
-  4: [4, "o3455555o"],
-  5: [4, "o2r34443r2o"],
-  6: [3, "okbbBBBBBbbko"],
-  7: [1, "oo45555555554oo"],
-  8: [2, "oo1222222221oo"],
-  9: [3, "okbbbbbo"],
-  10: [3, "okbbBbo"],
-  11: [3, "okkbbo"],
-  12: [4, "okkbo"],
-  13: [5, "ooo"],
-});
-
-const TORSO = K.art({
-  13: [[6, "oo"], [13, "o"]],
-  14: [6, "obB4554bo"],
-  15: [6, "obb4r54Bo"],
-  16: [6, "obb3443bo"],
-  17: [6, "obb3r3bo"],
-  18: [6, "oBbArAbo"],
-  19: [6, "obBbbBbo"],
-  20: [6, "obbbbbko"],
-});
-const SKIRT = K.art({
-  21: [8, "obrbbo"],
-  22: [8, "obbbko"],
-  23: [8, "oooooo"],
-});
-
-const PAULDRON = K.art({
-  12: [4, "oooo"],
-  13: [3, "o4554o"],
-  14: [2, "o34r543o"],
-  15: [2, "o233332o"],
-  16: [3, "obbbbo"],
-  17: [4, "oooo"],
-});
-
-module.exports = {
-  name: "Steelbound",
+module.exports = A.set({
+  name: "Steelbound", main: "8A5030", accent: "D8A030",
   helmItem: "SteelboundHelm", bodyItem: "SteelboundChest", legsItem: "SteelboundGreaves",
-  main: "8A5030", accent: "D8A030",
-  palette,
-  helm: () => HELM,
-  torso: (m) => K.stampTorso(m, TORSO, SKIRT),
-  shoulder: () => PAULDRON,
-  arm: (a, h) => K.limb(a, h, ["B", "b", "k"], [[0.4, ["5", "4", "3"]], [0.55, "r"], [1.01, ["4", "3", "2"]]]),
-  legs: (m, l) => K.greaves(m, l, { shin: ["B", "b", "k"], boot: ["4", "3", "2"], knee: "5", toe: "r" }),
-};
+  pal,
+  helm: (s) => {
+    s.oval(9.6, 9.8, 4.7, 5.2, "l"); s.face(7.8, 8, 16, 15.4);
+    s.stroke([[6.5, 10.5], [6.5, 12.5]], "l2");
+    s.oval(9.4, 5.4, 4.8, 4.4, "i"); s.stroke([[9.5, 1.5], [9.5, 5.5]], "i5"); s.stroke([[10.5, 2.5], [10.5, 5.5]], "i2");
+    s.tube([[5, 6], [13.6, 6]], 0.6, "l");
+    s.plate([[1.2, 8.6], [4.6, 6.2], [14.4, 6.2], [17.6, 8.6], [14, 8.2], [5, 8.2]], "i", { face: 4, bevel: 0.6 });
+    s.dots("i6", [4.5, 7.5], [8.5, 7.5], [12.5, 7.5]);
+  },
+  torso: (s) => { s.fill("l", 3); s.chest("i", 3); s.dots("y", [9.5, 14.5], [13.5, 14.5], [11.5, 17.5]); s.belt("k"); },
+  hang: (s) => { for (const [u, t] of [[7, 3], [9.6, 4], [12.2, 4]]) s.plate([[u, 20.4], [u + 2.4, 20.4], [u + 2.1, 24.2], [u + 0.3, 24.2]], "l", { face: t, bevel: 0.7 }); s.dots("y", [8.5, 23.5], [10.5, 23.5], [13.5, 23.5]); s.dot(11.5, 19.5, "y"); },
+  shoulder: (s) => { s.oval(4.9, 14, 3.1, 2.9, "i"); s.tube([[2.2, 16.2], [5, 17.2], [7.6, 16]], 0.6, "l"); s.dots("y", [3.5, 14.5], [6.5, 14.5]); },
+  far: (s) => { s.oval(15, 14.8, 1.8, 1.7, "i"); },
+  arm: [[0.44, "l", { t: [5, 4, 2] }], [0.72, "i", { wide: 1 }], [1, "i", { t: [4, 3, 2] }]],
+  legs: [[0.36, "k", { t: [5, 4, 2] }], [0.52, "l", { wide: "front", t: [5, 4, 2] }], [0.8, "l", { t: [4, 3, 2] }], [1, "i", { t: [5, 3, 2] }]],
+  behind: (s, sw) => { s.tube([[1.4, 15.4 + sw(0.2) * 0.4], [9, 12.6]], 2.1, "b"); s.stroke([[3.5, 13], [3.5, 17]], "k3"); s.stroke([[6.5, 12], [6.5, 16]], "k3"); s.dots("b2", [1.5, 15.5]); },
+});

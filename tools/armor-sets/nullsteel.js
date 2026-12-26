@@ -1,71 +1,32 @@
 // tools/armor-sets/nullsteel.js -- the Nullsteel set, tier 5 soul-metal (after the mechanical bosses).
-// Redrawn 2026-12-16 as its own set (D-067).
+// Its own set since D-067; drawn a second time with armor-forge.js on 2026-12-25.
 //
-// "Steel of the void with aged brass; the violet crack is the only living thing": a smooth closed
-// helm split from crown to visor by a glowing crack, a brass blade swept back, a violet visor slit
-// in a brass rim, a brass chin; a void cuirass under a brass collar, cracked open across the chest,
-// a brass belt with a violet stone, brass-edged faulds; a rounded pauldron with a slit of light;
-// brass cuffs; greaves with brass knees and a violet seam down the shin.
+// Steel of the void with aged brass: a smooth closed helm split from crown to visor by a glowing
+// crack, a tall brass blade for a crest; a void cuirass cracked open across the chest; pauldrons
+// of folded void plate edged in brass, a slit of light in each; and shards of broken steel that hang
+// in the air behind the back, held by the same violet light.
 "use strict";
-const K = require("../armor-kit.js");
+const A = require("../armor-forge.js");
 
-const palette = {
-  o: K.ink("3A2A58", 0.06),
-  ...K.ramp("3A2A58", "12345", { mid: 1 }),
-  ...K.ramp("9A7A3A", "aAY"),
-  v: [120, 50, 190], V: [176, 96, 255], W: [228, 200, 255],
-};
+const pal = A.palette({ n: A.mat("120C28", "443470", "A48CD8"), g: A.mat("4C2C18", "B88844", "F8E4A0"), v: A.mat("5C18B0", "B454FF", "F0C8FF"), k: A.mat("0A0618", "1E1438", "3C2C60"), W: "FFFFFF" });
 
-const HELM = K.art({
-  1: [1, "oo"],
-  2: [1, "oAoo"],
-  3: [2, "oYAAoooooo"],
-  4: [4, "oaA455v43o"],
-  5: [4, "o34555v5543o"],
-  6: [3, "o23455v44432o"],
-  7: [3, "o123444v4443o"],
-  8: [3, "o123344vaAAAo"],
-  9: [3, "o1223333VWWVo"],
-  10: [3, "o1222333aaaao"],
-  11: [3, "o1122233332o"],
-  12: [4, "o11222332o"],
-  13: [5, "o111aa1o"],
-  14: [6, "oooooo"],
-});
-
-const TORSO = K.art({
-  13: [[6, "oo"], [13, "o"]],
-  14: [6, "oaAAAa43o"],
-  15: [6, "o23445V3o"],
-  16: [6, "o234VW43o"],
-  17: [6, "o23V332o"],
-  18: [6, "oaAAVAao"],
-  19: [6, "o122332o"],
-  20: [6, "o112221o"],
-});
-const FAULDS = K.art({
-  21: [8, "o2aa2o"],
-  22: [9, "oooo"],
-});
-
-const PAULDRON = K.art({
-  11: [4, "oooo"],
-  12: [3, "o4554o"],
-  13: [2, "o345543o"],
-  14: [2, "o234V32o"],
-  15: [2, "oaaAAaao"],
-  16: [3, "oooooo"],
-});
-
-module.exports = {
-  name: "Nullsteel",
+module.exports = A.set({
+  name: "Nullsteel", main: "3A2A58", accent: "B060FF",
   helmItem: "NullsteelHelm", bodyItem: "NullsteelChest", legsItem: "NullsteelGreaves",
-  main: "3A2A58", accent: "B060FF",
-  palette,
-  glow: "vVW", // what shines in the dark (the _Glow sheets)
-  helm: () => HELM,
-  torso: (m) => K.stampTorso(m, TORSO, FAULDS),
-  shoulder: () => PAULDRON,
-  arm: (a, h) => K.limb(a, h, ["4", "3", "2"], [[0.3, ["Y", "A", "a"]], [1.01, ["4", "3", "2"]]]),
-  legs: (m, l) => K.greaves(m, l, { shin: ["4", "3", "2"], boot: ["2", "1", "1"], knee: "A", shinLine: "V", toe: "a" }),
-};
+  pal,
+  glow: "vW", bare: "vW",
+  helm: (s) => {
+    s.plate([[12.6, 5.4], [9.6, 2.4], [5, 0.4], [-0.4, -0.6], [2.6, 2.6], [5.4, 6.4]], "g", { face: 4, bevel: 0.7 }); s.stroke([[3.5, 1.5], [10.5, 4.5]], "g2");
+    s.plate([[7.2, 4.6], [11.6, 4.2], [14.8, 7.6], [15, 11.4], [12.4, 15.4], [7.6, 14.8], [4.8, 11.6], [5, 7.4]], "n", { bevel: 1.2, face: ({ u }) => "n" + (u < 9 ? 4 : 3) });
+    s.stroke([[9.5, 5], [10.5, 6.5], [9.5, 7.5], [10.5, 9]], "v4");
+    s.plate([[8.4, 9.2], [15.2, 8.8], [15, 11.8], [8.8, 12]], "g", { face: 3, bevel: 0.5 }); s.plate([[9.2, 9.8], [15, 9.6], [15, 11.2], [9.4, 11.2]], "k", { face: 1, bevel: 0 }); s.stroke([[10.5, 10.5], [14, 10.5]], "v4"); s.dot(12.5, 10.5, "W");
+    s.plate([[10.6, 12.6], [13.6, 12.4], [12.4, 15.2], [11, 15]], "g", { face: 4, bevel: 0.6 });
+  },
+  torso: (s) => { s.fill("k", 3); s.chest("n"); s.stroke([[7.5, 13.5], [14.5, 13.5]], "g4"); s.stroke([[9.5, 14.5], [10.5, 16.5], [12.5, 15.5], [13.5, 17.5]], "v4"); s.dot(11.5, 16.5, "W"); s.belt("g"); s.dot(11.5, 19.5, "v5"); },
+  hang: (s) => { s.tassets("n", 24.4); s.stroke([[7.5, 23.5], [9.5, 23.5]], "g4"); s.stroke([[12.5, 23.5], [13.5, 23.5]], "g4"); },
+  shoulder: (s) => { s.plate([[2, 15], [7.8, 15], [7, 17.8], [3, 17.6]], "n", { face: 3, bevel: 0.7 }); s.plate([[0.6, 11], [5, 10.4], [8.6, 13], [8, 15.8], [2, 15.8]], "n", { face: 4, bevel: 1 }); s.tube([[1.4, 15.8], [8, 15.8]], 0.55, "g"); s.stroke([[3.5, 12.5], [6, 13.5]], "v4"); },
+  far: (s) => { s.plate([[13.8, 13], [18.4, 11.4], [17.4, 15.8], [13.8, 16]], "n", { face: 3, bevel: 0.9 }); s.stroke([[14, 15.5], [17, 15.5]], "g3"); },
+  arm: [[0.42, "n", { t: [5, 4, 2] }], [0.54, "g", { t: [5, 4, 2], wide: 1 }], [0.8, "n", { wide: 1, t: [5, 4, 2] }], [1, "k", { t: [5, 4, 3] }]],
+  legs: [[0.32, "n", { t: [4, 3, 2] }], [0.52, "g", { wide: "front" }], [0.72, "v", { t: [5, 4, 3] }], [0.84, "n", { t: [5, 4, 2] }], [1, "g", { t: [4, 3, 2] }]],
+  behind: (s, sw) => { [[1.6, 7.4, 1.4, 3], [2.2, 21.4, 1.9, 3.6], [5.2, 25, 1.2, 2.4]].forEach(([u, v, a, b], i) => { const x = u + sw(i / 5) * 0.8, y = v + (i % 2 ? 1 : -1) * sw(0.9) * 0.5; s.plate([[x, y - b], [x + a, y], [x - 0.2, y + b], [x - a, y + 0.4]], "n", { face: 4, bevel: 0.5 }); s.dot(x, y, "v4"); }); },
+});

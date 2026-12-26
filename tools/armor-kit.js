@@ -370,6 +370,7 @@ function icon(c, pal) {
 // The cells of the composite body sheet the game reads, and who fills them.
 const TORSO_CELLS = [[0, 0], [1, 0], [0, 2], [1, 2]];
 const SHOULDER_CELLS = [[0, 1], [0, 3]];
+const BACK_SHOULDER_CELLS = [[1, 1], [1, 3]];   // drawn first of all, behind the back arm (PlayerDrawLayers, 1.4.4.9)
 const ARM_CELLS = [];
 for (let r = 0; r < 4; r++) for (let col = 2; col <= 8; col++) ARM_CELLS.push([col, r]);
 
@@ -385,9 +386,9 @@ const PAIR = (() => {
 // A robe's leggings icon: the skirt flaring to the hem, the feet under it (a set with robe: true).
 const ROBE = (() => {
   const m = new Uint8Array(W * H);
-  const span = [[2, 9], [2, 9], [1, 10], [1, 10], [1, 10], [0, 11], [0, 11], [0, 11], [0, 11]];
+  const span = [[5, 10], [5, 10], [4, 11], [4, 11], [3, 12], [3, 12], [2, 13], [2, 13], [2, 13], [2, 13]];   // a waist, then the flare
   for (let y = 0; y < span.length; y++) for (let x = span[y][0]; x <= span[y][1]; x++) m[y * W + x] = 1;
-  for (const x of [1, 2, 3, 8, 9, 10]) m[span.length * W + x] = 1;
+  for (const x of [4, 5, 6, 10, 11, 12]) m[span.length * W + x] = 1;
   return m;
 })();
 const NO_LUM = new Float32Array(W * H).fill(-1);
@@ -408,6 +409,11 @@ function build(set) {
   }
   for (const [cx, cy] of SHOULDER_CELLS) {
     const c = set.shoulder([cx, cy]);
+    frames.cells[`${cx},${cy}`] = c;
+    blit(body, c, cx * 40, cy * 56, set.palette);
+  }
+  if (set.backShoulder) for (const [cx, cy] of BACK_SHOULDER_CELLS) {
+    const c = set.backShoulder([cx, cy]);
     frames.cells[`${cx},${cy}`] = c;
     blit(body, c, cx * 40, cy * 56, set.palette);
   }
@@ -440,7 +446,8 @@ function build(set) {
   // the piece in, so the light keeps shining in the dark. A sheet with nothing lit is left out.
   const glow = {};
   if (set.glow) {
-    const shines = (k) => k && set.glow.includes(k);
+    // a key of two letters is a material's tone (armor-forge.js): "g4" shines with "g", its outline "g0" does not
+    const shines = (k) => k && set.glow.includes(k[0]) && k[1] !== "0";
     const lit = (c) => c.map((k) => (shines(k) ? k : ""));
     const any = (cs) => cs.some((c) => c.some(shines));
     const sheetOf = (cs, w) => { const b = new P.Buf(w, 1120); cs.forEach((c, f) => blit(b, lit(c), 0, f * 56, set.palette)); return b; };
@@ -454,7 +461,7 @@ function build(set) {
     }
   }
   // icons: the pieces as worn in frame 0 (the chest with its back arm, front arm and shoulder)
-  const chestWorn = over(frames.cells["8,0"], frames.cells["0,0"], frames.cells["2,0"], frames.cells["0,1"]);
+  const chestWorn = over(frames.cells["1,1"] || canvas(), frames.cells["8,0"], frames.cells["0,0"], frames.cells["2,0"], frames.cells["0,1"]);
   return {
     head, body, legs, back, frames, glow,
     icons: { head: icon(frames.head[0], set.palette), body: icon(chestWorn, set.palette), legs: icon(set.legs(set.robe ? ROBE : PAIR, NO_LUM, -1), set.palette) },

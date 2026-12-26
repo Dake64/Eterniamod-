@@ -1,79 +1,33 @@
 // tools/armor-sets/revenite.js -- the Revenite set, tier 3 soul-metal (the last before Hellstone).
-// Redrawn 2026-12-16 as its own set (D-067).
-// "A mineral that closes over the body like a carapace, with bone fixings; green with red seams."
-// A beetle-shell dome with a thick bone horn swept back from the crown, a red compound eye with a
-// glint, a bone mandible hooking forward under it and a pointed neck guard (the first helm, a tall
-// box with a thin horn on its front corner, read as a bucket: redrawn the same day, 2026-12-16);
-// a carapace chest held by bone ribs with red seams glowing between them, two shell flaps over
-// the hips; a shell pauldron with a bone spike; chitin arms, a red seam at the wrist, bone
-// knuckles; segmented greaves, a red seam at the knee, bone toe caps.
+// Its own set since D-067; drawn a second time with armor-forge.js on 2026-12-25.
+//
+// A mineral that closes over the body like a carapace, with bone fixings: a beetle-shell dome with a
+// great bone horn swept back, a red compound eye and a bone mandible hooked forward; a chest of green
+// shell held by ribs of bone, red seams glowing between them; folded wing cases down the back, split
+// by a line of red light; claws of bone.
 "use strict";
-const K = require("../armor-kit.js");
+const A = require("../armor-forge.js");
 
-const palette = {
-  o: [14, 26, 22],
-  1: [24, 52, 46], 2: [34, 82, 60], 3: [46, 106, 68], 4: [92, 150, 76], 5: [170, 204, 110], // green: teal shadows -> yellow-green light
-  b: [120, 108, 84], B: [168, 152, 120], C: [222, 208, 176],                                // bone
-  r: [130, 28, 32], R: [196, 56, 56], Q: [255, 130, 110],                                   // the red seams
-};
+const pal = A.palette({ e: A.mat("08301C", "2C9448", "A8F078"), b: A.mat("5A4434", "D4BC90", "FFFBE0"), k: A.mat("04180E", "124028", "2C6C40"), R: "FF4034", Q: "FFC8A0" });
 
-const HELM = K.rows({
-  1: "....oo..............",
-  2: "...oCBo.............",
-  3: "....oCBo.ooooo......",
-  4: ".....oBbo45554o.....",
-  5: "......o34555443o....",
-  6: ".....o234554433o....",
-  7: ".....o2333444445o...",
-  8: ".....o12233oQRRo....",
-  9: ".....o11223oRRro....",
-  10: ".....o112221bBo.....",
-  11: "....o21122obBCo.....",
-  12: "...o321o111obBCCo...",
-  13: "....o21o2111oooo....",
-  14: ".....oo.oooo........",
-});
-
-const TORSO = K.rows({
-  13: "......oo.....o......",
-  14: "......o1oC455Co.....",
-  15: "......o12455R3o.....",
-  16: "......o12344Q3o.....",
-  17: "......o1233R2o......",
-  18: "......o12o2r2o......",
-  19: "......o12oBCbo......",
-  20: "......oo1o121o......",
-});
-const FLAPS = K.rows({
-  21: "........o23o32o.....",
-  22: ".........oo.oo......",
-});
-const torso = (m) => K.stampTorso(m, TORSO, FLAPS);
-
-const PAULDRON = K.rows({
-  10: "...o................",
-  11: "...oCo..............",
-  12: "....oBooo...........",
-  13: "...o4554o...........",
-  14: "...o3443o...........",
-  15: "...o2RR2o...........",
-  16: "....o11o............",
-  17: ".....oo.............",
-});
-
-const arm = (armM, handM) => K.limb(armM, handM, ["5", "4", "3"], [[0.4, ["4", "3", "2"]], [0.6, "R"], [1.01, ["C", "B", "b"]]]);
-
-const legs = (m, copperLum) => K.greaves(m, copperLum, { shin: ["5", "3", "2"], boot: ["2", "1", "1"], toe: "B", knee: "R" });
-
-module.exports = {
-  name: "Revenite",
+module.exports = A.set({
+  name: "Revenite", main: "2E6A44", accent: "C43838",
   helmItem: "ReveniteHelm", bodyItem: "ReveniteChest", legsItem: "ReveniteGreaves",
-  main: "2E6A44", accent: "C43838",
-  palette,
-  glow: "RQ", // what shines in the dark (the _Glow sheets)
-  helm: () => HELM,
-  torso,
-  shoulder: () => PAULDRON,
-  arm,
-  legs,
-};
+  pal,
+  glow: "RQ", bare: "RQ",
+  helm: (s) => {
+    s.oval(9.4, 9, 5, 5.2, "e"); s.stroke([[7.5, 4.5], [6.5, 8.5]], "e2"); s.stroke([[10.5, 4.5], [11.5, 6.5]], "e2");
+    s.plate([[5.6, 9], [9, 11], [7.4, 15], [4.4, 14.8], [3.6, 12]], "e", { face: 3, bevel: 0.9 });
+    s.plate([[8.4, 11.6], [14.4, 11.6], [13, 14.8], [9.4, 14.8]], "k", { face: 3, bevel: 0.7 });
+    s.oval(12.2, 9.8, 2.2, 2, () => "R"); s.dots("Q", [11.5, 8.5], [12.5, 9.5]); s.stroke([[10.5, 11], [13.5, 11]], "k1");
+    s.horn([[12.4, 13.4], [16, 13.4], [17.2, 10.8]], 0.9, "b");
+    s.horn([[10.4, 5.4], [6, 4.6], [2.4, 2.4], [1.2, -0.8]], 1.35, "b"); s.dots("b2", [7.5, 5.5], [5.5, 4.5]);
+  },
+  torso: (s) => { s.fill("e", 3); s.chest("e"); s.stroke([[11.5, 13.5], [11.5, 18.5]], "R"); for (const v of [14.5, 16.5, 18.5]) { s.stroke([[8.5, v], [10.5, v]], "b5"); s.stroke([[12.5, v], [14.5, v]], "b5"); } s.dots("Q", [11.5, 15.5]); },
+  hang: (s) => { s.belt("b", 20); s.tassets("e", 24.6); s.dots("e5", [8.5, 21.5], [12.5, 21.5]); },
+  shoulder: (s) => { s.spike([3.6, 13], [0.8, 8.8], 1.2, "b"); s.oval(4.9, 14.4, 3.2, 2.9, "e"); s.stroke([[2.5, 15.5], [7, 15.5]], "e2"); s.stroke([[4.5, 12.5], [4.5, 14.5]], "R"); },
+  far: (s) => { s.spike([15.2, 13.8], [18.2, 10.2], 0.9, "b", 3); s.oval(15.2, 14.9, 1.8, 1.6, "e"); },
+  arm: [[0.48, "k", { t: [5, 4, 3] }], [0.56, "R", { t: ["", "", ""] }], [0.8, "e", { wide: 1 }], [1, "b", { t: [5, 4, 2] }]],
+  legs: [[0.34, "e", { t: [4, 3, 2] }], [0.5, "b", { wide: "front" }], [0.6, "R", { t: ["", "", ""] }], [0.84, "e", { t: [5, 4, 2], wide: "both" }], [1, "b", { t: [5, 4, 2] }]],
+  behind: (s, sw) => { const k = sw(0.7) * 0.6; s.plate([[8.6, 12.6], [4.4, 13], [1.4 + k * 0.4, 17], [1.2 + k, 22], [4 + k, 26], [7, 22]], "e", { face: ({ u, v }) => "e" + (Math.floor(v) % 3 ? 4 : 3), bevel: 1.1 }); s.stroke([[5.5, 14], [4.5 + k, 24]], "R"); s.stroke([[4.5, 14], [3.5 + k, 23]], "e2"); },
+});

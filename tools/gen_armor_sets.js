@@ -61,10 +61,11 @@ const NIGHT = 0.22;
 function frame(built, pal, f, arm, night) {
   const b = new P.Buf(K.W, K.H), dy = K.bob(f), cell = (n, cx, cy, t) => K.pixels(n, cx * 40, cy * 56, t);
   const keys = (built && built.glowKeys) || "";
-  if (night) pal = Object.fromEntries(Object.entries(pal).map(([k, c]) => [k, keys.includes(k) ? c : c.map((v) => v * NIGHT)]));
+  if (night) pal = Object.fromEntries(Object.entries(pal).map(([k, c]) => [k, keys.includes(k[0]) && k[1] !== "0" ? c : c.map((v) => v * NIGHT)]));
   const skin = (cells, ox, oy) => paint(b, night ? cells.map((c) => c && c.map((v) => v * NIGHT)) : cells, ox, oy);
   if (built && built.frames.cape) paintSet(b, built.frames.cape[f], pal, 0);
   skin(cell("Player_0_7", 8, 0, SKIN), 0, dy); skin(cell("Player_0_9", 8, 0, SKIN), 0, dy);
+  if (built && built.frames.cells["1,1"]) paintSet(b, built.frames.cells["1,1"], pal, dy);
   if (built) paintSet(b, built.frames.cells["8,0"], pal, dy);
   skin(K.pixels("Player_0_10", 0, f * 56, PANTS), 0, 0);
   if (built) paintSet(b, built.frames.legs[f], pal, 0);
@@ -94,7 +95,7 @@ function todayFrame(set) {
   const b = new P.Buf(K.W, K.H);
   if (bk) paint(b, bk.at(0, 0), 0, 0);
   b.sprite(frame(null, null, 0, [2, 0]), 0, 0);
-  for (const part of [bd.at(8, 0), l.at(0, 0), bd.at(0, 0), h.at(0, 0), bd.at(2, 0), bd.at(0, 1)]) paint(b, part, 0, 0);
+  for (const part of [bd.at(1, 1), bd.at(8, 0), l.at(0, 0), bd.at(0, 0), h.at(0, 0), bd.at(2, 0), bd.at(0, 1)]) paint(b, part, 0, 0);
   return b;
 }
 
