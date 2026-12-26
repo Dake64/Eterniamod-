@@ -28,8 +28,8 @@ disparas tú**. Tu identidad es: **desplegar la flota → recoger la chatarra �
 - **Tres niveles** (§7): el traje; tras Plantera tu segundo tipo de dron se suma como **torreta en
   el hombro**; tras Moon Lord, **todos** tus tipos de dron.
 - **Los drones** (§11): siete kits que se fabrican con piezas tech (nunca se encuentran hechos).
-- Al promover ganas **+12 % de daño de invocación** y **+5 de defensa**; tu rama del árbol te da
-  **4 huecos de invocación más** (solo a ti).
+- Al promover ganas **+1 hueco de invocación**, **+12 % de daño de invocación** y **+5 de
+  defensa**; tu rama del árbol te da **4 huecos más** (solo a ti).
 - Lo verás todo: sobre tu cabeza, **SCRAP** con su barra; llena, **ASSEMBLE - READY**; mientras
   la Q descansa, **rest 12s**; con el traje puesto, **PLATES** con el traje y los segundos (por
   ejemplo **Tesla +2 8s**: un traje Tesla con dos torretas al que le quedan 8 s).
@@ -188,7 +188,7 @@ sirven a **cualquier clase**:
 | Desde el principio | **Soulstone** | 10 | +2% de crítico / +2% de daño / +5% de velocidad al moverte | +6% de daño para la clase de tu Alma | 33 Soulstone Bar |
 | Desde el principio | **Animite** | 16 | +4% de crítico / +4% de daño / +8% de velocidad al moverte | +10% de daño para la clase de tu Alma y +2 de defensa | el set Soulstone + 27 Animite Bar |
 | Bioma maligno, jungla e Inframundo | **Revenite** | 22 | +6% de crítico / +6% de daño / +10% de velocidad al moverte | +14% de daño y +5% de crítico para la clase de tu Alma, y +4 de defensa | el set Animite + 33 Revenite Bar |
-| Bioma maligno, jungla e Inframundo | **Packmaster's** | 14 | +1 invocación / +10% de daño de invocación / +5% de daño de invocación y +8% de velocidad al moverte | +2 invocaciones, y las marcas de tu látigo muerden más | 36 Bee Wax + 20 Leather |
+| Bioma maligno, jungla e Inframundo | **Packmaster's** | 14 | +1 invocación / +10% de daño de invocación / +5% de daño de invocación y +8% de velocidad al moverte | +1 invocación, y las marcas de tu látigo muerden más | 36 Bee Wax + 20 Leather |
 | Inicio del hardmode | **Salvager's** | 22 | +1 invocación y +6% de daño de invocación / +1 invocación y +8% de daño de invocación / +6% de velocidad de látigo y +8% de velocidad al moverte | La chatarra llena la barra un 25% más rápido, y vuela hacia ti desde un 50% más lejos | el set Packmaster's + 25 Adamantite/Titanium Bar + 30 Damaged Circuit + 20 Soul of Night |
 | Inicio del hardmode | **Wraithite** | 36 | +6% de crítico / +7% de daño / +3% de crítico y +10% de velocidad al moverte | +16% de daño para la clase de tu Alma y +4 de defensa | 48 Wraithite Bar |
 | Inicio del hardmode | **Aetherium** | 46 | +8% de crítico / +9% de daño / +4% de daño y +12% de velocidad al moverte | +22% de daño y +6% de crítico para la clase de tu Alma, y +6 de defensa | el set Wraithite + 33 Aetherium Bar |
@@ -219,6 +219,10 @@ Eternal Crown ──────────────────────
 
 > Los tres pactos de Invocador (el del Host, el de lo Salvaje y el de la Máquina) comparten la
 > Eternal Crown: ninguno se lleva con otro ni con la Corona.
+
+> **Cuántas invocaciones caben:** los accesorios de esta familia que dan invocaciones, y la Eternal
+> Crown, se llevan con el Pygmy Necklace, pero no con el Soul of the Pack, el Necromantic Scroll ni
+> el Papyrus Scarab: con clic derecho se cambia uno por el otro.
 
 ## 11. Armas por etapa — los drones
 
@@ -349,10 +353,10 @@ ti, **Whipclaw**) y el **Prototype Learning Module**, que da **+5 % de experienc
 | **Skeletron Prime** | Rail Drone Kit (125), Circuit Lash (37) | Salvager's (22) | Fusion Capacitor, Reactive Plating, Wings, Summoner Emblem | Marca la cabeza, no los brazos. Solo de noche |
 | **Prototype-02** | Rail Drone Kit (125), Nullsteel Lash (40) | Exoframe (34) | Fusion Capacitor, Reactive Plating, Avenger Emblem | Se despierta con el Awakened Soul Core, cuando han caído los 3 jefes mecánicos |
 | **Plantera** | Rail Drone Kit (125), Nullsteel Lash (40) | Exoframe (34) | Fusion Capacitor, Reactive Plating, Avenger Emblem, Charm of Myths | Cava una arena ancha en la jungla subterránea antes de romper el bulbo |
-| **Golem** | Missile Drone Kit (258), Rail Drone Kit (125) | Exoframe (34) | Assembly Core, Hercules Beetle, Necromantic Scroll | Casi no se mueve: tu manada trabaja y tú saltas sus puños |
-| **Duke Fishron / Empress of Light** | Missile Drone Kit (258), Rail Drone Kit (125) | Dreadnought (37) | Assembly Core, Papyrus Scarab, Master Ninja Gear | Duque: en la playa, corre en círculos. Emperatriz: solo de noche |
-| **Lunatic Cultist + Pillars** | Missile Drone Kit (258), Rail Drone Kit (125) | Dreadnought (37) | Assembly Core, Papyrus Scarab, Celestial Shell | Nunca marques a sus copias. Luego los 4 Pilares: mata a sus ejércitos para bajar los escudos |
-| **Moon Lord** | Missile Drone Kit (258), Rail Drone Kit (125) | Dreadnought (37) | Assembly Core, Papyrus Scarab, Ankh Shield | Marca cada ojo mientras está abierto: las manos, la cabeza y luego el núcleo |
+| **Golem** | Missile Drone Kit (258), Rail Drone Kit (125) | Exoframe (34) | Assembly Core, Hercules Beetle, Pygmy Necklace | Casi no se mueve: tu manada trabaja y tú saltas sus puños |
+| **Duke Fishron / Empress of Light** | Missile Drone Kit (258), Rail Drone Kit (125) | Dreadnought (37) | Assembly Core, Pygmy Necklace, Master Ninja Gear | Duque: en la playa, corre en círculos. Emperatriz: solo de noche |
+| **Lunatic Cultist + Pillars** | Missile Drone Kit (258), Rail Drone Kit (125) | Dreadnought (37) | Assembly Core, Pygmy Necklace, Celestial Shell | Nunca marques a sus copias. Luego los 4 Pilares: mata a sus ejércitos para bajar los escudos |
+| **Moon Lord** | Missile Drone Kit (258), Rail Drone Kit (125) | Dreadnought (37) | Assembly Core, Pygmy Necklace, Ankh Shield | Marca cada ojo mientras está abierto: las manos, la cabeza y luego el núcleo |
 | **After the Moon Lord** | Omega Drone Kit (143), Omega Lash (108) | Dreadnought (37) | Eternal Crown, Covenant of the Machine | La Luminite y los fragmentos de los Pilares hacen tus últimas piezas |
 
 **Cómo llamar a Prototype-02:** con el **Awakened Soul Core**. En hardmode lo vende el Eterno por 12

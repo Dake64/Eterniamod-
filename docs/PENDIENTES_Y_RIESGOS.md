@@ -8,6 +8,15 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P1 · Los huecos de invocación (D-087), sin mirar en el juego (2026-12-26).** Mirar, con un Invocador:
+  - con el Warlord's Banner (o el Wildheart Mantle, o el Assembly Core) puesto, clic derecho al Soul of the Pack: se cambian, no se suman. Lo
+    mismo con el Necromantic Scroll y el Papyrus Scarab. El Pygmy Necklace sí se suma;
+  - el set Packmaster completo da 2 huecos (antes 3), y pasar a Herald, Wildstalker o Salvager ya no quita ninguno;
+  - un Tech Summoner recién ascendido conserva el hueco que tenía de Invocador;
+  - un personaje que ya llevara dos juntos los conserva hasta que se quite uno: el juego solo lo mira al ponérselos.
+- **P2 · El Invocador sigue por encima de las demás subclases, según las simulaciones.** Con la Q bien usada tras Moon Lord, 24 638 de daño por
+  segundo; el Archer 10 682 y el Energy Gunner entre 8 386 y 9 777 (simulaciones distintas: orienta, no es exacto). Sin la Q, 12 432. No son
+  los huecos: es la Ascensión del tercer nivel (+98 %; en las etapas anteriores, entre +17 y +52 %). **Decide el dueño** si se baja, después de jugarlo.
 - **P1 · Los medidores y las aperturas de las subclases (D-086), sin mirar en el juego (2026-12-26).** Vistos solo en imágenes. Mirar:
   - el medidor a la izquierda del personaje: se lee a tu escala de interfaz, no tapa nada, y pasa a la derecha en el borde del mundo;
   - llenarlo, tenerlo listo (halo) y usar la Q: la apertura sale detrás del personaje y se va en menos de un segundo. La corona de la

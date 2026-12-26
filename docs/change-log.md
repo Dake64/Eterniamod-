@@ -17,6 +17,21 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-26 - Los huecos de invocación (D-087, después de subir la 0.12)
+
+- **Objetivo:** el dueño: "balancea los espacios de minions y aparte" (el mensaje llegó cortado: falta saber qué era lo otro).
+- **Causa:** lo que pega cada hueco estaba medido; cuántos huecos se juntan, no. Se podían llevar 7 / 10 / 11 / 14 / 15 / 18; vanilla, 4 / 5 / 5 / 8
+  / 8 / 9; las simulaciones usaban de 7 a 15.
+- **Cambios:** los accesorios de familia con huecos y la Eternal Crown no se llevan con el Soul of the Pack, el Necromantic Scroll ni el Papyrus
+  Scarab (`MinionSlotGlobalItem`, y su descripción lo dice); Packmaster completo, 2 huecos en vez de 3 (pasar al set de hardmode quitaba uno); el
+  Tech Summoner gana el +1 al ascender que ya tenían sus dos hermanas (ascender le quitaba el de la clase).
+- **Recetas:** Legion Standard, con Summoner Emblem en vez del Necromantic Scroll; Herald's Horn, con 8 Hallowed Bar en vez del Papyrus Scarab.
+  Esos dos objetos solo salen tras Plantera, y las otras dos familias tienen los suyos mucho antes.
+- **Ahora:** 6 / 8 / 9 / 11 / 13 / 15 las tres (el Advanced Summoner, 7 al principio de hardmode: le falta el segundo accesorio).
+- **Pruebas:** nueva `MinionSlotsSourceSmokeTest`; `HostFamily` cambiada porque cambiaron las dos recetas.
+- **Guías:** las tres del Invocador, en español y en inglés, con sus tablas e imágenes. No publicadas en Discord.
+- **Verificación:** compila; 238/238. **No visto en el juego.**
+
 ## 2026-12-26 - Un medidor y una apertura para cada subclase (D-086, después de subir la 0.12)
 
 - **Objetivo:** el dueño: "puedes mejorar visualmente las habilidades de las subclases asi como su barra de cargar que tienen algunas, me

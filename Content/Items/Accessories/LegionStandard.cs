@@ -6,10 +6,11 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Accessories
 {
-    // Hardmode: the Commander's Sigil raised on a standard with the Necromantic Scroll (HostFamily,
-    // D-052). What the sigil gave, the scroll's slot, and its own: the Ascension's echoes carry 10%
-    // more of the hit. Refuses the sigil it was forged from. (Until D-052 it made a FULL roster worth
-    // more -- the Legion bonus, gone with the Overclock.)
+    // Early Hardmode: the Commander's Sigil raised on a standard with the Summoner Emblem (HostFamily,
+    // D-052). What the sigil gave, a slot, and its own: the Ascension's echoes carry 10% more of the
+    // hit. Refuses the sigil it was forged from. (Until D-052 it made a FULL roster worth more -- the
+    // Legion bonus, gone with the Overclock. Until D-087 it asked for the Necromantic Scroll, which
+    // only drops after Plantera: its two sisters' first relics came a whole stage earlier.)
     public class LegionStandard : SummonerAccessory
     {
         public override string Texture => "ETERNIA/Content/Items/Accessories/LegionStandard";
@@ -37,7 +38,7 @@ namespace Eternia.Content.Items.Accessories
         {
             CreateRecipe()
                 .AddIngredient<CommandersSigil>(1)
-                .AddIngredient(ItemID.NecromanticScroll, 1)
+                .AddIngredient(ItemID.SummonerEmblem, 1)
                 .AddIngredient(ItemID.SoulofNight, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

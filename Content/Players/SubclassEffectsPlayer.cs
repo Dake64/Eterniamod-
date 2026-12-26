@@ -262,6 +262,10 @@ namespace Eternia.Content.Players
                 Player.GetDamage(DamageClass.Summon)
                     += 0.12f;
 
+                // Its own slot, as its two sisters have: without it a promotion took away the one the
+                // base Summoner had (D-087).
+                Player.maxMinions += 1;
+
                 Player.statDefense += 5;
             }
 

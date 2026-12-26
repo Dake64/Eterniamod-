@@ -146,7 +146,7 @@ serve **any class**:
 | From the start | **Soulstone** | 10 | +2% critical chance / +2% damage / +5% movement speed | +6% damage for your Soul's class | 33 Soulstone Bar |
 | From the start | **Animite** | 16 | +4% critical chance / +4% damage / +8% movement speed | +10% damage for your Soul's class, and +2 defense | the Soulstone set + 27 Animite Bar |
 | The evil biome, the jungle, the Underworld | **Revenite** | 22 | +6% critical chance / +6% damage / +10% movement speed | +14% damage and +5% crit for your Soul's class, and +4 defense | the Animite set + 33 Revenite Bar |
-| The evil biome, the jungle, the Underworld | **Packmaster's** | 14 | +1 minion / +10% summon damage / +5% summon damage and +8% movement speed | +2 minions, and your whip tags bite deeper | 36 Bee Wax + 20 Leather |
+| The evil biome, the jungle, the Underworld | **Packmaster's** | 14 | +1 minion / +10% summon damage / +5% summon damage and +8% movement speed | +1 minion, and your whip tags bite deeper | 36 Bee Wax + 20 Leather |
 | Early hardmode | **Herald** | 22 | +1 minion and +6% summon damage / +1 minion and +8% summon damage / +6% summon speed and +8% movement speed | Command fills 25% faster, and the foe you mark fills it one time more (x3, not x2) | the Packmaster's set + 25 Adamantite/Titanium Bar + 30 Silk + 20 Soul of Light |
 | Early hardmode | **Wraithite** | 36 | +6% critical chance / +7% damage / +3% crit and +10% movement speed | +16% damage for your Soul's class, and +4 defense | 48 Wraithite Bar |
 | Early hardmode | **Aetherium** | 46 | +8% critical chance / +9% damage / +4% damage and +12% movement speed | +22% damage and +6% crit for your Soul's class, and +6 defense | the Wraithite set + 33 Aetherium Bar |
@@ -167,8 +167,8 @@ Eternal Crown ──────────────────────
 | Accessory | What it does | Made of |
 |---|---|---|
 | **Commander's Sigil** | +5% summon damage. Advanced Summoner: Command fills 30% faster | 1 Shackle + 25 Bone + 8 Silver/Tungsten Bar |
-| **Legion Standard** | +1 minion and +5% summon damage. Advanced Summoner: Command fills 30% faster, and the Ascension's echoes carry 10% more of the hit | **Commander's Sigil** + 1 Necromantic Scroll + 8 Soul of Night |
-| **Herald's Horn** | +1 minion and +5% summon damage. Advanced Summoner: Command fills 30% faster, and the Ascension lasts 1 second longer | **Commander's Sigil** + 1 Papyrus Scarab + 10 Soul of Sight |
+| **Legion Standard** | +1 minion and +5% summon damage. Advanced Summoner: Command fills 30% faster, and the Ascension's echoes carry 10% more of the hit | **Commander's Sigil** + 1 Summoner Emblem + 8 Soul of Night |
+| **Herald's Horn** | +1 minion and +5% summon damage. Advanced Summoner: Command fills 30% faster, and the Ascension lasts 1 second longer | **Commander's Sigil** + 8 Hallowed Bar + 10 Soul of Sight |
 | **Warlord's Banner** | +2 minions and +5% summon damage. Advanced Summoner: Command fills 30% faster; the Ascension lasts 1 second longer and its echoes carry 10% more of the hit. After the Ascension, the key rests 2 seconds less | **Legion Standard** + **Herald's Horn** + 10 Ectoplasm |
 | **Covenant of the Host** | +19% summon damage and +4 minions. Advanced Summoner: Command fills 69% faster; the Ascension lasts 1 second longer, its summons hit 10% harder and its echoes carry 15% more of the hit; after it, the key rests 2 seconds less | **Warlord's Banner** + **Eternal Crown** + 8 Luminite Bar |
 | **Soul of the Pack** | For any Summoner. +6% summon damage, +1 minion | 8 Leather + 20 Bone + 2 Vine, or sold by the Eternal |
@@ -178,6 +178,10 @@ Eternal Crown ──────────────────────
 > The Legion Standard and the Herald's Horn can be worn together (two slots); the Warlord's Banner
 > joins them into one. The Herald's Horn used to be called the Overclock Governor: if you had it, you
 > keep it under the new name.
+
+> **How many minions fit:** the pieces of this family that give minions, and the Eternal Crown, are
+> worn with the Pygmy Necklace, but not with the Soul of the Pack, the Necromantic Scroll or the
+> Papyrus Scarab: a right click swaps one for the other.
 
 ## 10. Weapons by stage -- the legion
 
@@ -289,10 +293,10 @@ you, the **Whipclaw**) and the **Prototype Learning Module**, which gives **+5% 
 | **Skeletron Prime** | Sentinel Beacon (28), Fusion Lash (38) | Herald (22) | Commander's Sigil, Wings, Summoner Emblem | Mark the head, not the arms. Only at night |
 | **Prototype-02** | Sentinel Beacon (28), Nullsteel Lash (40) | Legion (34) | Commander's Sigil, Avenger Emblem | Woken with the Awakened Soul Core, once the 3 mechanical bosses are down |
 | **Plantera** | Sentinel Beacon (28), Nullsteel Lash (40) | Legion (34) | Commander's Sigil, Avenger Emblem, Charm of Myths | Dig a wide arena in the underground jungle before you break the bulb |
-| **Golem** | Phantom Reliquary (60), Nullsteel Lash (40) | Legion (34) | Warlord's Banner, Hercules Beetle, Necromantic Scroll | It barely moves: your pack does the work, you jump its fists |
-| **Duke Fishron / Empress of Light** | Phantom Reliquary (60), Nullsteel Lash (40) | Ascendant (37) | Warlord's Banner, Papyrus Scarab, Master Ninja Gear | Duke: on the beach, run in circles. Empress: only at night |
-| **Lunatic Cultist + Pillars** | Phantom Reliquary (60), Nullsteel Lash (40) | Ascendant (37) | Warlord's Banner, Papyrus Scarab, Celestial Shell | Never mark his copies. Then the 4 Pillars: kill their armies to drop the shields |
-| **Moon Lord** | Phantom Reliquary (60), Nullsteel Lash (40) | Ascendant (37) | Warlord's Banner, Papyrus Scarab, Ankh Shield | Mark each eye while it is open: the hands, the head, then the core |
+| **Golem** | Phantom Reliquary (60), Nullsteel Lash (40) | Legion (34) | Warlord's Banner, Hercules Beetle, Pygmy Necklace | It barely moves: your pack does the work, you jump its fists |
+| **Duke Fishron / Empress of Light** | Phantom Reliquary (60), Nullsteel Lash (40) | Ascendant (37) | Warlord's Banner, Pygmy Necklace, Master Ninja Gear | Duke: on the beach, run in circles. Empress: only at night |
+| **Lunatic Cultist + Pillars** | Phantom Reliquary (60), Nullsteel Lash (40) | Ascendant (37) | Warlord's Banner, Pygmy Necklace, Celestial Shell | Never mark his copies. Then the 4 Pillars: kill their armies to drop the shields |
+| **Moon Lord** | Phantom Reliquary (60), Nullsteel Lash (40) | Ascendant (37) | Warlord's Banner, Pygmy Necklace, Ankh Shield | Mark each eye while it is open: the hands, the head, then the core |
 | **After the Moon Lord** | Singularity Core (72), Legion Lash (100) | Ascendant (37) | Eternal Crown, Covenant of the Host | Luminite and the Pillars' fragments make your last pieces |
 
 **How to call Prototype-02:** with the **Awakened Soul Core**. In hardmode the Eternal sells it for

@@ -1177,7 +1177,7 @@ namespace Eternia.Content.UI
 
             private static string SubclassMinions(string sub) => sub switch
             {
-                "Beast Tamer" => "+1", "Advanced Summoner" => "+1", _ => "+0",
+                "Beast Tamer" => "+1", "Advanced Summoner" => "+1", "Tech Summoner" => "+1", _ => "+0",
             };
 
             private static float MilestoneDamage(string sub, int m) => m * (sub switch

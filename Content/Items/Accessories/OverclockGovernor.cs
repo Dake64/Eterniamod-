@@ -6,9 +6,10 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Accessories
 {
-    // Hardmode: THE HERALD'S HORN (HostFamily, D-052, step 4) -- the Commander's Sigil hung on a
-    // brass horn with the Papyrus Scarab. What the sigil gave, the scarab's slot, and its own: the
-    // Ascension lasts a second longer. Refuses the sigil it was forged from.
+    // After the mechanical bosses: THE HERALD'S HORN (HostFamily, D-052, step 4) -- the Commander's
+    // Sigil hung on a horn of hallowed brass. What the sigil gave, a slot, and its own: the Ascension
+    // lasts a second longer. Refuses the sigil it was forged from. (Until D-087 it asked for the
+    // Papyrus Scarab, which cannot be made before Plantera, though the souls are the mechanical ones.)
     // The class keeps its old name, OverclockGovernor, so the saves that hold one keep it; only its
     // name in the game changed (en-US.hjson). It lengthened the Overclock until the Ascension
     // replaced it.
@@ -39,7 +40,7 @@ namespace Eternia.Content.Items.Accessories
         {
             CreateRecipe()
                 .AddIngredient<CommandersSigil>(1)
-                .AddIngredient(ItemID.PapyrusScarab, 1)
+                .AddIngredient(ItemID.HallowedBar, 8)
                 .AddIngredient(ItemID.SoulofSight, 10)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

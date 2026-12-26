@@ -2,7 +2,15 @@
 
 Última actualización: **2026-12-26**. Se reescribe al final de cada sesión.
 
-## Lo último: un medidor y una apertura para cada subclase (2026-12-26, D-086)
+## Lo último: los huecos de invocación (2026-12-26, D-087)
+
+El dueño: "balancea los espacios de minions y aparte" (llegó cortado: **preguntar qué era lo otro**). Tope por etapa 6 / 8 / 9 / 11 / 13 / 15; antes
+se juntaban hasta 18 (vanilla, 9). Compila, 238/238 pruebas, **sin ver en el juego**. Detalle en `change-log.md`; qué mirar, en
+`PENDIENTES_Y_RIESGOS.md`.
+
+**Siguiente:** que el dueño diga qué era "aparte"; tres commits por decidir (campamento, medidores y aperturas, huecos) y si sale una 0.12.1.
+
+## Antes: un medidor y una apertura para cada subclase (2026-12-26, D-086)
 
 El dueño: "mejorar visualmente las habilidades de las subclases asi como su barra de cargar [...] que fueran unicas pero que se vean bien".
 Once medidores dibujados (ojo, tambor, celda, corona, zarpa, engranaje, puño, elemento, escudo, gota de maná y frasco) en vez de barras

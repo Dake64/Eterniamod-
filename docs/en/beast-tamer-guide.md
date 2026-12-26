@@ -274,7 +274,7 @@ class**:
 | From the start | **Soulstone** | 10 | +2% critical chance / +2% damage / +5% movement speed | +6% damage for your Soul's class | 33 Soulstone Bar |
 | From the start | **Animite** | 16 | +4% critical chance / +4% damage / +8% movement speed | +10% damage for your Soul's class, and +2 defense | the Soulstone set + 27 Animite Bar |
 | The evil biome, the jungle, the Underworld | **Revenite** | 22 | +6% critical chance / +6% damage / +10% movement speed | +14% damage and +5% crit for your Soul's class, and +4 defense | the Animite set + 33 Revenite Bar |
-| The evil biome, the jungle, the Underworld | **Packmaster's** | 14 | +1 minion / +10% summon damage / +5% summon damage and +8% movement speed | +2 minions, and your whip tags bite deeper | 36 Bee Wax + 20 Leather |
+| The evil biome, the jungle, the Underworld | **Packmaster's** | 14 | +1 minion / +10% summon damage / +5% summon damage and +8% movement speed | +1 minion, and your whip tags bite deeper | 36 Bee Wax + 20 Leather |
 | Early hardmode | **Wildstalker** | 22 | +1 minion and +6% summon damage / +1 minion and +8% summon damage / +6% whip speed and +8% movement speed | Ferocity fills 25% faster, and every prey that dies bleeding gives 5 more | the Packmaster's set + 21 Leather + 20 Soul of Night + 7 Griffin Feather |
 | Early hardmode | **Wraithite** | 36 | +6% critical chance / +7% damage / +3% crit and +10% movement speed | +16% damage for your Soul's class, and +4 defense | 48 Wraithite Bar |
 | Early hardmode | **Aetherium** | 46 | +8% critical chance / +9% damage / +4% damage and +12% movement speed | +22% damage and +6% crit for your Soul's class, and +6 defense | the Wraithite set + 33 Aetherium Bar |
@@ -306,6 +306,10 @@ Eternal Crown ──────────────────────
 > The Beastlord's Collar and the Primal Totem can be worn together (two slots; that way the Fang's
 > share counts twice); the Wildheart Mantle joins them in one and counts the Fang once. The Covenant
 > of the Wild and the Covenant of the Host carry the same Crown: they're not worn together.
+
+> **How many minions fit:** the pieces of this family that give minions, and the Eternal Crown, are
+> worn with the Pygmy Necklace, but not with the Soul of the Pack, the Necromantic Scroll or the
+> Papyrus Scarab: a right click swaps one for the other.
 
 ## 14. The whips
 
@@ -411,10 +415,10 @@ you, the **Whipclaw**) and the **Prototype Learning Module**, which gives **+5% 
 | **Skeletron Prime** | Feral Lash (45), Beastcaller Whip (32) | Wildstalker (22) | Beastlord's Collar, Primal Totem, Wings, Summoner Emblem | Mark the head, not the arms. Only at night |
 | **Prototype-02** | Feral Lash (45), Nullsteel Lash (40) | Alphahide (34) | Beastlord's Collar, Primal Totem, Avenger Emblem | Woken with the Awakened Soul Core, once the 3 mechanical bosses are down |
 | **Plantera** | Feral Lash (45), Nullsteel Lash (40) | Alphahide (34) | Beastlord's Collar, Primal Totem, Avenger Emblem, Charm of Myths | Dig a wide arena in the underground jungle before you break the bulb |
-| **Golem** | Savage Lash (80), Wildmend Lash (66) | Alphahide (34) | Wildheart Mantle, Hercules Beetle, Necromantic Scroll | It barely moves: your pack does the work, you jump its fists. **Tame:** Hydra |
-| **Duke Fishron / Empress of Light** | Savage Lash (80), Wildmend Lash (66) | Primeval (37) | Wildheart Mantle, Papyrus Scarab, Master Ninja Gear | Duke: on the beach, run in circles. Empress: only at night |
-| **Lunatic Cultist + Pillars** | Savage Lash (80), Wildmend Lash (66) | Primeval (37) | Wildheart Mantle, Papyrus Scarab, Celestial Shell | Never mark his copies. Then the 4 Pillars: kill their armies to drop the shields |
-| **Moon Lord** | Savage Lash (80), Wildmend Lash (66) | Primeval (37) | Wildheart Mantle, Papyrus Scarab, Ankh Shield | Mark each eye while it is open: the hands, the head, then the core |
+| **Golem** | Savage Lash (80), Wildmend Lash (66) | Alphahide (34) | Wildheart Mantle, Hercules Beetle, Pygmy Necklace | It barely moves: your pack does the work, you jump its fists. **Tame:** Hydra |
+| **Duke Fishron / Empress of Light** | Savage Lash (80), Wildmend Lash (66) | Primeval (37) | Wildheart Mantle, Pygmy Necklace, Master Ninja Gear | Duke: on the beach, run in circles. Empress: only at night |
+| **Lunatic Cultist + Pillars** | Savage Lash (80), Wildmend Lash (66) | Primeval (37) | Wildheart Mantle, Pygmy Necklace, Celestial Shell | Never mark his copies. Then the 4 Pillars: kill their armies to drop the shields |
+| **Moon Lord** | Savage Lash (80), Wildmend Lash (66) | Primeval (37) | Wildheart Mantle, Pygmy Necklace, Ankh Shield | Mark each eye while it is open: the hands, the head, then the core |
 | **After the Moon Lord** | Alpha's Lash (110), Wildmend Lash (66) | Primeval (37) | Eternal Crown, Covenant of the Wild | Luminite and the Pillars' fragments make your last pieces. **Tame:** Star Dragon |
 
 **How to call Prototype-02:** with the **Awakened Soul Core**. In hardmode the Eternal sells it for

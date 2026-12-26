@@ -26,9 +26,10 @@ namespace Eternia.Content.Items.Armor
 
         public override void UpdateArmorSet(Player player)
         {
-            player.setBonus = "+2 minions, and your whip tags bite deeper";
+            player.setBonus = "+1 minion, and your whip tags bite deeper";
 
-            player.maxMinions += 2;
+            // Two with the hood's, as the hardmode sets give: moving up must never cost a slot (D-087).
+            player.maxMinions += 1;
             player.GetDamage(DamageClass.SummonMeleeSpeed) += 0.10f;
         }
 

@@ -471,10 +471,10 @@ abre ese archivo para saber cuál de las dos.
 | `HuntmastersScope` | Huntmaster's Scope | RangerAccessory |  |  |  | Lime | 1 FalconEye, 1 SteadyNerve, 10 ShroomiteBar @ MythrilAnvil | Receta; vía HuntFamily | hecho |
 | `InfinityLoop` | Infinity Loop | MageAccessory |  |  |  | Lime | 1 SiphonRing, 1 OverloadCore, 10 Ectoplasm @ MythrilAnvil | Receta; vía WellFamily | hecho |
 | `IronCovenant` | Iron Covenant | WarriorAccessory |  |  |  | Purple | 1 UnbrokenWraps, 1 EternalBulwark, 8 LunarBar @ LunarCraftingStation | Receta; vía ComboFamily; vía CrimsonTrailFamily; vía ShieldFamily | hecho |
-| `LegionStandard` | Legion Standard | SummonerAccessory |  |  |  | Pink | 1 CommandersSigil, 1 NecromanticScroll, 8 SoulofNight @ MythrilAnvil | Receta; vía HostFamily | hecho |
+| `LegionStandard` | Legion Standard | SummonerAccessory |  |  |  | Pink | 1 CommandersSigil, 1 SummonerEmblem, 8 SoulofNight @ MythrilAnvil | Receta; vía HostFamily | hecho |
 | `LichsSigil` | Lich's Sigil | MageAccessory |  |  |  | Yellow | 1 BonePhylactery, 1 ManaFlower, 15 Ectoplasm @ MythrilAnvil | Receta | hecho |
 | `MachineCovenant` | Covenant of the Machine | SummonerAccessory |  |  |  | Purple | 1 AssemblyCore, 1 EternalCrown, 8 LunarBar @ LunarCraftingStation | Receta; vía TechFamily | hecho |
-| `OverclockGovernor` | Herald's Horn | SummonerAccessory |  |  |  | Yellow | 1 CommandersSigil, 1 PapyrusScarab, 10 SoulofSight @ MythrilAnvil | Receta; vía HostFamily | hecho |
+| `OverclockGovernor` | Herald's Horn | SummonerAccessory |  |  |  | Yellow | 1 CommandersSigil, 8 HallowedBar, 10 SoulofSight @ MythrilAnvil | Receta; vía HostFamily | hecho |
 | `OverloadCore` | Overload Core | MageAccessory |  |  |  | LightRed | 1 StarwellCharm, 1 SorcererEmblem, 10 SoulofNight @ MythrilAnvil | Receta; vía WellFamily | hecho |
 | `PactSeal` | Pact Seal | MageAccessory |  |  |  | Pink | 1 CursedTalisman, 1 SorcererEmblem, 12 SoulofNight @ MythrilAnvil | Receta; vía HexFamily | hecho |
 | `PrimalConvergence` | Primal Convergence | MageAccessory |  |  |  | Yellow | 1 AttunementCharm, 1 ManaFlower, 10 SoulofSight @ MythrilAnvil | Receta; vía ElementFamily | hecho |

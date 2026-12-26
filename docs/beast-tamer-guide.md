@@ -271,7 +271,7 @@ sirven a **cualquier clase**:
 | Desde el principio | **Soulstone** | 10 | +2% de crítico / +2% de daño / +5% de velocidad al moverte | +6% de daño para la clase de tu Alma | 33 Soulstone Bar |
 | Desde el principio | **Animite** | 16 | +4% de crítico / +4% de daño / +8% de velocidad al moverte | +10% de daño para la clase de tu Alma y +2 de defensa | el set Soulstone + 27 Animite Bar |
 | Bioma maligno, jungla e Inframundo | **Revenite** | 22 | +6% de crítico / +6% de daño / +10% de velocidad al moverte | +14% de daño y +5% de crítico para la clase de tu Alma, y +4 de defensa | el set Animite + 33 Revenite Bar |
-| Bioma maligno, jungla e Inframundo | **Packmaster's** | 14 | +1 invocación / +10% de daño de invocación / +5% de daño de invocación y +8% de velocidad al moverte | +2 invocaciones, y las marcas de tu látigo muerden más | 36 Bee Wax + 20 Leather |
+| Bioma maligno, jungla e Inframundo | **Packmaster's** | 14 | +1 invocación / +10% de daño de invocación / +5% de daño de invocación y +8% de velocidad al moverte | +1 invocación, y las marcas de tu látigo muerden más | 36 Bee Wax + 20 Leather |
 | Inicio del hardmode | **Wildstalker** | 22 | +1 invocación y +6% de daño de invocación / +1 invocación y +8% de daño de invocación / +6% de velocidad de látigo y +8% de velocidad al moverte | La Ferocidad sube un 25% más rápido, y cada presa que muere sangrando da 5 más | el set Packmaster's + 21 Leather + 20 Soul of Night + 7 Griffin Feather |
 | Inicio del hardmode | **Wraithite** | 36 | +6% de crítico / +7% de daño / +3% de crítico y +10% de velocidad al moverte | +16% de daño para la clase de tu Alma y +4 de defensa | 48 Wraithite Bar |
 | Inicio del hardmode | **Aetherium** | 46 | +8% de crítico / +9% de daño / +4% de daño y +12% de velocidad al moverte | +22% de daño y +6% de crítico para la clase de tu Alma, y +6 de defensa | el set Wraithite + 33 Aetherium Bar |
@@ -303,6 +303,10 @@ Eternal Crown ──────────────────────
 > El Beastlord's Collar y el Primal Totem se pueden llevar a la vez (dos huecos; así lo del Colmillo
 > cuenta dos veces); el Wildheart Mantle los junta en uno y cuenta el Colmillo una vez. El Covenant of the Wild y el Covenant of the Host llevan la misma Corona:
 > no se ponen juntos.
+
+> **Cuántas invocaciones caben:** los accesorios de esta familia que dan invocaciones, y la Eternal
+> Crown, se llevan con el Pygmy Necklace, pero no con el Soul of the Pack, el Necromantic Scroll ni
+> el Papyrus Scarab: con clic derecho se cambia uno por el otro.
 
 ## 14. Los látigos
 
@@ -408,10 +412,10 @@ ti, **Whipclaw**) y el **Prototype Learning Module**, que da **+5 % de experienc
 | **Skeletron Prime** | Feral Lash (45), Beastcaller Whip (32) | Wildstalker (22) | Beastlord's Collar, Primal Totem, Wings, Summoner Emblem | Marca la cabeza, no los brazos. Solo de noche |
 | **Prototype-02** | Feral Lash (45), Nullsteel Lash (40) | Alphahide (34) | Beastlord's Collar, Primal Totem, Avenger Emblem | Se despierta con el Awakened Soul Core, cuando han caído los 3 jefes mecánicos |
 | **Plantera** | Feral Lash (45), Nullsteel Lash (40) | Alphahide (34) | Beastlord's Collar, Primal Totem, Avenger Emblem, Charm of Myths | Cava una arena ancha en la jungla subterránea antes de romper el bulbo |
-| **Golem** | Savage Lash (80), Wildmend Lash (66) | Alphahide (34) | Wildheart Mantle, Hercules Beetle, Necromantic Scroll | Casi no se mueve: tu manada trabaja y tú saltas sus puños. **Doma:** Hydra |
-| **Duke Fishron / Empress of Light** | Savage Lash (80), Wildmend Lash (66) | Primeval (37) | Wildheart Mantle, Papyrus Scarab, Master Ninja Gear | Duque: en la playa, corre en círculos. Emperatriz: solo de noche |
-| **Lunatic Cultist + Pillars** | Savage Lash (80), Wildmend Lash (66) | Primeval (37) | Wildheart Mantle, Papyrus Scarab, Celestial Shell | Nunca marques a sus copias. Luego los 4 Pilares: mata a sus ejércitos para bajar los escudos |
-| **Moon Lord** | Savage Lash (80), Wildmend Lash (66) | Primeval (37) | Wildheart Mantle, Papyrus Scarab, Ankh Shield | Marca cada ojo mientras está abierto: las manos, la cabeza y luego el núcleo |
+| **Golem** | Savage Lash (80), Wildmend Lash (66) | Alphahide (34) | Wildheart Mantle, Hercules Beetle, Pygmy Necklace | Casi no se mueve: tu manada trabaja y tú saltas sus puños. **Doma:** Hydra |
+| **Duke Fishron / Empress of Light** | Savage Lash (80), Wildmend Lash (66) | Primeval (37) | Wildheart Mantle, Pygmy Necklace, Master Ninja Gear | Duque: en la playa, corre en círculos. Emperatriz: solo de noche |
+| **Lunatic Cultist + Pillars** | Savage Lash (80), Wildmend Lash (66) | Primeval (37) | Wildheart Mantle, Pygmy Necklace, Celestial Shell | Nunca marques a sus copias. Luego los 4 Pilares: mata a sus ejércitos para bajar los escudos |
+| **Moon Lord** | Savage Lash (80), Wildmend Lash (66) | Primeval (37) | Wildheart Mantle, Pygmy Necklace, Ankh Shield | Marca cada ojo mientras está abierto: las manos, la cabeza y luego el núcleo |
 | **After the Moon Lord** | Alpha's Lash (110), Wildmend Lash (66) | Primeval (37) | Eternal Crown, Covenant of the Wild | La Luminite y los fragmentos de los Pilares hacen tus últimas piezas. **Doma:** Star Dragon |
 
 **Cómo llamar a Prototype-02:** con el **Awakened Soul Core**. En hardmode lo vende el Eterno por 12

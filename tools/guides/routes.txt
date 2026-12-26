@@ -101,10 +101,10 @@ DEST | Wings, Pygmy Necklace
 PRIME | Wings, Summoner Emblem
 P2 | Avenger Emblem
 PLANT | Avenger Emblem, Charm of Myths
-GOLEM | Hercules Beetle, Necromantic Scroll
-FISH | Papyrus Scarab, Master Ninja Gear
-CULT | Papyrus Scarab, Celestial Shell
-ML | Papyrus Scarab, Ankh Shield
+GOLEM | Hercules Beetle, Pygmy Necklace
+FISH | Pygmy Necklace, Master Ninja Gear
+CULT | Pygmy Necklace, Celestial Shell
+ML | Pygmy Necklace, Ankh Shield
 END |
 
 = swordsman

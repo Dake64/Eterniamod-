@@ -231,7 +231,7 @@ Marshal | El disparo llamado de Dead Eye pega un 50% más, y el verbo que hace d
 Coilwright | La Descarga está lista con un 10% menos de calor, y al enfriarte lo guardado baja a la mitad de velocidad
 ReactorSuit | Tus disparos de energía calientan un 15% menos, así caben más, y la Descarga paga un 20% más
 FusionExo | La línea roja empieza un 10% antes, y una SOBRECARGA multiplica por 0,25 más
-Packmaster | +2 invocaciones, y las marcas de tu látigo muerden más
+Packmaster | +1 invocación, y las marcas de tu látigo muerden más
 Herald | El Mando sube un 25% más rápido, y el enemigo que marcas lo llena una vez más (x3 en vez de x2)
 LegionRegalia | Tu Ascensión dura 1 s más, y sus ecos llevan un 10% más del golpe
 Ascendant | +2 huecos de invocación, y en la Ascensión tus invocaciones ignoran 10 de defensa más

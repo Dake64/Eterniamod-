@@ -147,7 +147,7 @@ Nullsteel) sirven a **cualquier clase**:
 | Desde el principio | **Soulstone** | 10 | +2% de crítico / +2% de daño / +5% de velocidad al moverte | +6% de daño para la clase de tu Alma | 33 Soulstone Bar |
 | Desde el principio | **Animite** | 16 | +4% de crítico / +4% de daño / +8% de velocidad al moverte | +10% de daño para la clase de tu Alma y +2 de defensa | el set Soulstone + 27 Animite Bar |
 | Bioma maligno, jungla e Inframundo | **Revenite** | 22 | +6% de crítico / +6% de daño / +10% de velocidad al moverte | +14% de daño y +5% de crítico para la clase de tu Alma, y +4 de defensa | el set Animite + 33 Revenite Bar |
-| Bioma maligno, jungla e Inframundo | **Packmaster's** | 14 | +1 invocación / +10% de daño de invocación / +5% de daño de invocación y +8% de velocidad al moverte | +2 invocaciones, y las marcas de tu látigo muerden más | 36 Bee Wax + 20 Leather |
+| Bioma maligno, jungla e Inframundo | **Packmaster's** | 14 | +1 invocación / +10% de daño de invocación / +5% de daño de invocación y +8% de velocidad al moverte | +1 invocación, y las marcas de tu látigo muerden más | 36 Bee Wax + 20 Leather |
 | Inicio del hardmode | **Herald** | 22 | +1 invocación y +6% de daño de invocación / +1 invocación y +8% de daño de invocación / +6% de velocidad de invocación y +8% de velocidad al moverte | El Mando sube un 25% más rápido, y el enemigo que marcas lo llena una vez más (x3 en vez de x2) | el set Packmaster's + 25 Adamantite/Titanium Bar + 30 Silk + 20 Soul of Light |
 | Inicio del hardmode | **Wraithite** | 36 | +6% de crítico / +7% de daño / +3% de crítico y +10% de velocidad al moverte | +16% de daño para la clase de tu Alma y +4 de defensa | 48 Wraithite Bar |
 | Inicio del hardmode | **Aetherium** | 46 | +8% de crítico / +9% de daño / +4% de daño y +12% de velocidad al moverte | +22% de daño y +6% de crítico para la clase de tu Alma, y +6 de defensa | el set Wraithite + 33 Aetherium Bar |
@@ -168,8 +168,8 @@ Eternal Crown ──────────────────────
 | Accesorio | Qué hace | De qué se hace |
 |---|---|---|
 | **Commander's Sigil** | +5% de daño de invocación. Advanced Summoner: el Mando sube un 30% más rápido | 1 Shackle + 25 Bone + 8 Silver/Tungsten Bar |
-| **Legion Standard** | +1 invocación y +5% de daño de invocación. Advanced Summoner: el Mando sube un 30% más rápido, y los ecos de la Ascensión llevan un 10% más del golpe | **Commander's Sigil** + 1 Necromantic Scroll + 8 Soul of Night |
-| **Herald's Horn** | +1 invocación y +5% de daño de invocación. Advanced Summoner: el Mando sube un 30% más rápido, y la Ascensión dura 1 s más | **Commander's Sigil** + 1 Papyrus Scarab + 10 Soul of Sight |
+| **Legion Standard** | +1 invocación y +5% de daño de invocación. Advanced Summoner: el Mando sube un 30% más rápido, y los ecos de la Ascensión llevan un 10% más del golpe | **Commander's Sigil** + 1 Summoner Emblem + 8 Soul of Night |
+| **Herald's Horn** | +1 invocación y +5% de daño de invocación. Advanced Summoner: el Mando sube un 30% más rápido, y la Ascensión dura 1 s más | **Commander's Sigil** + 8 Hallowed Bar + 10 Soul of Sight |
 | **Warlord's Banner** | +2 invocaciones y +5% de daño de invocación. Advanced Summoner: el Mando sube un 30% más rápido; la Ascensión dura 1 s más y sus ecos llevan un 10% más del golpe. Tras la Ascensión, la tecla descansa 2 s menos | **Legion Standard** + **Herald's Horn** + 10 Ectoplasm |
 | **Covenant of the Host** | +19% de daño de invocación y +4 invocaciones. Advanced Summoner: el Mando sube un 69% más rápido; la Ascensión dura 1 s más, sus invocaciones pegan un 10% más y sus ecos llevan un 15% más del golpe; después, la tecla descansa 2 s menos | **Warlord's Banner** + **Eternal Crown** + 8 Luminite Bar |
 | **Soul of the Pack** | Para cualquier Invocador. +6% de daño de invocación, +1 invocación | 8 Leather + 20 Bone + 2 Vine, o lo vende el Eterno |
@@ -179,6 +179,10 @@ Eternal Crown ──────────────────────
 > El Legion Standard y el Herald's Horn se pueden llevar a la vez (dos huecos); el Warlord's Banner
 > los junta en uno. El Herald's Horn se llamaba Overclock Governor: si lo tenías, lo conservas con
 > el nombre nuevo.
+
+> **Cuántas invocaciones caben:** los accesorios de esta familia que dan invocaciones, y la Eternal
+> Crown, se llevan con el Pygmy Necklace, pero no con el Soul of the Pack, el Necromantic Scroll ni
+> el Papyrus Scarab: con clic derecho se cambia uno por el otro.
 
 ## 10. Armas por etapa — la legión
 
@@ -290,10 +294,10 @@ ti, **Whipclaw**) y el **Prototype Learning Module**, que da **+5 % de experienc
 | **Skeletron Prime** | Sentinel Beacon (28), Fusion Lash (38) | Herald (22) | Commander's Sigil, Wings, Summoner Emblem | Marca la cabeza, no los brazos. Solo de noche |
 | **Prototype-02** | Sentinel Beacon (28), Nullsteel Lash (40) | Legion (34) | Commander's Sigil, Avenger Emblem | Se despierta con el Awakened Soul Core, cuando han caído los 3 jefes mecánicos |
 | **Plantera** | Sentinel Beacon (28), Nullsteel Lash (40) | Legion (34) | Commander's Sigil, Avenger Emblem, Charm of Myths | Cava una arena ancha en la jungla subterránea antes de romper el bulbo |
-| **Golem** | Phantom Reliquary (60), Nullsteel Lash (40) | Legion (34) | Warlord's Banner, Hercules Beetle, Necromantic Scroll | Casi no se mueve: tu manada trabaja y tú saltas sus puños |
-| **Duke Fishron / Empress of Light** | Phantom Reliquary (60), Nullsteel Lash (40) | Ascendant (37) | Warlord's Banner, Papyrus Scarab, Master Ninja Gear | Duque: en la playa, corre en círculos. Emperatriz: solo de noche |
-| **Lunatic Cultist + Pillars** | Phantom Reliquary (60), Nullsteel Lash (40) | Ascendant (37) | Warlord's Banner, Papyrus Scarab, Celestial Shell | Nunca marques a sus copias. Luego los 4 Pilares: mata a sus ejércitos para bajar los escudos |
-| **Moon Lord** | Phantom Reliquary (60), Nullsteel Lash (40) | Ascendant (37) | Warlord's Banner, Papyrus Scarab, Ankh Shield | Marca cada ojo mientras está abierto: las manos, la cabeza y luego el núcleo |
+| **Golem** | Phantom Reliquary (60), Nullsteel Lash (40) | Legion (34) | Warlord's Banner, Hercules Beetle, Pygmy Necklace | Casi no se mueve: tu manada trabaja y tú saltas sus puños |
+| **Duke Fishron / Empress of Light** | Phantom Reliquary (60), Nullsteel Lash (40) | Ascendant (37) | Warlord's Banner, Pygmy Necklace, Master Ninja Gear | Duque: en la playa, corre en círculos. Emperatriz: solo de noche |
+| **Lunatic Cultist + Pillars** | Phantom Reliquary (60), Nullsteel Lash (40) | Ascendant (37) | Warlord's Banner, Pygmy Necklace, Celestial Shell | Nunca marques a sus copias. Luego los 4 Pilares: mata a sus ejércitos para bajar los escudos |
+| **Moon Lord** | Phantom Reliquary (60), Nullsteel Lash (40) | Ascendant (37) | Warlord's Banner, Pygmy Necklace, Ankh Shield | Marca cada ojo mientras está abierto: las manos, la cabeza y luego el núcleo |
 | **After the Moon Lord** | Singularity Core (72), Legion Lash (100) | Ascendant (37) | Eternal Crown, Covenant of the Host | La Luminite y los fragmentos de los Pilares hacen tus últimas piezas |
 
 **Cómo llamar a Prototype-02:** con el **Awakened Soul Core**. En hardmode lo vende el Eterno por 12

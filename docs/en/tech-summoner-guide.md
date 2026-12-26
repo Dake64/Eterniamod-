@@ -29,8 +29,8 @@ fire yourself**. Your identity is: **deploy the fleet → pick up the scrap → 
 - **Three tiers** (§7): the suit; after Plantera your second drone kind joins as a **shoulder
   turret**; after the Moon Lord, **all** your drone kinds.
 - **The drones** (§11): seven kits you build from tech parts (never found ready-made).
-- On promotion you get **+12% summon damage** and **+5 defense**; your tree branch gives you **4
-  more minion slots** (yours only).
+- On promotion you get **+1 minion slot**, **+12% summon damage** and **+5 defense**; your tree
+  branch gives you **4 more slots** (yours only).
 - You'll see it all: above your head, **SCRAP** with its bar; full, **ASSEMBLE - READY**; while
   the Q rests, **rest 12s**; in the suit, **PLATES** with the suit and its seconds (for example
   **Tesla +2 8s**: a Tesla suit with two turrets and 8 s left).
@@ -191,7 +191,7 @@ made of the mod's metals (Soulstone, Animite, Revenite, Wraithite, Aetherium and
 | From the start | **Soulstone** | 10 | +2% critical chance / +2% damage / +5% movement speed | +6% damage for your Soul's class | 33 Soulstone Bar |
 | From the start | **Animite** | 16 | +4% critical chance / +4% damage / +8% movement speed | +10% damage for your Soul's class, and +2 defense | the Soulstone set + 27 Animite Bar |
 | The evil biome, the jungle, the Underworld | **Revenite** | 22 | +6% critical chance / +6% damage / +10% movement speed | +14% damage and +5% crit for your Soul's class, and +4 defense | the Animite set + 33 Revenite Bar |
-| The evil biome, the jungle, the Underworld | **Packmaster's** | 14 | +1 minion / +10% summon damage / +5% summon damage and +8% movement speed | +2 minions, and your whip tags bite deeper | 36 Bee Wax + 20 Leather |
+| The evil biome, the jungle, the Underworld | **Packmaster's** | 14 | +1 minion / +10% summon damage / +5% summon damage and +8% movement speed | +1 minion, and your whip tags bite deeper | 36 Bee Wax + 20 Leather |
 | Early hardmode | **Salvager's** | 22 | +1 minion and +6% summon damage / +1 minion and +8% summon damage / +6% whip speed and +8% movement speed | Scrap fills the bar 25% faster, and it flies to you from 50% farther | the Packmaster's set + 25 Adamantite/Titanium Bar + 30 Damaged Circuit + 20 Soul of Night |
 | Early hardmode | **Wraithite** | 36 | +6% critical chance / +7% damage / +3% crit and +10% movement speed | +16% damage for your Soul's class, and +4 defense | 48 Wraithite Bar |
 | Early hardmode | **Aetherium** | 46 | +8% critical chance / +9% damage / +4% damage and +12% movement speed | +22% damage and +6% crit for your Soul's class, and +6 defense | the Wraithite set + 33 Aetherium Bar |
@@ -222,6 +222,10 @@ Eternal Crown ──────────────────────
 
 > The three Summoner covenants (the Host's, the Wild's and the Machine's) share the Eternal Crown:
 > none can be worn with another or with the Crown.
+
+> **How many minions fit:** the pieces of this family that give minions, and the Eternal Crown, are
+> worn with the Pygmy Necklace, but not with the Soul of the Pack, the Necromantic Scroll or the
+> Papyrus Scarab: a right click swaps one for the other.
 
 ## 11. Weapons by stage — the drones
 
@@ -352,10 +356,10 @@ you, the **Whipclaw**) and the **Prototype Learning Module**, which gives **+5% 
 | **Skeletron Prime** | Rail Drone Kit (125), Circuit Lash (37) | Salvager's (22) | Fusion Capacitor, Reactive Plating, Wings, Summoner Emblem | Mark the head, not the arms. Only at night |
 | **Prototype-02** | Rail Drone Kit (125), Nullsteel Lash (40) | Exoframe (34) | Fusion Capacitor, Reactive Plating, Avenger Emblem | Woken with the Awakened Soul Core, once the 3 mechanical bosses are down |
 | **Plantera** | Rail Drone Kit (125), Nullsteel Lash (40) | Exoframe (34) | Fusion Capacitor, Reactive Plating, Avenger Emblem, Charm of Myths | Dig a wide arena in the underground jungle before you break the bulb |
-| **Golem** | Missile Drone Kit (258), Rail Drone Kit (125) | Exoframe (34) | Assembly Core, Hercules Beetle, Necromantic Scroll | It barely moves: your pack does the work, you jump its fists |
-| **Duke Fishron / Empress of Light** | Missile Drone Kit (258), Rail Drone Kit (125) | Dreadnought (37) | Assembly Core, Papyrus Scarab, Master Ninja Gear | Duke: on the beach, run in circles. Empress: only at night |
-| **Lunatic Cultist + Pillars** | Missile Drone Kit (258), Rail Drone Kit (125) | Dreadnought (37) | Assembly Core, Papyrus Scarab, Celestial Shell | Never mark his copies. Then the 4 Pillars: kill their armies to drop the shields |
-| **Moon Lord** | Missile Drone Kit (258), Rail Drone Kit (125) | Dreadnought (37) | Assembly Core, Papyrus Scarab, Ankh Shield | Mark each eye while it is open: the hands, the head, then the core |
+| **Golem** | Missile Drone Kit (258), Rail Drone Kit (125) | Exoframe (34) | Assembly Core, Hercules Beetle, Pygmy Necklace | It barely moves: your pack does the work, you jump its fists |
+| **Duke Fishron / Empress of Light** | Missile Drone Kit (258), Rail Drone Kit (125) | Dreadnought (37) | Assembly Core, Pygmy Necklace, Master Ninja Gear | Duke: on the beach, run in circles. Empress: only at night |
+| **Lunatic Cultist + Pillars** | Missile Drone Kit (258), Rail Drone Kit (125) | Dreadnought (37) | Assembly Core, Pygmy Necklace, Celestial Shell | Never mark his copies. Then the 4 Pillars: kill their armies to drop the shields |
+| **Moon Lord** | Missile Drone Kit (258), Rail Drone Kit (125) | Dreadnought (37) | Assembly Core, Pygmy Necklace, Ankh Shield | Mark each eye while it is open: the hands, the head, then the core |
 | **After the Moon Lord** | Omega Drone Kit (143), Omega Lash (108) | Dreadnought (37) | Eternal Crown, Covenant of the Machine | Luminite and the Pillars' fragments make your last pieces |
 
 **How to call Prototype-02:** with the **Awakened Soul Core**. In hardmode the Eternal sells it for

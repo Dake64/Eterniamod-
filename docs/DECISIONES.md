@@ -252,6 +252,13 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   *Por qué:* en hardmode un zombi seguía en nivel 1-4 y la etiqueta de nivel no decía nada.
 - **D-025** · 2026-09-24 · Un arma no pasa de 1,7 veces el DPS de la vanilla de su etapa.
   *Por qué:* el crecimiento RPG (niveles, árbol, subclase) va encima; el arma sola no lo carga.
+- **D-087** · 2026-12-26 · **Los huecos de invocación tienen tope por etapa: 6 / 8 / 9 / 11 / 13 / 15** (antes del Muro, principio de
+  hardmode, tras los mecánicos, tras Plantera, tras Golem, tras Moon Lord), sin pociones. Vanilla: 4 / 5 / 5 / 8 / 8 / 9. Son los que
+  usan las simulaciones de las tres subclases; el juego dejaba llegar a 18. Los accesorios de familia que dan huecos y la Eternal Crown no
+  se llevan con el Soul of the Pack, el Necromantic Scroll ni el Papyrus Scarab (sí con el Pygmy Necklace): `MinionSlotGlobalItem`. Una
+  armadura nueva nunca da menos huecos que la anterior, y ascender nunca quita uno. El +1 al ascender y el +4 de la rama (D-052) no se tocan.
+  Suma y vigila `MinionSlotsSourceSmokeTest`. *Por qué:* el dueño: "balancea los espacios de minions"; la Corona se sumaba con el Soul of
+  the Pack del que está hecha (contra D-032).
 - **D-026** · 2026-10-06 · Topes de nivel: cada jefe del Códice sube el tope (del 10 al 100), y
   el Despertar llega a nivel 20. *Por qué:* sugerencia de un jugador (goober); ver
   `change-log.md`.

@@ -65,8 +65,8 @@ if ($coven -notmatch "// The covenant's own\s*host\.AccAscensionDamage \+= 0\.10
 
 # --- Forged FROM their parts, at their tier -----------------------------------------------------------
 if ($sigil -notmatch 'ItemID\.Shackle' -or $sigil -notmatch 'TileID\.Anvils') { throw "The Commander's Sigil is pre-hardmode (a Shackle at an anvil)." }
-if ($standard -notmatch 'AddIngredient<CommandersSigil>\(1\)' -or $standard -notmatch 'ItemID\.NecromanticScroll' -or $standard -notmatch 'TileID\.MythrilAnvil') { throw "The Legion Standard is the Sigil with the Necromantic Scroll, in hardmode." }
-if ($horn -notmatch 'AddIngredient<CommandersSigil>\(1\)' -or $horn -notmatch 'ItemID\.PapyrusScarab') { throw "The Herald's Horn is the Sigil with the Papyrus Scarab." }
+if ($standard -notmatch 'AddIngredient<CommandersSigil>\(1\)' -or $standard -notmatch 'ItemID\.SummonerEmblem' -or $standard -notmatch 'TileID\.MythrilAnvil') { throw "The Legion Standard is the Sigil with the Summoner Emblem, early in hardmode like its sisters' first relics (D-087: the Necromantic Scroll only drops after Plantera)." }
+if ($horn -notmatch 'AddIngredient<CommandersSigil>\(1\)' -or $horn -notmatch 'ItemID\.HallowedBar' -or $horn -notmatch 'ItemID\.SoulofSight') { throw "The Herald's Horn is the Sigil with hallowed bars and souls of sight, after the mechanical bosses (D-087)." }
 if ($banner -notmatch 'AddIngredient<LegionStandard>\(1\)' -or $banner -notmatch 'AddIngredient<OverclockGovernor>\(1\)' -or $banner -notmatch 'ItemID\.Ectoplasm') { throw "The Warlord's Banner is forged from the Standard and the Horn, after Plantera (Ectoplasm)." }
 if ($coven -notmatch 'AddIngredient<WarlordsBanner>\(1\)' -or $coven -notmatch 'AddIngredient<EternalCrown>\(1\)' -or $coven -notmatch 'TileID\.LunarCraftingStation') { throw "The Covenant of the Host is forged from the Banner and the Eternal Crown at the Ancient Manipulator." }
 

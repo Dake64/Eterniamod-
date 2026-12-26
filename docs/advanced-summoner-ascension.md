@@ -113,11 +113,11 @@ Eternal Crown ──────────────────────
 ```
 
 - **Commander's Sigil** (antes del Muro): la barra más rápida, +5 % de daño de invocación.
-- **Legion Standard** (lleva el Necromantic Scroll, +1 hueco): lo del Sigil, ese hueco y un eco
-  más fuerte.
+- **Legion Standard** (Summoner Emblem desde D-087; antes, el Necromantic Scroll): lo del Sigil,
+  +1 hueco y un eco más fuerte.
 - **Herald's Horn**: el Overclock Governor con otro nombre (la clase interna se queda, así las
-  partidas lo conservan); lleva el Papyrus Scarab (+1 hueco): lo del Sigil, ese hueco y una
-  Ascensión más larga.
+  partidas lo conservan); 8 Hallowed Bar desde D-087 (antes, el Papyrus Scarab): lo del
+  Sigil, +1 hueco y una Ascensión más larga.
 - **Warlord's Banner** (nuevo): los dos en un hueco, y la Q descansa menos.
 - **Covenant of the Host** (nuevo): todo, más el Eternal Crown, en un hueco, y la Ascensión pega
   más. Lo fundido no se lleva junto a lo que absorbió.
@@ -246,8 +246,8 @@ junto a lo que absorbió.
 | Pieza | Etapa y receta | Para cualquier Invocador | Para el Advanced Summoner |
 |---|---|---|---|
 | **Commander's Sigil** | Antes del Muro (grillete, huesos, plata) | +5 % de daño | la barra un 30 % más rápida |
-| **Legion Standard** | Sigil + Necromantic Scroll + 8 Almas de Noche | +1 hueco, +5 % | lo del Sigil y el eco un 10 % más |
-| **Herald's Horn** (antes Overclock Governor) | Sigil + Papyrus Scarab + 10 Almas de Vista | +1 hueco, +5 % | lo del Sigil y la Ascensión 1 s más |
+| **Legion Standard** | Sigil + Summoner Emblem + 8 Almas de Noche | +1 hueco, +5 % | lo del Sigil y el eco un 10 % más |
+| **Herald's Horn** (antes Overclock Governor) | Sigil + 8 Hallowed Bar + 10 Almas de Vista | +1 hueco, +5 % | lo del Sigil y la Ascensión 1 s más |
 | **Warlord's Banner** (nuevo) | Standard + Horn + 10 de Ectoplasma (tras Plantera) | +2 huecos, +5 % | todo lo anterior y la Q descansa 2 s menos (nunca menos de 3 s) |
 | **Eternal Crown** | igual que antes | +14 %, +2 huecos | la barra un 30 % más rápida y el eco un 5 % más (y lo suyo para el Beast Tamer y el Tech Summoner) |
 | **Covenant of the Host** (nuevo) | Banner + Eternal Crown + 8 barras lunares | +19 %, +4 huecos | todo lo anterior (la barra un 69 % más rápida, el eco un 15 % más) y la Ascensión pega un 10 % más |
