@@ -2,13 +2,36 @@
 
 Última actualización: **2026-12-26**. Se reescribe al final de cada sesión.
 
-## Lo último: los huecos de invocación (2026-12-26, D-087)
+## Lo último: látigos más finos y largos (D-088) y toda bestia rendida cae (D-089) (2026-12-26)
+
+Los 19 látigos, más delgados; 14 llegan más lejos, cerca de vanilla. Una criatura domable cae y se queda quieta en cuanto el látigo la deja al
+20 % de vida, lleves o no su comida; la comida decide si puede morir. Compila, 239/239 pruebas y probado en el motor real con las 23 especies;
+**sin ver en el juego ni en multijugador**. Detalle en `change-log.md`; qué mirar, en `PENDIENTES_Y_RIESGOS.md`.
+
+**Guardado en seis commits el 2026-12-26 (sí del dueño), sin `push`:** campamento de las invocaciones `b87e85e`, medidores y aperturas `360ab78`,
+huecos `a90c828`, látigos `39b1ecc`, domar `49ac001` y los dibujos de las doce bestias. Cada uno compila y pasa sus pruebas por separado.
+
+**Siguiente:** las cinco bestias mitológicas que ya existen, en el juego con su dibujo nuevo; que el dueño pruebe la 0.12 y todo esto; si sale una
+0.12.1. **Ojo: el disco C: tiene menos de 2 GB libres** (lleno, falla git y la compilación).
+
+## Antes: las bestias del Beast Tamer, en dibujo (2026-12-26)
+
+El dueño: "te inspires en monster hunter [...] que se sientan que si es un domador de bestias, mete cosas exotias y fantasticas" y, con una lámina
+de otro artista como referencia de **estilo** (no se copia): "que te de miedo y metele contraste de colores y mas detalles". Doce bestias dibujadas en
+`tools/beasts/` (`node tools/beasts/show.js <salida.png>`): las cinco que ya existen (Griffin, Manticore, Phoenix, Hydra, Star Dragon), las tres
+grandes de la fase 2 (Ashfang, Rimeback, Stormhorn) y cuatro nuevas para antes del Muro (Thornmane Raptor, Geodeback, Wreckback Crab, Lanternbeak).
+**Son solo dibujos:** el juego sigue usando los sprites de antes y no hay ni una línea de código nueva.
+
+**Siguiente:** el sí del dueño al aspecto y a la propuesta de juego (señales antes de atacar, partes que se rompen, huir cojeando y dormir, ataques
+propios, montar al líder, pocas y grandes). Después, por pasos: las cinco que existen, las tres grandes una a una, las cuatro nuevas.
+
+## Antes: los huecos de invocación (2026-12-26, D-087)
 
 El dueño: "balancea los espacios de minions y aparte" (llegó cortado: **preguntar qué era lo otro**). Tope por etapa 6 / 8 / 9 / 11 / 13 / 15; antes
 se juntaban hasta 18 (vanilla, 9). Compila, 238/238 pruebas, **sin ver en el juego**. Detalle en `change-log.md`; qué mirar, en
 `PENDIENTES_Y_RIESGOS.md`.
 
-**Siguiente:** que el dueño diga qué era "aparte"; tres commits por decidir (campamento, medidores y aperturas, huecos) y si sale una 0.12.1.
+**Siguiente:** que el dueño diga qué era "aparte"; si sale una 0.12.1.
 
 ## Antes: un medidor y una apertura para cada subclase (2026-12-26, D-086)
 
