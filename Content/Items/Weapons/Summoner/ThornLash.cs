@@ -39,9 +39,8 @@ namespace Eternia.Content.Items.Weapons.Summoner
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.Stinger, 8)
+                .AddIngredient(ItemID.ThornWhip, 1)
                 .AddIngredient(ItemID.Vine, 4)
-                .AddIngredient(ItemID.JungleSpores, 6)
                 .AddTile(TileID.Anvils)
                 .Register();
         }

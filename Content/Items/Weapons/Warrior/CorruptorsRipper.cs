@@ -87,7 +87,7 @@ namespace Eternia.Content.Items.Weapons.Warrior
         {
             CreateRecipe()
                 .AddIngredient<SerratedIronBlade>(1)
-                .AddRecipeGroup("EterniaEvilBar", 8)
+                .AddRecipeGroup("EterniaEvilSword", 1)
                 .AddRecipeGroup("EterniaEvilScale", 5)
                 .AddTile(TileID.Anvils)
                 .Register();

@@ -109,8 +109,8 @@ namespace Eternia.Content.Items.Weapons.Magic
             CreateRecipe()
                 .AddIngredient<BookOfCollapse>(1)
                 .AddIngredient<ScepterOfTheEnd>(1)
+                .AddIngredient(ItemID.NebulaArcanum, 1)
                 .AddIngredient(ItemID.LunarBar, 12)
-                .AddIngredient(ItemID.FragmentNebula, 8)
                 .AddTile(TileID.LunarCraftingStation)
                 .Register();
         }

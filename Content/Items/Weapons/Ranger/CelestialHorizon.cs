@@ -137,6 +137,7 @@ namespace Eternia.Content.Items.Weapons.Ranger
         {
             CreateRecipe()
                 .AddIngredient<MythrilPrecisionBow>(1)
+                .AddIngredient(ItemID.DaedalusStormbow, 1)
                 .AddIngredient(ItemID.FragmentSolar, 5)
                 .AddIngredient(ItemID.FragmentVortex, 5)
                 .AddIngredient(ItemID.FragmentNebula, 5)

@@ -75,8 +75,8 @@ namespace Eternia.Content.Items.Weapons.Ranger
         {
             CreateRecipe()
                 .AddIngredient<CelestialHorizon>(1)
+                .AddIngredient(ItemID.Phantasm, 1)
                 .AddIngredient(ItemID.LunarBar, 12)
-                .AddIngredient(ItemID.FragmentSolar, 8)
                 .AddIngredient(ItemID.FragmentStardust, 8)
                 .AddTile(TileID.LunarCraftingStation)
                 .Register();

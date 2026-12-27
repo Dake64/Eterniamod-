@@ -83,8 +83,8 @@ namespace Eternia.Content.Items.Weapons.Ranger
         {
             CreateRecipe()
                 .AddIngredient<QuantumRifle>(1)
+                .AddIngredient(ItemID.VortexBeater, 1)
                 .AddIngredient(ItemID.LunarBar, 10)
-                .AddIngredient(ItemID.FragmentVortex, 14)
                 .AddIngredient<AncientBattery>(10)
                 .AddTile(TileID.LunarCraftingStation)
                 .Register();

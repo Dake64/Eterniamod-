@@ -49,8 +49,8 @@ namespace Eternia.Content.Items.Weapons.Magic
         {
             CreateRecipe()
                 .AddIngredient<AbyssalCodex>(1)
-                .AddRecipeGroup("EterniaAdamantite", 10)
-                .AddIngredient(ItemID.SoulofNight, 10)
+                .AddRecipeGroup("EterniaEvilBook", 1)
+                .AddRecipeGroup("EterniaAdamantite", 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
         }

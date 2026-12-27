@@ -99,7 +99,7 @@ namespace Eternia.Content.Items.Weapons.Fighter
         {
             CreateRecipe()
                 .AddIngredient<ThornfistGauntlets>(1)
-                .AddIngredient(ItemID.ChlorophyteBar, 8)
+                .AddIngredient(ItemID.ChlorophyteWarhammer, 1)
                 .AddIngredient(ItemID.BeetleHusk, 6)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

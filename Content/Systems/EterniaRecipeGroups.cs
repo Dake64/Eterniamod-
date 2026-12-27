@@ -54,6 +54,27 @@ namespace Eternia.Content.Systems
                 new RecipeGroup(
                     () => "Corrupt Hunter or Crimson Hunter",
                     ModContent.ItemType<CorruptHunter>(), ModContent.ItemType<CrimsonHunter>()));
+
+            // The weapons of Terraria that a recipe asks for (D-094), where the world gives one or the other: by its evil,
+            // by its ore, or by which chest you opened.
+            Either("EterniaEvilSword", "Light's Bane or Blood Butcherer", ItemID.LightsBane, ItemID.BloodButcherer);
+            Either("EterniaIceBlade", "Ice Blade or Ice Boomerang", ItemID.IceBlade, ItemID.IceBoomerang);
+            Either("EterniaChestSpear", "Spear or Trident", ItemID.Spear, ItemID.Trident);
+            Either("EterniaMythrilHalberd", "Mythril or Orichalcum Halberd", ItemID.MythrilHalberd, ItemID.OrichalcumHalberd);
+            Either("EterniaSparkWand", "Wand of Sparking or Frosting", ItemID.WandofSparking, ItemID.WandofFrosting);
+            Either("EterniaFireStaff", "Flower of Fire or Flamelash", ItemID.FlowerofFire, ItemID.Flamelash);
+            Either("EterniaStormStaff", "Thunder Zapper or Nimbus Rod", ItemID.ThunderStaff, ItemID.NimbusRod);
+            Either("EterniaGemStaff", "Sapphire or Emerald Staff", ItemID.SapphireStaff, ItemID.EmeraldStaff);
+            Either("EterniaFineStaff", "Ruby or Diamond Staff", ItemID.RubyStaff, ItemID.DiamondStaff);
+            Either("EterniaEvilStaff", "Vilethorn or Crimson Rod", ItemID.Vilethorn, ItemID.CrimsonRod);
+            Either("EterniaOldBook", "Water Bolt, Book of Skulls or Demon Scythe", ItemID.WaterBolt, ItemID.BookofSkulls, ItemID.DemonScythe);
+            Either("EterniaEvilBook", "Cursed Flames or Golden Shower", ItemID.CursedFlames, ItemID.GoldenShower);
+            Either("EterniaGoldBow", "Gold or Platinum Bow", ItemID.GoldBow, ItemID.PlatinumBow);
+            Either("EterniaMythrilRepeater", "Mythril or Orichalcum Repeater", ItemID.MythrilRepeater, ItemID.OrichalcumRepeater);
+            Either("EterniaOrbGun", "Musket or The Undertaker", ItemID.Musket, ItemID.TheUndertaker);
         }
+
+        private static void Either(string name, string says, params int[] items) =>
+            RecipeGroup.RegisterGroup(name, new RecipeGroup(() => says, items));
     }
 }

@@ -98,8 +98,8 @@ namespace Eternia.Content.Items.Weapons.Warrior
         {
             CreateRecipe()
                 .AddIngredient<CrimsonRequiem>(1)
+                .AddIngredient(ItemID.SolarEruption, 1)
                 .AddIngredient(ItemID.LunarBar, 12)
-                .AddIngredient(ItemID.FragmentSolar, 10)
                 .AddTile(TileID.LunarCraftingStation)
                 .Register();
         }

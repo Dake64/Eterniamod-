@@ -118,7 +118,7 @@ namespace Eternia.Content.Items.Weapons.Guardian
         {
             CreateRecipe()
                 .AddIngredient<HolyShield>(1)
-                .AddIngredient(ItemID.HallowedBar, 10)
+                .AddIngredient(ItemID.Gungnir, 1)
                 .AddIngredient(ItemID.SoulofLight, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

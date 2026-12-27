@@ -140,7 +140,8 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient<EnergyCrystal>(14)
+                .AddIngredient(ItemID.SpaceGun, 1)
+                .AddIngredient<EnergyCrystal>(8)
                 .AddIngredient<PlasmaCore>(5)
                 .AddTile(TileID.Anvils)
                 .Register();

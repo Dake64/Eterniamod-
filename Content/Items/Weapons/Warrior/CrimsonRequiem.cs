@@ -94,8 +94,8 @@ namespace Eternia.Content.Items.Weapons.Warrior
         {
             CreateRecipe()
                 .AddIngredient<HallowedBloodletter>(1)
+                .AddIngredient(ItemID.NightsEdge, 1)
                 .AddIngredient(ItemID.BrokenHeroSword, 1)
-                .AddIngredient(ItemID.HallowedBar, 6)
                 .AddIngredient(ItemID.ChlorophyteBar, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

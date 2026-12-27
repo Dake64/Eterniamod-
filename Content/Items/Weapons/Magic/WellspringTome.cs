@@ -104,8 +104,8 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.HellstoneBar, 12)
-                .AddIngredient(ItemID.Obsidian, 8)
+                .AddRecipeGroup("EterniaFineStaff", 1)
+                .AddIngredient(ItemID.HellstoneBar, 8)
                 .AddIngredient(ItemID.FallenStar, 10)
                 .AddTile(TileID.Anvils)
                 .Register();

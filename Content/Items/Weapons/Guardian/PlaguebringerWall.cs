@@ -81,7 +81,7 @@ namespace Eternia.Content.Items.Weapons.Guardian
         {
             CreateRecipe()
                 .AddIngredient<MythrilBulwark>(1)
-                .AddIngredient(ItemID.ChlorophyteBar, 10)
+                .AddIngredient(ItemID.ChlorophytePartisan, 1)
                 .AddIngredient(ItemID.BeetleHusk, 6)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

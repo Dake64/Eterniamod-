@@ -29,7 +29,7 @@ namespace Eternia.Content.Items.Weapons.Summoner
             CreateRecipe()
                 .AddIngredient<SpiritBanner>(1)
                 .AddIngredient<WispLantern>(1)
-                .AddIngredient(ItemID.HellstoneBar, 10)
+                .AddIngredient(ItemID.ImpStaff, 1)
                 .AddTile(TileID.Anvils)
                 .Register();
         }

@@ -25,10 +25,10 @@ namespace Eternia.Content.Items.Weapons.Summoner
         {
             CreateRecipe()
                 .AddIngredient<ScoutDroneKit>(1)
+                .AddIngredient(ItemID.Minishark, 1)
                 .AddIngredient<DroneChassis>(1)
                 .AddIngredient<ServoCore>(1)
                 .AddIngredient<CommandChip>(1)
-                .AddIngredient<EnergeticFragment>(10)
                 .AddTile(TileID.Anvils)
                 .Register();
         }

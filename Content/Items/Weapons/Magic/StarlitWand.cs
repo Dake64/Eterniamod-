@@ -58,8 +58,8 @@ namespace Eternia.Content.Items.Weapons.Magic
         {
             CreateRecipe()
                 .AddIngredient<ManaSpark>(1)
+                .AddRecipeGroup("EterniaGemStaff", 1)
                 .AddIngredient(ItemID.FallenStar, 6)
-                .AddIngredient(ItemID.Sapphire, 6)
                 .AddTile(TileID.Anvils)
                 .Register();
         }

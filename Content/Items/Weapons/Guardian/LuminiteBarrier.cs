@@ -138,8 +138,8 @@ namespace Eternia.Content.Items.Weapons.Guardian
         {
             CreateRecipe()
                 .AddIngredient<NightfallBarrier>(1)
+                .AddIngredient(ItemID.DayBreak, 1)
                 .AddIngredient(ItemID.LunarBar, 10)
-                .AddIngredient(ItemID.FragmentSolar, 6)
                 .AddTile(TileID.LunarCraftingStation)
                 .Register();
         }

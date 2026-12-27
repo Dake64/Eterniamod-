@@ -52,8 +52,8 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddRecipeGroup("EterniaAdamantite", 12)
-                .AddIngredient(ItemID.IceBlock, 25)
+                .AddIngredient(ItemID.IceRod, 1)
+                .AddRecipeGroup("EterniaAdamantite", 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
         }

@@ -60,8 +60,8 @@ namespace Eternia.Content.Items.Weapons.Magic
             CreateRecipe()
                 .AddIngredient<Loopstaff>(1)
                 .AddIngredient<BoundlessOrb>(1)
+                .AddIngredient(ItemID.NebulaBlaze, 1)
                 .AddIngredient(ItemID.LunarBar, 10)
-                .AddIngredient(ItemID.FragmentNebula, 8)
                 .AddTile(TileID.LunarCraftingStation)
                 .Register();
         }

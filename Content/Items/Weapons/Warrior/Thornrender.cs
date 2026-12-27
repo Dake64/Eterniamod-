@@ -79,9 +79,8 @@ namespace Eternia.Content.Items.Weapons.Warrior
         public override void AddRecipes()
         {
             CreateRecipe()
+                .AddIngredient(ItemID.BladeofGrass, 1)
                 .AddIngredient(ItemID.BeeWax, 12)
-                .AddIngredient(ItemID.Stinger, 8)
-                .AddIngredient(ItemID.JungleSpores, 6)
                 .AddTile(TileID.Anvils)
                 .Register();
         }

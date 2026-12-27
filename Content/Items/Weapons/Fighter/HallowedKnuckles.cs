@@ -150,8 +150,8 @@ namespace Eternia.Content.Items.Weapons.Fighter
         {
             CreateRecipe()
                 .AddIngredient<MythrilBrawlers>(1)
+                .AddIngredient(ItemID.Pwnhammer, 1)
                 .AddIngredient(ItemID.HallowedBar, 10)
-                .AddIngredient(ItemID.SoulofLight, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
         }

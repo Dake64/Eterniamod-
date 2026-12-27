@@ -170,7 +170,7 @@ namespace Eternia.Content.Items.Weapons.Ranger
         {
             CreateRecipe()
                 .AddIngredient<SpectralShredder>(1)
-                .AddIngredient(ItemID.FragmentVortex, 14)
+                .AddIngredient(ItemID.VortexBeater, 1)
                 .AddTile(TileID.LunarCraftingStation)
                 .Register();
         }

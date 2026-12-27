@@ -113,7 +113,7 @@ namespace Eternia.Content.Items.Weapons.Warrior
         {
             CreateRecipe()
                 .AddIngredient<HuntersWarblade>(1)
-                .AddIngredient(ItemID.HellstoneBar, 10)
+                .AddIngredient(ItemID.FieryGreatsword, 1)
                 .AddTile(TileID.Anvils)
                 .Register();
         }

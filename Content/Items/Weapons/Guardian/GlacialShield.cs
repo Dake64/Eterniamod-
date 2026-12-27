@@ -102,8 +102,8 @@ namespace Eternia.Content.Items.Weapons.Guardian
         public override void AddRecipes()
         {
             CreateRecipe()
+                .AddRecipeGroup("EterniaIceBlade", 1)
                 .AddIngredient(ItemID.IceBlock, 50)
-                .AddRecipeGroup("EterniaSilver", 8)
                 .AddTile(TileID.Anvils)
                 .Register();
         }

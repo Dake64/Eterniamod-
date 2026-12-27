@@ -73,7 +73,8 @@ namespace Eternia.Content.Items.Weapons.Ranger
         {
             CreateRecipe()
                 .AddIngredient<ExperimentalPlasmaShotgun>(1)
-                .AddRecipeGroup("EterniaAdamantite", 10)
+                .AddIngredient(ItemID.OnyxBlaster, 1)
+                .AddRecipeGroup("EterniaAdamantite", 5)
                 .AddIngredient<PlasmaCore>(4)
                 .AddIngredient(ItemID.SoulofMight, 8)
                 .AddTile(TileID.MythrilAnvil)

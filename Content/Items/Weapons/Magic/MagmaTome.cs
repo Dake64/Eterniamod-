@@ -53,8 +53,8 @@ namespace Eternia.Content.Items.Weapons.Magic
         {
             CreateRecipe()
                 .AddIngredient<EmberSpark>(1)
+                .AddRecipeGroup("EterniaSparkWand", 1)
                 .AddIngredient(ItemID.HellstoneBar, 12)
-                .AddIngredient(ItemID.Obsidian, 10)
                 .AddTile(TileID.Anvils)
                 .Register();
         }

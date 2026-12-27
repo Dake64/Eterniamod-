@@ -107,7 +107,8 @@ namespace Eternia.Content.Items.Weapons.Guardian
         {
             CreateRecipe()
                 .AddIngredient<IronShield>(1)
-                .AddRecipeGroup("EterniaGold", 10)
+                .AddRecipeGroup("EterniaChestSpear", 1)
+                .AddRecipeGroup("EterniaGold", 6)
                 .AddIngredient(ItemID.FallenStar, 10)
                 .AddTile(TileID.Anvils)
                 .Register();

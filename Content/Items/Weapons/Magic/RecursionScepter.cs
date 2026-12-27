@@ -80,8 +80,8 @@ namespace Eternia.Content.Items.Weapons.Magic
         {
             CreateRecipe()
                 .AddIngredient<StarlitWand>(1)
-                .AddIngredient(ItemID.HallowedBar, 10)
-                .AddIngredient(ItemID.SoulofSight, 8)
+                .AddIngredient(ItemID.RainbowRod, 1)
+                .AddIngredient(ItemID.HallowedBar, 6)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
         }

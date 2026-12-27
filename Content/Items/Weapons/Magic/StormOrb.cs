@@ -118,7 +118,8 @@ namespace Eternia.Content.Items.Weapons.Magic
         {
             CreateRecipe()
                 .AddIngredient<GaleScepter>(1)
-                .AddRecipeGroup("EterniaAdamantite", 10)
+                .AddRecipeGroup("EterniaStormStaff", 1)
+                .AddRecipeGroup("EterniaAdamantite", 6)
                 .AddIngredient(ItemID.SoulofLight, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

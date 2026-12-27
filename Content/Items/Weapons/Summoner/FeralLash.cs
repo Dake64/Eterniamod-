@@ -45,7 +45,7 @@ namespace Eternia.Content.Items.Weapons.Summoner
         {
             CreateRecipe()
                 .AddIngredient<BloodfangWhip>(1)
-                .AddIngredient(ItemID.HallowedBar, 10)
+                .AddIngredient(ItemID.SwordWhip, 1)
                 .AddIngredient(ItemID.SoulofMight, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

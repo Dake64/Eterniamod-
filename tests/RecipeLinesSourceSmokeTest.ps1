@@ -52,6 +52,9 @@ $stage = @{
     Ectoplasm = 8; SpectreBar = 8; ShroomiteBar = 8; BrokenHeroSword = 8; BeetleHusk = 9
     FragmentSolar = 10; FragmentVortex = 10; FragmentNebula = 10; FragmentStardust = 10; LunarBar = 11
 }
+# and each weapon of Terraria a recipe asks for (D-094)
+. (Join-Path $PSScriptRoot "data\VanillaWeapons.ps1")
+foreach ($v in $vanillaWeapons.Keys) { $stage[$v] = $vanillaWeapons[$v].Stage }
 
 # Dropped, not made, and still what a recipe asks for: the wind and the earth of the Grimoire of Five Elements. It is the five
 # elements joined, both fall again and again from what is named here, and it asked for them before there were lines.

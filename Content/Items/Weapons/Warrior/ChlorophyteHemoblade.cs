@@ -62,7 +62,7 @@ namespace Eternia.Content.Items.Weapons.Warrior
         {
             CreateRecipe()
                 .AddIngredient<Thornrender>(1)
-                .AddIngredient(ItemID.ChlorophyteBar, 12)
+                .AddIngredient(ItemID.ChlorophyteSaber, 1)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
         }

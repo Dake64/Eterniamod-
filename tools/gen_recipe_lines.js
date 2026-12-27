@@ -26,6 +26,20 @@ const materials = {
     EterniaEvilBar: "Demonite/Crimtane Bar", EterniaEvilScale: "Shadow Scale/Tissue Sample", EterniaSilver: "Silver/Tungsten Bar", EterniaGold: "Gold/Platinum Bar",
     EterniaMythril: "Mythril/Orichalcum Bar", EterniaAdamantite: "Adamantite/Titanium Bar", EterniaHunterBow: "Corrupt Hunter/Crimson Hunter"
 };
+// the weapons of Terraria a recipe asks for (D-094), as the game calls them; where the world gives one or the other, both
+const vanilla = {
+    EterniaEvilSword: "Light's Bane/Blood Butcherer", EterniaIceBlade: "Ice Blade/Ice Boomerang", EterniaChestSpear: "Spear/Trident", EterniaMythrilHalberd: "Mythril/Orichalcum Halberd",
+    EterniaSparkWand: "Wand of Sparking/Frosting", EterniaFireStaff: "Flower of Fire/Flamelash", EterniaStormStaff: "Thunder Zapper/Nimbus Rod", EterniaGemStaff: "Sapphire/Emerald Staff",
+    EterniaFineStaff: "Ruby/Diamond Staff", EterniaEvilStaff: "Vilethorn/Crimson Rod", EterniaOldBook: "Water Bolt/Book of Skulls/Demon Scythe", EterniaEvilBook: "Cursed Flames/Golden Shower",
+    EterniaGoldBow: "Gold/Platinum Bow", EterniaMythrilRepeater: "Mythril/Orichalcum Repeater", EterniaOrbGun: "Musket/The Undertaker",
+    FieryGreatsword: "Volcano", BladeofGrass: "Blade of Grass", Excalibur: "Excalibur", ChlorophyteSaber: "Chlorophyte Saber", NightsEdge: "Night's Edge", SolarEruption: "Solar Eruption", DayBreak: "Daybreak",
+    ThornChakram: "Thorn Chakram", Pwnhammer: "Pwnhammer", ChlorophyteWarhammer: "Chlorophyte Warhammer", Gungnir: "Gungnir", ChlorophytePartisan: "Chlorophyte Partisan",
+    IceRod: "Ice Rod", NebulaArcanum: "Nebula Arcanum", NebulaBlaze: "Nebula Blaze", CrystalStorm: "Crystal Storm", RainbowRod: "Rainbow Rod",
+    DemonBow: "Demon Bow", TendonBow: "Tendon Bow", MoltenFury: "Molten Fury", ChlorophyteShotbow: "Chlorophyte Shotbow", DaedalusStormbow: "Daedalus Stormbow", Phantasm: "Phantasm",
+    FlintlockPistol: "Flintlock Pistol", Boomstick: "Boomstick", PhoenixBlaster: "Phoenix Blaster", Shotgun: "Shotgun", Minishark: "Minishark", VortexBeater: "Vortex Beater",
+    SpaceGun: "Space Gun", OnyxBlaster: "Onyx Blaster", SuperStarCannon: "Super Star Shooter",
+    ThornWhip: "Snapthorn", BoneWhip: "Spinal Tap", SwordWhip: "Durendal", ImpStaff: "Imp Staff", SpiderStaff: "Spider Staff", OpticStaff: "Optic Staff", StardustCellStaff: "Stardust Cell Staff"
+};
 const groups = { EterniaHunterBow: ["CorruptHunter", "CrimsonHunter"] };
 const items = {};
 for (const f of files.filter(f => /\/(Weapons|Armor)\//.test(f))) {
@@ -43,8 +57,10 @@ for (const it of Object.values(items)) {
             const what = m[1] || m[3] || m[5], many = +(m[2] || m[4] || m[6] || 1);
             const parts = groups[what] || (items[what] ? [what] : []);
             for (const p of parts) if (!it.from.includes(p)) it.from.push(p);
-            if (!parts.length) rest.push(`${many} ${materials[what] || label(what)}`);
+            if (vanilla[what]) it.vanilla = vanilla[what];
+            else if (!parts.length) rest.push(`${many} ${materials[what] || label(what)}`);
         }
+        if (it.vanilla && i === 0) rest.unshift(`**${it.vanilla}**`);
         if (i === 0) it.rest = rest.join(", ");
     });
 }
@@ -106,7 +122,7 @@ const told = families.map(([title, starts]) => ({ title, lines: starts.flatMap(s
 const lost = Object.keys(all).filter(n => !drawn.has(n) && !alone.includes(n));
 if (lost.length) throw new Error("in no line (add their start to a family): " + lost.join(", "));
 
-const grown = Object.values(items).filter(i => i.from.length).length;
+const grown = Object.values(items).filter(i => i.from.length).length, foreign = Object.values(items).filter(i => i.vanilla).length;
 let md = `# Linajes de recetas (D-083)
 
 > **Se genera** con \`node tools/gen_recipe_lines.js\` leyendo las recetas del código: no se edita a mano.
@@ -116,6 +132,11 @@ let md = `# Linajes de recetas (D-083)
 ${grown} de ${Object.keys(items).length} armas y piezas de armadura con receta salen de una anterior del mod. Las demás **empiezan** una línea
 (la primera de cada una). En las armaduras, cada pieza sale de la misma pieza del conjunto anterior: casco de casco.
 
+**${foreign} armas piden además un arma de Terraria** (en negrita; D-094), de su misma clase y de su etapa o anterior: el
+escudo se queda con la lanza, el libro con otro libro, el arco con el arco. Ocupa el lugar de los lingotes que ella misma
+cuesta. Todas se pueden volver a conseguir: se hacen, se compran o salen de cofres y jefes. Donde el mundo da una u otra,
+vale cualquiera de las dos.
+
 `;
 for (const f of told) {
     md += `## ${f.title}\n\n`;
@@ -124,7 +145,7 @@ for (const f of told) {
         md += `- ${l.parent ? `*desde ${all[l.parent].title}* → ` : ""}${t.join(" → ")}${l.joins ? `${t.length ? " → " : ""}*se une en ${all[l.joins].title}*` : ""}\n`;
     }
     md += "\n### Lo que pide cada una además de la anterior\n\n| Se hace | Con | Y |\n|---|---|---|\n";
-    for (const l of f.lines) for (const s of l.steps) if (all[s].from.length) md += `| ${all[s].title} | ${all[s].from.map(p => all[p].title).join(all[s].from.length > 1 && /Hunter/.test(all[s].from[1]) ? " o " : " + ")} | ${all[s].rest}${all[s].armor ? " (el casco)" : ""} |\n`;
+    for (const l of f.lines) for (const s of l.steps) if (all[s].from.length || all[s].vanilla) md += `| ${all[s].title} | ${!all[s].from.length ? "(empieza la línea)" : all[s].from.map(p => all[p].title).join(all[s].from.length > 1 && /Hunter/.test(all[s].from[1]) ? " o " : " + ")} | ${all[s].rest}${all[s].armor ? " (el casco)" : ""} |\n`;
     md += "\n";
 }
 md += `Aparte: ${alone.map(n => all[n].title).join(", ")} (se hace de madera y no mejora: llama a tus criaturas domadas).\n`;
@@ -143,7 +164,7 @@ if (at > 0) {
     };
     const cell = (n, dim, before) => {
         const it = all[n], or = Object.values(groups).find(g => it.from.every(p => g.includes(p)) && it.from.length === g.length),
-            more = (or ? [] : it.from.filter(p => p !== before)).map(p => all[p].title).concat(it.rest || []).join(", "), p = png(it), k = p ? Math.min(1, 64 / Math.max(p.w, p.h)) : 1;
+            more = (or ? [] : it.from.filter(p => p !== before)).map(p => all[p].title).concat(it.rest || []).join(", ").replace(/\*\*/g, ""), p = png(it), k = p ? Math.min(1, 64 / Math.max(p.w, p.h)) : 1;
         return `<div class="it${dim ? " dim" : ""}"><div class="pic">${p ? `<i style="width:${Math.round(p.w * k)}px;height:${Math.round(p.h * k)}px;background:url(${p.src}) 0 0/${Math.round(p.w * k)}px auto no-repeat"></i>` : "?"}</div><b>${it.title}</b>${dim ? "" : `<span>${it.from.length ? "+ " + more : more}</span>`}</div>`;
     };
     const arrow = `<div class="ar">→</div>`;

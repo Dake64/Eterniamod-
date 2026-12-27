@@ -77,8 +77,8 @@ namespace Eternia.Content.Items.Weapons.Magic
         {
             CreateRecipe()
                 .AddIngredient<ForbiddenTome>(1)
+                .AddRecipeGroup("EterniaOldBook", 1)
                 .AddIngredient(ItemID.HellstoneBar, 10)
-                .AddIngredient(ItemID.Obsidian, 8)
                 .AddTile(TileID.Anvils)
                 .Register();
         }

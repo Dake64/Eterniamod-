@@ -82,7 +82,8 @@ namespace Eternia.Content.Items.Weapons.Ranger
         {
             CreateRecipe()
                 .AddIngredient<UnstablePlasmaCannon>(1)
-                .AddIngredient(ItemID.SpectreBar, 10)
+                .AddIngredient(ItemID.SuperStarCannon, 1)
+                .AddIngredient(ItemID.SpectreBar, 8)
                 .AddIngredient<PlasmaCore>(8)
                 .AddIngredient<AncientBattery>(6)
                 .AddTile(TileID.MythrilAnvil)

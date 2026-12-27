@@ -169,7 +169,8 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddRecipeGroup("EterniaGold", 12)
+                .AddIngredient(ItemID.Boomstick, 1)
+                .AddRecipeGroup("EterniaGold", 8)
                 .AddIngredient(ItemID.IllegalGunParts, 1)
                 .AddTile(TileID.Anvils)
                 .Register();

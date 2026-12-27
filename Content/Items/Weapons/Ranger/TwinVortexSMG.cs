@@ -113,7 +113,8 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient<RattlerSMG>(2)
+                .AddIngredient<RattlerSMG>(1)
+                .AddIngredient(ItemID.Minishark, 1)
                 .AddIngredient(ItemID.HallowedBar, 8)
                 .AddIngredient(ItemID.SoulofSight, 8)
                 .AddTile(TileID.MythrilAnvil)

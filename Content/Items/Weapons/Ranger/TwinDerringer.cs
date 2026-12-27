@@ -80,7 +80,8 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient<ScrapPistol>(2)
+                .AddIngredient<ScrapPistol>(1)
+                .AddIngredient(ItemID.FlintlockPistol, 1)
                 .AddRecipeGroup("EterniaSilver", 6)
                 .AddTile(TileID.Anvils)
                 .Register();

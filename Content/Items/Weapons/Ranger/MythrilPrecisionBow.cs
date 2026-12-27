@@ -82,7 +82,7 @@ namespace Eternia.Content.Items.Weapons.Ranger
         {
             CreateRecipe()
                 .AddIngredient<FalconBow>(1)
-                .AddRecipeGroup("EterniaMythril", 10)
+                .AddRecipeGroup("EterniaMythrilRepeater", 1)
                 .AddIngredient(ItemID.SoulofLight, 6)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

@@ -175,7 +175,7 @@ $wild = Read-File 'Content\Items\Weapons\Summoner\WildmendLash.cs'
 foreach ($post in @(@{ N = 'SavageLash'; S = $savage }, @{ N = 'WildmendLash'; S = $wild })) {
     if ($post.S -notmatch 'AddIngredient\(ItemID\.Ectoplasm, \d+\)') { throw "$($post.N) is a post-Plantera whip: its Ectoplasm keeps it there (chlorophyte alone comes after the mechanical bosses)." }
 }
-if ((Read-File 'Content\Items\Weapons\Summoner\FeralLash.cs') -notmatch 'ItemID\.HallowedBar') { throw "The Feral Lash is the mechanical bosses' (Hallowed Bars), Durendal's stage." }
+if ((Read-File 'Content\Items\Weapons\Summoner\FeralLash.cs') -notmatch 'ItemID\.SwordWhip') { throw "The Feral Lash is the mechanical bosses': made from Durendal itself, which is twelve Hallowed Bars (D-094)." }
 if ((Read-File 'Content\Items\Weapons\Summoner\AlphasLash.cs') -notmatch 'ItemID\.LunarBar') { throw "The Alpha's Lash is the Moon Lord's (Luminite)." }
 
 Write-Host ("Beast DPS source smoke test passed ($($blocks.Count) species at 0.85x-1x their stage per slot, the whips in their windows: " + ($report -join ", ") + ").")

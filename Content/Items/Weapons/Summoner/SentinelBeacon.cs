@@ -26,8 +26,7 @@ namespace Eternia.Content.Items.Weapons.Summoner
             CreateRecipe()
                 .AddIngredient<FusionMatrix>(1)
                 .AddIngredient<ConstructCore>(1)
-                .AddIngredient(ItemID.HallowedBar, 12)
-                .AddIngredient(ItemID.SoulofSight, 8)
+                .AddIngredient(ItemID.OpticStaff, 1)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
         }

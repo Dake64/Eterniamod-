@@ -95,8 +95,7 @@ namespace Eternia.Content.Items.Weapons.Fighter
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.Stinger, 12)
-                .AddIngredient(ItemID.JungleSpores, 6)
+                .AddIngredient(ItemID.ThornChakram, 1)
                 .AddIngredient(ItemID.Vine, 2)
                 .AddTile(TileID.Anvils)
                 .Register();

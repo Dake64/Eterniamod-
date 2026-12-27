@@ -111,7 +111,8 @@ namespace Eternia.Content.Items.Weapons.Ranger
         {
             CreateRecipe()
                 .AddIngredient<Chatterbox>(1)
-                .AddRecipeGroup("EterniaAdamantite", 10)
+                .AddIngredient(ItemID.Shotgun, 1)
+                .AddRecipeGroup("EterniaAdamantite", 6)
                 .AddIngredient(ItemID.SoulofLight, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

@@ -29,7 +29,8 @@ namespace Eternia.Content.Items.Weapons.Summoner
             CreateRecipe()
                 .AddIngredient<ConstructCore>(1)
                 .AddIngredient<SpiritBanner>(1)
-                .AddRecipeGroup("EterniaMythril", 10)
+                .AddIngredient(ItemID.SpiderStaff, 1)
+                .AddRecipeGroup("EterniaMythril", 6)
                 .AddIngredient(ItemID.SoulofLight, 6)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

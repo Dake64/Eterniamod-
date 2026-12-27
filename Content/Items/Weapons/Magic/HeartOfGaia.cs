@@ -74,8 +74,8 @@ namespace Eternia.Content.Items.Weapons.Magic
         {
             CreateRecipe()
                 .AddIngredient<GrimoireOfFiveElements>(1)
+                .AddIngredient(ItemID.NebulaArcanum, 1)
                 .AddIngredient(ItemID.LunarBar, 15)
-                .AddIngredient(ItemID.FragmentNebula, 8)
                 .AddTile(TileID.LunarCraftingStation)
                 .Register();
         }

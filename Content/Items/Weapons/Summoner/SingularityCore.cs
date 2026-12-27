@@ -28,8 +28,8 @@ namespace Eternia.Content.Items.Weapons.Summoner
             CreateRecipe()
                 .AddIngredient<PhantomReliquary>(1)
                 .AddIngredient<SentinelBeacon>(1)
+                .AddIngredient(ItemID.StardustCellStaff, 1)
                 .AddIngredient(ItemID.LunarBar, 12)
-                .AddIngredient(ItemID.FragmentNebula, 8)
                 .AddTile(TileID.LunarCraftingStation)
                 .Register();
         }

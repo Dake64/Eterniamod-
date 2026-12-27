@@ -80,9 +80,9 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public override void AddRecipes()
         {
             CreateRecipe()
+                .AddIngredient(ItemID.FlintlockPistol, 1)
                 .AddIngredient<EnergeticFragment>(8)
                 .AddIngredient<DamagedCircuit>(5)
-                .AddRecipeGroup("IronBar", 10)
                 .AddTile(TileID.Anvils)
                 .Register();
         }

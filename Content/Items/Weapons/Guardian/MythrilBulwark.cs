@@ -96,7 +96,7 @@ namespace Eternia.Content.Items.Weapons.Guardian
         {
             CreateRecipe()
                 .AddIngredient<EmberShield>(1)
-                .AddRecipeGroup("EterniaMythril", 10)
+                .AddRecipeGroup("EterniaMythrilHalberd", 1)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
         }

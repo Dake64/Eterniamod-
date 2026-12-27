@@ -108,7 +108,8 @@ namespace Eternia.Content.Items.Weapons.Ranger
         {
             CreateRecipe()
                 .AddIngredient<HuntersBranch>(1)
-                .AddRecipeGroup("EterniaEvilBar", 8)
+                .AddRecipeGroup("EterniaGoldBow", 1)
+                .AddRecipeGroup("EterniaEvilBar", 5)
                 .AddTile(TileID.Anvils)
                 .Register();
         }

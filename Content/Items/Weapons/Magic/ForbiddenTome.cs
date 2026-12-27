@@ -64,7 +64,7 @@ namespace Eternia.Content.Items.Weapons.Magic
         {
             CreateRecipe()
                 .AddIngredient<InitiatesGrimoire>(1)
-                .AddRecipeGroup("EterniaEvilBar", 6)
+                .AddRecipeGroup("EterniaEvilStaff", 1)
                 .AddRecipeGroup("EterniaEvilScale", 6)
                 .AddTile(TileID.Anvils)
                 .Register();

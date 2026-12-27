@@ -43,7 +43,8 @@ namespace Eternia.Content.Items.Weapons.Magic
         {
             CreateRecipe()
                 .AddIngredient<MagmaTome>(1)
-                .AddRecipeGroup("EterniaMythril", 10)
+                .AddRecipeGroup("EterniaFireStaff", 1)
+                .AddRecipeGroup("EterniaMythril", 6)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
         }
