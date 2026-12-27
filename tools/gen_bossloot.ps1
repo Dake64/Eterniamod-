@@ -20,6 +20,8 @@ Add-Type -AssemblyName System.Drawing
 # The faces are the bosses' own: the heads gen_bosses.ps1 draws for the boss bar (an 18-unit
 # layout), here scaled -- the trophy at 1:1, the relic at 1.25, the icons smaller -- in the
 # bosses' own colours (the same hexes as gen_bosses.ps1's $pal01 and $pal02), the relics in gold.
+# 02's follow its own new head since D-097 (2026-12-27, tools/prototype/icons.js): horns that rise
+# round a crown of five spires, a white star, and the four Souls' gems (Gems02) round it.
 # PowerShell names ignore case: $Y and $y are ONE variable.
 #
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tools\gen_bossloot.ps1
@@ -38,19 +40,20 @@ $pal01 = @{
 $pal02 = @{
   bone=(Tone 'CBC1B0' 0.3 0.45); gold=(Tone 'C39433' 0.36 0.42); cloth=@{ m='7A1F2F'; l='A0343F'; s='4A101C' }
   gilt='EBC152'; ivory='EDE3D0'; shadow='15111E'; hot='FFF7DC'; core='FFE27E'; glow='FFC640'; glowdim='C8892C'; halo='E9B23E'
+  star='FFF1C4'; war='FF7A30'; mage='58BEFF'; ran='7CEB52'; sum='EE62F2'
 }
 $out01 = '120E1A'; $out02 = '120E14'
 $lights01 = @('hot','core','glow','glowdim')
-$lights02 = @('hot','core','glow','glowdim','halo','gilt')
+$lights02 = @('hot','core','glow','glowdim','halo','gilt','star','war','mage','ran','sum')
 
 # ---- the faces, from the boss-bar heads (18 units across), at any scale and place
 function HP($g,$pts,$ox,$oy,$s,$k){ $o=New-Object 'double[]' $pts.Count; for ($i=0;$i -lt $pts.Count;$i++){ $o[$i] = if ($i % 2 -eq 0) { $ox + $pts[$i]*$s } else { $oy + $pts[$i]*$s } }; Poly $g $o $k }
 function HX($g,$x,$y,$ox,$oy,$s,$k){ Px $g ($ox + $x*$s) ($oy + $y*$s) $k }
 # The eye: a star, its arms 2 long from scale 1 up, 1 below.
-function Star($g,$cx,$cy,$s){
+function Star($g,$cx,$cy,$s,$k='glow'){
   $cx=[Math]::Floor($cx); $cy=[Math]::Floor($cy)
   Px $g $cx $cy 'hot'
-  foreach ($d in @(@(1,0),@(-1,0),@(0,1),@(0,-1))) { Px $g ($cx+$d[0]) ($cy+$d[1]) 'glow'; if ($s -ge 0.95) { Px $g ($cx+2*$d[0]) ($cy+2*$d[1]) 'glowdim' } }
+  foreach ($d in @(@(1,0),@(-1,0),@(0,1),@(0,-1))) { Px $g ($cx+$d[0]) ($cy+$d[1]) $k; if ($s -ge 0.95) { Px $g ($cx+2*$d[0]) ($cy+2*$d[1]) 'glowdim' } }
 }
 # 01: the bone cowl, its swept horns and broken crown, the black face, the one star of an eye
 function Head01($g,$ox,$oy,$s){
@@ -61,17 +64,26 @@ function Head01($g,$ox,$oy,$s){
   if ($s -ge 0.95) { HX $g 8 4 $ox $oy $s 'shadow'; HX $g 8 3 $ox $oy $s 'glow' }
   Star $g ($ox + 9*$s) ($oy + 9*$s) $s
 }
-# 02: the same cowl made whole under a gold crown (and, big enough, its halo), the star gold
+# The four Souls' gems (D-097), as its halo carries them: the Warrior's and the Mage's above, the Summoner's and
+# the Ranger's below. x0,y0 and x1,y1: the top left corners of the 2x2 gems (1x1 when small).
+function Gems02($g,$x0,$y0,$x1,$y1,$n=2){
+  foreach ($q in @(@($x0,$y0,'war'), @($x1,$y0,'mage'), @($x0,$y1,'sum'), @($x1,$y1,'ran'))) {
+    for ($j=0;$j -lt $n;$j++){ for ($i=0;$i -lt $n;$i++){ Px $g ($q[0]+$i) ($q[1]+$j) $q[2] } }
+    if ($n -gt 1) { Px $g ($q[0]) ($q[1]) 'hot' }
+  }
+}
+# 02: the same cowl made whole between rising horns, under a crown of five spires (and, big enough, its halo
+# with the four gems), the star white
 function Head02($g,$ox,$oy,$s,$halo=$true){
   if ($halo) { $n=[Math]::Ceiling(18*$s); for ($y=0;$y -lt $n;$y++){ for ($x=0;$x -lt $n;$x++){ $d=[Math]::Sqrt(($x+0.5-9*$s)*($x+0.5-9*$s)+($y+0.5-9*$s)*($y+0.5-9*$s)); if ($d -ge 7.3*$s -and $d -le 7.3*$s+1.1) { Px $g ($ox+$x) ($oy+$y) 'halo' } } } }
-  HP $g @(5.5,8, 3.5,5.5, 2,3, 4.5,4.5, 7,6.5) $ox $oy $s 'bone'
-  HP $g @(12.5,8, 14.5,5.5, 16,3, 13.5,4.5, 11,6.5) $ox $oy $s 'bone'
+  HP $g @(5,10, 2.4,8, 1.8,5, 3,2, 3.9,2, 3.7,5, 5.5,7.5) $ox $oy $s 'bone'
+  HP $g @(13,10, 15.6,8, 16.2,5, 15,2, 14.1,2, 14.3,5, 12.5,7.5) $ox $oy $s 'bone'
   HP $g @(4,8, 6,5.5, 12,5.5, 14,8, 14,11.5, 12,14.5, 9,16.5, 6,14.5, 4,11.5) $ox $oy $s 'bone'
-  HP $g @(5,6.5, 5,2.5, 6.5,4, 8,1.2, 9.5,3.5, 11,1.2, 12.5,4, 14,2.5, 14,6.5) $ox $oy $s 'gold'
+  HP $g @(5,7, 5,3.5, 6,4.5, 7,2.2, 8,3.8, 9,0.4, 10,3.8, 11,2.2, 12,4.5, 13,3.5, 13,7) $ox $oy $s 'gold'
   HX $g 9 4 $ox $oy $s 'core'
   HP $g @(6,8, 12,8, 12,11, 10.5,13.5, 9,15, 7.5,13.5, 6,11) $ox $oy $s 'shadow'
-  Star $g ($ox + 9*$s) ($oy + 10*$s) $s
-  HX $g 6 9 $ox $oy $s 'gilt'; HX $g 6 10 $ox $oy $s 'gilt'
+  Star $g ($ox + 9*$s) ($oy + 10*$s) $s 'star'
+  if ($halo) { $n=[int][Math]::Round(2*$s); $a=[Math]::Floor(2.4*$s); $b=[Math]::Floor(13.6*$s); Gems02 $g ([Math]::Floor($ox+$a)) ([Math]::Floor($oy+$a)) ([Math]::Floor($ox+$b)) ([Math]::Floor($oy+$b)) $n }
 }
 
 function Paste($dst,$src,$ox,$oy){ for ($y=0;$y -lt (GH $src);$y++){ for ($x=0;$x -lt (GW $src);$x++){ if ($src[$x,$y] -ne '') { Px $dst ($ox+$x) ($oy+$y) $src[$x,$y] } } } }
@@ -94,11 +106,11 @@ function BagBody($g){
   Ellipse $g 8.5 10.8 7.4 5.4 'cloth'
 }
 # The face: a cowl 9 wide narrowing to a point, a black shield inside it, the star on top.
-function BagFace($g,$top){
+function BagFace($g,$top,$star='glow'){
   $rows = @(@(6,10,$null), @(5,11,$null), @(4,12,@(6,10)), @(4,12,@(5,11)), @(4,12,@(5,11)), @(5,11,@(6,10)), @(6,10,@(7,9)), @(7,9,@(8,8)), @(8,8,$null))
   for ($i=0;$i -lt $rows.Count;$i++){ $r=$rows[$i]; Row $g ($top+$i) $r[0] $r[1] 'ivory'; if ($r[2]) { Row $g ($top+$i) $r[2][0] $r[2][1] 'shadow' } }
   $c = $top + 4
-  Px $g 8 $c 'hot'; Px $g 7 $c 'glow'; Px $g 9 $c 'glow'; Px $g 8 ($c-1) 'glow'; Px $g 8 ($c+1) 'glow'
+  Px $g 8 $c 'hot'; foreach ($d in @(@(-1,0),@(1,0),@(0,-1),@(0,1))) { Px $g (8+$d[0]) ($c+$d[1]) $star }
   Px $g 6 $c 'glowdim'; Px $g 10 $c 'glowdim'; Px $g 8 ($c+2) 'glowdim'
 }
 $g = NewGrid 16 16; BagBody $g
@@ -109,8 +121,9 @@ Save (Finish $g $pal01 $out01 $lights01) $lootDir 'Prototype01Bag'
 
 $g = NewGrid 16 16; BagBody $g
 Row $g 4 6 11 'gold'; Px $g 12 5 'gold'; Px $g 13 6 'gold'; Px $g 13 7 'gilt'
-BagFace $g 7
+BagFace $g 7 'star'
 Px $g 5 6 'gilt'; Px $g 8 6 'gilt'; Px $g 11 6 'gilt'; Row $g 7 5 11 'gilt'; Px $g 8 7 'core'
+Gems02 $g 3 8 13 13 1
 Save (Finish $g $pal02 $out02 $lights02) $lootDir 'Prototype02Bag'
 
 # ============================== THE MASKS ==============================
@@ -128,13 +141,14 @@ function MaskIcon01(){
 }
 function MaskIcon02(){
   $g = NewGrid 16 16
-  Poly $g @(3,8.5, 0.5,4, 4.5,6) 'bone'; Poly $g @(14,8.5, 16.5,4, 12.5,6) 'bone'
+  Poly $g @(3,10, 0.4,8, 0.2,4, 1.4,1, 2.4,1, 2.4,4.5, 4,7) 'bone'; Poly $g @(14,10, 16.6,8, 16.8,4, 15.6,1, 14.6,1, 14.6,4.5, 13,7) 'bone'
   Poly $g @(2,7.5, 3.5,5, 13.5,5, 15,7.5, 15,10.5, 13,13, 8.5,15.8, 4,13, 2,10.5) 'bone'
   Poly $g @(3.5,6, 3.5,1.5, 5.5,3.2, 7,0.5, 8.5,2.5, 10,0.5, 11.5,3.2, 13.5,1.5, 13.5,6) 'gold'
   Px $g 8 3 'core'
   Poly $g @(5,7, 12,7, 12,10, 10.5,12.2, 8.5,13.8, 6.5,12.2, 5,10) 'shadow'
-  Px $g 8 10 'hot'; Px $g 7 10 'glow'; Px $g 9 10 'glow'; Px $g 8 9 'glow'; Px $g 8 11 'glow'
-  Px $g 4 9 'gilt'; Px $g 4 10 'gilt'
+  Px $g 8 10 'hot'; Px $g 7 10 'star'; Px $g 9 10 'star'; Px $g 8 9 'star'; Px $g 8 11 'star'
+  # the gems of the crown
+  Px $g 4 5 'war'; Px $g 6 5 'mage'; Px $g 10 5 'ran'; Px $g 12 5 'sum'
   return ,$g
 }
 Save (Finish (MaskIcon01) $pal01 $out01 $lights01) $lootDir 'Prototype01Mask'
@@ -150,10 +164,10 @@ function WornHeadBob($f){ if (($f -ge 7 -and $f -le 9) -or ($f -ge 14 -and $f -l
 function WornCowl($g){
   Poly $g @(5,8, 5.5,5.5, 7,4, 9,3.2, 12,3.2, 14,4, 15.5,6, 16,8.5, 16,12, 14.5,14.5, 12.5,16, 10.5,14.8, 7.5,14.8, 5.5,13, 5,11) 'bone'
 }
-function WornFace($g,$top){
+function WornFace($g,$top,$star='glow'){
   Poly $g @(10,$top, 15.2,$top, 15.2,($top+4), 13.8,($top+6), 12.6,($top+7.5), 11.4,($top+6), 10,($top+4)) 'shadow'
   $c = [int][Math]::Floor($top + 2.5)
-  Px $g 12 $c 'hot'; Px $g 11 $c 'glow'; Px $g 13 $c 'glow'; Px $g 12 ($c-1) 'glow'; Px $g 12 ($c+1) 'glow'
+  Px $g 12 $c 'hot'; Px $g 11 $c $star; Px $g 13 $c $star; Px $g 12 ($c-1) $star; Px $g 12 ($c+1) $star
 }
 function Worn01($g,$dy){
   Poly $g @(6,8.5, 2.5,3.5, 7.5,5.5) 'bone'
@@ -163,11 +177,11 @@ function Worn01($g,$dy){
   Px $g 8 9 'shadow'; Px $g 8 10 'shadow'; Px $g 7 11 'shadow'
 }
 function Worn02($g,$dy){
-  Poly $g @(6,8.5, 3,4.5, 7.5,5.8) 'bone'
+  Poly $g @(6,10.5, 3,9, 1.6,5.5, 2.6,1.8, 4,1.8, 4,5, 6.5,7) 'bone'
   WornCowl $g
   Poly $g @(6,6, 6,3, 7.6,4.2, 9,1, 10.4,3.6, 12,0.8, 13.6,3.6, 15,1.2, 15.6,4, 15.6,6) 'gold'
-  Px $g 12 4 'core'
-  WornFace $g 8
+  Px $g 12 4 'core'; Px $g 7 5 'war'; Px $g 9 5 'mage'; Px $g 14 5 'ran'
+  WornFace $g 8 'star'
   Px $g 9 9 'gilt'; Px $g 9 10 'gilt'; Px $g 8 11 'gilt'
 }
 
@@ -209,8 +223,9 @@ Save $trophySheet $tileDir 'PrototypeTrophy'
 $g = Plaque 17 16; BagFace $g 4
 Px $g 3 5 'ivory'; Px $g 13 5 'ivory'; Px $g 2 4 'ivory'; Px $g 14 4 'ivory'; Px $g 6 3 'ivory'; Px $g 10 3 'ivory'; Px $g 10 2 'ivory'
 Save (Finish $g (With $pal01 $wood) $outWood $lights01) $lootDir 'Prototype01Trophy'
-$g = Plaque 17 16; BagFace $g 4
+$g = Plaque 17 16; BagFace $g 4 'star'
 Px $g 5 2 'gilt'; Px $g 8 2 'gilt'; Px $g 11 2 'gilt'; Row $g 3 5 11 'gilt'; Px $g 8 3 'core'
+Gems02 $g 3 3 13 11 1
 Save (Finish $g (With $pal02 $wood) $outWood $lights02) $lootDir 'Prototype02Trophy'
 
 # ============================== THE RELICS ==============================
@@ -220,9 +235,9 @@ Save (Finish $g (With $pal02 $wood) $outWood $lights02) $lootDir 'Prototype02Tro
 $gold = @{
   bone=@{m='D2A63E'; l='F0D06C'; s='946820'}; gold=@{m='E4BC50'; l='FBE28C'; s='A87C26'}; ivory='F0D06C'
   shadow='3C2808'; hot='FFF8D8'; core='FFE9A0'; glow='F8D468'; glowdim='C8963A'; gilt='FFE9A0'; halo='E4BC50'
-  inset='4A3210'; gem='FFF0B0'
+  inset='4A3210'; gem='FFF0B0'; star='F8D468'; war='FFE9A0'; mage='FFE9A0'; ran='FFE9A0'; sum='FFE9A0'
 }
-$outGold = '2A1A04'; $lightsGold = @('hot','core','glow','glowdim','halo','gilt','gem')
+$outGold = '2A1A04'; $lightsGold = @('hot','core','glow','glowdim','halo','gilt','gem','star','war','mage','ran','sum')
 $relicSheet = New-Object System.Drawing.Bitmap 50,100
 $g = NewGrid 25 25; Head01 $g 0.8 0.8 1.3; $b = Finish $g $gold $outGold $lightsGold; Over $relicSheet $b 0 0; $b.Dispose()
 $g = NewGrid 25 25; Head02 $g 0.8 0.8 1.3; $b = Finish $g $gold $outGold $lightsGold; Over $relicSheet $b 0 50; $b.Dispose()

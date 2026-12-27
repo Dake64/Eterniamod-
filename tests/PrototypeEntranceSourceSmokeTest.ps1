@@ -36,7 +36,8 @@ if ($base -notmatch '(?s)writer\.Write\(introSpot\.X\);\s*writer\.Write\(introSp
     throw "The entrance's spot and side must travel in SendExtraAI / ReceiveExtraAI (every client shows the same entrance)."
 }
 if ($base -notmatch '(?s)if \(Arriving\)\s*\{\s*Form\.DrawEntrance\(.*?opacity \*= Form\.ArrivalOpacity;') { throw "PreDraw must draw the entrance and show the body only as much as it has arrived." }
-if ($p01 -notmatch 'NPC\.target = summoner\.whoAmI;') { throw "Prototype-01's first target is the player who summoned it (the entrance is theirs)." }
+# (2026-12-27, D-097: finding the summoner is shared by both Prototypes, in PrototypeBoss.FindSummoner.)
+if ($p01 -notmatch 'Player summoner = FindSummoner\(source\);' -or $base -notmatch '(?s)protected Player FindSummoner\(IEntitySource source\)\s*\{.*?NPC\.target = summoner\.whoAmI;') { throw "Prototype-01's first target is the player who summoned it (the entrance is theirs)." }
 
 # --- 2. The ritual and the name --------------------------------------------------------------
 if ($formBase -notmatch 'public const int ArrivalTicks = 240;') { throw "The entrance lasts about four seconds (ArrivalTicks = 240), as the owner chose." }

@@ -42,7 +42,7 @@ namespace Eternia.Content.Progression
 
             if (entry.Id == ModContent.NPCType<Prototype02>())
             {
-                return new Call(ModContent.ItemType<AwakenedSoulCore>(), null, "Use it in Hardmode, anywhere, at any time.");
+                return new Call(ModContent.ItemType<AwakenedSoulCore>(), null, "Use it in Hardmode, anywhere, at any time. It holds the four Souls at once.");
             }
 
             switch (entry.Id)

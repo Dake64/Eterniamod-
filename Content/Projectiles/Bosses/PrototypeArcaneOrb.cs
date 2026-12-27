@@ -13,7 +13,7 @@ using Eternia.Content.Particles;
 namespace Eternia.Content.Projectiles.Bosses
 {
     // An orb of the Mage's light (D-070, 2026-12-18). Two ways to fly:
-    //   * ORBITING (ai[0] = the boss): it circles Prototype-01's tome (PrototypeMageForm.Focus) until
+    //   * ORBITING (ai[0] = the boss): it circles the boss's tome (PrototypeForm.Focus) until
     //     its tick comes, flickering for the last 18 ticks -- the warning -- then flies straight at
     //     the nearest player. ai[1] holds both: its tick as the whole number, its place on the circle
     //     as the fraction.
@@ -69,14 +69,14 @@ namespace Eternia.Content.Projectiles.Bosses
             {
                 NPC boss = Main.npc[(int)Projectile.ai[0]];
 
-                if (!boss.active || boss.ModNPC is not PrototypeBoss prototype || prototype.Dying || prototype.CurrentForm is not PrototypeMageForm mage)
+                if (!boss.active || boss.ModNPC is not PrototypeBoss prototype || prototype.Dying || prototype.CurrentForm == null || !prototype.CurrentForm.Focus(out Vector2 tome))
                 {
                     Projectile.Kill();
                     return;
                 }
 
                 float angle = Slot * MathHelper.TwoPi + Timer * Turn;
-                Projectile.Center = mage.Focus + angle.ToRotationVector2() * Radius;
+                Projectile.Center = tome + angle.ToRotationVector2() * Radius;
                 Projectile.velocity = Vector2.Zero;
                 return;
             }

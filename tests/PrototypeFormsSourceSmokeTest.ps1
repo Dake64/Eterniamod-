@@ -35,7 +35,7 @@ $warrior = Get-Content -Raw (Join-Path $bossDir "PrototypeWarriorForm.cs")
 
 # --- 1. The form comes from the summoner's Soul --------------------------------------------
 if ($p01 -notmatch 'public override void OnSpawn\(Terraria\.DataStructures\.IEntitySource source\)') { throw "Prototype01 must read its form as it spawns (OnSpawn)." }
-if ($p01 -notmatch 'EntitySource_BossSpawn \{ Target: Player player \}') { throw "Prototype01 must take its form from the player who summoned it (EntitySource_BossSpawn.Target)." }
+if ($p01 -notmatch 'Player summoner = FindSummoner\(source\);' -or $base -notmatch '(?s)protected Player FindSummoner\(IEntitySource source\)\s*\{.*?EntitySource_BossSpawn \{ Target: Player player \}') { throw "Prototype01 must take its form from the player who summoned it (EntitySource_BossSpawn.Target)." }
 if ($p01 -notmatch 'EffectiveSoul') { throw "Prototype01 must read the summoner's EffectiveSoul (the phase-safe Soul)." }
 # (2026-12-18: the Mage joined the Warrior, then the Ranger, then the Summoner; the line grew with each.)
 if ($p01 -notmatch 'NPC\.ai\[0\] = soul == Souls\.SoulId\.Warrior \? FormWarrior : soul == Souls\.SoulId\.Mage \? FormMage : soul == Souls\.SoulId\.Ranger \? FormRanger : soul == Souls\.SoulId\.Summoner \? FormSummoner : FormNone;') { throw "Prototype01 must keep its form in ai[0] (a Warrior Soul -> the Warrior; a Mage Soul -> the Mage; a Ranger Soul -> the Ranger; a Summoner Soul -> the Summoner; no Soul or the Empty Soul -> the chained vessel)." }

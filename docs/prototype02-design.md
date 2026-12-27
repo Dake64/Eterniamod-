@@ -1,4 +1,55 @@
-# Prototype 02: The Vessel Repaired
+# Prototype 02: el ser completo
+
+Decisión: **D-097** (2026-12-27; reemplaza el aspecto y la pelea de D-057, que siguen abajo como historia). El dueño: "me gustaria que el
+prototipo 2 tenga todas las variantes del prototipo 1 de que sea un guerrerro mago invocador y rango [...] contiene todas las souls entonces
+me gustaria que cambiaras el diseño y le metieras mas brazos y se vea prestigioso como un ser completo". Hecho y visto en el banco de
+pruebas; **sin jugar**.
+
+## 1. Concepto
+
+El 01 toma la forma de UNA clase: la de quien lo despierta. El 02 es ese recipiente reparado y **con las cuatro Almas dentro a la vez**. Un
+cuerpo coronado de frente, con **ocho brazos: un par y un arma por Alma**, y un halo con sus cuatro fuegos.
+
+| Par de brazos | Dónde | Lleva | Color |
+|---|---|---|---|
+| Mago | arriba, detrás | bastón y tomo | azul |
+| Tirador | a la altura del hombro | arco y tres flechas | verde |
+| Guerrero | bajo las hombreras | dos espadas | brasa |
+| Invocador | abajo, delante | látigo de costillas con garra | rosa y púrpura |
+
+Cuatro estandartes a la espalda, uno por Alma. Su núcleo y su oro siguen siendo dorados. **Cambia una regla de D-057:** el púrpura ya entra en
+el 02, pero solo en lo del Invocador; el violeta del 01 (núcleo y llamas), no.
+
+## 2. La pelea
+
+- **Fase 1: un Alma a la vez**, con el ataque por el que la conoces: las dos espadas y la caída (Guerrero), los orbes y las runas (Mago), el
+  abanico y la lluvia (Tirador), el latigazo y la caza (Invocador).
+- **Fase 2 (70 % de vida): dos a la vez.** Acero y estrellas, caza y granizo, corte de luz, espina y runa, alas bajo la lluvia, y el juicio.
+- **Fase 3 (35 %): tres**, y **la Concordia**: las cuatro, una encima de otra, hasta un solo golpe en cruz de las dos espadas.
+- **Un ataque es un acorde de voces:** cada voz es el ataque de un Alma con su propio reloj y mueve solo su par de brazos. Todo lo suyo lleva
+  el color de su Alma, y el fuego del Alma que manda sube a lo alto del halo.
+- **Series y descanso (D-079):** al cerrar cada serie las Almas se callan, el halo se apaga, los brazos caen y se acerca a ti con el núcleo al
+  aire y sin defensa: 116 / 100 / 96 ticks más 16 al despertar.
+- El daño de cada golpe es el de la forma del 01 de la que viene, por la escala del 02 (1,7). Vida, defensa y botín no cambian.
+
+## 3. Entrada, cambio de fase y muerte
+
+- **Entrada (4 s, sin daño):** caen los cuatro fuegos, giran, encienden el halo, y el cuerpo se abre par por par.
+- **Cambio de fase:** abre los ocho brazos con las cuatro Almas ardiendo; en la fase 3 se le rompen la armadura y la corona.
+- **Muerte:** los cuatro fuegos lo abandonan uno a uno, el cuerpo se llena de luz y se rompe.
+
+## 4. Cómo está hecho
+
+- **Dibujo:** `node tools/gen_prototype02.js` (piezas en `tools/prototype/whole.js`, cabeza en `icons.js`). Hojas `Prototype02Parts` (41 piezas,
+  más su brillo y las de la fase 3) y `Prototype02` (el cuerpo en reposo, 4 cuadros de 560x648: Códice y muerte). `gen_bosses.ps1` ya no lo dibuja.
+- **Código:** `PrototypeWholeRig` (esqueleto), `PrototypeWholeForm` (pelea), `PrototypeRope` (telas y látigo), `PrototypeBody` (lo común con el 01).
+- **Se le pega** en 280x480, de la corona a las espinillas y hasta los codos; hace daño al tocarlo solo en 92x112 alrededor del núcleo (D-058).
+- **Botín** (`gen_bossloot.ps1`): bolsa, máscara, trofeo y reliquia con su cara nueva y las cuatro gemas.
+- **Lo vigila** `PrototypeWholeSourceSmokeTest`. **Verlo sin el juego:** el banco de jefes (fuera del repo).
+
+---
+
+# Historia: The Vessel Repaired (D-057, 2026-12-11 a 2026-12-27)
 
 Decisión: **D-057** (2026-12-11). Lo pidió el dueño: "rediseña el 02 reparado y que se vea más
 majestuoso". Es el mismo cuerpo del Prototype 01 (`docs/prototype01-design.md`, D-056), ya

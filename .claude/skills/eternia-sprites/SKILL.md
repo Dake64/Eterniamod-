@@ -87,7 +87,8 @@ description: Reglas y flujo para crear, redibujar o revisar cualquier sprite de 
 | Invocaciones | `gen_summons.ps1` |
 | Látigos (proyectil e iconos de promoción) | `gen_whips.ps1` |
 | Prototype-01 (cuerpos, piezas, armas, cabezas) | `node tools/gen_prototype.js` (una forma por archivo en `tools/prototype/`) |
-| Prototype-02 y las criaturas de hueso | `gen_bosses.ps1` |
+| Prototype-02 (piezas, cuerpo, cabeza) | `node tools/gen_prototype02.js` (`tools/prototype/whole.js`) |
+| Las criaturas de hueso y el núcleo de los Prototipos | `gen_bosses.ps1` |
 | Su botín: bolsa, máscara (icono y puesta), trofeo y reliquia (iconos y bloques) | `gen_bossloot.ps1` |
 | El Eterno (sin forma y con su paleta de siempre: D-050) | `node tools/gen_eternal.js` (el manto vacío, en el juego desde 2026-12-21; el `.ps1` es el dibujo viejo: no correrlo, lo sobrescribe) |
 | Iconos de la interfaz (hoja `EterniaIcons.png`) | `node tools/gen_ui_icons.js` (un icono nuevo, al FINAL de las dos listas) |

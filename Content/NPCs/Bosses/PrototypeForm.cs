@@ -52,6 +52,9 @@ namespace Eternia.Content.NPCs.Bosses
         // Its body, in pieces hung from joints (D-079).
         public PrototypeRig Rig { get; protected set; }
 
+        // The body the boss poses and draws: that skeleton, or one of its own (PrototypeWholeForm).
+        public virtual PrototypeBody Skeleton => Rig;
+
         // ==========================================================================================
         // THE SCORE (D-079, 2026-12-25; the owner: "mejora el boss prototipo 1, en cuestion de patron
         // de ataques"). It used to pick each attack at random, so nothing led anywhere and there was
@@ -119,10 +122,18 @@ namespace Eternia.Content.NPCs.Bosses
         // Its wrists are in the chains.
         protected bool Bound => Resting && Boss.Phase < 3 && Boss.ActionTimer >= ChainsFall && Boss.ActionTimer < HangTicks;
 
+        // A form with a breather of its own plays it here (t from 1) and says so.
+        protected virtual bool OwnBreath(int t) => false;
+
         public void Breathe()
         {
             int t = Boss.ActionTimer;
             NPC.defense = 0;
+
+            if (OwnBreath(t))
+            {
+                return;
+            }
 
             if (Boss.Phase >= 3)
             {
@@ -342,6 +353,17 @@ namespace Eternia.Content.NPCs.Bosses
             return false;
         }
 
+        // The line of one of its blades, for a form that cuts with more than one at a time: which is the
+        // tenths of the strike's ai[1] (PrototypeBladeStrike).
+        public virtual bool Blade(int which, out Vector2 from, out Vector2 to, out float width) => Blade(out from, out to, out width);
+
+        // What its orbs of light circle until they are thrown (PrototypeArcaneOrb); false: it has none.
+        public virtual bool Focus(out Vector2 at)
+        {
+            at = Boss.Core;
+            return false;
+        }
+
         // Its beam, for a beam in progress (PrototypeArcaneBeam: the Mage's): where it starts, which
         // way it points (world radians) and how far it reaches; false while it does not burn.
         public virtual bool Beam(out Vector2 from, out float angle, out float length)
@@ -531,9 +553,12 @@ namespace Eternia.Content.NPCs.Bosses
             }
         }
 
+        // What the summoner holds up: the item that woke it.
+        protected virtual int RitualItem => ModContent.ItemType<Items.Bosses.CorruptedSoulCore>();
+
         private void DrawRitual(SpriteBatch spriteBatch, Vector2 screenPos, Player summoner, int timer)
         {
-            int type = ModContent.ItemType<Items.Bosses.CorruptedSoulCore>();
+            int type = RitualItem;
             Main.instance.LoadItem(type);
             Texture2D texture = TextureAssets.Item[type].Value;
 

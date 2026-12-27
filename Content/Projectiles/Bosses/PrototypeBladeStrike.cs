@@ -15,7 +15,8 @@ namespace Eternia.Content.Projectiles.Bosses
     // and it paints the smear of the swing behind the blade, so what you see swing is what hits.
     //   * It only hurts while the form says the cut is live (never on the wind-up or the rest).
     //   * It goes with the boss: gone if the boss is, or once it begins to die.
-    // ai[0] = the boss (NPC index), ai[1] = how long the cut lasts, ai[2] = its colour
+    // ai[0] = the boss (NPC index), ai[1] = how long the cut lasts (and in its tenths which of its blades it
+    // is, for a boss that cuts with more than one: PrototypeForm.Blade), ai[2] = its colour
     // (PrototypeShotColors). The server spawns it; every client follows the same synced pose.
     // Its sprite (tools/gen_bolts.ps1) is the smear's band, bright at its edge and fading, drawn
     // pale and tinted, stretched along the blade.
@@ -68,7 +69,8 @@ namespace Eternia.Content.Projectiles.Bosses
                 lit[i] = lit[i - 1];
             }
 
-            Live = prototype.CurrentForm.Blade(out Vector2 from, out Vector2 to, out width);
+            int which = (int)((Projectile.ai[1] - (int)Projectile.ai[1]) * 10f + 0.5f);
+            Live = prototype.CurrentForm.Blade(which, out Vector2 from, out Vector2 to, out width);
             hilts[0] = from;
             tips[0] = to;
             lit[0] = Live;

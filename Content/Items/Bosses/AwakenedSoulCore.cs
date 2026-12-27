@@ -24,7 +24,10 @@ namespace Eternia.Content.Items.Bosses
             Item.useAnimation = 30;
             Item.useTurn = true;
             Item.consumable = true;
-            Item.UseSound = SoundID.Roar;
+
+            // Its entrance draws this core rising from the raised hand and has its own sounds, like Prototype-01's
+            // (D-071, D-097), so the hand is raised empty and in silence.
+            Item.noUseGraphic = true;
         }
 
         public override bool CanUseItem(Player player)

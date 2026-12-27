@@ -1340,7 +1340,11 @@ namespace Eternia.Content.NPCs.Bosses
         private Vector2 TomeWorld() => Body(tome) + new Vector2(0f, 4f * (float)System.Math.Sin(Main.GlobalTimeWrappedHourly * 2f));
 
         // Where its orbs circle (PrototypeArcaneOrb): round the tome.
-        public Vector2 Focus => TomeWorld();
+        public override bool Focus(out Vector2 at)
+        {
+            at = TomeWorld();
+            return true;
+        }
 
         public override bool Beam(out Vector2 from, out float angle, out float length)
         {

@@ -16,12 +16,13 @@ using Eternia.Content.Projectiles.Bosses;
 
 namespace Eternia.Content.NPCs.Bosses
 {
-    // PROTOTYPE-02, THE VESSEL REPAIRED. The Failed Vessel rebuilt for Hardmode: every crack mended
-    // with gold, crowned and haloed, its chains reforged into wings, a sword in one hand and an orb
-    // of light in the other (the owner: "rediseña el 02 reparado y que se vea mas majestuoso",
-    // D-057; the art is in tools/gen_bosses.ps1). Sturdier, faster, and its core already ruptures
-    // in phase 2. Same brain as Prototype-01 (in PrototypeBoss); this version only turns the dials
-    // up and drops Hardmode-tier salvage.
+    // PROTOTYPE-02, THE VESSEL REPAIRED. The Failed Vessel rebuilt for Hardmode, and whole at last: all four
+    // class Souls are in it at once, each with its own pair of arms and its own weapon, under a halo that
+    // carries their four fires (the owner, 2026-12-27: "que el prototipo 2 tenga todas las variantes del
+    // prototipo 1 ... y le metieras mas brazos y se vea prestigioso como un ser completo", D-097, which
+    // replaces D-057's crowned vessel with two arms). Its body is PrototypeWholeRig, its fight
+    // PrototypeWholeForm, its art tools/gen_prototype02.js. What it shares with Prototype-01 (phases, the core's
+    // rupture, the entrance, the death clock) is in PrototypeBoss; here are its dials, its death and its loot.
     [AutoloadBossHead]
     public class Prototype02 : PrototypeBoss
     {
@@ -36,37 +37,43 @@ namespace Eternia.Content.NPCs.Bosses
         protected override int ExtraDrones => 2;
         protected override bool VentsInPhase2 => true;
 
-        // Its energy is gold, never 01's violet; broken, its gold and ivory tarnish toward bronze.
-        protected override Color TintBroken => new Color(190, 140, 110);
+        // Its energy is gold, never 01's violet; hurt, it darkens a little toward bronze (its broken sheets are
+        // tarnished already).
+        protected override Color TintBroken => new Color(232, 206, 190);
         protected override Color CoreColor => new Color(255, 205, 95);
 
-        // 01's layout at 1.15x, lifted the same 32 art px so the body is centred in its frame.
-        protected override float ArtScale => 1.15f;
-        protected override float CoreLift => 64f;
+        // Its art is drawn in pixels, not on 01's layout.
+        protected override float ArtScale => 1f;
+        protected override float CoreLift => 24f;
 
-        // Its body, measured round NPC.Center on its sheets: crown to the hem of its cape,
-        // -178..182 px high, the cape +-72 (the wing blades reach +-128 but are not body).
-        protected override int HitboxWidth => 150;
-        protected override int HitboxHeight => 350;
+        // Its body, measured round NPC.Center on its sheets (560 x 648 a frame): from its crown to its shins,
+        // and as far as the elbows of its arms. The swords, the staff and the halo's points reach further, but
+        // are not body.
+        protected override int HitboxWidth => 280;
+        protected override int HitboxHeight => 480;
 
-        // Its shots burn gold, like its core (PrototypeShotColors).
+        // It fights with the four Souls of 01's forms (PrototypeWholeForm), whoever wakes it.
+        private PrototypeWholeForm form;
+        protected override PrototypeForm Form => form ??= new PrototypeWholeForm(this);
+
+        // What its core throws burns gold, like it (PrototypeShotColors); each Soul's shots, that Soul's colour.
         protected override float ShotColour => PrototypeShotColors.Repaired;
 
-        // Gold dust falls from where the sprite shines: the tips of its wing blades, its halo and
-        // the orb in its raised hand (layout units from the core; see tools/gen_bosses.ps1).
-        private static readonly Vector2[] GlitterSpots =
+        // The middle of its halo, behind its head.
+        private Vector2 Halo => Core + new Vector2(0f, -106f);
+
+        // The four Souls, in the order of its arms, and where each burns in the halo.
+        private static readonly PrototypeWholeRig.Pair[] Souls =
         {
-            new Vector2(-59f, -21f), new Vector2(-56f, -40f), new Vector2(-38f, -48f), new Vector2(-21f, -45f),
-            new Vector2(59f, -21f), new Vector2(56f, -40f), new Vector2(38f, -48f), new Vector2(21f, -45f),
-            new Vector2(0f, -40f), new Vector2(-15f, -25f), new Vector2(15f, -25f), new Vector2(-11f, -36f),
-            new Vector2(11f, -36f), new Vector2(-34.5f, -18f), new Vector2(-34.5f, -18f),
+            PrototypeWholeRig.Pair.Warrior, PrototypeWholeRig.Pair.Mage, PrototypeWholeRig.Pair.Ranger, PrototypeWholeRig.Pair.Summoner
         };
+
+        private Vector2 FireOf(int soul) => Halo + (-3f * MathHelper.PiOver4 + soul * MathHelper.PiOver2).ToRotationVector2() * 113f;
+
+        private static Color ColourOf(int soul) => PrototypeShotColors.Of(PrototypeWholeRig.ColourOf(Souls[soul]));
 
         // Phase 3: its gold CRACKS. Shards of the halo and the crown burst from its head, gold
         // sparks fly from its cracking chest, and the halo's glass-like ring rings out.
-        // Where its halo hangs over its head.
-        private Vector2 Halo => Core + new Vector2(0f, -6f - 25f * ArtScale * 2f);
-
         protected override void BreakApart(Vector2 soul)
         {
             Vector2 halo = Halo;
@@ -88,13 +95,16 @@ namespace Eternia.Content.NPCs.Bosses
 
         // ------------------------------------------------------------------------------
         // ITS DEATH: THE LIGHT BREAKS OUT OF IT. The vessel that was mended and crowned is not burnt
-        // up like 01 -- it is overfilled. It rises slowly, rays of gold light break out of its core
-        // one by one and lengthen, its cracks blaze, a rising chime counts it down; its halo breaks
-        // off; its whole body fills with light -- and it shatters into shards of ivory, gold,
-        // crimson and steel.
+        // up like 01 -- it is overfilled. It rises slowly, rays of light in its Souls' colours break out of
+        // its core one by one and lengthen, its cracks blaze, a rising chime counts it down; one after
+        // another the four fires of its halo go out of it, free; its whole body fills with light -- and it
+        // shatters into shards of bone, gold, steel and its four banners.
         protected override int DeathTicks => 140;
-        private const int HaloBreaks = 70;
         private const int FillStart = 50;
+
+        // When each fire of the halo leaves it.
+        private const int FirstFire = 24;
+        private const int FireEvery = 22;
 
         private static readonly Color Gold = new Color(255, 205, 95);
 
@@ -149,16 +159,23 @@ namespace Eternia.Content.NPCs.Bosses
                 ParticleSystem.Spawn(new PixelParticle(at, new Vector2(0f, -Main.rand.NextFloat(0.6f, 1.6f)), Color.Lerp(Gold, Color.White, 0.5f), Main.rand.Next(30, 50)) { Drag = 0.98f });
             }
 
-            // Its halo breaks off.
-            if (t == HaloBreaks)
+            // Its Souls leave it, one by one: the setting in the halo cracks and the fire goes up.
+            for (int i = 0; i < Souls.Length; i++)
             {
-                SoundEngine.PlaySound(SoundID.Shatter with { Pitch = 0.5f, Volume = 0.7f }, Halo);
-                ParticleBursts.Sparks(Halo, Gold, 26, 8f, 30);
-                ParticleBursts.Ring(Halo, Color.White, 10f, 90f, 18, 2);
+                int free = t - (FirstFire + i * FireEvery);
 
-                for (int i = 0; i < 12; i++)
+                if (free == 0)
                 {
-                    Dust.NewDustDirect(Halo - new Vector2(30f, 10f), 60, 20, DustID.GoldCoin, Main.rand.NextFloat(-3f, 3f), -2f, 0, default, 1.2f);
+                    SoundEngine.PlaySound(SoundID.Shatter with { Pitch = 0.2f + 0.15f * i, Volume = 0.6f }, FireOf(i));
+                    ParticleBursts.Sparks(FireOf(i), ColourOf(i), 16, 7f, 28);
+                    ParticleBursts.Ring(FireOf(i), ColourOf(i), 8f, 80f, 18, 2);
+                }
+
+                if (free >= 0 && free < 46)
+                {
+                    Vector2 at = FireOf(i) + new Vector2(14f * (float)System.Math.Sin(free * 0.16f + i), -0.14f * free * free);
+                    ParticleSystem.Spawn(new PixelParticle(at, Main.rand.NextVector2Circular(0.8f, 0.8f), ColourOf(i), 34, 2) { Drag = 0.95f });
+                    ParticleSystem.Spawn(new PixelParticle(at, Main.rand.NextVector2Circular(0.4f, 0.4f), Color.White, 12) { Drag = 0.95f });
                 }
             }
 
@@ -180,11 +197,11 @@ namespace Eternia.Content.NPCs.Bosses
             float fill = MathHelper.Clamp((t - FillStart) / (float)(DeathTicks - FillStart), 0f, 1f);
             pos += Main.rand.NextVector2Circular(0.5f + 2.5f * rise, 0.5f + 2.5f * rise);
 
-            // Rays of its light break out of the core behind it, one by one, turning slowly and
-            // lengthening: each a dim wide beam, a brighter narrow one, and a white thread.
+            // Rays break out of the core behind it, one by one, turning slowly and lengthening, by turns gold
+            // and of each of its Souls: each a dim wide beam, a brighter narrow one, and a white thread.
             Texture2D pixel = TextureAssets.MagicPixel.Value;
             Rectangle one = new Rectangle(0, 0, 1, 1);
-            Vector2 core = pos + new Vector2(0f, -6f);
+            Vector2 core = pos + new Vector2(0f, -CoreLift - 6f);
             float rays = 3f + 9f * rise;
 
             for (int i = 0; i < 12; i++)
@@ -197,18 +214,27 @@ namespace Eternia.Content.NPCs.Bosses
                 }
 
                 float angle = i * 2.39996f + t * 0.008f;
-                float length = (70f + 330f * rise) * (0.65f + 0.35f * ((i * 37) % 10) / 10f) * appear;
+                float length = (120f + 420f * rise) * (0.65f + 0.35f * ((i * 37) % 10) / 10f) * appear;
                 float width = 2f + 5f * rise;
+                Color ray = i % 2 == 0 ? Gold : ColourOf(i / 2 % Souls.Length);
 
-                spriteBatch.Draw(pixel, core, one, Additive(Gold, 0.3f + 0.3f * rise), angle, new Vector2(0f, 0.5f), new Vector2(length, width), SpriteEffects.None, 0f);
-                spriteBatch.Draw(pixel, core, one, Additive(Gold, 0.5f + 0.4f * rise), angle, new Vector2(0f, 0.5f), new Vector2(length * 0.6f, width * 0.5f), SpriteEffects.None, 0f);
+                spriteBatch.Draw(pixel, core, one, Additive(ray, 0.3f + 0.3f * rise), angle, new Vector2(0f, 0.5f), new Vector2(length, width), SpriteEffects.None, 0f);
+                spriteBatch.Draw(pixel, core, one, Additive(ray, 0.5f + 0.4f * rise), angle, new Vector2(0f, 0.5f), new Vector2(length * 0.6f, width * 0.5f), SpriteEffects.None, 0f);
                 spriteBatch.Draw(pixel, core, one, Additive(Color.White, 0.8f), angle, new Vector2(0f, 0.5f), new Vector2(length * 0.3f, 2f), SpriteEffects.None, 0f);
             }
 
-            // Its body, filling with gold light from within until it is more light than vessel, and
+            // The pieces first, trembling, easing into the stance of the sheet, which comes up over them.
+            float sheet = MathHelper.Clamp((t - (RigHolds - 10)) / 10f, 0f, 1f);
+
+            if (t < RigHolds)
+            {
+                DrawDyingPieces(spriteBatch, tint, 1f + 2.2f * rise);
+            }
+
+            // Then its body, filling with gold light from within until it is more light than vessel, and
             // white at the very end.
             // Its own colours fade as the gold takes their place (gold over crimson alone is orange).
-            spriteBatch.Draw(body, pos, src, Color.Lerp(tint, Color.White, fill) * (1f - 0.8f * fill), 0f, origin, 1f, fx, 0f);
+            spriteBatch.Draw(body, pos, src, Color.Lerp(tint, Color.White, fill) * (sheet * (1f - 0.8f * fill)), 0f, origin, 1f, fx, 0f);
 
             if (fill > 0f)
             {
@@ -217,7 +243,7 @@ namespace Eternia.Content.NPCs.Bosses
                 spriteBatch.Draw(white, pos, null, Additive(Color.White, 0.6f * fill * fill * fill), 0f, origin, 1f, fx, 0f);
             }
 
-            DrawLights(spriteBatch, glow, src, origin, pos, fx, 1f + 2.2f * rise);
+            DrawLights(spriteBatch, glow, src, origin, pos, fx, (1f + 2.2f * rise) * sheet);
             DrawCore(spriteBatch, pos, 1f + 1.6f * rise);
         }
 
@@ -231,9 +257,13 @@ namespace Eternia.Content.NPCs.Bosses
             SoundEngine.PlaySound(SoundID.Item14 with { Pitch = -0.3f }, soul);
             ParticleBursts.Sparks(soul, Color.White, 40, 13f, 34);
 
-            Color[] made = { new Color(232, 222, 200), new Color(240, 190, 80), new Color(150, 32, 48), new Color(74, 68, 104) };
+            Color[] made =
+            {
+                new Color(208, 196, 178), new Color(214, 150, 48), new Color(74, 68, 104), new Color(208, 196, 178),
+                ColourOf(0), ColourOf(1), ColourOf(2), ColourOf(3)
+            };
 
-            for (int i = 0; i < 70; i++)
+            for (int i = 0; i < 110; i++)
             {
                 Vector2 at = NPC.Center + new Vector2(Main.rand.NextFloat(-0.45f, 0.45f) * NPC.width, Main.rand.NextFloat(-0.45f, 0.45f) * NPC.height);
                 Vector2 velocity = (at - soul).SafeNormalize(Vector2.UnitY) * Main.rand.NextFloat(3f, 11f) + new Vector2(0f, -2f);
@@ -253,14 +283,9 @@ namespace Eternia.Content.NPCs.Bosses
 
         protected override void EmberSpot(out Vector2 offset, out Vector2 velocity)
         {
-            offset = GlitterSpots[Main.rand.Next(GlitterSpots.Length)] + Main.rand.NextVector2Circular(2f, 2f);
-
-            // The sprite turns to face the player; the orb's hand turns with it.
-            if (NPC.spriteDirection == 1)
-            {
-                offset.X = -offset.X;
-            }
-
+            // Gold dust falls from its crown, the points of its halo, its shoulders and its blades (the skeleton
+            // knows where they are; the boss wants it from the soul, in its own units).
+            offset = (Skeleton.RandomSpot() - Skeleton.Soul) / (ArtScale * 2f);
             velocity = new Vector2(Main.rand.NextFloat(-0.25f, 0.25f), Main.rand.NextFloat(0.2f, 0.7f));
         }
 

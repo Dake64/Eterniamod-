@@ -334,8 +334,9 @@ namespace Eternia.Content.UI
                     Land = first ? 16 : 35,
                     Sky = first ? new Color(196, 176, 236) : new Color(150, 140, 176),
                     Seat = Seat.Bust,
-                    Height = first ? 384 : 400,
-                    Air = first ? 6 : -14,
+                    Height = first ? 384 : 648,
+                    // 02 is far bigger than its window: its crown and its face, the halo and the gear round them.
+                    Air = first ? 6 : -78,
                     Bob = 4f,
                     Weather = Weather.Rise,
                     Dust = first ? new Color(176, 96, 255) : EterniaUI.GoldLight,

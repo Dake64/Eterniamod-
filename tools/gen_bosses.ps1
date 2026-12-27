@@ -16,7 +16,8 @@ $ErrorActionPreference="Stop"
 #   Prototype-02, THE VESSEL REPAIRED (D-057, docs/prototype02-design.md): the same body rebuilt
 #     and crowned -- 01's cracks mended with gold, a gold crown under a whole halo, the core sealed
 #     in gold, 01's chains reforged into wings of blades, a crimson cape, an orb of light and a
-#     great sword; its energy gold. Its header is at Draw02.
+#     great sword; its energy gold. Its header is at Draw02. SINCE D-097 (2026-12-27) 02 IS THE
+#     COMPLETE BEING, drawn by tools/gen_prototype02.js, in pieces.
 #
 # Each part is drawn on its OWN grid and finished on its own (its own outline and its own light),
 # then the parts are stacked back to front, so overlapping parts keep a line between them.
@@ -1315,7 +1316,9 @@ $made=@()
 # Prototype-01's body is no longer drawn here: since D-079 (2026-12-25) it is a skeleton, and its pieces, its
 # gear, its still sheets and its map heads come from tools/gen_prototype.js. Draw01 and its forms' functions stay
 # above and below as the record of the old drawing; nothing calls them. Its creatures are still drawn here.
-foreach ($b in @(@{n='Prototype02'; art=200; s=1.15; lift=32; outline='120E14'; draw=${function:Draw02}; pal=$pal02; noRim=@('hot','core','glow','glowdim','halo','ray','talon'); glow=@('hot','core','glow','glowdim','halo','ray')})) {
+# Prototype-02's body neither, since D-097 (2026-12-27): the complete being of tools/gen_prototype02.js, in pieces
+# too. Draw02 stays above as the record of the Vessel Repaired; this list, which drew the whole bodies, is empty.
+foreach ($b in @()) {
   # ETERNIA_ONLY=<name>: only the sheets and pieces whose name starts with it, and no icons (to try
   # one form's art quickly). Unset, everything is drawn as always.
   if ($env:ETERNIA_ONLY -and $b.n -notlike "$($env:ETERNIA_ONLY)*") { continue }
@@ -1928,16 +1931,7 @@ foreach ($piece in @(@{n='PrototypeBoneHound'; tag='Prototype01_Summoner'; W=34;
 if (-not $env:ETERNIA_ONLY) {
 # ---- boss-bar icons: the masks alone at 18x18 art
 # (01's five heads: tools/prototype/icons.js)
-# 02: the same cowl made whole under a gold crown and its halo, the star of its eye gold
-$g = NewGrid 18 18
-for ($y=0;$y -lt 18;$y++){ for ($x=0;$x -lt 18;$x++){ $d=[Math]::Sqrt(($x+0.5-9)*($x+0.5-9)+($y+0.5-9)*($y+0.5-9)); if ($d -ge 7.3 -and $d -le 8.4) { Px $g $x $y 'halo' } } }
-Poly $g @(5.5,8, 3.5,5.5, 2,3, 4.5,4.5, 7,6.5) 'bone'; Poly $g @(12.5,8, 14.5,5.5, 16,3, 13.5,4.5, 11,6.5) 'bone'
-Poly $g @(4,8, 6,5.5, 12,5.5, 14,8, 14,11.5, 12,14.5, 9,16.5, 6,14.5, 4,11.5) 'bone'
-Poly $g @(5,6.5, 5,2.5, 6.5,4, 8,1.2, 9.5,3.5, 11,1.2, 12.5,4, 14,2.5, 14,6.5) 'gold'; Px $g 9 4 'core'
-Poly $g @(6,8, 12,8, 12,11, 10.5,13.5, 9,15, 7.5,13.5, 6,11) 'shadow'
-Px $g 9 8 'glowdim'; Px $g 9 9 'glow'; Px $g 9 10 'hot'; Px $g 9 11 'glow'; Px $g 9 12 'glowdim'; Px $g 8 10 'glow'; Px $g 10 10 'glow'
-Px $g 6 9 'gilt'; Px $g 6 10 'gilt'
-$bmp = Finish $g $pal02 '120E14' @('hot','core','glow','glowdim','halo','gilt'); SavePng $bmp (Join-Path $dir "Prototype02_Head_Boss.png"); $made += @{N='Prototype02_Head_Boss';B=$bmp;F=1}
+# (02's: tools/prototype/icons.js too, since D-097)
 
 # ---- the core glow: a soft white ball, alpha stepping down in rings, every ring 2x2 blocks
 $core = New-Object System.Drawing.Bitmap 32,32

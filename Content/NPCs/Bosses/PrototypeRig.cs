@@ -27,7 +27,7 @@ namespace Eternia.Content.NPCs.Bosses
     // from the hand and the point of the sword); the ropes and the drawing are a client's alone.
     //
     // Angles: degrees from straight down, in facing space; + swings the end of the limb BACK, - forward.
-    public sealed class PrototypeRig
+    public sealed class PrototypeRig : PrototypeBody
     {
         // ---- the sheet ---------------------------------------------------------------------------------
 
@@ -130,7 +130,7 @@ namespace Eternia.Content.NPCs.Bosses
         public bool RearOver { get; set; }
 
         // The whole body turned over (a somersault), radians on the screen.
-        public float Roll { get; set; }
+        public override float Roll { get; set; }
 
         // How much of its side it shows: 1 in profile, 0 with its shoulders in line (a body turning round).
         public float Turn { get; set; } = 1f;
@@ -139,15 +139,16 @@ namespace Eternia.Content.NPCs.Bosses
         public bool Rigid { get; set; }
 
         // Its feet are on something: it walks instead of floating. Set by the boss (PrototypeBoss.Stand).
-        public bool Grounded { get; set; }
+        public override bool Grounded { get; set; }
 
         // How far under the core its lower foot is now (the hem of a robe with no legs in it).
-        public float FootDrop { get; private set; } = 206f;
+        public override float FootDrop => footDrop;
+        private float footDrop = 206f;
         private float stride;
         private float walking;
 
         // How hard it trembles as it is drawn, in pixels.
-        public float Shake { get; set; }
+        public override float Shake { get; set; }
 
         public PrototypeRig(PrototypeBoss boss, string sheet, Pose rest, bool legs = true, bool tabardOver = false, bool scarf = false)
         {
@@ -179,7 +180,7 @@ namespace Eternia.Content.NPCs.Bosses
 
         private Vector2 Middle => NPC.Center + new Vector2(0f, NPC.gfxOffY);
 
-        public Vector2 Soul => Middle + soul;
+        public override Vector2 Soul => Middle + soul;
         public Vector2 Front => Middle + front;            // the weapon shoulder
         public Vector2 RearShoulder => Middle + rear;
         public Vector2 Neck => Middle + neck;
@@ -197,7 +198,7 @@ namespace Eternia.Content.NPCs.Bosses
         // The far end of a limb 'length' long hanging from 'from' at 'angle' (screen radians from straight down).
         private static Vector2 End(Vector2 from, float length, float angle) => from + new Vector2(0f, length).RotatedBy(angle);
 
-        public void Tick()
+        public override void Tick()
         {
             now = Pose.Lerp(now, goal, ease);
 
@@ -246,7 +247,7 @@ namespace Eternia.Content.NPCs.Bosses
             // The sole is a little past the ankle the shin ends at. A knee on the ground counts too.
             float lowest = Math.Max(Math.Max(End(kneeF, SoleLong, shinF).Y, kneeF.Y + 12f), Math.Max(End(kneeR, SoleLong, shinR).Y, kneeR.Y + 12f));
             // With no legs it is the hem of the robe, just brushing the ground.
-            FootDrop = legs ? MathHelper.Lerp(FootDrop, lowest - (boss.Core.Y - NPC.Center.Y), 0.2f) : RobeHem;
+            footDrop = legs ? MathHelper.Lerp(footDrop, lowest - (boss.Core.Y - NPC.Center.Y), 0.2f) : RobeHem;
 
             if (float.IsNaN(HandAngle))
             {
@@ -281,7 +282,7 @@ namespace Eternia.Content.NPCs.Bosses
         }
 
         // Ready for the next tick's orders: what a form does not ask for again is let go.
-        public void Relax()
+        public override void Relax()
         {
             Grounded = false;
             HandAngle = FreeAngle = float.NaN;
@@ -308,7 +309,7 @@ namespace Eternia.Content.NPCs.Bosses
         }
 
         // Somewhere on the body, for the embers it sheds.
-        public Vector2 RandomSpot()
+        public override Vector2 RandomSpot()
         {
             Vector2 at = Main.rand.Next(7) switch
             {
@@ -325,104 +326,14 @@ namespace Eternia.Content.NPCs.Bosses
 
         // ---- ropes: its rags, the ends of its chains --------------------------------------------------------
 
-        private sealed class Rope
-        {
-            public readonly Vector2[] At;
-            private readonly Vector2[] was;
-            public readonly float Step;
-
-            public Rope(int links, float step)
-            {
-                At = new Vector2[links + 1];
-                was = new Vector2[links + 1];
-                Step = step;
-            }
-
-            public float Length => (At.Length - 1) * Step;
-
-            private void Lay(Vector2 root, Vector2 along)
-            {
-                for (int i = 0; i < At.Length; i++)
-                {
-                    At[i] = was[i] = root + along * (i * Step);
-                }
-            }
-
-            // root: where it hangs. along: the way it leaves the body. stiff: how strongly its first links
-            // keep to that way. force: weight and wind, a tick.
-            public void Tick(Vector2 root, Vector2 along, float stiff, Vector2 force, float keep)
-            {
-                if (Vector2.DistanceSquared(At[0], root) > 240f * 240f)
-                {
-                    Lay(root, along);
-                }
-
-                for (int i = 1; i < At.Length; i++)
-                {
-                    Vector2 speed = (At[i] - was[i]) * keep;
-                    was[i] = At[i];
-                    At[i] += speed + force;
-                }
-
-                At[0] = was[0] = root;
-
-                for (int pass = 0; pass < 4; pass++)
-                {
-                    At[1] = Vector2.Lerp(At[1], root + along * Step, stiff);
-
-                    if (At.Length > 2)
-                    {
-                        At[2] = Vector2.Lerp(At[2], root + along * (2f * Step), stiff * 0.4f);
-                    }
-
-                    for (int i = 1; i < At.Length; i++)
-                    {
-                        Vector2 d = At[i] - At[i - 1];
-                        float length = d.Length();
-
-                        if (length < 0.01f)
-                        {
-                            continue;
-                        }
-
-                        Vector2 fix = d * ((length - Step) / length);
-
-                        if (i == 1)
-                        {
-                            At[i] -= fix;
-                        }
-                        else
-                        {
-                            At[i - 1] += fix * 0.5f;
-                            At[i] -= fix * 0.5f;
-                        }
-                    }
-                }
-            }
-
-            // The point s pixels down it, and the way it runs there.
-            public Vector2 Point(float s, out float angle)
-            {
-                float k = MathHelper.Clamp(s / Step, 0f, At.Length - 1.001f);
-                int i = (int)k;
-                float u = k - i;
-                Vector2 here = At[i + 1] - At[i];
-                Vector2 next = i + 2 < At.Length ? At[i + 2] - At[i + 1] : here;
-                Vector2 last = i > 0 ? At[i] - At[i - 1] : here;
-                Vector2 way = u < 0.5f ? Vector2.Lerp((last + here) * 0.5f, here, u * 2f) : Vector2.Lerp(here, (here + next) * 0.5f, u * 2f - 1f);
-                angle = way.ToRotation();
-                return Vector2.Lerp(At[i], At[i + 1], u);
-            }
-        }
-
-        private Rope mantle, tabard, tail, chainF, chainR;
+        private PrototypeRope mantle, tabard, tail, chainF, chainR;
 
         private void TickRopes()
         {
-            mantle ??= new Rope(15, 16f);
-            tabard ??= new Rope(8, 14f);
-            chainF ??= new Rope(5, 14f);
-            chainR ??= new Rope(6, 14f);
+            mantle ??= new PrototypeRope(15, 16f);
+            tabard ??= new PrototypeRope(8, 14f);
+            chainF ??= new PrototypeRope(5, 14f);
+            chainR ??= new PrototypeRope(6, 14f);
 
             float f = Facing;
             float time = Main.GlobalTimeWrappedHourly;
@@ -439,7 +350,7 @@ namespace Eternia.Content.NPCs.Bosses
 
             if (scarf)
             {
-                tail ??= new Rope(9, 14f);
+                tail ??= new PrototypeRope(9, 14f);
                 Vector2 streaming = new Vector2(-1f * f, 0.1f).RotatedBy(torso);
                 tail.Tick(to + On(soul, new Vector2(-14f, -28f), torso), streaming, 0.24f, new Vector2((-0.3f - 0.1f * gust) * f, 0.2f + 0.16f * (float)Math.Sin(time * 5.2f)), 0.92f);
             }
@@ -467,7 +378,7 @@ namespace Eternia.Content.NPCs.Bosses
         private Color echoColour;
         private bool mirrored;   // the after-image seen in a mirror, turned round through the core
 
-        public void Begin(SpriteBatch spriteBatch, Vector2 screenPos, Color bodyTint, float bodyOpacity, float glowPower)
+        public override void Begin(SpriteBatch spriteBatch, Vector2 screenPos, Color bodyTint, float bodyOpacity, float glowPower)
         {
             body ??= Load(sheet + "Parts");
             glow ??= Load(sheet + "Parts_Glow");
@@ -537,7 +448,7 @@ namespace Eternia.Content.NPCs.Bosses
         }
 
         // A rag, in slices eight pixels long down its rope.
-        private void Rag(Piece piece, Rope rope, float shade = 1f)
+        private void Rag(Piece piece, PrototypeRope rope, float shade = 1f)
         {
             if (rope == null)
             {
@@ -558,7 +469,7 @@ namespace Eternia.Content.NPCs.Bosses
             }
         }
 
-        private void Links(Rope rope, int count, float shade)
+        private void Links(PrototypeRope rope, int count, float shade)
         {
             if (rope == null || echo)
             {
@@ -618,7 +529,7 @@ namespace Eternia.Content.NPCs.Bosses
         }
 
         // Everything behind the weapon: rags, the far side, legs, the trunk and the head.
-        public void DrawBody()
+        public override void DrawBody()
         {
             Rag(Piece.Mantle, mantle);
 
@@ -695,7 +606,7 @@ namespace Eternia.Content.NPCs.Bosses
 
         // A fading copy of the whole body, 'offset' away from where it is, in one colour of light; turned: facing
         // the other way.
-        public void DrawEcho(Vector2 offset, Color colour, bool turned = false)
+        public override void DrawEcho(Vector2 offset, Color colour, bool turned = false)
         {
             mirrored = turned;
             Vector2 kept = screen;

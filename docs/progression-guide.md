@@ -124,9 +124,10 @@ Equip the class Soul in an accessory slot to activate the class.
 
 - Your subclass arsenal continues into Hardmode, shaped by the subclass's signature mechanic.
 - Craft the **Awakened Soul Core** (or buy it from the Eternal in Hardmode, for 12 gold) to summon **Prototype-02**
-  -- **the Vessel Repaired**: the same body mended with gold, crowned and haloed, with wings of
-  blades. It cuts with a golden slash and throws the blades of its wings. Drops the **Refined Prototype Core**
-  and the **Soulforged Greatsaber**.
+  -- **the Vessel Repaired**, and whole: **the four Souls in one body**, eight arms, a weapon for each Soul. It
+  fights with one Soul at a time, then with two, then with all of them; each attack burns in its Soul's colour.
+  When its halo goes dark it has no defence: hit it then. Drops the **Refined Prototype Core** and the
+  **Soulforged Greatsaber**.
 
 ## 8. The Boss Codex
 

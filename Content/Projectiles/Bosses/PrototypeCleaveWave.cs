@@ -1,4 +1,7 @@
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+
+using ReLogic.Content;
 
 using Terraria;
 using Terraria.ModLoader;
@@ -14,13 +17,15 @@ namespace Eternia.Content.Projectiles.Bosses
     //
     // Its sprite (tools/gen_slashes.ps1, PrototypeCleaveWave) points UP because the rotation below
     // adds PiOver2; the colour is in the sprite. ai[2] = its colour (PrototypeShotColors), sent by the
-    // boss like every Prototype shot.
+    // boss like every Prototype shot: 02's Warrior throws the same crescent in its embers (D-097).
     public class PrototypeCleaveWave : ModProjectile
     {
         public override string Texture =>
             "ETERNIA/Content/Projectiles/Warrior/Slashes/PrototypeCleaveWave";
 
         private const int Life = 80;
+
+        private static Asset<Texture2D> emberAsset;
 
         public override void SetStaticDefaults()
         {
@@ -76,7 +81,14 @@ namespace Eternia.Content.Projectiles.Bosses
 
         public override bool PreDraw(ref Color lightColor)
         {
-            ProjectileFx.Draw(Projectile, Projectile.GetAlpha(lightColor), 0.4f);
+            bool ember = Projectile.ai[2] == PrototypeShotColors.Warrior;
+
+            if (ember)
+            {
+                emberAsset ??= ModContent.Request<Texture2D>(Texture + "Ember", AssetRequestMode.ImmediateLoad);
+            }
+
+            ProjectileFx.Draw(Projectile, Projectile.GetAlpha(lightColor), 0.4f, other: ember ? emberAsset.Value : null);
             return false;
         }
     }

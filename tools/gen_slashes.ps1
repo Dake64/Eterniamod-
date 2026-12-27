@@ -416,6 +416,9 @@ $made += Render @{ Name='PrototypeClawSlash'; W=64; H=68; Seed=[System.Drawing.C
 # three teeth like the bone blade it came from. Points UP.
 $made += Render @{ Name='PrototypeCleaveWave'; W=72; H=64; Seed=[System.Drawing.Color]::FromArgb(255,190,104,255); Up=$true; Cx=36; Cy=44; StreakK=12; Core=3
   In={ param($x,$y) ($y -lt 56) -and (CrescUpIn $x $y 36 40 34 10 28) -and -not ((CircIn $x $y 20 38 4) -or (CircIn $x $y 36 34 4) -or (CircIn $x $y 52 38 4)) } }
+# ...and the same crescent off Prototype-02's two swords (D-097, 2026-12-27), in the Warrior's embers.
+$made += Render @{ Name='PrototypeCleaveWaveEmber'; W=72; H=64; Seed=[System.Drawing.Color]::FromArgb(255,255,118,48); Up=$true; Cx=36; Cy=44; StreakK=12; Core=3
+  In={ param($x,$y) ($y -lt 56) -and (CrescUpIn $x $y 36 40 34 10 28) -and -not ((CircIn $x $y 20 38 4) -or (CircIn $x $y 36 34 4) -or (CircIn $x $y 52 38 4)) } }
 
 # =============================== preview =========================================
 $cell=100; $cols=6; $rows=[int][Math]::Ceiling($made.Count/$cols)

@@ -99,8 +99,9 @@ foreach ($boss in $bosses) {
 # Since D-079 (2026-12-25) Prototype-01 is a SKELETON: each form's pieces lie on one sheet
 # ("<name>Parts.png" and its _Glow) that PrototypeRig poses, and each form has its own head for the
 # map and the boss bar. The body sheets are the same pieces put together at rest: the Codex shows them
-# and they burn away as it dies. tools/gen_prototype.js draws all of it (02 is still gen_bosses.ps1's).
-# PrototypeRigSourceSmokeTest holds the pieces to the skeleton.
+# and they burn away as it dies. tools/gen_prototype.js draws all of it. PrototypeRigSourceSmokeTest
+# holds the pieces to the skeleton. Prototype-02 is one too since D-097 (tools/gen_prototype02.js and
+# PrototypeWholeSourceSmokeTest).
 $forms01 = @("Prototype01", "Prototype01_Warrior", "Prototype01_Mage", "Prototype01_Ranger", "Prototype01_Summoner")
 foreach ($form in $forms01) { $required += "${form}Parts.png"; $required += "${form}Parts_Glow.png"; if ($form -ne "Prototype01") { $required += "${form}_Head_Boss.png" } }
 

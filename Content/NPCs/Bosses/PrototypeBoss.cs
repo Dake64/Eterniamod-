@@ -102,7 +102,7 @@ namespace Eternia.Content.NPCs.Bosses
         protected virtual int ExtraDrones => 0;
         protected virtual bool VentsInPhase2 => false;
 
-        // The body's colour is in its pixels (tools/gen_prototype.js for 01, gen_bosses.ps1 for 02). These tints were for the grey
+        // The body's colour is in its pixels (tools/gen_prototype.js for 01, gen_prototype02.js for 02). These tints were for the grey
         // placeholder; multiplying the painted body by a blue-grey turned it olive. Healthy draws
         // it as painted; as it breaks it darkens toward each Prototype's own broken colour.
         protected virtual Color TintHealthy => Color.White;
@@ -216,8 +216,8 @@ namespace Eternia.Content.NPCs.Bosses
         public const int SeekersAction = (int)Action.DroneSpawn;
         public const int LashAction = (int)Action.ChainLash;
 
-        // Which form it fights in (D-070): null for the shared fight (Prototype-02, and 01 woken by
-        // someone without a class Soul).
+        // Which form it fights in (D-070): 01's is the class Soul of whoever woke it, 02's all four at once
+        // (D-097). Null for the shared fight below, which no boss uses whole any more.
         protected virtual PrototypeForm Form => null;
 
         private Action action = Action.Intro;
@@ -256,6 +256,43 @@ namespace Eternia.Content.NPCs.Bosses
 
         // The afterimages remember this many ticks of position and turn.
         private const int TrailLength = 8;
+
+        // Whoever woke it, and its first target: its entrance is theirs. Brought in some other way (a cheat mod's
+        // spawner, a debug command), the closest player stands in for them, so every way in gets its fight
+        // (2026-12-19; both Prototypes since D-097: with nobody to look at, 02 left before it had arrived).
+        // Runs where it is spawned; the target travels with the boss.
+        protected Player FindSummoner(IEntitySource source)
+        {
+            Player summoner = source is EntitySource_BossSpawn { Target: Player player } ? player : null;
+
+            if (summoner == null && NPC.target >= 0 && NPC.target < Main.maxPlayers && Main.player[NPC.target].active)
+            {
+                summoner = Main.player[NPC.target];
+            }
+
+            if (summoner == null)
+            {
+                NPC.TargetClosest(false);
+
+                if (NPC.target >= 0 && NPC.target < Main.maxPlayers && Main.player[NPC.target].active)
+                {
+                    summoner = Main.player[NPC.target];
+                }
+            }
+
+            if (summoner != null)
+            {
+                NPC.target = summoner.whoAmI;
+            }
+
+            return summoner;
+        }
+
+        public override void OnSpawn(IEntitySource source)
+        {
+            FindSummoner(source);
+            NPC.netUpdate = true;
+        }
 
         public override void SetStaticDefaults()
         {
@@ -404,7 +441,9 @@ namespace Eternia.Content.NPCs.Bosses
         internal void Move(Vector2 target, float maxSpeed, float accel) => MoveToward(target, maxSpeed, accel);
         internal static int Damage(int baseDamage) => ScaledDamage(baseDamage);
 
-        // Its body in pieces (D-079): its form's. Null for a boss still drawn from one sheet (02).
+        // Its body in pieces (D-079): its form's. Null for a boss drawn from one sheet. (Rig: the skeleton of
+        // 01's vessels, with their wrists and shackles; null for 02, whose body is PrototypeWholeRig.)
+        internal PrototypeBody Skeleton => Form?.Skeleton;
         internal PrototypeRig Rig => Form?.Rig;
 
         // How many ticks of its death the pieces last: then the sheet of the whole body takes over, burning.
@@ -417,7 +456,7 @@ namespace Eternia.Content.NPCs.Bosses
         {
             Think();
 
-            PrototypeRig rig = Rig;
+            PrototypeBody rig = Skeleton;
             rig?.Relax();
 
             if (rig != null)
@@ -439,7 +478,7 @@ namespace Eternia.Content.NPCs.Bosses
         // sink into the floor under it, it is lifted until it is on them -- at the height its pose needs, so
         // it crouches, lunges and kneels ON the ground. Every machine works it out from the same tiles. A
         // body whose core is itself inside the rock (it is crossing a hill) is left alone.
-        private void Stand(PrototypeRig rig)
+        private void Stand(PrototypeBody rig)
         {
             if (Dying || Arriving)
             {
@@ -1286,8 +1325,8 @@ namespace Eternia.Content.NPCs.Bosses
 
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            // Its own body, drawn 1:1: 01's in pieces, posed by its skeleton (PrototypeRig, D-079), 02's from a
-            // sheet. This used to borrow the GOLEM'S sprite and scale it up,
+            // Its own body, drawn 1:1, in pieces posed by its skeleton (PrototypeRig, D-079; PrototypeWholeRig,
+            // D-097); the sheets are for its death and the Codex. This used to borrow the GOLEM'S sprite and scale it up,
             // so both Prototypes were a tinted Golem with a gem on the chest. In phase 3 it is
             // drawn from its PHASE 3 art: 01 unchained, 02's gold cracked.
             bool broken = phase == 3;
@@ -1362,7 +1401,7 @@ namespace Eternia.Content.NPCs.Bosses
                 }
             }
 
-            if (Rig != null)
+            if (Skeleton != null)
             {
                 DrawInPieces(spriteBatch, screenPos, tint, opacity);
                 return false;
@@ -1394,7 +1433,7 @@ namespace Eternia.Content.NPCs.Bosses
         // chest, then the weapon and the arm that holds it.
         private void DrawInPieces(SpriteBatch spriteBatch, Vector2 screenPos, Color tint, float opacity)
         {
-            PrototypeRig rig = Rig;
+            PrototypeBody rig = Skeleton;
             rig.Begin(spriteBatch, screenPos, tint, opacity, LightPower);
 
             float rush = MathHelper.Clamp((NPC.velocity.Length() - 7f) / 9f, 0f, 1f) * opacity;
@@ -1431,8 +1470,8 @@ namespace Eternia.Content.NPCs.Bosses
         // The first ticks of its death: the pieces, charring, easing into the stance the burning sheet has.
         protected void DrawDyingPieces(SpriteBatch spriteBatch, Color tint, float power)
         {
-            Rig.Begin(spriteBatch, drawnFrom, tint, 1f, power);
-            Rig.DrawBody();
+            Skeleton.Begin(spriteBatch, drawnFrom, tint, 1f, power);
+            Skeleton.DrawBody();
         }
 
         // The name its sheets go by: its own ("Prototype01"), or its form's ("Prototype01_Warrior").

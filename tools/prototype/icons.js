@@ -2,6 +2,7 @@
 // The heads of Prototype-01's five forms as the map and the boss bar show them: 22x22 art pixels each,
 // drawn again at that size (a big head shrunk turns to mud), each keeping what tells it apart: the horns
 // and the crown, the ember visor, the mitre, the hood, the antlers. All look right, with one star for an eye.
+// And Prototype-02's (tools/gen_prototype02.js): it looks straight at you, haloed, a Soul's fire on each side of its crown.
 const { canvas } = require("./kit.js");
 
 const W = 22, H = 22;
@@ -60,6 +61,20 @@ const icons = {
     s.tube([[9.6, 9.6], [5, 7.4], [3, 4.4], [3.4, 1.2]], [[0, 1.5], [8, 1.1], [14, 0.7]], "q"); s.tube([[5.6, 7.6], [1.4, 9]], 0.9, "q"); s.tube([[8, 8.6], [9, 4.6], [8, 1.4]], [[0, 1.2], [8, 0.7]], "q");
     s.dot(12, 9, "v4"); s.dot(3, 1, "s4"); s.dot(8, 1, "s4"); s.dot(19, 1, "s4");
     return eye(s, 15, 14);
+  },
+  whole(pal) {
+    const s = small(pal);
+    // the halo, and the four fires set in it
+    s.lay((u, v) => { const d = Math.hypot(u - 11, v - 10.5); return d > 8.1 && d < 9.9 ? (v < 9 ? "g4" : "g3") : ""; });
+    for (const [f, u, v] of [["R", 4.4, 4], ["U", 17.6, 4], ["T", 4.4, 17], ["E", 17.6, 17]]) { s.ball(u, v, 1.7, f, { top: 4 }); s.dot(u - 0.4, v - 0.4, f + "5"); }
+    // the horns, the mask of bone, the dark in it
+    for (const m of [1, -1]) { const x = (n) => 11 + n * m; s.plate([[x(4), 11], [x(7), 9.4], [x(8.6), 5], [x(9.4), 10], [x(5), 13]], "b", { face: m < 0 ? 5 : 3, bevel: 0 }); }
+    s.plate([[5.6, 9], [16.4, 9], [16.6, 13], [14, 17.4], [11, 21], [8, 17.4], [5.4, 13]], "b", { face: 4, bevel: 1 });
+    s.plate([[7.6, 11], [14.4, 11], [14, 14.6], [11, 18.6], [8, 14.6]], "a", { face: 1, bevel: 0 });
+    // the crown
+    for (const [u, tip, half] of [[6.6, 4.6, 1.5], [15.4, 4.6, 1.5], [11, 1, 2]]) s.plate([[u - half, 9], [u, tip], [u + half, 9]], "g", { face: 4, bevel: 0 });
+    s.plate([[5, 7.8], [17, 7.8], [17, 10.4], [5, 10.4]], "g", { face: 4, bevel: 0.8 }); s.dot(11, 5, "v5"); s.dot(11, 6, "v4");
+    return eye(s, 11, 14);
   },
 };
 

@@ -60,12 +60,14 @@ namespace Eternia.Content.Projectiles
         // trailColor tints the copies (the projectile's own colour when left out); grow scales the
         // drawing only, on top of projectile.scale (which other globals may already have changed).
         //
+        // other: another drawing of it, of the same size (its own when left out).
+        //
         // headFirst is for darts drawn pointing UP that are longer than their hitbox: the hitbox
         // sits on the head and the tail streams behind, as vanilla's own drawing placed them. Left
         // centred, the head ran up to 11 px past the hitbox and sank into walls before it burst.
-        public static void Draw(Projectile projectile, Color color, float trail, Color? trailColor = null, float grow = 1f, bool headFirst = false)
+        public static void Draw(Projectile projectile, Color color, float trail, Color? trailColor = null, float grow = 1f, bool headFirst = false, Texture2D other = null)
         {
-            Texture2D texture = TextureAssets.Projectile[projectile.type].Value;
+            Texture2D texture = other ?? TextureAssets.Projectile[projectile.type].Value;
             Rectangle frame = Frame(projectile, texture);
             Vector2 origin = headFirst
                 ? new Vector2(frame.Width / 2f, System.Math.Min(frame.Height / 2f, projectile.height / 2f))
