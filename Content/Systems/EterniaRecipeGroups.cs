@@ -2,6 +2,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Items.Accessories.Wings;
 using Eternia.Content.Items.Weapons.Ranger;
 
 namespace Eternia.Content.Systems
@@ -72,6 +73,10 @@ namespace Eternia.Content.Systems
             Either("EterniaGoldBow", "Gold or Platinum Bow", ItemID.GoldBow, ItemID.PlatinumBow);
             Either("EterniaMythrilRepeater", "Mythril or Orichalcum Repeater", ItemID.MythrilRepeater, ItemID.OrichalcumRepeater);
             Either("EterniaOrbGun", "Musket or The Undertaker", ItemID.Musket, ItemID.TheUndertaker);
+
+            // Any class's second wings open the Fourfold ones (D-096).
+            Either("EterniaSecondWings", "Meteorfall, Starwritten, Windreader or Swarmqueen Wings", ModContent.ItemType<MeteorfallWings>(),
+                ModContent.ItemType<StarwrittenWings>(), ModContent.ItemType<WindreaderWings>(), ModContent.ItemType<SwarmqueenWings>());
         }
 
         private static void Either(string name, string says, params int[] items) =>

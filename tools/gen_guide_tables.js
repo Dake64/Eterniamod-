@@ -70,7 +70,7 @@ const setsOf = u => [u.classSet, ...u.sets, ...U.ores].map(k => R.sets[k]).sort(
 const make = {
     weapons: (id, lang) => U[id].weapons.slice().sort((a, b) => F.stage(a) - F.stage(b) || F.items[a].damage - F.items[b].damage).map(k => [said(R.eraOf(F.stage(k)), lang), `**${F.items[k].name}**`, cost(k, lang), what(k, lang), how(k, lang)]),
     sets: (id, lang) => setsOf(U[id]).map(s => { const m = R.madeOf(s); return [said(R.eraOf(s.stage), lang), `**${s.title}**`, String(s.defense), [s.head, s.body, s.legs].map(p => piece(F.items[p].words.join(", "), lang)).join(" / "), lang === "en" ? s.bonus.replace(/\s*\n\s*/g, " ") : need("sets", s.key)[0], [...m.from.map(W[lang].theSet), ...m.also].join(" + ")]; }),
-    accessories: (id, lang) => [...U[id].accessories, ...U.any[U[id].cls]].map(k => [`**${F.items[k].name}**`, lang === "en" ? R.effects(k).map(w => w.replace(/\.$/, "")).join(". ") : need("accessories", k)[0], how(k, lang)]),
+    accessories: (id, lang) => [...U[id].accessories, ...U.any[U[id].cls], ...U.line[U[id].cls], ...U.wings[U[id].cls]].map(k => [`**${F.items[k].name}**`, lang === "en" ? R.effects(k).map(w => w.replace(/\.$/, "")).join(". ") : need("accessories", k)[0], how(k, lang)]),
     road: (id, lang, hard) => R.route[id].filter((s, i) => (i >= 8) === hard).map(s => {
         const col = U[id].cls === "Warrior" ? 0 : U[id].cls === "Summoner" ? 2 : 1;
         return [`**${NAMES[s.id]}**`, s.weapons.map(k => F.items[k].damage > 0 ? `${F.items[k].name} (${F.items[k].damage})` : F.items[k].name).join(", "), `${s.set.title} (${s.set.defense})`,

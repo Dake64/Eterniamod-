@@ -196,15 +196,15 @@ with its own shape) and leaves its signature's trail.
 | From the start | **Padded Fists** | 8 | Fist, elbow, flying knee; every third punch throws a free jab | 12 Wood |
 | From the start | **Iron Knuckles** | 11 | **Left:** The punch goes through one foe into the next. **Hold left** standing still: up to 3 breaths, one huge punch | **Padded Fists** + 8 Iron/Lead Bar |
 | From the start | **Prospector's Gauntlets** | 15 | **Left:** Foes drop more coins. **Right:** Toss a coin; punch near it and the blow leaps coin to coin | Chests underground, or dropped by Undead Miner (12.5%) |
-| The evil biome, the jungle, the Underworld | **Thornfist Gauntlets** | 17 | **Left:** Poison; every fourth punch on it bursts spores. **Right:** Leap onto a foe and climb it | 12 Stinger + 6 Jungle Spores + 2 Vine, or dropped by Queen Bee (33.3%) |
+| The evil biome, the jungle, the Underworld | **Thornfist Gauntlets** | 17 | **Left:** Poison; every fourth punch on it bursts spores. **Right:** Leap onto a foe and climb it | 1 Thorn Chakram + 2 Vine, or dropped by Queen Bee (33.3%) |
 | The evil biome, the jungle, the Underworld | **Molten Knuckles** | 20 | **Left:** Fire; punching a burning foe heats the knuckles. **Hold left** to rain blows, let go for the uppercut | **Iron Knuckles** + 10 Hellstone Bar |
 | The evil biome, the jungle, the Underworld | **Bloodfeast Gauntlets** | 24 | **Left:** Some hits sip life, and every hit does below half health. **Right:** Grab a foe, chew it and throw it | Dropped by Eater / Brain (50%) |
 | Early hardmode | **Training Gauntlet** | 34 | **Left:** Every punch quickens you. **Right:** Slip back untouched; the next punch is a counter | Your gift when you awaken (the Eternal sells one too) |
 | Early hardmode | **Mythril Brawlers** | 42 | **Left:** Frostburn, and icicles that fall on the frozen. **Right:** Punch the ground: a row of ice runs ahead | **Molten Knuckles** + 10 Mythril/Orichalcum Bar |
-| After the mechanical bosses | **Hallowed Knuckles** | 54 | Crits burst into light; click as the fist glints for an exact flash | **Mythril Brawlers** + 10 Hallowed Bar + 8 Soul of Light |
+| After the mechanical bosses | **Hallowed Knuckles** | 54 | Crits burst into light; click as the fist glints for an exact flash | **Mythril Brawlers** + 1 Pwnhammer + 10 Hallowed Bar |
 | After Plantera | **Nightfall Gauntlets** | 64 | Ichor; your shadow stands behind the foe and throws every punch again | **Hallowed Knuckles** + 1 Broken Hero Sword + 6 Hallowed Bar, or dropped by Mothron (25%) |
-| After Plantera | **Plaguebringer Fists** | 78 | Venom; touch five points and the figure bursts for 390% | **Thornfist Gauntlets** + 8 Chlorophyte Bar + 6 Beetle Husk, or dropped by Plantera (33.3%) |
-| After the Moon Lord | **Luminite Knuckles** | 98 | **Left:** The punch pulls foes in. **Right:** The punch pushes: do both to one foe and the two collide | **Nightfall Gauntlets** + 10 Luminite Bar + 5 Solar Fragment |
+| After Plantera | **Plaguebringer Fists** | 78 | Venom; touch five points and the figure bursts for 390% | **Thornfist Gauntlets** + 1 Chlorophyte Warhammer + 6 Beetle Husk, or dropped by Plantera (33.3%) |
+| After the Moon Lord | **Luminite Knuckles** | 98 | **Left:** The punch pulls foes in. **Right:** The punch pushes: do both to one foe and the two collide | **Nightfall Gauntlets** + 1 Solar Eruption + 10 Luminite Bar |
 | After the Moon Lord | **Eternal Fury** | 116 | Shadowflame; every punch stacks Fury, and at ten you have six more arms | **Plaguebringer Fists** + **Luminite Knuckles** + 4 Solar Fragment + 4 Vortex Fragment + 4 Nebula Fragment + 4 Stardust Fragment |
 
 ## 6. Armour — the Fighter's ladder (three sets, three identities)
@@ -249,6 +249,12 @@ Eternal Bulwark ─────────────────────�
 | **Soul of Steel** | For any Warrior. +6% melee damage, +3% crit, +4 defense | 12 Iron/Lead Bar + 6 Leather, or sold by the Eternal |
 | **Chainbound Pauldron** | For any Warrior. +6% melee damage, +5 defense. When you are hit, its chains answer: your next melee or shield strike within 3 seconds deals 50% more damage | Dropped by Prototype-01 (always) |
 | **Eternal Bulwark** | The Warrior's capstone. Shores up EVERY Warrior mechanic at once -- Combo, Crimson Trail and the aura -- so it fits whichever subclass you took | **Soul of Steel** + 1 Avenger Emblem + 12 Luminite Bar |
+| **First Blood Spur** | For any Warrior. +4% melee critical strike chance. The first blow on a foe at full life deals 40% more damage | 1 Shackle + 8 Revenite Bar + 6 Shadow Scale/Tissue Sample |
+| **Headsman's Buckle** | For any Warrior. +10% melee damage, +4% melee critical strike chance. The first blow on a foe at full life deals 40% more damage. Foes below a quarter of their life take 20% more from your blows | **First Blood Spur** + 1 Warrior Emblem + 8 Wraithite Bar + 8 Soul of Night |
+| **Giantfall Gorget** | For any Warrior. +10% melee damage, +6% melee critical strike chance, +6 defense. The first blow on a foe at full life deals 40% more damage, and foes below a quarter of their life take 20% more. Every fifth blow in a row on the same foe lands twice, the second for 35% | **Headsman's Buckle** + 6 Beetle Husk + 8 Nullsteel Bar |
+| **Ironfeather Wings** | For any Warrior. Allows flight and slow fall. Hold Down in the air to dive: the ground breaks where you land, for 45 melee damage within 7 tiles | 20 Soul of Flight + 10 Feather + 10 Wraithite Bar |
+| **Meteorfall Wings** | For any Warrior. Allows flight and slow fall. Hold Down in the air to dive: the ground breaks where you land, for 95 melee damage within 9 tiles | **Ironfeather Wings** + 8 Nullsteel Bar + 8 Ectoplasm |
+| **Fourfold Wings** | Four wings, one of each Soul. Allows flight and slow fall, and hovering with Down while flying. Hold Down without flying to dive: the ground breaks where you land, for 170 melee damage within 11 tiles. Out of flight, they drink your mana for 2 more seconds; every minion slot in use adds flight time, up to 1.25 seconds. +10% ranged critical strike chance while you are in the air | **Meteorfall Wings** + 8 Refined Prototype Core + 10 Luminite Bar + 20 Soul of Flight |
 
 > The Iron Covenant and the Sanguine Covenant are not worn together: both contain the Bulwark. And
 > the **Adrenaline Draught** (water + Daybloom + Blinkroot) gives +5 max Combo and +2 s while it

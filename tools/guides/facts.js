@@ -21,6 +21,14 @@ const material = {
     WarriorEmblem: 7, SorcererEmblem: 7, RangerEmblem: 7, SummonerEmblem: 7, PhilosophersStone: 7, PowerGlove: 7, CrossNecklace: 7, MagicQuiver: 7, ManaFlower: 7, GriffinFeather: 7,
     HallowedBar: 8, SoulofSight: 8, SoulofMight: 8.3, SoulofFright: 8.6, AvengerEmblem: 9, ManticoreSpine: 8, ChlorophyteBar: 9, LifeFruit: 8, NullsteelBar: 9,
     RefinedPrototypeCore: 10, Ectoplasm: 11, SpectreBar: 11, ShroomiteBar: 11, BrokenHeroSword: 11, NecromanticScroll: 11, PapyrusScarab: 11, HydraScale: 11,
+    SpiderFang: 7, SpellTome: 7, BlackInk: 0, Lens: 0, BottledWater: 0, Mushroom: 0, CookedFish: 0, Fireblossom: 0,
+    // (the game's own weapons that a recipe eats: D-094; the ones made, by what they are made of)
+    IceBlade: 0, Spear: 0, WandofSparking: 0, SapphireStaff: 0, RubyStaff: 0, ThunderStaff: 0, GoldBow: 0, FlintlockPistol: 0, Minishark: 0,
+    BladeofGrass: 2, LightsBane: 2, ThornChakram: 2, ThornWhip: 2, Vilethorn: 2, Musket: 2, Boomstick: 2, DemonBow: 2, TendonBow: 2,
+    FieryGreatsword: 3, MoltenFury: 3, SpaceGun: 3, ImpStaff: 3, BoneWhip: 5,
+    Pwnhammer: 7, MythrilHalberd: 7, CursedFlames: 7, IceRod: 7, OnyxBlaster: 7, SpiderStaff: 7, Excalibur: 8, SwordWhip: 8, SuperStarCannon: 8, OpticStaff: 8, ChlorophyteShotbow: 9,
+    FlowerofFire: 5, PhoenixBlaster: 5, NightsEdge: 5, WaterBolt: 3, Shotgun: 7, CrystalStorm: 7, MythrilRepeater: 7, Gungnir: 8, RainbowRod: 8, ChlorophytePartisan: 9, ChlorophyteWarhammer: 9, ChlorophyteSaber: 9,
+    SolarEruption: 13, DayBreak: 13, NebulaArcanum: 13, NebulaBlaze: 13, DaedalusStormbow: 7, Phantasm: 13, VortexBeater: 13, StardustCellStaff: 13,
     BeetleHusk: 12, FragmentSolar: 13, FragmentVortex: 13, FragmentNebula: 13, FragmentStardust: 13, LunarBar: 14, StarDragonScale: 14
 };
 const dropper = {
@@ -53,7 +61,10 @@ function stage(key) {
 }
 
 const anyOf = { IronBar: "Iron/Lead Bar", SilverBar: "Silver/Tungsten Bar", GoldBar: "Gold/Platinum Bar", DemoniteBar: "Demonite/Crimtane Bar", ShadowScale: "Shadow Scale/Tissue Sample",
-    MythrilBar: "Mythril/Orichalcum Bar", AdamantiteBar: "Adamantite/Titanium Bar", Wood: "Wood", CorruptHunter: "Corrupt/Crimson Hunter", CrimsonHunter: "Corrupt/Crimson Hunter" };
+    MythrilBar: "Mythril/Orichalcum Bar", AdamantiteBar: "Adamantite/Titanium Bar", Wood: "Wood", LightsBane: "Light's Bane/Blood Butcherer", IceBlade: "Ice Blade/Ice Boomerang", Spear: "Spear/Trident", MythrilHalberd: "Mythril/Orichalcum Halberd",
+    WandofSparking: "Wand of Sparking/Frosting", FlowerofFire: "Flower of Fire/Flamelash", ThunderStaff: "Thunder Zapper/Nimbus Rod", SapphireStaff: "Sapphire/Emerald Staff", RubyStaff: "Ruby/Diamond Staff",
+    Vilethorn: "Vilethorn/Crimson Rod", WaterBolt: "Water Bolt/Book of Skulls/Demon Scythe", CursedFlames: "Cursed Flames/Golden Shower", GoldBow: "Gold/Platinum Bow", MythrilRepeater: "Mythril/Orichalcum Repeater",
+    Musket: "Musket/The Undertaker", MeteorfallWings: "any class's second wings", CorruptHunter: "Corrupt/Crimson Hunter", CrimsonHunter: "Corrupt/Crimson Hunter" };
 const gear = k => items[k] && /Weapons|Armor|Accessories/.test(items[k].ns);
 
 // how it is had: { from: [the pieces of the mod it eats], also: "8 Iron/Lead Bar, ...", drop: "Queen Bee (33%)", found: "..." }

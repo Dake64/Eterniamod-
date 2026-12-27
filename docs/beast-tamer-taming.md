@@ -29,7 +29,8 @@ y dibujos del mod, nada copiado de esos juegos.
    **mitológicas**: las de vanilla que ya lo parecen y cinco nuevas del mod.
 3. **Cómo se doma:** debilitas a la criatura (menos del 20 % de vida) y le das con el **látigo**:
    queda **RENDIDA** (cae, se queda quieta y le sale una **barra de domado**), lleves o no su comida
-   (D-089); si la llevas, además no puede morir. Le das **su comida**
+   (D-089); si la llevas, además no puede morir. Tus invocaciones también la rinden en vez de matarla, si llevas
+   su comida o si aún no tienes una de su especie (D-093). Le das **su comida**
    (usarla cerca de ella) y la barra sube unos segundos; las fuertes piden más comida. Si alguien
    la golpea mientras (tú o un enemigo), la barra baja y la doma sale peor. Si tardas demasiado,
    se levanta y vuelve a pelear. **Sin suerte:** protegida hasta llenar la barra, es tuya.
@@ -42,7 +43,7 @@ y dibujos del mod, nada copiado de esos juegos.
    grifo, así que se sigue domando lo nuevo cuando avanza el mundo (y se respeta D-025).
 6. **El Establo:** una pestaña nueva del menú (P) con todas tus criaturas: nombre (el que elijas),
    nivel, calidad, vida y estado. Un solo objeto, el **silbato**, llama a las que elijas; cada una
-   ocupa huecos según su tamaño (pequeña ½, normal 1, grande 2). Ahí eliges tu **líder**.
+   ocupa huecos según su tamaño (pequeña ½, normal 1, grande 2, de leyenda 3: D-091). Ahí eliges tu **líder**.
 7. **Tienen vida.** Los enemigos (al tocarlas y con sus disparos) les quitan vida, con la defensa
    de la criatura original y un instante de invulnerabilidad tras cada golpe. A 0 quedan
    **DESMAYADAS**: se van del combate y **no se pueden llamar hasta curarlas**. Nunca se pierden
@@ -355,7 +356,7 @@ El dueño aprobó la propuesta entera ("si a todo"): los tres látigos de domado
 vida máxima, FEED en el Establo, la vida para todos los Invocadores y la barrita bajo la criatura.
 
 - **La vida** (regla 7): sale de **tu vida máxima** según su tamaño: pequeña **40 %**, normal
-  **70 %**, grande **120 %**, y **+3 % por nivel** pasado el primero (`TamingRules.MaxLife`). Crece
+  **70 %**, grande **120 %**, de leyenda **160 %**, y **+3 % por nivel** pasado el primero (`TamingRules.MaxLife`). Crece
   contigo; lo que deja atrás a una criatura vieja es su techo de daño. Se guarda como una fracción
   (1 = entera), así que si tu vida máxima cambia, la herida guarda su proporción.
 - **Los golpes:** el cuerpo de un enemigo la hiere con su daño, y un disparo hostil con el **doble**
@@ -453,7 +454,8 @@ provisionales: las fija la simulación (paso 9).
 ### Paso 5: las criaturas de hardmode (2026-12-08, sin jugar)
 
 El dueño: "haz todo el beast tamer ya luego lo pruebo"; la Wyvern de vanilla, a la fase 2. Las
-cifras son provisionales (pasos 8 y 9).
+cifras son provisionales (pasos 8 y 9). **Las de hoy están en la guía** (`beast-tamer-guide.md`, §10): desde la D-091 (2026-12-27)
+Griffin, Manticore y Phoenix ocupan 2 huecos, y Hydra y Star Dragon 3, con el daño en proporción.
 
 - **Solo el Beast Tamer** doma en hardmode (`TamerOnly`). El registro se arma al primer uso (ya
   conoce los NPC y disparos del mod) y solo crece: las ocho van detrás del Hellbat.
@@ -678,8 +680,8 @@ la forma: una Hidra primal valía cuatro Hidras, un Dragón estelar seis.
 
 **Lo que cambió:**
 
-- **Cuantas menos se transforman, más fuerte cada una:** la líder sola **x2,5**; las dos de Plantera
-  **x1,8** cada una; toda la manada de Moon Lord **x1,1** cada una (`PrimalFormRules.DamageMult(tier)`).
+- **Cuantas menos se transforman, más fuerte cada una:** la líder sola **x1,8**; las dos de Plantera
+  **x1,4** cada una (x2,5 y x1,8 hasta la D-091, cuando las bestias grandes pasaron a ocupar y pegar por dos); toda la manada de Moon Lord **x1,1** cada una (`PrimalFormRules.DamageMult(tier)`).
   El equipo y los escalones siguen multiplicando encima.
 - **El abanico primal dispara tiros normales** (la Mantícora, el Fénix, la Hidra, el Dragón estelar y
   la VOLLEY del Avispón): el abanico es el regalo de la forma; su cuerpo lleva la fuerza.

@@ -187,16 +187,16 @@ pulses at a fixed rhythm, **pick by damage and by signature**.
 |---|---|---|---|---|
 | From the start | **Wooden Shield** | 9 | **Left:** Every third pulse throws splinters. **Right:** Shove away whoever is in front | 25 Wood |
 | From the start | **Iron Shield** | 12 | **Left:** Every pulse that lands adds 1 defense, 8 at most. **Right:** Throw it: bounces between 3 foes | **Wooden Shield** + 10 Iron/Lead Bar |
-| From the start | **Glacial Shield** | 17 | **Left:** Slows, frostburns and freezes. **Right:** Ride it like a sled and ram | 50 Ice Block + 8 Silver/Tungsten Bar, or chests underground |
-| From the start | **Holy Shield** | 24 | **Left:** Heals you and your team inside the aura. **Right:** Plant it: a dome of light for 8 s | **Iron Shield** + 10 Gold/Platinum Bar + 10 Fallen Star |
+| From the start | **Glacial Shield** | 17 | **Left:** Slows, frostburns and freezes. **Right:** Ride it like a sled and ram | 1 Ice Blade/Ice Boomerang + 50 Ice Block, or chests underground |
+| From the start | **Holy Shield** | 24 | **Left:** Heals you and your team inside the aura. **Right:** Plant it: a dome of light for 8 s | **Iron Shield** + 1 Spear/Trident + 6 Gold/Platinum Bar + 10 Fallen Star |
 | The evil biome, the jungle, the Underworld | **Corrupt Shield** | 15 | **Left:** Every pulse strips 4 armour, five times over. **When struck:** Its jaws catch whoever hit you | Dropped by Eater / Brain (50%) |
 | The evil biome, the jungle, the Underworld | **Ember Shield** | 20 | **Left:** Sets foes on fire; every fourth pulse throws embers. **Right:** Slam it: a ring of fire | **Iron Shield** + 10 Hellstone Bar |
 | Early hardmode | **Training Shield** | 30 | **Left:** Guard builds 25% faster. **Right, a parry** just before the blow: it goes back x4 | Your gift when you awaken (the Eternal sells one too) |
-| Early hardmode | **Mythril Bulwark** | 33 | **Left:** Frostburn; pulses in a row hit harder and harder. **Right:** Let out the blows it took in one wave | **Ember Shield** + 10 Mythril/Orichalcum Bar |
-| After the mechanical bosses | **Hallowed Bulwark** | 41 | **Left:** Cursed Inferno, and a star at the farthest foe. **Raised:** Small shots go back as light | **Holy Shield** + 10 Hallowed Bar + 8 Soul of Light, or dropped by any mechanical boss (25%) |
+| Early hardmode | **Mythril Bulwark** | 33 | **Left:** Frostburn; pulses in a row hit harder and harder. **Right:** Let out the blows it took in one wave | **Ember Shield** + 1 Mythril/Orichalcum Halberd |
+| After the mechanical bosses | **Hallowed Bulwark** | 41 | **Left:** Cursed Inferno, and a star at the farthest foe. **Raised:** Small shots go back as light | **Holy Shield** + 1 Gungnir + 8 Soul of Light, or dropped by any mechanical boss (25%) |
 | After Plantera | **Nightfall Barrier** | 48 | **Left:** Ichor; at night it reaches further and hits harder. **Right:** Step through the dark behind the foe | **Hallowed Bulwark** + 1 Broken Hero Sword + 6 Hallowed Bar, or dropped by Mothron (25%) |
-| After Plantera | **Plaguebringer Wall** | 57 | **Left:** Venom, and a Plague that makes foes take more damage. **Right:** Grow a living wall for 6 s | **Mythril Bulwark** + 10 Chlorophyte Bar + 6 Beetle Husk, or dropped by Plantera (33.3%) |
-| After the Moon Lord | **Luminite Barrier** | 70 | **Left:** Ichor; the aura breathes like a tide. **As you lower it** at the crest: throws a full moon | **Nightfall Barrier** + 10 Luminite Bar + 6 Solar Fragment |
+| After Plantera | **Plaguebringer Wall** | 57 | **Left:** Venom, and a Plague that makes foes take more damage. **Right:** Grow a living wall for 6 s | **Mythril Bulwark** + 1 Chlorophyte Partisan + 6 Beetle Husk, or dropped by Plantera (33.3%) |
+| After the Moon Lord | **Luminite Barrier** | 70 | **Left:** Ichor; the aura breathes like a tide. **As you lower it** at the crest: throws a full moon | **Nightfall Barrier** + 1 Daybreak + 10 Luminite Bar |
 | After the Moon Lord | **Eternal Aegis** | 86 | **Left:** The largest aura: the Retaliation returns more, twice as far. **Right:** Four petals no shot can pass | **Plaguebringer Wall** + **Luminite Barrier** + 4 Solar Fragment + 4 Vortex Fragment + 4 Nebula Fragment + 4 Stardust Fragment |
 
 Each shield **pulses** at its own rhythm (three to four times a second), and the tree, the
@@ -251,6 +251,12 @@ Eternal Bulwark ─────────────────────�
 | **Soul of Steel** | For any Warrior. +6% melee damage, +3% crit, +4 defense | 12 Iron/Lead Bar + 6 Leather, or sold by the Eternal |
 | **Chainbound Pauldron** | For any Warrior. +6% melee damage, +5 defense. When you are hit, its chains answer: your next melee or shield strike within 3 seconds deals 50% more damage | Dropped by Prototype-01 (always) |
 | **Eternal Bulwark** | The Warrior's capstone. Shores up EVERY Warrior mechanic at once -- Combo, Crimson Trail and the aura -- so it fits whichever subclass you took | **Soul of Steel** + 1 Avenger Emblem + 12 Luminite Bar |
+| **First Blood Spur** | For any Warrior. +4% melee critical strike chance. The first blow on a foe at full life deals 40% more damage | 1 Shackle + 8 Revenite Bar + 6 Shadow Scale/Tissue Sample |
+| **Headsman's Buckle** | For any Warrior. +10% melee damage, +4% melee critical strike chance. The first blow on a foe at full life deals 40% more damage. Foes below a quarter of their life take 20% more from your blows | **First Blood Spur** + 1 Warrior Emblem + 8 Wraithite Bar + 8 Soul of Night |
+| **Giantfall Gorget** | For any Warrior. +10% melee damage, +6% melee critical strike chance, +6 defense. The first blow on a foe at full life deals 40% more damage, and foes below a quarter of their life take 20% more. Every fifth blow in a row on the same foe lands twice, the second for 35% | **Headsman's Buckle** + 6 Beetle Husk + 8 Nullsteel Bar |
+| **Ironfeather Wings** | For any Warrior. Allows flight and slow fall. Hold Down in the air to dive: the ground breaks where you land, for 45 melee damage within 7 tiles | 20 Soul of Flight + 10 Feather + 10 Wraithite Bar |
+| **Meteorfall Wings** | For any Warrior. Allows flight and slow fall. Hold Down in the air to dive: the ground breaks where you land, for 95 melee damage within 9 tiles | **Ironfeather Wings** + 8 Nullsteel Bar + 8 Ectoplasm |
+| **Fourfold Wings** | Four wings, one of each Soul. Allows flight and slow fall, and hovering with Down while flying. Hold Down without flying to dive: the ground breaks where you land, for 170 melee damage within 11 tiles. Out of flight, they drink your mana for 2 more seconds; every minion slot in use adds flight time, up to 1.25 seconds. +10% ranged critical strike chance while you are in the air | **Meteorfall Wings** + 8 Refined Prototype Core + 10 Luminite Bar + 20 Soul of Flight |
 
 **Which vanilla accessories count and which don't.** The aura inherits the **all damage**
 bonuses: Avenger Emblem, Destroyer Emblem, Celestial Stone / Shell, the Wrath potion and the

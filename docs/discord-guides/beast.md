@@ -14,7 +14,7 @@
 
 **🩸 Your Ferocity** fills with **blood**: your creatures and **combat** whips open the beast wound. +4 a second per bleeding foe, +10 per prey that dies bleeding.
 
-**🦁 Your Q, Primal Form** (bar full): your leader grows and hits **2.5 times harder** for 12 s.
+**🦁 Your Q, Primal Form** (bar full): your leader grows and hits **1.8 times harder** for 12 s.
 
 **❌ Top mistakes**
 - A creature fainted → only **tamer** whips and its own food heal it

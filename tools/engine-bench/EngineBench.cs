@@ -14,8 +14,23 @@
 //   rest  six slots filled and no foe near: where each creature stands by you, how much air there is between its drawing and
 //         your body, and how many lie over each other (several kinds: Item+Item+Item)     restturn  the same while you look one way and the other
 //         resthill  the same with a step of three blocks at your right and a wall at your left (put it last: the step stays)
+//         walk      the summons again, and you go 150 ticks one way, stop, go back through them, jump twice and stop: how far
+//         walkrun   behind you they are (every 30 ticks, nearest..farthest, less than 0: ahead of you), and for how long one lies over you
+//                   (walkrun: the same with boots on; walkhill: up a stair of seven blocks and down again, how often one is in the
+//                   ground; put it last: the stair stays)
+//   idle  the summons again (a vanilla staff goes too: HornetStaff|None|12|1500|idle), and you stand still: how fast each goes, for
+//         how much of the time it does not move at all, how far from side to side and up and down it has been, for how long it lies
+//         over you, how many lie over each other. Every place it was in goes to %TEMP%\eternia_bench\track-<case>.txt
+//         (idlecave: the same in a tunnel six blocks high; put it last: the roof stays)
 //   tame  a whip at every creature that can be tamed, in the air and weak: does it fall, does it lie still, does the whip then
 //         kill it (it must without its food in the bag: tame; it must not with it: tamefed)
+//   tamepack  your summons at every creature that can be tamed, no whip in your hand (HornetStaff|Beast Tamer|0|0|tamepack, or
+//         TamerWhistle|Beast Tamer|0|0|tamepack|0,1): does it fall or do they kill it, and once it gets up
+//         (tamepackowned: with one of its kind in the Stable already; tamepackfed: with its food in the bag)
+//   worn  accessories (WoodenSword|Warrior|2|600|worn|FirstBloodSpur,HeadsmansBuckle): the same weapon with nothing on and with
+//         each of them, on a foe always whole, half dead, almost dead, and one that dies with another eight tiles behind. A summon's
+//         staff and a whip: HornetStaff+BeastWhip
+//   fly   wings (WoodenSword|Warrior|3|0|fly|DemonWings,IronfeatherWings): how long and how high, then down with Down held
 //   hunt  the great beasts let loose on you (BeastWhip|Beast Tamer|0|1500|hunt|Griffin,Hydra; all five with no names): each act
 //         of theirs and how long it took, what they fired, how often they hit you, over a floor with a step and a wall
 using System;
@@ -42,6 +57,8 @@ namespace Eternia.Bench
         public static bool Left, Right;
         public static int Slots;
         public static int Hurts;
+        public static int Go;
+        public static bool Jump, Down;
 
         public override void OnHurt(Player.HurtInfo info) => Hurts++;
 
@@ -49,6 +66,10 @@ namespace Eternia.Bench
         {
             Player.controlUseItem = Left;
             Player.controlUseTile = Right;
+            Player.controlLeft = Go < 0;
+            Player.controlRight = Go > 0;
+            Player.controlJump = Jump;
+            Player.controlDown = Down;
         }
 
         public override void PostUpdateEquips()
@@ -82,9 +103,34 @@ namespace Eternia.Bench
         private static int began;
         private static bool died;
         private static Player player;
-        private static NPC foe;
+        private static NPC foe, other;
+        private static bool thirsty;
         private static Vector2 floor, mouse;
         private static readonly List<string> errors = new();
+        private static int tracks;
+
+        // What one of them does while you stand still.
+        private class Life
+        {
+            public string Name;
+            public Vector2 Was, Low = new(9999f), High = new(-9999f);
+            public float Way;
+            public int Ticks, Still, Over, Turns, Looked;
+
+            public void Sees(Projectile p, Vector2 at, bool over)
+            {
+                float step = Vector2.Distance(p.Center, Was);
+                Was = p.Center;
+                Way += step;
+                Still += step < 0.25f ? 1 : 0;
+                Turns += Looked != 0 && Looked != p.spriteDirection ? 1 : 0;
+                Looked = p.spriteDirection;
+                Over += over ? 1 : 0;
+                Low = Vector2.Min(Low, at);
+                High = Vector2.Max(High, at);
+                Ticks++;
+            }
+        }
 
         private static void Say(string line)
         {
@@ -170,6 +216,12 @@ namespace Eternia.Bench
 
             foreach (string line in File.ReadAllLines(Path.Combine(Main.SavePath, "bench.in")))
             {
+                if (line.StartsWith("VANILLA"))
+                {
+                    ItemDump.WriteVanilla(Path.Combine(Main.SavePath, "vanilla.json"));
+                    continue;
+                }
+
                 if (line.StartsWith("DUMP"))
                 {
                     Set("TrainingBlade", "Swordsman", 8f);
@@ -199,7 +251,9 @@ namespace Eternia.Bench
             foreach (NPC n in Main.npc) n.active = false;
             foreach (Item i in Main.item) i.active = false;
 
-            BenchPlayer.Left = BenchPlayer.Right = false;
+            BenchPlayer.Left = BenchPlayer.Right = BenchPlayer.Jump = BenchPlayer.Down = thirsty = false;
+            other = null;
+            BenchPlayer.Go = 0;
             bool promoted = subclass is not ("None" or "Warrior" or "Mage" or "Ranger" or "Summoner");
             Main.hardMode = promoted;
 
@@ -271,7 +325,12 @@ namespace Eternia.Bench
             Main.mouseY = (int)(mouse.Y - Main.screenPosition.Y);
             Main.mouseLeft = BenchPlayer.Left;
             Main.mouseRight = BenchPlayer.Right;
-            player.statMana = player.statManaMax2 = 400;
+
+            if (!thirsty)
+            {
+                player.statMana = player.statManaMax2 = 400;
+            }
+
             player.statLife = player.statLifeMax2;
 
             Safe("player", () => player.Update(0));
@@ -282,7 +341,7 @@ namespace Eternia.Bench
             {
                 NPC npc = Main.npc[i];
 
-                if (npc.active && npc != foe)
+                if (npc.active && npc != foe && npc != other)
                 {
                     npc.active = false;
                 }
@@ -318,7 +377,7 @@ namespace Eternia.Bench
                 "call" or "pack" => t < 4,
                 "packlong" => t < 4 || t is >= 200 and < 260,
                 "fleet" or "fleetR" => t < 260,
-                "rest" or "restturn" or "resthill" => player.HeldItem.ModItem is Content.Items.Weapons.Summoner.TamerWhistle ? t < 4 : t < 260,
+                "rest" or "restturn" or "resthill" or "walk" or "walkrun" or "walkhill" or "idle" or "idlecave" => player.HeldItem.ModItem is Content.Items.Weapons.Summoner.TamerWhistle ? t < 4 : t < 260,
                 "LthenR" => t < 300,
                 _ => false
             };
@@ -373,6 +432,100 @@ namespace Eternia.Bench
         }
 
         private static string List(Dictionary<string, int> of) => string.Join(" ", of.OrderByDescending(k => k.Value).Select(k => k.Key + "=" + k.Value));
+
+        // Your summons let loose on every creature that can be tamed, as the game makes it, and no whip in your hand (D-093).
+        private static void TamePack(string item, string pack, string mode)
+        {
+            var tally = new Dictionary<string, int>();
+
+            foreach (Content.Taming.TameSpecies species in Content.Taming.TameSpeciesRegistry.All)
+            {
+                errors.Clear();
+                Set(item, "Beast Tamer", 6f);
+                foe.active = false;
+                mouse = player.Center + new Vector2(60f, -40f);
+                var stable = player.GetModPlayer<BeastTamingPlayer>();
+                stable.Stable.Clear();
+                BenchPlayer.Slots = 6;
+
+                foreach (string own in pack.Split(',', StringSplitOptions.RemoveEmptyEntries))
+                {
+                    stable.ReceiveTame(int.Parse(own), Content.Taming.TameSpeciesRegistry.Get(int.Parse(own)).SourceNPCs[0], 1, player.Center);
+                }
+
+                for (int t = 0; t < 200; t++)
+                {
+                    BenchPlayer.Left = pack.Length > 0 ? t is >= 20 and < 24 : t < 160;
+                    Tick();
+                }
+
+                BenchPlayer.Left = false;
+
+                // (owned: one of them is already in the Stable, and stays there)
+                if (mode == "tamepackowned")
+                {
+                    stable.ReceiveTame(Content.Taming.TameSpeciesRegistry.IndexOfType(species.SourceNPCs[0]), species.SourceNPCs[0], 1, player.Center);
+                }
+
+                if (mode == "tamepackfed")
+                {
+                    player.inventory[1] = new Item(Enumerable.Range(1, ItemLoader.ItemCount - 1).First(i => Content.Taming.TameFood.Accepts(species.Diet, i)));
+                }
+
+                foe = Main.npc[NPC.NewNPC(new EntitySource_Misc("bench"), (int)floor.X + 220, (int)floor.Y - 60, species.SourceNPCs[0])];
+                foe.life = Math.Min(foe.life, 400);
+                foe.lifeMax = Math.Min(foe.lifeMax, 1000);
+                Content.Globals.TamingGlobalNPC state = Content.Globals.TamingGlobalNPC.Of(foe);
+                int down = -1, up = -1, end = -1, least = 0, most = foe.life;
+
+                for (int t = 0; t < (mode == "tamepackfed" ? 1400 : 4200) && end < 0; t++)
+                {
+                    player.statLife = player.statLifeMax2;
+                    foe.timeLeft = 700;
+                    stable.Stable.ForEach(c => c.Health = 1f);
+
+                    // (it does not get to run away)
+                    if (foe.active && !state.Subdued && Math.Abs(foe.Center.X - player.Center.X) > 420f || foe.Center.Y < floor.Y - 400f)
+                    {
+                        foe.Bottom = floor + new Vector2(220f, -40f);
+                        foe.velocity = Vector2.Zero;
+                    }
+
+                    Tick();
+
+                    if (!foe.active || foe.life <= 0)
+                    {
+                        end = t;
+                    }
+                    else if (state.Subdued && down < 0)
+                    {
+                        down = t;
+                        least = foe.life;
+                    }
+                    else if (state.Subdued && up < 0)
+                    {
+                        least = Math.Min(least, foe.life);
+                    }
+                    else if (!state.Subdued && down >= 0 && up < 0)
+                    {
+                        up = t;
+                    }
+                }
+
+                string how = down < 0 ? end < 0 ? Main.projectile.Any(p => p.active && p.minion) ? "still up" : "NO SUMMONS OUT" : "KILLED" : up < 0 && end >= 0 ? "KILLED ON THE GROUND" : "falls";
+                tally[how] = tally.GetValueOrDefault(how) + 1;
+                Say($"   {species.Id}: {how}; {most} life{(down < 0 && end < 0 ? $" and now {foe.life}" : "")}, down at {down} with {least} left, up at {up}, dead at {end}, its cleanness {state.Clean}");
+
+                foreach (string e in errors)
+                {
+                    Say("   ERROR " + e);
+                }
+
+                foe.active = false;
+            }
+
+            Say($"TAMEPACK {mode} {item} {pack}: {List(tally)}");
+        }
 
         // Every creature that can be tamed, eight tiles up and at 15% of its life, under the whip (D-089).
         private static void Tame(string item, bool fed)
@@ -431,6 +584,134 @@ namespace Eternia.Bench
                 {
                     Say("   ERROR " + e);
                 }
+            }
+        }
+
+        private static int Id(string name) => ModContent.TryFind("ETERNIA", name, out ModItem ours) ? ours.Type : ItemID.Search.GetId(name);
+
+        // What an accessory is worth (D-095): the same weapon with nothing on, with a piece, with the next. On a foe that is always
+        // whole, on one half dead, on one almost dead; then the foe dies at the first blow, with another one eight tiles behind it.
+        private static void Worn(string item, string subclass, float tiles, int ticks, string pieces)
+        {
+            foreach (string piece in ("," + pieces).Split(','))
+            {
+                string said = "";
+
+                foreach (float life in new[] { 1f, 0.5f, 0.15f, 0f })
+                {
+                    errors.Clear();
+                    string[] kinds = item.Split('+');
+                    Set(kinds[0], subclass, tiles);
+                    player.ConsumedManaCrystals = Player.ManaCrystalMax;
+                    player.armor[5] = piece.Length > 0 ? new Item(Id(piece)) : new Item();
+                    BenchPlayer.Slots = kinds.Length > 1 ? 4 : 0;
+                    int first = kinds.Length > 1 ? 200 : 20;
+
+                    // (a whip after the summons it points for)
+                    for (int t = 0; t < first; t++)
+                    {
+                        BenchPlayer.Left = kinds.Length > 1 && t < 160;
+                        Tick();
+                    }
+
+                    player.inventory[0] = new Item(Id(kinds[^1]));
+                    foe.life = life > 0f ? (int)(foe.lifeMax * life) : 1;
+                    BenchHits.Hits.Clear();
+                    BenchHits.Spawned.Clear();
+                    int dealt = 0, blows = 0, ammo = player.inventory.Sum(i => i.ammo > 0 ? i.stack : 0), mana = 0;
+
+                    if (life == 0f)
+                    {
+                        other = Main.npc[NPC.NewNPC(new EntitySource_Misc("bench"), (int)(foe.Center.X + 128f), (int)floor.Y, NPCID.Zombie)];
+                        other.aiStyle = -1;
+                        other.lifeMax = other.life = 9000000;
+                        other.defense = other.damage = 0;
+                        other.knockBackResist = 0f;
+                        thirsty = true;
+                        player.statMana = 100;
+                    }
+
+                    for (int t = 0; t < ticks; t++)
+                    {
+                        BenchPlayer.Left = foe.active && t % 2 == 0;
+                        int had = foe.life, drunk = player.statMana;
+                        Tick();
+                        mana = Math.Max(mana, player.statMana - drunk);
+                        dealt += Math.Max(0, had - foe.life);
+                        blows += foe.life < had ? 1 : 0;
+                        foe.life = life > 0f ? (int)(foe.lifeMax * life) : foe.life;
+                    }
+
+                    said += life > 0f
+                        ? $" | at {life:0%}: {dealt} in {blows} blows = {(float)dealt / Math.Max(1, blows):0.0} each, {dealt * 60f / ticks:0} a second, ammo {ammo - player.inventory.Sum(i => i.ammo > 0 ? i.stack : 0)}, spawned {List(BenchHits.Spawned)}"
+                        : $" | killed {!foe.active}, the other lost {other.lifeMax - other.life}, mana back {mana}, spawned {List(BenchHits.Spawned)}";
+
+                    foreach (string e in errors)
+                    {
+                        said += Environment.NewLine + "   ERROR " + e;
+                    }
+                }
+
+                Say($"WORN {(piece.Length > 0 ? piece : "nothing")} [{subclass}] {item}{said}");
+            }
+        }
+
+        // A pair of wings (D-096): Jump held until they are spent, then Down held to the ground, by a foe three tiles off.
+        private static void Fly(string item, string subclass, string wings)
+        {
+            errors.Clear();
+            Set(item, subclass, 3f);
+            player.ConsumedManaCrystals = Player.ManaCrystalMax;
+            player.armor[5] = new Item(Id(wings));
+            BenchPlayer.Slots = 6;
+
+            for (int t = 0; t < 260; t++)
+            {
+                BenchPlayer.Left = t < 200;
+                Tick();
+            }
+
+            BenchPlayer.Left = false;
+            BenchHits.Spawned.Clear();
+            thirsty = true;
+            player.statMana = 200;
+            float hung = 0f, top = 0f, fall = 0f, crit = player.GetCritChance(DamageClass.Ranged), aimed = 0f;
+            int up = 0, most = player.wingTimeMax, spent = 0, rise = 0;
+
+            for (int t = 0; t < 700 && top < 90f && (t < 20 || BenchPlayer.Down || player.velocity.Y < 0f); t++)
+            {
+                BenchPlayer.Jump = true;
+                BenchPlayer.Down = t is >= 60 and < 100;     // held as well: do they hang there?
+                int drunk = player.statMana;
+                float was = player.position.Y;
+                Tick();
+                hung += t is >= 80 and < 100 ? Math.Abs(player.position.Y - was) : 0f;
+                up = t;
+                rise += player.velocity.Y < -0.5f ? 1 : 0;
+                spent += t > 0 ? Math.Max(0, drunk - player.statMana) : 0;
+                aimed = Math.Max(aimed, player.GetCritChance(DamageClass.Ranged) - crit);
+                top = Math.Max(top, (floor.Y - player.Bottom.Y) / 16f);
+            }
+
+            BenchPlayer.Jump = false;
+            BenchPlayer.Down = true;
+
+            // (its summons do not strike it meanwhile)
+            foreach (Projectile p in Main.projectile) p.active = false;
+            int life = foe.life, down = 0;
+
+            for (; down < 900 && (down < 5 || player.velocity.Y != 0f); down++)
+            {
+                Tick();
+                fall = Math.Max(fall, player.velocity.Y);
+            }
+
+            for (int t = 0; t < 5; t++) Tick();
+            Say($"FLY {wings} [{subclass}]: wingTimeMax {most}, in the air {up} ticks ({rise} rising), {top:0} tiles up, moves {hung / 20f:0.0} px a tick with Down held too, mana spent {spent}, ranged crit +{aimed:0}, slots in use {player.slotsMinions:0.#}; down in {down} at {fall:0.0} px a tick, the foe lost {life - foe.life}");
+
+            foreach (string e in errors)
+            {
+                Say("   ERROR " + e);
             }
         }
 
@@ -501,6 +782,24 @@ namespace Eternia.Bench
                 return;
             }
 
+            if (mode.StartsWith("tamepack"))
+            {
+                TamePack(a[0], a.Length > 5 ? a[5] : "", mode);
+                return;
+            }
+
+            if (mode == "worn")
+            {
+                Worn(a[0], a[1], float.Parse(a[2]), int.Parse(a[3]), a[5]);
+                return;
+            }
+
+            if (mode == "fly")
+            {
+                a[5].Split(',').ToList().ForEach(wings => Fly(a[0], a[1], wings));
+                return;
+            }
+
             if (mode is "tame" or "tamefed")
             {
                 Tame(a[0], mode == "tamefed");
@@ -514,14 +813,47 @@ namespace Eternia.Bench
             died = false;
             string[] kinds = a[0].Split('+');
             Set(kinds[0], a[1], tiles);
-            BenchPlayer.Slots = mode.StartsWith("fleet") || mode.StartsWith("pack") || mode.StartsWith("rest") ? 6 : 0;
+            BenchPlayer.Slots = mode.StartsWith("fleet") || mode.StartsWith("pack") || mode.StartsWith("rest") || mode.StartsWith("walk") || mode.StartsWith("idle") ? 6 : 0;
+            var trail = new List<string>();
+            int going = 1, sinceTurn = 0, ahead = 0, onYou = 0, steps = 0, buried = 0;
             float nearest = 9999f;
             int crossed = 0;
 
-            if (mode.StartsWith("rest"))
+            if (mode == "walkrun")
+            {
+                player.armor[5] = new Item(ItemID.LightningBoots);
+            }
+
+            for (int x = 8; x < 40 && mode == "walkhill"; x++)
+            {
+                for (int y = 1; y <= Math.Min(7, (x - 5) / 3); y++)
+                {
+                    Tile tile = Main.tile[Main.spawnTileX - x, Main.spawnTileY - y];
+                    tile.HasTile = true;
+                    tile.TileType = TileID.Stone;
+                }
+            }
+
+            for (int x = -70; x <= 70 && mode == "idlecave"; x++)
+            {
+                for (int y = 7; y <= 9; y++)
+                {
+                    Tile tile = Main.tile[Main.spawnTileX + x, Main.spawnTileY - y];
+                    tile.HasTile = true;
+                    tile.TileType = TileID.Stone;
+                }
+            }
+
+            if (mode.StartsWith("rest") || mode.StartsWith("walk") || mode.StartsWith("idle"))
             {
                 mouse = player.Center + new Vector2(120f, -60f);
                 foe.Bottom = floor + new Vector2(1900f, 0f);
+
+                // (some of vanilla's see it from there)
+                if (mode.StartsWith("idle"))
+                {
+                    foe.active = false;
+                }
 
                 for (int y = 1; y <= 30 && mode == "resthill"; y++)
                 {
@@ -540,7 +872,7 @@ namespace Eternia.Bench
 
                 foreach (string species in a[5].Split(','))
                 {
-                    player.GetModPlayer<BeastTamingPlayer>().ReceiveTame(int.Parse(species), 0, 1, player.Center);
+                    player.GetModPlayer<BeastTamingPlayer>().ReceiveTame(int.Parse(species), Content.Taming.TameSpeciesRegistry.Get(int.Parse(species)).SourceNPCs[0], 1, player.Center);
                 }
             }
 
@@ -552,6 +884,9 @@ namespace Eternia.Bench
             BenchHits.Hits.Clear();
             BenchHits.Spawned.Clear();
             int life = foe.life, first = -1, uses = 0, last = 0;
+            var lives = new Dictionary<int, Life>();
+            StreamWriter track = mode.StartsWith("idle") ? new StreamWriter(Path.Combine(Main.SavePath, $"track-{++tracks}.txt")) : null;
+            int piled = 0;
             float reach = 0f;
             var leaps = new Dictionary<string, int>();
             var alive = new List<string>();
@@ -570,7 +905,52 @@ namespace Eternia.Bench
                     player.direction = (ticks - 1 - t) / 90 % 2 == 0 ? 1 : -1;
                 }
 
+                int walked = t - (ticks - 600);
+
+                if (mode.StartsWith("walk") && walked >= 0)
+                {
+                    BenchPlayer.Go = walked < 150 ? -1 : walked < 240 ? 0 : walked < 520 ? 1 : 0;
+                    BenchPlayer.Jump = walked is >= 380 and < 395 or >= 450 and < 465;
+                }
+
                 Tick();
+
+                if (mode.StartsWith("walk") && walked >= 0)
+                {
+                    sinceTurn = BenchPlayer.Go != 0 && BenchPlayer.Go != going ? 0 : sinceTurn + 1;
+                    going = BenchPlayer.Go != 0 ? BenchPlayer.Go : going;
+                    Projectile[] all = Main.projectile.Where(p => p.active && p.minion).ToArray();
+                    float[] behind = all.Select(p => (player.Center.X - p.Center.X) * going).DefaultIfEmpty(0f).ToArray();
+                    onYou += all.Count(p => Utils.CenteredRectangle(p.Center, Drawn(p)).Intersects(player.Hitbox));
+                    ahead += sinceTurn > 60 ? behind.Count(b => b < 0f) : 0;
+                    steps += all.Length;
+                    buried += Resting().sunk;
+
+                    if (walked % 30 == 29)
+                    {
+                        trail.Add($"{(BenchPlayer.Go < 0 ? "<" : BenchPlayer.Go > 0 ? ">" : "o")}{behind.Min():0}..{behind.Max():0}");
+                    }
+                }
+
+                if (mode.StartsWith("idle") && t >= 420)
+                {
+                    piled += Resting().over;
+
+                    foreach (Projectile p in Main.projectile.Where(p => p.active && p.minion))
+                    {
+                        if (!lives.TryGetValue(p.whoAmI, out Life one))
+                        {
+                            lives[p.whoAmI] = one = new Life { Name = BenchHits.Name(p), Was = p.Center };
+                        }
+
+                        one.Sees(p, p.Center - player.Center, Utils.CenteredRectangle(p.Center, Drawn(p)).Intersects(player.Hitbox));
+
+                        if (t % 3 == 0)
+                        {
+                            track.WriteLine(FormattableString.Invariant($"{t} {p.whoAmI} {one.Name} {p.frame} {p.Center.X - floor.X:0.0} {p.Center.Y - floor.Y:0.0} {p.spriteDirection} {p.rotation:0.000} {p.height}"));
+                        }
+                    }
+                }
 
                 if (mode.StartsWith("rest") && t >= ticks - 360)
                 {
@@ -610,7 +990,20 @@ namespace Eternia.Bench
                 (reach > 0f ? $", reach {reach / 16f:0.0}" : "") + $" | hits {List(BenchHits.Hits)} | spawned {List(BenchHits.Spawned)}" +
                 (alive.Any(x => !x.EndsWith(":")) ? " | out " + string.Join("  ", alive) : "") + (leaps.Count > 0 ? " | LEAPS " + List(leaps) : "") + (died ? " | IT KILLS THE PLAYER" : ""));
 
-            if (mode.StartsWith("rest"))
+            track?.Dispose();
+
+            foreach (IGrouping<string, Life> kind in lives.Values.GroupBy(l => l.Name))
+            {
+                Say($"   IDLE {kind.Count()} {kind.Key}: speed {kind.Average(l => l.Way / l.Ticks):0.00}, does not move {100f * kind.Average(l => l.Still / (float)l.Ticks):0}% of the time, looks round {kind.Average(l => l.Turns * 60f / l.Ticks):0.00} a second," +
+                    $" each {kind.Average(l => l.High.X - l.Low.X):0} wide and {kind.Average(l => l.High.Y - l.Low.Y):0} high, all from {kind.Min(l => l.Low.X):0} to {kind.Max(l => l.High.X):0} and from {kind.Min(l => l.Low.Y):0} to {kind.Max(l => l.High.Y):0}, over you {100f * kind.Average(l => l.Over / (float)l.Ticks):0}%, pairs over each other {piled / (float)Math.Max(1, ticks - 420):0.0}");
+            }
+
+            if (mode.StartsWith("walk"))
+            {
+                Say($"   WALK over you {100f * onYou / Math.Max(1, steps):0}% of the time, ahead of you a second after you turned {100f * ahead / Math.Max(1, steps):0}%, in the ground {100f * buried / Math.Max(1, steps):0}% | {string.Join(" ", trail)}");
+            }
+
+            if (mode.StartsWith("rest") || mode.StartsWith("walk"))
             {
                 (float air, int over, int sunk, string where) = Resting();
                 Say($"   REST {all(where)} of them, air {air:0}, over each other {over}, in the floor {sunk}, last 6 s: nearest {nearest:0}, over you {crossed / 3.6f:0}% | {where}");

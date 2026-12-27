@@ -937,6 +937,9 @@ namespace Eternia.Content.Players
 
             Player.statMana -= amount;
 
+            // what is spent on a curse feeds the Starfall Astrolabe as mana does
+            Player.GetModPlayer<ClassLinePlayer>().Feed(Player.HeldItem, amount);
+
             return true;
         }
 

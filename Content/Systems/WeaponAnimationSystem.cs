@@ -336,6 +336,30 @@ namespace Eternia.Content.Systems
             ("EternalCrown", 4, 8),            // the three stones light in turn, then all
             ("SoulOfThePack", 4, 7),           // the soul flickers up between the toes
             ("Whipclaw", 4, 8),                // a light runs up the crack, the point glints
+
+            // tools/gen_trinkets.js -- the class lines (D-095)
+            ("FirstBloodSpur", 4, 7),          // the rowel turns, a drop falls off it
+            ("HeadsmansBuckle", 4, 8),         // a glint goes round the axe's edges
+            ("GiantfallGorget", 4, 8),         // the cracks breathe fire, side to side
+            ("InkwellOfStars", 4, 8),          // a star at a time wakes in the ink
+            ("LeylineLantern", 4, 7),          // the flame leans, the runes run along the foot
+            ("StarfallAstrolabe", 4, 7),       // the inner ring turns round the star
+            ("FletchersSatchel", 4, 9),        // an arrow at a time lifts, the next to be drawn
+            ("LongshotMonocle", 4, 7),         // the reticle closes
+            ("RicochetCompass", 4, 7),         // the needle hunts, the bolt leaps round the dial
+            ("ShepherdsBell", 4, 8),           // it rings
+            ("MenagerieRing", 4, 8),           // the four stones wake in turn
+            ("Choirstone", 4, 6),              // a voice, a second, a third, and all of them
+            // ... and the wings, beating (D-096)
+            ("IronfeatherWings", 4, 8),
+            ("MeteorfallWings", 4, 8),
+            ("VellumWings", 4, 8),
+            ("StarwrittenWings", 4, 8),
+            ("KestrelWings", 4, 8),
+            ("WindreaderWings", 4, 8),
+            ("BroodmothWings", 4, 8),
+            ("SwarmqueenWings", 4, 8),
+            ("FourfoldWings", 4, 8),
         };
 
         public override void PostSetupContent()

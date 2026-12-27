@@ -74,6 +74,87 @@ namespace Eternia.Bench
             return lines.Where(l => l.Visible).Select(l => l.Text).ToList();
         }
 
+        // Every weapon of Terraria itself, as this version has it (tools/engine-bench.ps1 -Vanilla <file.json>): its numbers, what it
+        // is made of, who drops it (and how often) and who sells it. For choosing what a recipe may ask for, and for balance.
+        public static void WriteVanilla(string file)
+        {
+            var drops = new Dictionary<int, List<string>>();
+
+            for (int npc = NPCID.NegativeIDCount + 1; npc < NPCID.Count; npc++)
+            {
+                var rates = new List<DropRateInfo>();
+
+                foreach (IItemDropRule rule in Main.ItemDropsDB.GetRulesForNPCID(npc, false))
+                {
+                    rule.ReportDroprates(rates, new DropRateInfoChainFeed(1f));
+                }
+
+                foreach (DropRateInfo r in rates)
+                {
+                    if (!drops.TryGetValue(r.itemId, out List<string> list))
+                    {
+                        drops[r.itemId] = list = new List<string>();
+                    }
+
+                    list.Add(Q(NPCID.Search.GetName(npc) + " " + (r.dropRate * 100f).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)));
+                }
+            }
+
+            var shops = new Dictionary<int, List<string>>();
+
+            foreach (AbstractNPCShop shop in NPCShopDatabase.AllShops)
+            {
+                foreach (AbstractNPCShop.Entry e in shop.ActiveEntries)
+                {
+                    if (!shops.TryGetValue(e.Item.type, out List<string> list))
+                    {
+                        shops[e.Item.type] = list = new List<string>();
+                    }
+
+                    list.Add(Q(NPCID.Search.GetName(shop.NpcType) + " " + (e.Item.shopCustomPrice ?? e.Item.value) + " " + string.Join("+", e.Conditions.Select(c => c.Description.Value))));
+                }
+            }
+
+            var recipes = new Dictionary<int, string>();
+
+            for (int i = 0; i < Recipe.numRecipes; i++)
+            {
+                Recipe r = Main.recipe[i];
+
+                if (r.createItem.ModItem == null && !r.Disabled)
+                {
+                    recipes.TryAdd(r.createItem.type, string.Join(", ", r.requiredItem.Select(n => n.stack + " " + Key(n.type))) + " @ " + string.Join("/", r.requiredTile.Where(t => t >= 0).Select(t => TileID.Search.GetName(t))));
+                }
+            }
+
+            var items = new List<string>();
+
+            for (int type = 1; type < ItemID.Count; type++)
+            {
+                Item item = ContentSamples.ItemsByType[type];
+                bool wings = item.wingSlot > 0;
+
+                if (ItemID.Sets.Deprecated[type] || !wings && !item.accessory && (item.damage <= 0 || item.ammo > 0 || item.useStyle <= 0))
+                {
+                    continue;
+                }
+
+                string fly = "";
+
+                if (wings)
+                {
+                    Terraria.DataStructures.WingStats w = ArmorIDs.Wing.Sets.Stats[item.wingSlot];
+                    fly = $",\"wings\":[{w.FlyTime},{w.AccRunSpeedOverride.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)},{w.AccRunAccelerationMult.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)},{(w.HasDownHoverStats ? 1 : 0)}]";
+                }
+
+                items.Add($"{{\"key\":{Q(ItemID.Search.GetName(type))},\"name\":{Q(Lang.GetItemNameValue(type))},\"class\":{Q(item.DamageType?.GetType().Name)},\"damage\":{item.damage},\"use\":{item.useTime}," +
+                    $"\"anim\":{item.useAnimation},\"rare\":{item.rare},\"value\":{item.value},\"accessory\":{(item.accessory ? "true" : "false")}{fly},\"made\":{Q(recipes.GetValueOrDefault(type))}," +
+                    $"\"drops\":{Arr(drops.GetValueOrDefault(type) ?? new List<string>())},\"sold\":{Arr(shops.GetValueOrDefault(type) ?? new List<string>())}}}");
+            }
+
+            File.WriteAllText(file, "[\n" + string.Join(",\n", items) + "\n]\n", new UTF8Encoding(false));
+        }
+
         public static void Write(string file, Player player)
         {
             // who drops what (every NPC of the game; a boss's bag says the same again)

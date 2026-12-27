@@ -247,17 +247,17 @@ awakens in its own way. If you are an Elementalist, your element comes on top.
 | From the start | **Boreal Staff** | 21 · 6 mana | **Hold left:** Up to 6 lances of ice behind you; let go and they fly. Water | Chests of the ice caves |
 | From the start | **Granite Core** | 26 · 8 mana | **Left:** Earth: up to 5 stones circle you and stop small shots. **Right:** Throw them all | Dropped by Granite enemies (8.3%) |
 | From the start | **Spark Rod** | 14 · 7 mana | Fire: crackers that bounce and set each other off | Dropped by King Slime (50%) |
-| The evil biome, the jungle, the Underworld | **Magma Tome** | 46 · 9 mana | Fire: lava in an arc that runs along the ground | **Ember Spark** + 12 Hellstone Bar + 10 Obsidian |
+| The evil biome, the jungle, the Underworld | **Magma Tome** | 46 · 9 mana | Fire: lava in an arc that runs along the ground | **Ember Spark** + 1 Wand of Sparking/Frosting + 12 Hellstone Bar |
 | After Skeletron | **Elemental Sage Scepter** | 31 · 10 mana | **Left:** Two different elements on one foe REACT. **Right:** Cast the four at once | Dropped by Skeletron (50%) |
-| Early hardmode | **Storm Orb** | 58 · 11 mana | **Left:** Wind: a cloud throws lightning and charges. **Right:** One great bolt that leaps | **Gale Scepter** + 10 Adamantite/Titanium Bar + 8 Soul of Light |
+| Early hardmode | **Storm Orb** | 58 · 11 mana | **Left:** Wind: a cloud throws lightning and charges. **Right:** One great bolt that leaps | **Gale Scepter** + 1 Thunder Zapper/Nimbus Rod + 6 Adamantite/Titanium Bar + 8 Soul of Light |
 | Early hardmode | **Elemental Apprentice Staff** | 66 · 8 mana | Your element, as a ball that comes back: bat it, and the third bursts | Your gift when you awaken |
 | Early hardmode | **Hurricane Staff** | 73 · 12 mana | **Hold left:** A tornado walks after your cursor; let go and it bursts. Wind | Dropped by Pirate Captain (33.3%) |
-| Early hardmode | **Phoenix Staff** | 75 · 10 mana | **Hold left:** A firebird you steer; it leaves an egg and is born again. Fire | **Magma Tome** + 10 Mythril/Orichalcum Bar |
-| Early hardmode | **Glacial Scepter** | 82 · 11 mana | **Left:** Water: a crystal of winter. **Right:** A wall of ice; break it and it flies on in shards | 12 Adamantite/Titanium Bar + 25 Ice Block |
+| Early hardmode | **Phoenix Staff** | 75 · 10 mana | **Hold left:** A firebird you steer; it leaves an egg and is born again. Fire | **Magma Tome** + 1 Flower of Fire/Flamelash + 6 Mythril/Orichalcum Bar |
+| Early hardmode | **Glacial Scepter** | 82 · 11 mana | **Left:** Water: a crystal of winter. **Right:** A wall of ice; break it and it flies on in shards | 1 Ice Rod + 8 Adamantite/Titanium Bar |
 | After Golem | **Grimoire of the Four Elements** | 95 · 14 mana | **Left:** Four seals over your head: their ORDER decides the fifth cast. **Right:** Turn the page | **Phoenix Staff** + **Glacial Scepter** + **Storm Orb** + **Hurricane Staff** + **Seismic Scepter** |
 | After Golem | **Seismic Scepter** | 136 · 12 mana | **Hold left:** Something burrows to your cursor; let go for a crown of rock. Earth | Dropped by Golem (50%) |
 | After Golem | **Cataclysm Staff** | 190 · 14 mana | **Hold left:** A circle opens in the sky; let go and a comet of your element falls | Dropped by Nebula Pillar (50%) |
-| After the Moon Lord | **Heart of Gaia** | 156 · 16 mana | **Left:** Your element; every cast makes the tree grow. **Right:** Plant the World Tree | **Grimoire of the Four Elements** + 15 Luminite Bar + 8 Nebula Fragment |
+| After the Moon Lord | **Heart of Gaia** | 156 · 16 mana | **Left:** Your element; every cast makes the tree grow. **Right:** Plant the World Tree | **Grimoire of the Four Elements** + 1 Nebula Arcanum + 15 Luminite Bar |
 
 **The staves of many elements** (the promotion one, the Sage, the Cataclysm and the Heart of Gaia)
 use your element if you are an Elementalist, and the four in turn for anyone else. All of them deal
@@ -305,6 +305,12 @@ Eternal Grimoire ─────────────────────
 | **Soul of Ember** | For any Mage. +6% magic damage, +40 mana, faster mana regen | 12 Fallen Star + 8 Silver/Tungsten Bar, or sold by the Eternal |
 | **Crown Shard** | For any Mage. +6% magic damage, +4% magic crit. When you are hit, its rune wakes: for 3 seconds your spells cost half the mana | Dropped by Prototype-01 (always) |
 | **Eternal Grimoire** | The Mage's capstone. Serves every Mage mechanic at once -- attunement, Corruption, the undead's toll, and the Infinity Mage's well (it weighs 5% more) | **Soul of Ember** + 1 Avenger Emblem + 12 Luminite Bar |
+| **Inkwell of Stars** | For any Mage. +4% magic critical strike chance, +20 maximum mana. A foe killed by your magic gives back 20 mana, at most once a second | 1 Black Ink + 8 Fallen Star + 8 Revenite Bar |
+| **Leyline Lantern** | For any Mage. +10% magic damage, +4% magic critical strike chance, +40 maximum mana. A foe killed by your magic gives back 20 mana, at most once a second. Stand still for a second to find the ley line: +10% magic damage and much faster mana regeneration until you move | **Inkwell of Stars** + 1 Sorcerer Emblem + 12 Crystal Shard + 8 Soul of Light |
+| **Starfall Astrolabe** | For any Mage. +10% magic damage, +6% magic critical strike chance, +60 maximum mana. Gives back 20 mana for a kill and finds the ley line when you stand still, as the Lantern did. Every 120 mana or Cursed Energy spent calls down a star on the last foe you struck, with 12% of the spells that fed it | **Leyline Lantern** + 6 Beetle Husk + 8 Ectoplasm |
+| **Vellum Wings** | For any Mage. Allows flight and slow fall. When the flight runs out, keep holding Jump: they drink your mana for 1 more second | 20 Soul of Flight + 1 Spell Tome + 10 Crystal Shard |
+| **Starwritten Wings** | For any Mage. Allows flight and slow fall. When the flight runs out, keep holding Jump: they drink your mana for 2 more seconds | **Vellum Wings** + 15 Fallen Star + 8 Ectoplasm |
+| **Fourfold Wings** | Four wings, one of each Soul. Allows flight and slow fall, and hovering with Down while flying. Hold Down without flying to dive: the ground breaks where you land, for 170 melee damage within 11 tiles. Out of flight, they drink your mana for 2 more seconds; every minion slot in use adds flight time, up to 1.25 seconds. +10% ranged critical strike chance while you are in the air | **Meteorfall Wings** + 8 Refined Prototype Core + 10 Luminite Bar + 20 Soul of Flight |
 
 **Vanilla that counts:** all magic and "all" damage (Sorcerer / Celestial Emblem, Avenger /
 Destroyer Emblem, Magic Power potions), magic crit, and **mana** (Mana Flower, Magic / Celestial

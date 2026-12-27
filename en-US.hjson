@@ -2308,6 +2308,216 @@ Mods: {
 					'It learned to command by watching you.'
 					'''
 			}
+
+			FirstBloodSpur: {
+				DisplayName: First Blood Spur
+				Tooltip:
+					'''
+					For any Warrior. +4% melee critical strike chance
+					The first blow on a foe at full life deals 40% more damage
+					'''
+			}
+
+			HeadsmansBuckle: {
+				DisplayName: Headsman's Buckle
+				Tooltip:
+					'''
+					For any Warrior. +10% melee damage, +4% melee critical strike chance
+					The first blow on a foe at full life deals 40% more damage
+					Foes below a quarter of their life take 20% more from your blows
+					Will not be worn beside the Spur it was forged from
+					'''
+			}
+
+			GiantfallGorget: {
+				DisplayName: Giantfall Gorget
+				Tooltip:
+					'''
+					For any Warrior. +10% melee damage, +6% melee critical strike chance, +6 defense
+					The first blow on a foe at full life deals 40% more damage, and foes below a quarter of their life take 20% more
+					Every fifth blow in a row on the same foe lands twice, the second for 35%
+					Will not be worn beside the pieces it was forged from
+					'''
+			}
+
+			InkwellOfStars: {
+				DisplayName: Inkwell of Stars
+				Tooltip:
+					'''
+					For any Mage. +4% magic critical strike chance, +20 maximum mana
+					A foe killed by your magic gives back 20 mana, at most once a second
+					'''
+			}
+
+			LeylineLantern: {
+				DisplayName: Leyline Lantern
+				Tooltip:
+					'''
+					For any Mage. +10% magic damage, +4% magic critical strike chance, +40 maximum mana
+					A foe killed by your magic gives back 20 mana, at most once a second
+					Stand still for a second to find the ley line: +10% magic damage and much faster mana regeneration until you move
+					Will not be worn beside the Inkwell it was forged from
+					'''
+			}
+
+			StarfallAstrolabe: {
+				DisplayName: Starfall Astrolabe
+				Tooltip:
+					'''
+					For any Mage. +10% magic damage, +6% magic critical strike chance, +60 maximum mana
+					Gives back 20 mana for a kill and finds the ley line when you stand still, as the Lantern did
+					Every 120 mana or Cursed Energy spent calls down a star on the last foe you struck, with 12% of the spells that fed it
+					Will not be worn beside the pieces it was forged from
+					'''
+			}
+
+			FletchersSatchel: {
+				DisplayName: Fletcher's Satchel
+				Tooltip:
+					'''
+					For any Ranger. +4% ranged critical strike chance
+					15% chance not to use ammunition
+					Every eighth shot deals 40% more damage
+					'''
+			}
+
+			LongshotMonocle: {
+				DisplayName: Longshot Monocle
+				Tooltip:
+					'''
+					For any Ranger. +8% ranged damage, +4% ranged critical strike chance
+					15% chance not to use ammunition, and every eighth shot deals 40% more damage
+					Your shots deal 1% more damage for every 5 tiles between you and the foe, up to 12%
+					Will not be worn beside the Satchel it was forged from
+					'''
+			}
+
+			RicochetCompass: {
+				DisplayName: Ricochet Compass
+				Tooltip:
+					'''
+					For any Ranger. +10% ranged damage, +8% ranged critical strike chance
+					15% chance not to use ammunition, every eighth shot deals 40% more, and distance adds up to 12%
+					A shot that kills leaps on to the nearest foe within 20 tiles with 75% of its damage
+					Will not be worn beside the pieces it was forged from
+					'''
+			}
+
+			ShepherdsBell: {
+				DisplayName: Shepherd's Bell
+				Tooltip:
+					'''
+					For any Summoner. +5% summon damage
+					A foe struck by your whip takes 5% more damage from your summons for 4 seconds
+					'''
+			}
+
+			MenagerieRing: {
+				DisplayName: Menagerie Ring
+				Tooltip:
+					'''
+					For any Summoner. +8% summon damage
+					A foe struck by your whip takes 5% more damage from your summons for 4 seconds
+					+2% summon damage for each different kind of summon you have out, up to 8%
+					Will not be worn beside the Bell it was forged from
+					'''
+			}
+
+			Choirstone: {
+				DisplayName: Choirstone
+				Tooltip:
+					'''
+					For any Summoner. +10% summon damage
+					Keeps the Bell's mark and the Ring's bonus for a mixed herd
+					Every 25 blows of your summons ring out at once: 6% of what they dealt, to every foe within 10 tiles of the last
+					Will not be worn beside the pieces it was forged from
+					'''
+			}
+
+			IronfeatherWings: {
+				DisplayName: Ironfeather Wings
+				Tooltip:
+					'''
+					For any Warrior. Allows flight and slow fall
+					Hold Down in the air to dive: the ground breaks where you land, for 45 melee damage within 7 tiles
+					'''
+			}
+
+			MeteorfallWings: {
+				DisplayName: Meteorfall Wings
+				Tooltip:
+					'''
+					For any Warrior. Allows flight and slow fall
+					Hold Down in the air to dive: the ground breaks where you land, for 95 melee damage within 9 tiles
+					'''
+			}
+
+			VellumWings: {
+				DisplayName: Vellum Wings
+				Tooltip:
+					'''
+					For any Mage. Allows flight and slow fall
+					When the flight runs out, keep holding Jump: they drink your mana for 1 more second
+					'''
+			}
+
+			StarwrittenWings: {
+				DisplayName: Starwritten Wings
+				Tooltip:
+					'''
+					For any Mage. Allows flight and slow fall
+					When the flight runs out, keep holding Jump: they drink your mana for 2 more seconds
+					'''
+			}
+
+			KestrelWings: {
+				DisplayName: Kestrel Wings
+				Tooltip:
+					'''
+					For any Ranger. Allows flight and slow fall
+					Hold Down while flying to hover
+					+6% ranged critical strike chance while you are in the air
+					'''
+			}
+
+			WindreaderWings: {
+				DisplayName: Windreader Wings
+				Tooltip:
+					'''
+					For any Ranger. Allows flight and slow fall
+					Hold Down while flying to hover
+					+10% ranged critical strike chance while you are in the air
+					'''
+			}
+
+			BroodmothWings: {
+				DisplayName: Broodmoth Wings
+				Tooltip:
+					'''
+					For any Summoner. Allows flight and slow fall
+					Your army lifts you: every minion slot in use is more flight time, up to 0.75 seconds
+					'''
+			}
+
+			SwarmqueenWings: {
+				DisplayName: Swarmqueen Wings
+				Tooltip:
+					'''
+					For any Summoner. Allows flight and slow fall
+					Your army lifts you: every minion slot in use is more flight time, up to 1.25 seconds
+					'''
+			}
+
+			FourfoldWings: {
+				DisplayName: Fourfold Wings
+				Tooltip:
+					'''
+					Four wings, one of each Soul. Allows flight and slow fall, and hovering with Down while flying
+					Hold Down without flying to dive: the ground breaks where you land, for 170 melee damage within 11 tiles
+					Out of flight, they drink your mana for 2 more seconds; every minion slot in use adds flight time, up to 1.25 seconds
+					+10% ranged critical strike chance while you are in the air
+					'''
+			}
 			SoulOfEmber: {
 				DisplayName: Soul of Ember
 				Tooltip: For any Mage. +6% magic damage, +40 mana, faster mana regen.

@@ -181,16 +181,16 @@ a un ritmo fijo, **elige por daño y por firma**.
 |---|---|---|---|---|
 | Desde el principio | **Wooden Shield** | 9 | **Izquierdo:** Cada tercer pulso lanza astillas. **Derecho:** Empuja a quien tengas delante | 25 Wood |
 | Desde el principio | **Iron Shield** | 12 | **Izquierdo:** Cada pulso que acierta suma 1 de defensa, 8 como máximo. **Derecho:** Lánzalo: rebota entre 3 enemigos | **Wooden Shield** + 10 Iron/Lead Bar |
-| Desde el principio | **Glacial Shield** | 17 | **Izquierdo:** Frena, escarcha y congela. **Derecho:** Móntalo como un trineo y embiste | 50 Ice Block + 8 Silver/Tungsten Bar, o cofres bajo tierra |
-| Desde el principio | **Holy Shield** | 24 | **Izquierdo:** Te cura a ti y a tu equipo dentro del aura. **Derecho:** Plántalo: una cúpula de luz durante 8 s | **Iron Shield** + 10 Gold/Platinum Bar + 10 Fallen Star |
+| Desde el principio | **Glacial Shield** | 17 | **Izquierdo:** Frena, escarcha y congela. **Derecho:** Móntalo como un trineo y embiste | 1 Ice Blade/Ice Boomerang + 50 Ice Block, o cofres bajo tierra |
+| Desde el principio | **Holy Shield** | 24 | **Izquierdo:** Te cura a ti y a tu equipo dentro del aura. **Derecho:** Plántalo: una cúpula de luz durante 8 s | **Iron Shield** + 1 Spear/Trident + 6 Gold/Platinum Bar + 10 Fallen Star |
 | Bioma maligno, jungla e Inframundo | **Corrupt Shield** | 15 | **Izquierdo:** Cada pulso quita 4 de armadura, hasta cinco veces. **Cuando te golpean:** Sus fauces atrapan a quien te golpeó | Cae de Eater / Brain (50%) |
 | Bioma maligno, jungla e Inframundo | **Ember Shield** | 20 | **Izquierdo:** Prende a los enemigos; cada cuarto pulso lanza brasas. **Derecho:** Golpéalo contra el suelo: un anillo de fuego | **Iron Shield** + 10 Hellstone Bar |
 | Inicio del hardmode | **Training Shield** | 30 | **Izquierdo:** La Guardia sube un 25% más rápido. **Derecho, una parada** justo antes del golpe: vuelve multiplicado por 4 | Tu regalo al despertar (el Eterno también vende uno) |
-| Inicio del hardmode | **Mythril Bulwark** | 33 | **Izquierdo:** Escarcha; los pulsos seguidos pegan cada vez más. **Derecho:** Suelta en una ola los golpes que aguantó | **Ember Shield** + 10 Mythril/Orichalcum Bar |
-| Tras los jefes mecánicos | **Hallowed Bulwark** | 41 | **Izquierdo:** Infierno maldito, y una estrella al enemigo más lejano. **En alto:** Los disparos pequeños vuelven como luz | **Holy Shield** + 10 Hallowed Bar + 8 Soul of Light, o cae de cualquier jefe mecánico (25%) |
+| Inicio del hardmode | **Mythril Bulwark** | 33 | **Izquierdo:** Escarcha; los pulsos seguidos pegan cada vez más. **Derecho:** Suelta en una ola los golpes que aguantó | **Ember Shield** + 1 Mythril/Orichalcum Halberd |
+| Tras los jefes mecánicos | **Hallowed Bulwark** | 41 | **Izquierdo:** Infierno maldito, y una estrella al enemigo más lejano. **En alto:** Los disparos pequeños vuelven como luz | **Holy Shield** + 1 Gungnir + 8 Soul of Light, o cae de cualquier jefe mecánico (25%) |
 | Tras Plantera | **Nightfall Barrier** | 48 | **Izquierdo:** Ichor; de noche llega más lejos y pega más. **Derecho:** Pasas por lo oscuro hasta la espalda del enemigo | **Hallowed Bulwark** + 1 Broken Hero Sword + 6 Hallowed Bar, o cae de Mothron (25%) |
-| Tras Plantera | **Plaguebringer Wall** | 57 | **Izquierdo:** Ponzoña, y una Plaga con la que reciben más daño. **Derecho:** Hace crecer un muro vivo durante 6 s | **Mythril Bulwark** + 10 Chlorophyte Bar + 6 Beetle Husk, o cae de Plantera (33.3%) |
-| Tras el Moon Lord | **Luminite Barrier** | 70 | **Izquierdo:** Ichor; el aura respira como la marea. **Al bajarlo** en la cresta: lanza una luna llena | **Nightfall Barrier** + 10 Luminite Bar + 6 Solar Fragment |
+| Tras Plantera | **Plaguebringer Wall** | 57 | **Izquierdo:** Ponzoña, y una Plaga con la que reciben más daño. **Derecho:** Hace crecer un muro vivo durante 6 s | **Mythril Bulwark** + 1 Chlorophyte Partisan + 6 Beetle Husk, o cae de Plantera (33.3%) |
+| Tras el Moon Lord | **Luminite Barrier** | 70 | **Izquierdo:** Ichor; el aura respira como la marea. **Al bajarlo** en la cresta: lanza una luna llena | **Nightfall Barrier** + 1 Daybreak + 10 Luminite Bar |
 | Tras el Moon Lord | **Eternal Aegis** | 86 | **Izquierdo:** El aura más grande: la Represalia devuelve más, al doble de distancia. **Derecho:** Cuatro pétalos que ningún disparo pasa | **Plaguebringer Wall** + **Luminite Barrier** + 4 Solar Fragment + 4 Vortex Fragment + 4 Nebula Fragment + 4 Stardust Fragment |
 
 Cada escudo **pulsa** a su ritmo (de tres a cuatro veces por segundo), y el árbol, el Resonating
@@ -245,6 +245,12 @@ Eternal Bulwark ─────────────────────�
 | **Soul of Steel** | Para cualquier Guerrero. +6% de daño cuerpo a cuerpo, +3% de crítico, +4 de defensa | 12 Iron/Lead Bar + 6 Leather, o lo vende el Eterno |
 | **Chainbound Pauldron** | Para cualquier Guerrero. +6% de daño cuerpo a cuerpo, +5 de defensa. Cuando te golpean, sus cadenas responden: tu siguiente golpe o pulso de escudo en 3 s hace un 50% más de daño | Cae de Prototype-01 (siempre) |
 | **Eternal Bulwark** | La pieza final del Guerrero: sirve a TODAS sus mecánicas a la vez (Combo, Crimson Trail y aura), así que encaja con cualquier subclase | **Soul of Steel** + 1 Avenger Emblem + 12 Luminite Bar |
+| **First Blood Spur** | Para cualquier Guerrero. +4% de crítico cuerpo a cuerpo. El primer golpe a un enemigo con toda su vida hace un 40% más | 1 Shackle + 8 Revenite Bar + 6 Shadow Scale/Tissue Sample |
+| **Headsman's Buckle** | Para cualquier Guerrero. +10% de daño y +4% de crítico cuerpo a cuerpo. El primer golpe a un enemigo entero hace un 40% más; a los que tienen menos de un cuarto de vida, un 20% más | **First Blood Spur** + 1 Warrior Emblem + 8 Wraithite Bar + 8 Soul of Night |
+| **Giantfall Gorget** | Para cualquier Guerrero. +10% de daño y +6% de crítico cuerpo a cuerpo, +6 de defensa. Lo mismo que la Buckle, y cada quinto golpe seguido al mismo enemigo pega dos veces, la segunda por el 35% | **Headsman's Buckle** + 6 Beetle Husk + 8 Nullsteel Bar |
+| **Ironfeather Wings** | Para cualquier Guerrero. Vuelo y caída lenta. Mantén Abajo en el aire para caer en picado: el suelo se rompe donde aterrizas, 45 de daño en 7 casillas | 20 Soul of Flight + 10 Feather + 10 Wraithite Bar |
+| **Meteorfall Wings** | Para cualquier Guerrero. Vuelo y caída lenta. El mismo picado: 95 de daño en 9 casillas | **Ironfeather Wings** + 8 Nullsteel Bar + 8 Ectoplasm |
+| **Fourfold Wings** | Cuatro alas, una de cada Alma. Hacen lo de las cuatro: el picado (170 de daño en 11 casillas), 2 s más de vuelo con maná, quedarte quieto en el aire, +10% de crítico a distancia en el aire y más vuelo por cada hueco de invocación | **Meteorfall Wings** + 8 Refined Prototype Core + 10 Luminite Bar + 20 Soul of Flight |
 
 **Qué accesorios vanilla cuentan y cuáles no.** El aura hereda los bonus de **todo el daño**:
 Avenger Emblem, Destroyer Emblem, Celestial Stone / Shell, la poción de Wrath y el stat Power

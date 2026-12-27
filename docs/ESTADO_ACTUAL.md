@@ -1,14 +1,49 @@
 # Estado actual
 
-Última actualización: **2026-12-26**. Se reescribe al final de cada sesión.
+Última actualización: **2026-12-27**. Se reescribe al final de cada sesión.
 
-## Lo último: las cinco bestias grandes, en el juego (D-090) (2026-12-26)
+## Lo último: accesorios de clase, alas y armas de Terraria en las recetas (D-094 a D-096) (2026-12-27)
+
+Doce accesorios nuevos (una línea de tres por clase), nueve alas (dos por clase y las Fourfold) y 59 armas de subclase que piden una de Terraria.
+Compila, 243/243 pruebas y medido en el motor real; **sin commit y sin ver en el juego ni en multijugador**. El `.tmod` del dueño (13:35) no lo
+lleva: hay que darle a "Compilar y recargar". Detalle en `change-log.md`; qué mirar, en `PENDIENTES_Y_RIESGOS.md`.
+
+El **Prototype-02 completo** (ocho brazos, un par por clase) es solo un boceto enviado al dueño: no está en el juego.
+
+**Siguiente:** el sí del dueño para guardar D-091 a D-096; su opinión del boceto del 02; y si sale una 0.12.1.
+
+## Antes: tus invocaciones ya no matan lo que podrías domar (D-093) (2026-12-27)
+
+La criatura cae rendida si llevas su comida o si aún no tienes una de su especie; en el suelo no la tocan. Compila, 240/240 pruebas y medido en
+el motor real con las 23; **sin commit y sin ver en el juego ni en multijugador**. Detalle en `change-log.md`; qué mirar, en
+`PENDIENTES_Y_RIESGOS.md`.
+
+**Siguiente:** el sí del dueño para guardar D-091, D-092 y D-093, y si sale una 0.12.1.
+
+## Antes: las invocaciones tienen vida cuando no hay enemigos (D-092) (2026-12-27)
+
+Contigo parado dejan la fila y cada una pasea, se para, mira y hace algún gesto suyo; cuando te vas, te siguen. Compila, 240/240 pruebas y
+medido en el motor real junto a las de vanilla; **sin commit y sin ver en el juego ni en multijugador**. El dueño ya lo compiló (`.tmod` del 27 de
+diciembre, 13:35), sin D-093. Detalle en `change-log.md`; qué mirar, en `PENDIENTES_Y_RIESGOS.md`.
+
+**Siguiente:** el sí del dueño para guardar D-091 y D-092; lo demás, igual que en el apartado de abajo.
+
+## Antes: las invocaciones te siguen y ocupan según su tamaño (D-091) (2026-12-27)
+
+Legión, drones, falange y bestias van en fila detrás de ti y esperan a que te alejes para moverse. Pequeñas ½ hueco, normales 1, grandes 2,
+de leyenda 3, con el daño en proporción; la PRIMAL FORM baja a x1,8 / x1,4 / x1,1. Compila, 240/240 pruebas y medido en el motor real;
+**sin commit y sin ver en el juego ni en multijugador**. Detalle en `change-log.md`; qué mirar, en `PENDIENTES_Y_RIESGOS.md`.
+
+**Siguiente:** el sí del dueño para guardarlo; si sale una 0.12.1 (la 0.12 subida lleva la cortina de los látigos; Steam seguía sin aprobarla el
+2026-12-27: 3,751 MB); y la primera de las tres bestias grandes nuevas, el Ashfang Wyvern.
+
+## Antes: las cinco bestias grandes, en el juego (D-090) (2026-12-26, commit `c162986`)
 
 Griffin, Manticore, Phoenix, Hydra y Star Dragon con su dibujo nuevo, enormes de salvajes y pequeñas de domadas; pelean por turnos (rondan,
 avisan, atacan, descansan) y se cansan con poca vida. La PRIMAL FORM es el tamaño salvaje. Compila, 239/239 pruebas y probado en el motor real;
 **sin ver en el juego ni en multijugador**. Detalle en `change-log.md` y `beast-tamer-taming.md`; qué mirar, en `PENDIENTES_Y_RIESGOS.md`.
 
-**Siguiente:** que las pruebe; decidir "pocas y grandes" (más huecos, más daño cada una). Después, las tres grandes
+**Siguiente:** que las pruebe. Después, las tres grandes
 nuevas una a una (Ashfang, Rimeback, Stormhorn), las cuatro de antes del Muro y, al final, montar a la líder.
 
 ## Antes: látigos más finos y largos (D-088) y toda bestia rendida cae (D-089) (2026-12-26)

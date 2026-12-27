@@ -200,15 +200,15 @@ subclase) y ninguna repite la de otro puño. El puñetazo que lanzas es **la man
 | Desde el principio | **Padded Fists** | 8 | Puño, codo y rodillazo; cada tercer golpe regala uno más | 12 Wood |
 | Desde el principio | **Iron Knuckles** | 11 | **Izquierdo:** El golpe atraviesa a un enemigo y le da al de atrás. **Mantén el izquierdo** quieto: hasta 3 respiraciones y un golpe enorme | **Padded Fists** + 8 Iron/Lead Bar |
 | Desde el principio | **Prospector's Gauntlets** | 15 | **Izquierdo:** Los enemigos sueltan más monedas. **Derecho:** Lanza una moneda; golpea cerca y el golpe salta de moneda en moneda | Cofres bajo tierra, o cae de Undead Miner (12.5%) |
-| Bioma maligno, jungla e Inframundo | **Thornfist Gauntlets** | 17 | **Izquierdo:** Veneno; cada cuarto golpe a un envenenado suelta esporas. **Derecho:** Salta sobre un enemigo y trépalo | 12 Stinger + 6 Jungle Spores + 2 Vine, o cae de Queen Bee (33.3%) |
+| Bioma maligno, jungla e Inframundo | **Thornfist Gauntlets** | 17 | **Izquierdo:** Veneno; cada cuarto golpe a un envenenado suelta esporas. **Derecho:** Salta sobre un enemigo y trépalo | 1 Thorn Chakram + 2 Vine, o cae de Queen Bee (33.3%) |
 | Bioma maligno, jungla e Inframundo | **Molten Knuckles** | 20 | **Izquierdo:** Fuego; pegarle a uno que arde calienta los nudillos. **Mantén el izquierdo** para una lluvia de golpes; suelta para el gancho | **Iron Knuckles** + 10 Hellstone Bar |
 | Bioma maligno, jungla e Inframundo | **Bloodfeast Gauntlets** | 24 | **Izquierdo:** Algunos golpes beben vida; por debajo de media vida, todos. **Derecho:** Agarra a un enemigo, muérdelo y lánzalo | Cae de Eater / Brain (50%) |
 | Inicio del hardmode | **Training Gauntlet** | 34 | **Izquierdo:** Cada golpe te acelera. **Derecho:** Retrocedes sin que te toquen; el siguiente golpe es un contraataque | Tu regalo al despertar (el Eterno también vende uno) |
 | Inicio del hardmode | **Mythril Brawlers** | 42 | **Izquierdo:** Escarcha, y carámbanos que caen sobre los congelados. **Derecho:** Golpea el suelo: una hilera de hielo avanza | **Molten Knuckles** + 10 Mythril/Orichalcum Bar |
-| Tras los jefes mecánicos | **Hallowed Knuckles** | 54 | Los críticos estallan en luz; haz clic cuando el puño brilla y sale un destello exacto | **Mythril Brawlers** + 10 Hallowed Bar + 8 Soul of Light |
+| Tras los jefes mecánicos | **Hallowed Knuckles** | 54 | Los críticos estallan en luz; haz clic cuando el puño brilla y sale un destello exacto | **Mythril Brawlers** + 1 Pwnhammer + 10 Hallowed Bar |
 | Tras Plantera | **Nightfall Gauntlets** | 64 | Ichor; tu sombra se pone detrás del enemigo y repite cada golpe | **Hallowed Knuckles** + 1 Broken Hero Sword + 6 Hallowed Bar, o cae de Mothron (25%) |
-| Tras Plantera | **Plaguebringer Fists** | 78 | Ponzoña; toca cinco puntos y la figura estalla al 390% | **Thornfist Gauntlets** + 8 Chlorophyte Bar + 6 Beetle Husk, o cae de Plantera (33.3%) |
-| Tras el Moon Lord | **Luminite Knuckles** | 98 | **Izquierdo:** El golpe atrae a los enemigos. **Derecho:** El golpe empuja: haz los dos a uno y chocan | **Nightfall Gauntlets** + 10 Luminite Bar + 5 Solar Fragment |
+| Tras Plantera | **Plaguebringer Fists** | 78 | Ponzoña; toca cinco puntos y la figura estalla al 390% | **Thornfist Gauntlets** + 1 Chlorophyte Warhammer + 6 Beetle Husk, o cae de Plantera (33.3%) |
+| Tras el Moon Lord | **Luminite Knuckles** | 98 | **Izquierdo:** El golpe atrae a los enemigos. **Derecho:** El golpe empuja: haz los dos a uno y chocan | **Nightfall Gauntlets** + 1 Solar Eruption + 10 Luminite Bar |
 | Tras el Moon Lord | **Eternal Fury** | 116 | Llama sombría; cada golpe suma Furia y a las diez tienes seis brazos más | **Plaguebringer Fists** + **Luminite Knuckles** + 4 Solar Fragment + 4 Vortex Fragment + 4 Nebula Fragment + 4 Stardust Fragment |
 
 ## 6. Armadura — la escalera del Peleador (tres sets, tres identidades)
@@ -253,6 +253,12 @@ Eternal Bulwark ─────────────────────�
 | **Soul of Steel** | Para cualquier Guerrero. +6% de daño cuerpo a cuerpo, +3% de crítico, +4 de defensa | 12 Iron/Lead Bar + 6 Leather, o lo vende el Eterno |
 | **Chainbound Pauldron** | Para cualquier Guerrero. +6% de daño cuerpo a cuerpo, +5 de defensa. Cuando te golpean, sus cadenas responden: tu siguiente golpe o pulso de escudo en 3 s hace un 50% más de daño | Cae de Prototype-01 (siempre) |
 | **Eternal Bulwark** | La pieza final del Guerrero: sirve a TODAS sus mecánicas a la vez (Combo, Crimson Trail y aura), así que encaja con cualquier subclase | **Soul of Steel** + 1 Avenger Emblem + 12 Luminite Bar |
+| **First Blood Spur** | Para cualquier Guerrero. +4% de crítico cuerpo a cuerpo. El primer golpe a un enemigo con toda su vida hace un 40% más | 1 Shackle + 8 Revenite Bar + 6 Shadow Scale/Tissue Sample |
+| **Headsman's Buckle** | Para cualquier Guerrero. +10% de daño y +4% de crítico cuerpo a cuerpo. El primer golpe a un enemigo entero hace un 40% más; a los que tienen menos de un cuarto de vida, un 20% más | **First Blood Spur** + 1 Warrior Emblem + 8 Wraithite Bar + 8 Soul of Night |
+| **Giantfall Gorget** | Para cualquier Guerrero. +10% de daño y +6% de crítico cuerpo a cuerpo, +6 de defensa. Lo mismo que la Buckle, y cada quinto golpe seguido al mismo enemigo pega dos veces, la segunda por el 35% | **Headsman's Buckle** + 6 Beetle Husk + 8 Nullsteel Bar |
+| **Ironfeather Wings** | Para cualquier Guerrero. Vuelo y caída lenta. Mantén Abajo en el aire para caer en picado: el suelo se rompe donde aterrizas, 45 de daño en 7 casillas | 20 Soul of Flight + 10 Feather + 10 Wraithite Bar |
+| **Meteorfall Wings** | Para cualquier Guerrero. Vuelo y caída lenta. El mismo picado: 95 de daño en 9 casillas | **Ironfeather Wings** + 8 Nullsteel Bar + 8 Ectoplasm |
+| **Fourfold Wings** | Cuatro alas, una de cada Alma. Hacen lo de las cuatro: el picado (170 de daño en 11 casillas), 2 s más de vuelo con maná, quedarte quieto en el aire, +10% de crítico a distancia en el aire y más vuelo por cada hueco de invocación | **Meteorfall Wings** + 8 Refined Prototype Core + 10 Luminite Bar + 20 Soul of Flight |
 
 > El Iron Covenant y el Sanguine Covenant no se llevan juntos: los dos contienen el Bulwark. Y el
 > **Adrenaline Draught** (agua + Daybloom + Blinkroot) da +5 de tope y +2 s mientras dura.

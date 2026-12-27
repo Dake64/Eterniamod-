@@ -250,16 +250,16 @@ turned, they are the only magic weapons that cast besides the mod's.
 | From the start | **Initiate's Grimoire** | 10 · 3 Energy | **Left:** Nails that stay in the foe and hex it, up to 5. **Right:** A hammer sinks them all | 15 Wood + 10 Cobweb |
 | The evil biome, the jungle, the Underworld | **Eclipse Staff** | 8 · 2 Energy | **Left:** A black sun over you throws rays and grows with each. **Right:** The sun falls where you point | 10 Demonite/Crimtane Bar |
 | The evil biome, the jungle, the Underworld | **Void Rod** | 20 · 6 Energy | **Left:** Pierces 3 foes and drags them along. **Right:** Open a mouth of the void: in by one, out by the other | 8 Demonite/Crimtane Bar + 15 Cobweb |
-| The evil biome, the jungle, the Underworld | **Forbidden Tome** | 16 · 8 Energy | **Hold left:** A maw opens under the cursor; let go to shut it | **Initiate's Grimoire** + 6 Demonite/Crimtane Bar + 6 Shadow Scale/Tissue Sample |
-| The evil biome, the jungle, the Underworld | **Abyssal Codex** | 41 · 18 Energy | **Left:** A slow skull that grows as it flies. **Right:** It bites right where it is | **Forbidden Tome** + 10 Hellstone Bar + 8 Obsidian |
+| The evil biome, the jungle, the Underworld | **Forbidden Tome** | 16 · 8 Energy | **Hold left:** A maw opens under the cursor; let go to shut it | **Initiate's Grimoire** + 1 Vilethorn/Crimson Rod + 6 Shadow Scale/Tissue Sample |
+| The evil biome, the jungle, the Underworld | **Abyssal Codex** | 41 · 18 Energy | **Left:** A slow skull that grows as it flies. **Right:** It bites right where it is | **Forbidden Tome** + 1 Water Bolt/Book of Skulls/Demon Scythe + 10 Hellstone Bar |
 | Early hardmode | **Cursed Apprentice Tome** | 40 · 3 Energy | **Left:** Every cast is a word: STOP, FALL, BREAK. **Right:** Swallow a word and say the next | Your gift when you awaken |
 | Early hardmode | **Grimoire of Sin** | 51 · 6 Energy | **Left:** Leaps between foes and turns the wheel of seven sins. **Right:** Commit the sin on top | **Initiate's Grimoire** + 10 Mythril/Orichalcum Bar + 6 Soul of Night |
 | Early hardmode | **Cursed Staff** | 57 · 8 Energy | **Left:** Flames stand where you point: draw a circle and it shuts. **Right:** Shut the circle now | **Void Rod** + 10 Mythril/Orichalcum Bar + 10 Soul of Night |
-| Early hardmode | **Tome of the Abyss** | 64 · 10 Energy | **Hold left:** Three tentacles hold the foes and squeeze | **Abyssal Codex** + 10 Adamantite/Titanium Bar + 10 Soul of Night |
+| Early hardmode | **Tome of the Abyss** | 64 · 10 Energy | **Hold left:** Three tentacles hold the foes and squeeze | **Abyssal Codex** + 1 Cursed Flames/Golden Shower + 8 Adamantite/Titanium Bar |
 | After the mechanical bosses | **Doom Orb** | 32 · 12 Energy | **Left:** Looses a chained beast: 3 bites a cast. **Right:** Haul it home with whatever it has bitten | **Eclipse Staff** + 10 Chlorophyte Bar + 8 Soul of Night |
 | After the mechanical bosses | **Book of Collapse** | 80 · 14 Energy | Two giant pages clap shut on the foe and pull in the rest | **Tome of the Abyss** + 10 Chlorophyte Bar + 8 Soul of Fright |
 | After the Moon Lord | **Scepter of the End** | 105 · 16 Energy | **Left:** An hourglass on every foe: a blade falls at blow number 10. **Right:** Every sentence falls at once | **Cursed Staff** + 10 Luminite Bar + 6 Nebula Fragment |
-| After the Moon Lord | **Necronomicon of Eternia** | 130 · 18 Energy | **Left:** What it kills rises as a hunting wraith. **Right:** At 100 Corruption: a domain where nothing misses | **Book of Collapse** + **Scepter of the End** + 12 Luminite Bar + 8 Nebula Fragment |
+| After the Moon Lord | **Necronomicon of Eternia** | 130 · 18 Energy | **Left:** What it kills rises as a hunting wraith. **Right:** At 100 Corruption: a domain where nothing misses | **Book of Collapse** + **Scepter of the End** + 1 Nebula Arcanum + 12 Luminite Bar |
 
 What they leave behind (the pool, the flames, the nails, the wraith) is a curse too: the Corruption,
 the tree, the Hex's marks and the Ritualist's Shadowflame reach it.
@@ -337,6 +337,12 @@ Eternal Grimoire ─────────────────────
 | **Soul of Ember** | For any Mage. +6% magic damage, +40 mana, faster mana regen | 12 Fallen Star + 8 Silver/Tungsten Bar, or sold by the Eternal |
 | **Crown Shard** | For any Mage. +6% magic damage, +4% magic crit. When you are hit, its rune wakes: for 3 seconds your spells cost half the mana | Dropped by Prototype-01 (always) |
 | **Eternal Grimoire** | The Mage's capstone. Serves every Mage mechanic at once -- attunement, Corruption, the undead's toll, and the Infinity Mage's well (it weighs 5% more) | **Soul of Ember** + 1 Avenger Emblem + 12 Luminite Bar |
+| **Inkwell of Stars** | For any Mage. +4% magic critical strike chance, +20 maximum mana. A foe killed by your magic gives back 20 mana, at most once a second | 1 Black Ink + 8 Fallen Star + 8 Revenite Bar |
+| **Leyline Lantern** | For any Mage. +10% magic damage, +4% magic critical strike chance, +40 maximum mana. A foe killed by your magic gives back 20 mana, at most once a second. Stand still for a second to find the ley line: +10% magic damage and much faster mana regeneration until you move | **Inkwell of Stars** + 1 Sorcerer Emblem + 12 Crystal Shard + 8 Soul of Light |
+| **Starfall Astrolabe** | For any Mage. +10% magic damage, +6% magic critical strike chance, +60 maximum mana. Gives back 20 mana for a kill and finds the ley line when you stand still, as the Lantern did. Every 120 mana or Cursed Energy spent calls down a star on the last foe you struck, with 12% of the spells that fed it | **Leyline Lantern** + 6 Beetle Husk + 8 Ectoplasm |
+| **Vellum Wings** | For any Mage. Allows flight and slow fall. When the flight runs out, keep holding Jump: they drink your mana for 1 more second | 20 Soul of Flight + 1 Spell Tome + 10 Crystal Shard |
+| **Starwritten Wings** | For any Mage. Allows flight and slow fall. When the flight runs out, keep holding Jump: they drink your mana for 2 more seconds | **Vellum Wings** + 15 Fallen Star + 8 Ectoplasm |
+| **Fourfold Wings** | Four wings, one of each Soul. Allows flight and slow fall, and hovering with Down while flying. Hold Down without flying to dive: the ground breaks where you land, for 170 melee damage within 11 tiles. Out of flight, they drink your mana for 2 more seconds; every minion slot in use adds flight time, up to 1.25 seconds. +10% ranged critical strike chance while you are in the air | **Meteorfall Wings** + 8 Refined Prototype Core + 10 Luminite Bar + 20 Soul of Flight |
 
   **Each one gives Corruption and a curse, nothing else** (since 2026-09-30; they gave Energy,
   damage and Burst bonuses before). **Both only touch a Cursed Mage**: before the Wall they do

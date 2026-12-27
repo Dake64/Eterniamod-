@@ -11,13 +11,14 @@
 # has no screen, no sound, one foe, one player.
 #
 #   ... -Dump <file.json>      no case: every item as the game tells it (numbers, words, recipes, drops), for the guides
+#   ... -Vanilla <file.json>   no case: every weapon, accessory and pair of wings of Terraria itself (numbers, recipe, drops, shops)
 #
 # A subclass that is not finished cannot be reached (D-061), so its weapons are never used here either: "uses 0".
 #
 # A private copy of the mod is built in %TEMP%\eternia_bench with its own Mods folder and its own world: the owner's Mods,
 # worlds and players are never touched, and the game may be open. About 40 seconds the first time, 20 after.
 [CmdletBinding(PositionalBinding = $false)]
-param([Parameter(ValueFromRemainingArguments = $true)][string[]]$Cases = @(), [string]$File = "", [string]$Dump = "", [int]$Seconds = 80)
+param([Parameter(ValueFromRemainingArguments = $true)][string[]]$Cases = @(), [string]$File = "", [string]$Dump = "", [string]$Vanilla = "", [int]$Seconds = 80)
 
 $ErrorActionPreference = "Stop"
 $repo = Split-Path -Parent $PSScriptRoot
@@ -26,6 +27,7 @@ $work = Join-Path $env:TEMP "eternia_bench"
 $copy = Join-Path $work "ModSources\ETERNIA"
 if ($File) { $Cases += Get-Content $File }
 if ($Dump) { $Cases = @("DUMP") }
+if ($Vanilla) { $Cases += "VANILLA" }
 if (-not $Cases) { throw 'Give at least one case, such as "WispLantern|Advanced Summoner|12|400|call".' }
 New-Item -ItemType Directory -Force $copy, "$work\Mods", "$work\Worlds" | Out-Null
 
@@ -63,4 +65,5 @@ if (-not (Test-Path $result)) { Get-Content "$work\out.txt" -Tail 15; throw "The
 $said = @(Get-Content $result)
 $said | Where-Object { $_ -ne "END" }
 if ($Dump) { Copy-Item "$work\items.json" $Dump -Force }
+if ($Vanilla) { Copy-Item "$work\vanilla.json" $Vanilla -Force }
 if ($said[-1] -ne "END") { throw "It did not finish in $Seconds seconds: fewer cases, or a larger -Seconds." }

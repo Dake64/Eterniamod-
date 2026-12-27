@@ -179,21 +179,21 @@ caza, el árbol, el equipo— va encima.
 | Desde el principio | **Training Bow** | 9 | **Mantén el izquierdo** y suelta justo cuando la cuerda hace clic: 135% | 10 Wood |
 | Bioma maligno, jungla e Inframundo | **Jungle Stinger** | 7 | La flecha se queda como una colmena; las siguientes le sacan avispas | 8 Stinger + 6 Jungle Spores + 3 Vine |
 | Bioma maligno, jungla e Inframundo | **Woodland Longbow** | 9 | **Izquierdo:** Pega más cuanto más lejos esté el enemigo. **Derecho:** Dispara al cielo: cae sobre el cursor, por encima de cualquier muro | Lo vende el Mercader cuando cae el Eye of Cthulhu |
-| Bioma maligno, jungla e Inframundo | **Falcon Bow** | 10 | **Izquierdo:** Cada tercera flecha es un halcón que se queda contigo. **Derecho:** Silba: caen todos en picada | **Hunter's Branch** + 8 Demonite/Crimtane Bar |
-| Bioma maligno, jungla e Inframundo | **Corrupt Hunter** | 15 | Ichor; una flecha en el suelo salta bajo el enemigo más cercano | **Training Bow** + 10 Demonite Bar + 8 Shadow Scale |
-| Bioma maligno, jungla e Inframundo | **Crimson Hunter** | 15 | **Izquierdo:** Las flechas quedan en el enemigo con hilos de sangre. **Derecho:** Arráncalas y bebe | **Training Bow** + 10 Crimtane Bar + 8 Tissue Sample |
+| Bioma maligno, jungla e Inframundo | **Falcon Bow** | 10 | **Izquierdo:** Cada tercera flecha es un halcón que se queda contigo. **Derecho:** Silba: caen todos en picada | **Hunter's Branch** + 1 Gold/Platinum Bow + 5 Demonite/Crimtane Bar |
+| Bioma maligno, jungla e Inframundo | **Corrupt Hunter** | 15 | Ichor; una flecha en el suelo salta bajo el enemigo más cercano | **Training Bow** + 1 Demon Bow + 8 Shadow Scale |
+| Bioma maligno, jungla e Inframundo | **Crimson Hunter** | 15 | **Izquierdo:** Las flechas quedan en el enemigo con hilos de sangre. **Derecho:** Arráncalas y bebe | **Training Bow** + 1 Tendon Bow + 8 Tissue Sample |
 | Bioma maligno, jungla e Inframundo | **Revenite Longbow** | 19 | **Izquierdo:** Una flecha pesada. **Mantén el izquierdo:** Una estaca que clava al enemigo en la pared | 13 Revenite Bar |
-| Bioma maligno, jungla e Inframundo | **Molten Longbow** | 24 | Una flecha en el suelo levanta una cortina de fuego: dispara a través de ella | **Corrupt Hunter** + 10 Hellstone Bar |
-| Inicio del hardmode | **Mythril Precision Bow** | 25 | Acierta en el anillo donde está clavada tu flecha: la quinta lo atraviesa | **Falcon Bow** + 10 Mythril/Orichalcum Bar + 6 Soul of Light |
+| Bioma maligno, jungla e Inframundo | **Molten Longbow** | 24 | Una flecha en el suelo levanta una cortina de fuego: dispara a través de ella | **Corrupt Hunter** + 1 Molten Fury |
+| Inicio del hardmode | **Mythril Precision Bow** | 25 | Acierta en el anillo donde está clavada tu flecha: la quinta lo atraviesa | **Falcon Bow** + 1 Mythril/Orichalcum Repeater + 6 Soul of Light |
 | Inicio del hardmode | **Frostpiercer** | 26 | 4 flechas encierran al enemigo en hielo; la siguiente lo rompe | Cae de Ice Mimic (33.3%) |
 | Inicio del hardmode | **Longbow** | 36 | **Mantén el izquierdo** quieto: 3 respiraciones, hasta el 360% | Tu regalo al despertar |
 | Tras los jefes mecánicos | **Nullsteel Repeater** | 46 | **Izquierdo:** Una ballesta rápida. **Derecho:** Un virote con cable: te lleva a ti o trae al enemigo | **Revenite Longbow** + 10 Nullsteel Bar |
-| Tras los jefes mecánicos | **Chlorophyte Sniper Bow** | 58 | **Izquierdo:** Las flechas echan raíces; dale a uno enraizado y les das a todos. **Derecho:** Tira de las raíces | **Jungle Stinger** + 10 Chlorophyte Bar |
+| Tras los jefes mecánicos | **Chlorophyte Sniper Bow** | 58 | **Izquierdo:** Las flechas echan raíces; dale a uno enraizado y les das a todos. **Derecho:** Tira de las raíces | **Jungle Stinger** + 1 Chlorophyte Shotbow |
 | Tras Plantera | **Eclipse Recurve** | 145 | **Izquierdo:** Soles; un sol y una luna juntos hacen un eclipse. **Derecho:** Suelta lunas, que atraviesan a 4 enemigos | Cae de Mothron (20%) |
 | Tras Golem | **Temple Judgement** | 174 | **Izquierdo:** Las flechas en el suelo son pilares con rayos de sol entre ellos. **Derecho:** Pon un pilar en el aire | Cae de Golem (33.3%) |
 | Tras Golem | **Dragonbone Bow** | 107 | **Izquierdo:** Un dragón fantasma con cada flecha. **Mantén el izquierdo:** Dos dragones, 280% cada uno, a través de los muros | Cae de Duke Fishron (25%) |
-| Tras Golem | **Celestial Horizon** | 144 | **Izquierdo:** Tus flechas suben y caen como estrellas. **Derecho:** Abre el anillo de estrellas en el cursor | **Mythril Precision Bow** + 5 Solar Fragment + 5 Vortex Fragment + 5 Nebula Fragment + 5 Stardust Fragment |
-| Tras el Moon Lord | **Eternal Horizon** | 147 | **Izquierdo:** Cada tercer Disparo Perfecto es una Flecha Constelación. **Mantén el izquierdo:** Un solo tiro corta el cielo, 1000% | **Celestial Horizon** + 12 Luminite Bar + 8 Solar Fragment + 8 Stardust Fragment |
+| Tras Golem | **Celestial Horizon** | 144 | **Izquierdo:** Tus flechas suben y caen como estrellas. **Derecho:** Abre el anillo de estrellas en el cursor | **Mythril Precision Bow** + 1 Daedalus Stormbow + 5 Solar Fragment + 5 Vortex Fragment + 5 Nebula Fragment + 5 Stardust Fragment |
+| Tras el Moon Lord | **Eternal Horizon** | 147 | **Izquierdo:** Cada tercer Disparo Perfecto es una Flecha Constelación. **Mantén el izquierdo:** Un solo tiro corta el cielo, 1000% | **Celestial Horizon** + 1 Phantasm + 12 Luminite Bar + 8 Stardust Fragment |
 
 ## 10. Armadura y accesorios
 
@@ -235,6 +235,12 @@ Eternal Sight ──────────────────────
 | **Soul of the Hunt** | Para cualquier Ranger. +6% de daño a distancia, +3% de crítico, +5% de velocidad al moverte | 8 Leather + 12 Feather + 8 Iron/Lead Bar, o lo vende el Eterno |
 | **Chainstring** | Para cualquier Ranger. +6% de daño y +4% de crítico a distancia. Cuando te golpean, se tensa: tu siguiente disparo en 3 s hace un 50% más de daño, y una flecha o bala atraviesa a todos los enemigos | Cae de Prototype-01 (siempre) |
 | **Eternal Sight** | La pieza final del Ranger. +14% de daño y +8% de crítico a distancia. Energy Gunner: tus disparos de energía calientan un 15% menos y la Descarga paga un 10% más. Archer: la Concentración sube un 30% más rápido y los Disparos Perfectos pegan un 15% más. Gunslinger: tus balas ven los puntos débiles un 15% más grandes y cada verbo dura un 10% más | **Soul of the Hunt** + 1 Avenger Emblem + 12 Luminite Bar |
+| **Fletcher's Satchel** | Para cualquier Ranger. +4% de crítico a distancia. 15% de no gastar munición. Cada octavo disparo hace un 40% más | 8 Leather + 6 Feather + 6 Revenite Bar |
+| **Longshot Monocle** | Para cualquier Ranger. +8% de daño y +4% de crítico a distancia. Lo mismo que la Satchel, y +1% de daño por cada 5 casillas que te separan del enemigo, hasta un 12% | **Fletcher's Satchel** + 1 Ranger Emblem + 4 Lens + 8 Soul of Light |
+| **Ricochet Compass** | Para cualquier Ranger. +10% de daño y +8% de crítico a distancia. Lo mismo que el Monocle, y un disparo que mata salta al enemigo más cercano (hasta 20 casillas) con el 75% de su daño | **Longshot Monocle** + 6 Beetle Husk + 8 Shroomite Bar |
+| **Kestrel Wings** | Para cualquier Ranger. Vuelo y caída lenta. Mantén Abajo mientras vuelas para quedarte quieto en el aire. +6% de crítico a distancia en el aire | 20 Soul of Flight + 15 Feather + 10 Soul of Light |
+| **Windreader Wings** | Para cualquier Ranger. Vuelo y caída lenta. Mantén Abajo mientras vuelas para quedarte quieto en el aire. +10% de crítico a distancia en el aire | **Kestrel Wings** + 8 Shroomite Bar + 8 Ectoplasm |
+| **Fourfold Wings** | Cuatro alas, una de cada Alma. Hacen lo de las cuatro: el picado (170 de daño en 11 casillas), 2 s más de vuelo con maná, quedarte quieto en el aire, +10% de crítico a distancia en el aire y más vuelo por cada hueco de invocación | **Meteorfall Wings** + 8 Refined Prototype Core + 10 Luminite Bar + 20 Soul of Flight |
 
 ## 11. 🔁 El bucle de combate
 

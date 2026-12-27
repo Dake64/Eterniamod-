@@ -166,20 +166,20 @@ its own **signature**:
 | When | Weapon | Damage | What it does | How to get it |
 |---|---|---|---|---|
 | From the start | **Rattler SMG** | 5 | **Left:** Suppression: one bullet in five poisons. **Right:** The viper strikes and stays on its foe | 14 Iron/Lead Bar + 10 Gel |
-| From the start | **Twin Derringer** | 7 | **Left:** Pistols: the left gun. Fire them in turn to speed up. **Right:** The right gun | **Scrap Pistol** + 6 Silver/Tungsten Bar |
+| From the start | **Twin Derringer** | 7 | **Left:** Pistols: the left gun. Fire them in turn to speed up. **Right:** The right gun | **Scrap Pistol** + 1 Flintlock Pistol + 6 Silver/Tungsten Bar |
 | From the start | **Scrap Pistol** | 9 | **Left:** Pistol: 8 rounds, and empty it is thrown and bursts. **Right:** Throw it now | 8 Iron/Lead Bar + 5 Wood |
-| The evil biome, the jungle, the Underworld | **Chatterbox** | 9 | **Left:** Shotgun: whoever is at its mouth is bitten. **Right:** Both Barrels: 8 pellets | 12 Gold/Platinum Bar + 1 Illegal Gun Parts |
-| The evil biome, the jungle, the Underworld | **Hellfire Repeater** | 58 | **Left:** Rifle: fire on every bullet. **Right:** Throw the lever: a ring of fire and a stronger shot | 14 Hellstone Bar |
-| Early hardmode | **Autoloader** | 12 | **Left:** Shotgun: 5 pellets, 7 in the air. **Right:** The blast throws you the other way, twice | **Chatterbox** + 10 Adamantite/Titanium Bar + 8 Soul of Light |
+| The evil biome, the jungle, the Underworld | **Chatterbox** | 9 | **Left:** Shotgun: whoever is at its mouth is bitten. **Right:** Both Barrels: 8 pellets | 1 Boomstick + 8 Gold/Platinum Bar + 1 Illegal Gun Parts |
+| The evil biome, the jungle, the Underworld | **Hellfire Repeater** | 58 | **Left:** Rifle: fire on every bullet. **Right:** Throw the lever: a ring of fire and a stronger shot | 1 Musket/The Undertaker + 10 Hellstone Bar |
+| Early hardmode | **Autoloader** | 12 | **Left:** Shotgun: 5 pellets, 7 in the air. **Right:** The blast throws you the other way, twice | **Chatterbox** + 1 Shotgun + 6 Adamantite/Titanium Bar + 8 Soul of Light |
 | Early hardmode | **Training Pistol** | 38 | **Left:** Pistol. **Right:** Duel: when the watch snaps, DRAW for 600% | Your gift when you awaken (the Eternal sells one too) |
-| Early hardmode | **Mythril Ripper** | 66 | **Left:** Revolver: weak points look 30% bigger. **Right:** Fan every round at once | **Twin Derringer** + 10 Mythril/Orichalcum Bar + 6 Soul of Light |
-| After the mechanical bosses | **Twin Vortex SMG** | 13 | **Left:** Suppression: two guns, and one covers your back. **Right:** Gun kata: every way at once | **Rattler SMG** + 8 Hallowed Bar + 8 Soul of Sight |
+| Early hardmode | **Mythril Ripper** | 66 | **Left:** Revolver: weak points look 30% bigger. **Right:** Fan every round at once | **Twin Derringer** + 1 Phoenix Blaster + 6 Mythril/Orichalcum Bar + 6 Soul of Light |
+| After the mechanical bosses | **Twin Vortex SMG** | 13 | **Left:** Suppression: two guns, and one covers your back. **Right:** Gun kata: every way at once | **Rattler SMG** + 1 Minishark + 8 Hallowed Bar + 8 Soul of Sight |
 | After the mechanical bosses | **Suppressor** | 56 | Pistol: stop firing and you fade; the shot out of the shadow hits 500% | **Mythril Ripper** + 8 Hallowed Bar + 8 Soul of Night |
 | After the mechanical bosses | **Frost Sweeper** | 18 | **Left:** Shotgun: six pellets of frost. **Right:** A wall of ice; blast it and it flies on | **Autoloader** + 8 Hallowed Bar + 8 Soul of Might + 30 Ice Block |
 | After the mechanical bosses | **Chlorophyte Autogun** | 86 | **Left:** Rifle: weak points burst into spores. **Right:** Plant a flower that shoots with you | **Hellfire Repeater** + 12 Chlorophyte Bar |
 | After Plantera | **Spectral Shredder** | 145 | **Left:** Rifle: bullets pass through walls. **Right:** Leave your ghost; again to change places | **Chlorophyte Autogun** + 10 Spectre Bar |
 | After Golem | **Storm Minigun** | 25 | **Left:** Suppression: a storm gathers over you; whole, let go for 1400%. **Right:** Turn the barrels | Dropped by Martian Saucer (25%) |
-| After Golem | **Vortex Ripper** | 180 | **Left:** Rifle: very fast bullets. **Right:** Stasis: up to 9 stop in the air, then all fly | **Spectral Shredder** + 14 Vortex Fragment |
+| After Golem | **Vortex Ripper** | 180 | **Left:** Rifle: very fast bullets. **Right:** Stasis: up to 9 stop in the air, then all fly | **Spectral Shredder** + 1 Vortex Beater |
 | After the Moon Lord | **Singularity Barrage** | 43 | **Left:** Suppression: cannons open in the air behind you, 5 at most. **Right:** They collapse at the cursor | **Twin Vortex SMG** + 14 Luminite Bar + 12 Vortex Fragment |
 
 Vanilla's serve too (the Handgun, the Venus Magnum and the Sniper Rifle are fine pistols and rifles
@@ -225,6 +225,12 @@ Eternal Sight ----------------------------------------------+- Covenant of the D
 | **Soul of the Hunt** | For any Ranger. +6% ranged damage, +3% crit, +5% move speed | 8 Leather + 12 Feather + 8 Iron/Lead Bar, or sold by the Eternal |
 | **Chainstring** | For any Ranger. +6% ranged damage, +4% ranged crit. When you are hit, it pulls taut: your next shot within 3 seconds deals 50% more damage, and an arrow or bullet pierces every enemy | Dropped by Prototype-01 (always) |
 | **Eternal Sight** | The Ranger's capstone. +14% ranged damage and +8% ranged critical strike chance. It feeds all three Ranger mechanics at once:. Energy Gunner: your energy shots heat 15% less, and the Discharge pays 10% more. Archer: Concentration fills 30% faster, and Perfect Shots hit 15% harder. Gunslinger: weak points look 15% bigger to your bullets, and every verb lasts 10% longer | **Soul of the Hunt** + 1 Avenger Emblem + 12 Luminite Bar |
+| **Fletcher's Satchel** | For any Ranger. +4% ranged critical strike chance. 15% chance not to use ammunition. Every eighth shot deals 40% more damage | 8 Leather + 6 Feather + 6 Revenite Bar |
+| **Longshot Monocle** | For any Ranger. +8% ranged damage, +4% ranged critical strike chance. 15% chance not to use ammunition, and every eighth shot deals 40% more damage. Your shots deal 1% more damage for every 5 tiles between you and the foe, up to 12% | **Fletcher's Satchel** + 1 Ranger Emblem + 4 Lens + 8 Soul of Light |
+| **Ricochet Compass** | For any Ranger. +10% ranged damage, +8% ranged critical strike chance. 15% chance not to use ammunition, every eighth shot deals 40% more, and distance adds up to 12%. A shot that kills leaps on to the nearest foe within 20 tiles with 75% of its damage | **Longshot Monocle** + 6 Beetle Husk + 8 Shroomite Bar |
+| **Kestrel Wings** | For any Ranger. Allows flight and slow fall. Hold Down while flying to hover. +6% ranged critical strike chance while you are in the air | 20 Soul of Flight + 15 Feather + 10 Soul of Light |
+| **Windreader Wings** | For any Ranger. Allows flight and slow fall. Hold Down while flying to hover. +10% ranged critical strike chance while you are in the air | **Kestrel Wings** + 8 Shroomite Bar + 8 Ectoplasm |
+| **Fourfold Wings** | Four wings, one of each Soul. Allows flight and slow fall, and hovering with Down while flying. Hold Down without flying to dive: the ground breaks where you land, for 170 melee damage within 11 tiles. Out of flight, they drink your mana for 2 more seconds; every minion slot in use adds flight time, up to 1.25 seconds. +10% ranged critical strike chance while you are in the air | **Meteorfall Wings** + 8 Refined Prototype Core + 10 Luminite Bar + 20 Soul of Flight |
 
 ## 12. 🔁 The combat loop
 

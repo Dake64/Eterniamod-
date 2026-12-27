@@ -21,7 +21,7 @@ Diseñado con el dueño en tres rondas de `/grill-me` ("si a todo" las tres vece
 1. **Sirve con todas las invocaciones**, de vanilla y del mod. Sus 7 bastones (Wisp Lantern →
    Spirit Banner → Construct Core → Fusion Matrix → Sentinel Beacon → Phantom Reliquary →
    Singularity Core) son su
-   arsenal propio: se fabrican fundiendo los anteriores y cada criatura ocupa medio hueco (D-014:
+   arsenal propio: se fabrican fundiendo los anteriores y cada criatura ocupa medio hueco (desde la D-091, las grandes uno) (D-014:
    el Beast Tamer doma, el Tech Summoner arma drones, el Advanced Summoner funde).
 2. **Más huecos:** +1 al ascender (su estado de subclase; antes +2) y +4 en su rama (nodos 3, 8,
    13 y 18), solo para él.

@@ -182,21 +182,21 @@ four). Everything else -- the hunt, the tree, the gear -- goes on top.
 | From the start | **Training Bow** | 9 | **Hold left:** And let go right as the string clicks: 135% | 10 Wood |
 | The evil biome, the jungle, the Underworld | **Jungle Stinger** | 7 | The arrow stays as a hive; the next ones shake out wasps | 8 Stinger + 6 Jungle Spores + 3 Vine |
 | The evil biome, the jungle, the Underworld | **Woodland Longbow** | 9 | **Left:** Harder the farther the foe. **Right:** Shoot at the sky: it falls on the cursor, over any wall | Sold by the Merchant once the Eye of Cthulhu is down |
-| The evil biome, the jungle, the Underworld | **Falcon Bow** | 10 | **Left:** Every third arrow is a falcon that stays with you. **Right:** Whistle: they all stoop | **Hunter's Branch** + 8 Demonite/Crimtane Bar |
-| The evil biome, the jungle, the Underworld | **Corrupt Hunter** | 15 | Ichor; an arrow in the ground leaps out under the nearest foe | **Training Bow** + 10 Demonite Bar + 8 Shadow Scale |
-| The evil biome, the jungle, the Underworld | **Crimson Hunter** | 15 | **Left:** Arrows stay in the foe on threads of blood. **Right:** Tear them out and drink | **Training Bow** + 10 Crimtane Bar + 8 Tissue Sample |
+| The evil biome, the jungle, the Underworld | **Falcon Bow** | 10 | **Left:** Every third arrow is a falcon that stays with you. **Right:** Whistle: they all stoop | **Hunter's Branch** + 1 Gold/Platinum Bow + 5 Demonite/Crimtane Bar |
+| The evil biome, the jungle, the Underworld | **Corrupt Hunter** | 15 | Ichor; an arrow in the ground leaps out under the nearest foe | **Training Bow** + 1 Demon Bow + 8 Shadow Scale |
+| The evil biome, the jungle, the Underworld | **Crimson Hunter** | 15 | **Left:** Arrows stay in the foe on threads of blood. **Right:** Tear them out and drink | **Training Bow** + 1 Tendon Bow + 8 Tissue Sample |
 | The evil biome, the jungle, the Underworld | **Revenite Longbow** | 19 | **Left:** A heavy arrow. **Hold left:** A stake that nails the foe to the wall | 13 Revenite Bar |
-| The evil biome, the jungle, the Underworld | **Molten Longbow** | 24 | An arrow in the ground raises a curtain of fire: shoot through it | **Corrupt Hunter** + 10 Hellstone Bar |
-| Early hardmode | **Mythril Precision Bow** | 25 | Hit the ring where your arrow is stuck: the fifth goes through | **Falcon Bow** + 10 Mythril/Orichalcum Bar + 6 Soul of Light |
+| The evil biome, the jungle, the Underworld | **Molten Longbow** | 24 | An arrow in the ground raises a curtain of fire: shoot through it | **Corrupt Hunter** + 1 Molten Fury |
+| Early hardmode | **Mythril Precision Bow** | 25 | Hit the ring where your arrow is stuck: the fifth goes through | **Falcon Bow** + 1 Mythril/Orichalcum Repeater + 6 Soul of Light |
 | Early hardmode | **Frostpiercer** | 26 | 4 arrows close a foe in ice; the next one breaks it | Dropped by Ice Mimic (33.3%) |
 | Early hardmode | **Longbow** | 36 | **Hold left** standing still: 3 breaths, up to 360% | Your gift when you awaken |
 | After the mechanical bosses | **Nullsteel Repeater** | 46 | **Left:** A fast repeater. **Right:** A bolt with a cable: it takes you, or brings the foe | **Revenite Longbow** + 10 Nullsteel Bar |
-| After the mechanical bosses | **Chlorophyte Sniper Bow** | 58 | **Left:** Arrows plant roots; hit one rooted foe and you hit them all. **Right:** Pull the roots tight | **Jungle Stinger** + 10 Chlorophyte Bar |
+| After the mechanical bosses | **Chlorophyte Sniper Bow** | 58 | **Left:** Arrows plant roots; hit one rooted foe and you hit them all. **Right:** Pull the roots tight | **Jungle Stinger** + 1 Chlorophyte Shotbow |
 | After Plantera | **Eclipse Recurve** | 145 | **Left:** Suns; a sun and a moon together make an eclipse. **Right:** Loose moons, that pass through 4 foes | Dropped by Mothron (20%) |
 | After Golem | **Temple Judgement** | 174 | **Left:** Arrows in the ground are pillars with sunbeams between. **Right:** Stand a pillar in the air | Dropped by Golem (33.3%) |
 | After Golem | **Dragonbone Bow** | 107 | **Left:** A ghost dragon with every arrow. **Hold left:** Two dragons, 280% each, through walls | Dropped by Duke Fishron (25%) |
-| After Golem | **Celestial Horizon** | 144 | **Left:** Your arrows go up and fall as stars. **Right:** Open the ring of stars at the cursor | **Mythril Precision Bow** + 5 Solar Fragment + 5 Vortex Fragment + 5 Nebula Fragment + 5 Stardust Fragment |
-| After the Moon Lord | **Eternal Horizon** | 147 | **Left:** Every third Perfect Shot is a Constellation Arrow. **Hold left:** One shot cuts the sky, 1000% | **Celestial Horizon** + 12 Luminite Bar + 8 Solar Fragment + 8 Stardust Fragment |
+| After Golem | **Celestial Horizon** | 144 | **Left:** Your arrows go up and fall as stars. **Right:** Open the ring of stars at the cursor | **Mythril Precision Bow** + 1 Daedalus Stormbow + 5 Solar Fragment + 5 Vortex Fragment + 5 Nebula Fragment + 5 Stardust Fragment |
+| After the Moon Lord | **Eternal Horizon** | 147 | **Left:** Every third Perfect Shot is a Constellation Arrow. **Hold left:** One shot cuts the sky, 1000% | **Celestial Horizon** + 1 Phantasm + 12 Luminite Bar + 8 Stardust Fragment |
 
 ## 10. Armour and accessories
 
@@ -237,6 +237,12 @@ Eternal Sight ------------------------------------------+- Covenant of the Hunt
 | **Soul of the Hunt** | For any Ranger. +6% ranged damage, +3% crit, +5% move speed | 8 Leather + 12 Feather + 8 Iron/Lead Bar, or sold by the Eternal |
 | **Chainstring** | For any Ranger. +6% ranged damage, +4% ranged crit. When you are hit, it pulls taut: your next shot within 3 seconds deals 50% more damage, and an arrow or bullet pierces every enemy | Dropped by Prototype-01 (always) |
 | **Eternal Sight** | The Ranger's capstone. +14% ranged damage and +8% ranged critical strike chance. It feeds all three Ranger mechanics at once:. Energy Gunner: your energy shots heat 15% less, and the Discharge pays 10% more. Archer: Concentration fills 30% faster, and Perfect Shots hit 15% harder. Gunslinger: weak points look 15% bigger to your bullets, and every verb lasts 10% longer | **Soul of the Hunt** + 1 Avenger Emblem + 12 Luminite Bar |
+| **Fletcher's Satchel** | For any Ranger. +4% ranged critical strike chance. 15% chance not to use ammunition. Every eighth shot deals 40% more damage | 8 Leather + 6 Feather + 6 Revenite Bar |
+| **Longshot Monocle** | For any Ranger. +8% ranged damage, +4% ranged critical strike chance. 15% chance not to use ammunition, and every eighth shot deals 40% more damage. Your shots deal 1% more damage for every 5 tiles between you and the foe, up to 12% | **Fletcher's Satchel** + 1 Ranger Emblem + 4 Lens + 8 Soul of Light |
+| **Ricochet Compass** | For any Ranger. +10% ranged damage, +8% ranged critical strike chance. 15% chance not to use ammunition, every eighth shot deals 40% more, and distance adds up to 12%. A shot that kills leaps on to the nearest foe within 20 tiles with 75% of its damage | **Longshot Monocle** + 6 Beetle Husk + 8 Shroomite Bar |
+| **Kestrel Wings** | For any Ranger. Allows flight and slow fall. Hold Down while flying to hover. +6% ranged critical strike chance while you are in the air | 20 Soul of Flight + 15 Feather + 10 Soul of Light |
+| **Windreader Wings** | For any Ranger. Allows flight and slow fall. Hold Down while flying to hover. +10% ranged critical strike chance while you are in the air | **Kestrel Wings** + 8 Shroomite Bar + 8 Ectoplasm |
+| **Fourfold Wings** | Four wings, one of each Soul. Allows flight and slow fall, and hovering with Down while flying. Hold Down without flying to dive: the ground breaks where you land, for 170 melee damage within 11 tiles. Out of flight, they drink your mana for 2 more seconds; every minion slot in use adds flight time, up to 1.25 seconds. +10% ranged critical strike chance while you are in the air | **Meteorfall Wings** + 8 Refined Prototype Core + 10 Luminite Bar + 20 Soul of Flight |
 
 ## 11. 🔁 The combat loop
 

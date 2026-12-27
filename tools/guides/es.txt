@@ -306,6 +306,27 @@ WarlordsBanner | +2 invocaciones y +5% de daño de invocación. Advanced Summone
 HostCovenant | +19% de daño de invocación y +4 invocaciones. Advanced Summoner: el Mando sube un 69% más rápido; la Ascensión dura 1 s más, sus invocaciones pegan un 10% más y sus ecos llevan un 15% más del golpe; después, la tecla descansa 2 s menos
 SoulOfThePack | Para cualquier Invocador. +6% de daño de invocación, +1 invocación
 Whipclaw | Para cualquier Invocador. +6% de daño de invocación. Cuando te golpean, espolea a tu manada: durante 3 s tus invocaciones, centinelas y látigos hacen un 50% más de daño
+FirstBloodSpur | Para cualquier Guerrero. +4% de crítico cuerpo a cuerpo. El primer golpe a un enemigo con toda su vida hace un 40% más
+HeadsmansBuckle | Para cualquier Guerrero. +10% de daño y +4% de crítico cuerpo a cuerpo. El primer golpe a un enemigo entero hace un 40% más; a los que tienen menos de un cuarto de vida, un 20% más
+GiantfallGorget | Para cualquier Guerrero. +10% de daño y +6% de crítico cuerpo a cuerpo, +6 de defensa. Lo mismo que la Buckle, y cada quinto golpe seguido al mismo enemigo pega dos veces, la segunda por el 35%
+InkwellOfStars | Para cualquier Mago. +4% de crítico mágico, +20 de maná. Un enemigo que muere por tu magia devuelve 20 de maná, una vez por segundo como mucho
+LeylineLantern | Para cualquier Mago. +10% de daño y +4% de crítico mágico, +40 de maná. Lo mismo que el Inkwell; y si te quedas quieto un segundo encuentras la línea ley: +10% de daño mágico y el maná vuelve mucho más rápido hasta que te muevas
+StarfallAstrolabe | Para cualquier Mago. +10% de daño y +6% de crítico mágico, +60 de maná. Lo mismo que la Lantern, y cada 120 de maná o de Energía Maldita que gastas cae una estrella sobre el último enemigo que tocaste, con el 12% de los hechizos que la alimentaron
+FletchersSatchel | Para cualquier Ranger. +4% de crítico a distancia. 15% de no gastar munición. Cada octavo disparo hace un 40% más
+LongshotMonocle | Para cualquier Ranger. +8% de daño y +4% de crítico a distancia. Lo mismo que la Satchel, y +1% de daño por cada 5 casillas que te separan del enemigo, hasta un 12%
+RicochetCompass | Para cualquier Ranger. +10% de daño y +8% de crítico a distancia. Lo mismo que el Monocle, y un disparo que mata salta al enemigo más cercano (hasta 20 casillas) con el 75% de su daño
+ShepherdsBell | Para cualquier Invocador. +5% de daño de invocación. Un enemigo tocado por tu látigo recibe un 5% más de tus invocaciones durante 4 s
+MenagerieRing | Para cualquier Invocador. +8% de daño de invocación. Lo mismo que la Bell, y +2% por cada clase distinta de invocación que tengas fuera, hasta un 8%
+Choirstone | Para cualquier Invocador. +10% de daño de invocación. Lo mismo que el Ring, y cada 25 golpes de tus invocaciones suenan a la vez: el 6% de lo que hicieron, a todo enemigo a 10 casillas del último
+IronfeatherWings | Para cualquier Guerrero. Vuelo y caída lenta. Mantén Abajo en el aire para caer en picado: el suelo se rompe donde aterrizas, 45 de daño en 7 casillas
+MeteorfallWings | Para cualquier Guerrero. Vuelo y caída lenta. El mismo picado: 95 de daño en 9 casillas
+VellumWings | Para cualquier Mago. Vuelo y caída lenta. Cuando se acaba el vuelo, sigue pulsando Saltar: beben tu maná 1 segundo más
+StarwrittenWings | Para cualquier Mago. Vuelo y caída lenta. Cuando se acaba el vuelo, sigue pulsando Saltar: beben tu maná 2 segundos más
+KestrelWings | Para cualquier Ranger. Vuelo y caída lenta. Mantén Abajo mientras vuelas para quedarte quieto en el aire. +6% de crítico a distancia en el aire
+WindreaderWings | Para cualquier Ranger. Vuelo y caída lenta. Mantén Abajo mientras vuelas para quedarte quieto en el aire. +10% de crítico a distancia en el aire
+BroodmothWings | Para cualquier Invocador. Vuelo y caída lenta. Tu ejército te lleva: cada hueco de invocación usado es más vuelo, hasta 0,75 s
+SwarmqueenWings | Para cualquier Invocador. Vuelo y caída lenta. Tu ejército te lleva: cada hueco de invocación usado es más vuelo, hasta 1,25 s
+FourfoldWings | Cuatro alas, una de cada Alma. Hacen lo de las cuatro: el picado (170 de daño en 11 casillas), 2 s más de vuelo con maná, quedarte quieto en el aire, +10% de crítico a distancia en el aire y más vuelo por cada hueco de invocación
 EternalCrown | La pieza final del Invocador: +14% de daño de invocación y +2 invocaciones. Beast Tamer: la Ferocidad sube un 30% más rápido y la PRIMAL FORM pega un 12% más. Tech Summoner: la chatarra llena la barra un 30% más rápido y las placas del traje son un 10% más gruesas. Advanced Summoner: el Mando sube un 30% más rápido y los ecos de la Ascensión llevan un 5% más del golpe
 AlphasFang | +5% de daño de invocación. Beast Tamer: la Ferocidad sube un 30% más rápido
 BeastlordsCollar | +5% de daño de invocación y +1 invocación. Beast Tamer: la Ferocidad sube un 30% más rápido, y tus criaturas tienen un 10% más de vida

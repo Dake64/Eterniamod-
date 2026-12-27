@@ -17,6 +17,79 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-27 - Doce accesorios de clase, nueve alas y armas de Terraria en las recetas (D-094, D-095, D-096, después de subir la 0.12)
+
+- **Objetivo:** el dueño: "si puedes meta mas accesorios y mete tambien alas de accesorios y tambien de las armas vanilla que sean receta para
+  armas de subclases de prehardmode y hardmode"; y un Prototype-02 completo (abajo).
+- **Recetas (D-094):** 59 armas de subclase piden una de Terraria (54 distintas). `EterniaRecipeGroups`, 15 grupos nuevos.
+- **Accesorios (D-095):** `ClassLines`, `ClassLinePlayer`, 12 piezas en `Content/Items/Accessories`, `AstrolabeStar` y `RicochetSpark`. La Energía
+  Maldita también alimenta el astrolabio (`CursedMagePlayer.ConsumeEnergy`).
+- **Alas (D-096):** `EterniaWings` y `ClassWingPlayer`, 9 pares en `Accessories/Wings`.
+- **Arte:** `node tools/gen_trinkets.js`, diseños en `tools/trinkets` (`lines.js`, `wings.js`): iconos de 4 cuadros, hoja puesta de 4 poses y su luz.
+- **Medido en el motor:** modos nuevos `worn` (un arma sin nada y con cada pieza, contra un enemigo entero, a medias, casi muerto y uno que muere)
+  y `fly` (cuánto y hasta dónde vuelan, suspenderse y caer). **Encontró tres fallos, arreglados:** el picado a veces no golpeaba (el suelo
+  recorta el último tick de la caída); las alas del Ranger no se quedaban quietas (Terraria solo deja a seis suyas, por número); y las más
+  fuertes seguían subiendo. Daño por segundo con la
+  última pieza de cada línea, en pruebas cortas (10-15 s): Compass +15 %, Choirstone +20 %, Astrolabe +34 % quieto sobre la línea ley, y Gorget
+  +12 % contra un enemigo a media vida (+67 % si está casi muerto).
+- **Guías:** la lámina de accesorios de cada subclase lleva la línea de su clase y sus alas; tablas en español e inglés. Al rehacerlas se vio que
+  el Wellspring Tome quedaba detrás de Skeletron por pedir un bastón de la Mazmorra: ahora pide Ruby o Diamond Staff.
+- **Pruebas:** nuevas `ClassLines`, `ClassWings` y `VanillaWeaponRecipes`. Cambiadas porque cambió la regla: `BeastDps` (la Feral Lash se hace de
+  Durendal, que son 12 Hallowed Bars) y `WeaponAnimation` (el generador nuevo y las hojas `_Wings`).
+- **Prototype-02, el ser completo:** solo el boceto (`tools/prototype/whole.js`), enviado al dueño. No está en el juego.
+- **Verificación:** compila, 243/243 pruebas, el mod carga en un servidor. **Sin ver en el juego ni en multijugador.**
+
+## 2026-12-27 - Tus invocaciones ya no matan a la criatura que podrías domar (D-093, después de subir la 0.12)
+
+- **Objetivo:** el dueño: "si mis invocaciones atacan a una bestia que puedo domar la matan y no me da la opcion de tamearla".
+- **Causa:** solo la perdonaban con el látigo en la mano, la criatura marcada y su comida en la bolsa, las tres cosas a la vez.
+- **Código:** `TamingGlobalNPC` (`Spares`, `Claim`, `LetGo`, `CanBeHitByProjectile`), `BeastTamingPlayer.Has`, `BleedGlobalNPC.Close`,
+  `TamingRules.ClaimTicks` y el paquete `TameSubdue` (si aún no está débil, el servidor apunta quién la hirió). Sin paquetes nuevos.
+- **Medido en el motor, con las 23 criaturas y sin látigo:** antes, con avispones de vanilla, 17 muertas y ninguna rendida. Ahora: avispones 0
+  muertas (20 caen; a 3 no llegaron a debilitarlas en 70 s); Phantom Lancer y Wisp, caen las 23; Grifo y Mantícora domados, caen todas las que
+  no tienes (al Dragón estelar no lo alcanzaron). Con una de su especie en el Establo y sin comida, mueren como siempre.
+- **Arreglado de paso:** al rendirse con una herida abierta, el juego le daba hasta cuatro golpes más en el suelo y la doma salía peor.
+- **Banco del motor:** modos `tamepack`, `tamepackowned` y `tamepackfed`.
+- **Prueba cambiada porque cambió la regla:** `BeastTaming`.
+- **Verificación:** compila y pasan 240/240 pruebas. **Sin ver en el juego ni en multijugador.**
+
+## 2026-12-27 - Las invocaciones tienen vida cuando no hay enemigos (D-092, después de subir la 0.12)
+
+- **Objetivo:** el dueño, con una captura de los centinelas en filas: "no me gustan que las invocaciones se queden asi de estaticas cuando no
+  hay nadie a atacar, me gustaria que se movieran dentro de un rango y que se sintieran que tuviera vida como las de terraria vanilla".
+- **Código:** `SummonHabit` y `SummonErrand` (nuevos); `SummonCampPlayer` (`Camped`, `Roam`, `Choose`, `Stroll`, `Apart`); lo usan `LegionMinion`,
+  `DroneMinion`, `OmegaDrone`, `SpiritSoldierMinion` y `TamedCreatureMinion`. En la fila también se mecen un poco.
+- **Gestos:** Wisp, un rizo; Spirit Soldier, rompe filas y practica con la lanza; Construct, un salto; Golem, levanta los brazos; Sentinel y
+  Tesla, una chispa con el vecino; Lancer, trota y se encabrita; Wraith, se hunde en su sombra y sale en otro sitio; Scout, alumbra el suelo;
+  Repeater, un giro completo; Rail, barre con su mira; Plasma, vueltas anchas; Missile, se hunde con el peso; Omega, ronda sobre ti; bestias,
+  los murciélagos no paran, las grandes voladoras planean, las de a pie pasean, saltan o se estiran.
+- **Medido en el motor (parado, 7 invocaciones; velocidad en píxeles por tick y tiempo sin moverse):** vanilla: Raven 3,2 y 1 %, Hornet 2,7 y 3 %,
+  Deadly Sphere 1,1 y 3 %. Las nuestras antes: 0,1 y 100 %. Ahora: Wisp 2,7 y 1 %, Sentinel 1,3 y 3 %, Scout 2,8 y 3 %, Plasma 2,1 y 2 %; las de a pie,
+  1,1 a 1,8 y del 24 al 49 % (caminan y se paran). Encima de ti, 0 %. Seguir y pelear no cambian.
+- **Arreglado con el banco:** en una cueva baja se quedaban atrapadas encima del techo.
+- **Banco del motor:** modos `idle` (también sirve con bastones de vanilla) e `idlecave` (túnel de seis bloques).
+- **Prueba ampliada porque la regla creció:** `SummonCamp`.
+- **Verificación:** compila y pasan 240/240 pruebas. **Sin ver en el juego ni en multijugador.**
+
+## 2026-12-27 - Las invocaciones te siguen y ocupan según su tamaño (D-091, después de subir la 0.12)
+
+- **Objetivo:** el dueño: "el espacio que ocupan los minions balancealos y haz que te sigan no que se queden a tu lado sabes".
+- **Seguir:** `SummonCampPlayer` reescrito (una fila detrás de ti, con correa); `LegionMinion`, `DroneMinion`, `OmegaDrone` (cuña),
+  `SpiritSoldierMinion` (la falange marcha detrás) y `TamedCreatureMinion` la usan. Buscan enemigo desde ti o desde ellas, lo más cerca. Sin red.
+- **Huecos:** `SummonSize` (nuevo) y `Slots` en cada invocación; los bastones y los kits lo dicen en su descripción.
+- **Daño (antes -> ahora):** Construct 14 -> 27, Fusion 26 -> 48, Sentinel 28 -> 53, Phantom 60 -> 114, Singularity 72 -> 138 (de ½ a 1 hueco);
+  Scout 35 -> 18 (de 1 a ½); Missile 258 -> 510, Omega 143 -> 282 (de 1 a 2); Griffin 34 -> 63, Manticore 36 -> 68, Phoenix 40 -> 77 (de 1 a 2);
+  Hydra 170 -> 245, Star Dragon 210 -> 300 (de 2 a 3). Vida de las de leyenda: 160 % de la tuya (era 120 %).
+- **PRIMAL FORM:** x2,5 / x1,8 / x1,1 -> x1,8 / x1,4 / x1,1, porque la líder ya ocupa y pega por dos.
+- **Simulado, con la Q bien usada (antes -> ahora), de inicio de hardmode a tras Moon Lord:** Advanced 965/2283/8437/11228/24638 ->
+  1002/2340/8336/11454/24452; Tech 999/2208/7260/10759/24638 -> 999/2208/7211/10703/24384; Beast 1099/1986/9919/12841/28338 ->
+  1160/2183/9633/13146/28833.
+- **Banco del motor:** modos `walk`, `walkrun` y `walkhill`. Andando van entre 100 y 380 píxeles detrás; pasan por encima de ti del 2 al 6 % del
+  tiempo (solo cuando te das la vuelta y las cruzas; la Mantícora con la Hidra, 13 %); la falange roza un escalón el 4 % del tiempo.
+- **Pruebas cambiadas porque cambió la regla:** `SummonCamp`, `SummonDps`, `TechDps`, `AdvancedSummoner`, `TechSummoner`, `TechBranch`,
+  `BeastTaming`. Nueva: `SummonSize`. Las tres simulaciones cuentan huecos.
+- **Verificación:** compila, 240/240 pruebas, los 14 bastones y kits y las bestias en el motor real. **Sin ver en el juego ni en multijugador.**
+
 ## 2026-12-26 - Las cinco bestias grandes, en el juego (D-090, después de subir la 0.12)
 
 - **Objetivo:** el dueño, a la propuesta: "si hazlo". Las cinco mitológicas que ya existían, con su dibujo nuevo y una pelea de caza.

@@ -18,6 +18,9 @@ $ErrorActionPreference = "Stop"
 #     only this keeps a gun from being drawn as frames but never registered.
 # D-063 (2026-12-13): the accessories joined them (tools/gen_accessories.ps1, the same table), so
 # everything above holds for Content\Items\Accessories too.
+# D-095, D-096 (2026-12-27): the class lines and the wings are tools/gen_trinkets.js's, each from
+# its design in tools/trinkets. A pair of wings has a second sheet, <Name>_Wings.png: how it looks
+# worn, four poses the game itself picks (Player.wingFrame), so it is never listed.
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $sysPath = Join-Path $repoRoot "Content\Systems\WeaponAnimationSystem.cs"
@@ -28,7 +31,7 @@ foreach ($needle in @('class WeaponAnimationSystem : ModSystem', 'override void 
 }
 
 $entries = [regex]::Matches($src, '\("(\w+)",\s*(\d+),\s*(\d+)\)')
-if ($entries.Count -lt 274) { throw "WeaponAnimationSystem lists $($entries.Count) items; the 21 swords, the 47 firearms, the 21 bows, the 40 magic weapons, the 49 summoner weapons, the 13 fists, the 13 shields and the 70 accessories (17 Warrior, 17 Ranger, 19 Mage, 17 Summoner) alone are animated." }
+if ($entries.Count -lt 295) { throw "WeaponAnimationSystem lists $($entries.Count) items; the 21 swords, the 47 firearms, the 21 bows, the 40 magic weapons, the 49 summoner weapons, the 13 fists, the 13 shields the 82 accessories (20 Warrior, 20 Ranger, 22 Mage, 20 Summoner) and the 9 pairs of wings alone are animated." }
 
 Add-Type -AssemblyName System.Drawing
 $weapons = Join-Path $repoRoot "Content\Items\Weapons"
@@ -67,7 +70,7 @@ foreach ($m in $entries) {
 foreach ($png in Get-ChildItem $artDirs -Recurse -Filter *.png | Where-Object { $_.Name -notmatch '_Glow\.png$' }) {
     $img = [System.Drawing.Image]::FromFile($png.FullName)
     try { $tall = $img.Height -ge 3 * $img.Width } finally { $img.Dispose() }
-    if ($tall -and $png.BaseName -match '^(\w+)_Worn$' -and $listed.ContainsKey($Matches[1])) { continue }
+    if ($tall -and $png.BaseName -match '^(\w+)_(Worn|Wings)$' -and $listed.ContainsKey($Matches[1])) { continue }
     if ($tall -and -not $listed.ContainsKey($png.BaseName)) { throw "$($png.BaseName).png is a strip of frames but WeaponAnimationSystem does not list it: the game would draw the whole strip as one picture." }
 }
 
@@ -112,6 +115,19 @@ foreach ($js in Get-ChildItem (Join-Path $repoRoot "tools\weapons") -Filter *.js
         if ($row.Groups[1].Value -ne $m.Groups[2].Value -or $row.Groups[2].Value -ne $m.Groups[3].Value) { throw "$name is ($($row.Groups[1].Value) frames, $($row.Groups[2].Value) ticks) in WeaponAnimationSystem but ($($m.Groups[2].Value), $($m.Groups[3].Value)) in tools\weapons\$($js.Name)." }
         $byJs[$name] = $js.Name
     }
+}
+# (a design of tools/trinkets is a line of a table: node says what each file draws)
+Push-Location $repoRoot
+$trinkets = & node -e "const fs=require('fs'),d='./tools/trinkets/';for(const f of fs.readdirSync(d))if(f.endsWith('.js'))for(const s of require(d+f).sprites)if(s.ticks)console.log(s.path.split('/').pop(),s.frames,s.ticks)" 2>&1
+Pop-Location
+if ($LASTEXITCODE) { throw "tools\trinkets does not load: $trinkets" }
+foreach ($line in $trinkets) {
+    $name, $frames, $ticks = "$line".Split(' ')
+    $row = [regex]::Match($src, '\("' + $name + '",\s*(\d+),\s*(\d+)\)')
+    if (-not $row.Success) { throw "tools\trinkets draws $name as a strip of frames, but WeaponAnimationSystem does not list it." }
+    if ($row.Groups[1].Value -ne $frames -or $row.Groups[2].Value -ne $ticks) { throw "$name is ($($row.Groups[1].Value) frames, $($row.Groups[2].Value) ticks) in WeaponAnimationSystem but ($frames, $ticks) in tools\trinkets." }
+    if ($drawn.ContainsKey($name)) { throw "$name is drawn by both $($drawn[$name]) and gen_trinkets.js." }
+    $drawn[$name] = 'gen_trinkets.js'
 }
 foreach ($name in $byJs.Keys) {
     if ($drawn.ContainsKey($name) -and (Get-Content -Raw (Join-Path $repoRoot "tools\$($drawn[$name])")) -notmatch '\$byJs -contains') { throw "$($drawn[$name]) still draws $name over what tools\weapons\$($byJs[$name]) draws: it must skip the names gen_weapons.js draws." }

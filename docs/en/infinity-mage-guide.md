@@ -203,16 +203,16 @@ too): **pure mana** weapons that anyone can use, with the **INFINITY** line in t
 | When | Weapon | Damage | What it does | How to get it |
 |---|---|---|---|---|
 | From the start | **Mana Spark** | 10 · 4 mana | **Left:** Every cast leaves a light over your head, 4 at most. **Right:** Throw them for free; all 4 fly as one star | 10 Wood + 3 Fallen Star |
-| From the start | **Starlit Wand** | 16 · 8 mana | Stars hang where you point, joined by a line that cuts; the 5th flares | **Mana Spark** + 6 Fallen Star + 6 Sapphire |
+| From the start | **Starlit Wand** | 16 · 8 mana | Stars hang where you point, joined by a line that cuts; the 5th flares | **Mana Spark** + 1 Sapphire/Emerald Staff + 6 Fallen Star |
 | The evil biome, the jungle, the Underworld | **Revenite Scepter** | 17 · 6 mana | **Left:** Nails, 4 at most, with lightning running between them. **Right:** Tear them all out | 13 Revenite Bar |
-| The evil biome, the jungle, the Underworld | **Wellspring Tome** | 35 · 16 mana | Its cup fills while you do not cast; the next cast pours it all | 12 Hellstone Bar + 8 Obsidian + 10 Fallen Star |
+| The evil biome, the jungle, the Underworld | **Wellspring Tome** | 35 · 16 mana | Its cup fills while you do not cast; the next cast pours it all | 1 Ruby/Diamond Staff + 8 Hellstone Bar + 10 Fallen Star |
 | Early hardmode | **Infinity Tome** | 38 · 8 mana | **Left:** Talismans stick to the foe, 6 at most. **Right:** Burn them all; the 6th closes a seal | Your gift when you awaken |
-| Early hardmode | **Arcane Siphon** | 49 · 16 mana | **Hold left:** Up to 3 foes on threads that drink mana for you | **Wellspring Tome** + 8 Soul of Light + 8 Soul of Night + 8 Crystal Shard |
-| After the mechanical bosses | **Recursion Scepter** | 56 · 20 mana | **Left:** Seeking crystals. **Right:** Split every crystal in the air in two, up to 3 times | **Starlit Wand** + 10 Hallowed Bar + 8 Soul of Sight |
+| Early hardmode | **Arcane Siphon** | 49 · 16 mana | **Hold left:** Up to 3 foes on threads that drink mana for you | **Wellspring Tome** + 1 Crystal Storm + 8 Soul of Night |
+| After the mechanical bosses | **Recursion Scepter** | 56 · 20 mana | **Left:** Seeking crystals. **Right:** Split every crystal in the air in two, up to 3 times | **Starlit Wand** + 1 Rainbow Rod + 6 Hallowed Bar |
 | After the mechanical bosses | **Nullsteel Scepter** | 44 · 8 mana | **Hold left:** A ball of soul-metal swings from your cursor | **Revenite Scepter** + 10 Nullsteel Bar |
 | After Plantera | **Loopstaff** | 64 · 24 mana | A ring that strikes going and coming; catch it and it hits harder | **Recursion Scepter** + 10 Chlorophyte Bar + 6 Ectoplasm |
 | After Plantera | **Boundless Orb** | 81 · 28 mana | **Hold left:** A hole that drags foes in and grows; let go and it bursts | **Arcane Siphon** + 10 Spectre Bar + 8 Nullsteel Bar |
-| After the Moon Lord | **Codex of the Infinite** | 71 · 32 mana | **Hold left:** Gates open behind you, 9 at most; let go and they rain | **Loopstaff** + **Boundless Orb** + 10 Luminite Bar + 8 Nebula Fragment |
+| After the Moon Lord | **Codex of the Infinite** | 71 · 32 mana | **Hold left:** Gates open behind you, 9 at most; let go and they rain | **Loopstaff** + **Boundless Orb** + 1 Nebula Blaze + 10 Luminite Bar |
 
 In the Overload, **the drops orbiting you fire** with each of your weapons. What the drops fire
 never pays: the siphon and the mana a signature gives back only count on your own spells.
@@ -267,6 +267,12 @@ Eternal Grimoire ─────────────────────
 | **Soul of Ember** | For any Mage. +6% magic damage, +40 mana, faster mana regen | 12 Fallen Star + 8 Silver/Tungsten Bar, or sold by the Eternal |
 | **Crown Shard** | For any Mage. +6% magic damage, +4% magic crit. When you are hit, its rune wakes: for 3 seconds your spells cost half the mana | Dropped by Prototype-01 (always) |
 | **Eternal Grimoire** | The Mage's capstone. Serves every Mage mechanic at once -- attunement, Corruption, the undead's toll, and the Infinity Mage's well (it weighs 5% more) | **Soul of Ember** + 1 Avenger Emblem + 12 Luminite Bar |
+| **Inkwell of Stars** | For any Mage. +4% magic critical strike chance, +20 maximum mana. A foe killed by your magic gives back 20 mana, at most once a second | 1 Black Ink + 8 Fallen Star + 8 Revenite Bar |
+| **Leyline Lantern** | For any Mage. +10% magic damage, +4% magic critical strike chance, +40 maximum mana. A foe killed by your magic gives back 20 mana, at most once a second. Stand still for a second to find the ley line: +10% magic damage and much faster mana regeneration until you move | **Inkwell of Stars** + 1 Sorcerer Emblem + 12 Crystal Shard + 8 Soul of Light |
+| **Starfall Astrolabe** | For any Mage. +10% magic damage, +6% magic critical strike chance, +60 maximum mana. Gives back 20 mana for a kill and finds the ley line when you stand still, as the Lantern did. Every 120 mana or Cursed Energy spent calls down a star on the last foe you struck, with 12% of the spells that fed it | **Leyline Lantern** + 6 Beetle Husk + 8 Ectoplasm |
+| **Vellum Wings** | For any Mage. Allows flight and slow fall. When the flight runs out, keep holding Jump: they drink your mana for 1 more second | 20 Soul of Flight + 1 Spell Tome + 10 Crystal Shard |
+| **Starwritten Wings** | For any Mage. Allows flight and slow fall. When the flight runs out, keep holding Jump: they drink your mana for 2 more seconds | **Vellum Wings** + 15 Fallen Star + 8 Ectoplasm |
+| **Fourfold Wings** | Four wings, one of each Soul. Allows flight and slow fall, and hovering with Down while flying. Hold Down without flying to dive: the ground breaks where you land, for 170 melee damage within 11 tiles. Out of flight, they drink your mana for 2 more seconds; every minion slot in use adds flight time, up to 1.25 seconds. +10% ranged critical strike chance while you are in the air | **Meteorfall Wings** + 8 Refined Prototype Core + 10 Luminite Bar + 20 Soul of Flight |
 
 **Vanilla that counts:** all magic and "all" damage (Sorcerer / Celestial Emblem, Avenger /
 Destroyer Emblem, Magic Cuffs / Celestial Cuffs, Magic Power and Mana Regeneration potions),

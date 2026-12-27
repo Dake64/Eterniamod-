@@ -23,8 +23,8 @@ is: **fill the army -> mark the foe -> ASCEND.**
 - **Three tiers** (§6): the Ascension; after Plantera the echo **leaps to two foes**; after the Moon
   Lord it hits harder, the echo carries twice as much and, as it ends, **every summon bursts** upon a
   foe.
-- **The legion** (§10): seven staves of its own. Each creature takes **half a slot** and has its
-  **signature**; the strong staves **are fused** from the ones you already have.
+- **The legion** (§10): seven staves of its own. The small creatures take **half a slot** and the
+  others **one**, and each has its **signature**; the strong staves **are fused** from the ones you already have.
 - On promotion you gain **+1 summon slot** and **+10% whip speed**; your branch of the tree gives you
   **4 more slots** (only you).
 - You see all of it: over your head, **the COMMAND bar** with its percentage (and **x2** when they
@@ -174,6 +174,12 @@ Eternal Crown ──────────────────────
 | **Soul of the Pack** | For any Summoner. +6% summon damage, +1 minion | 8 Leather + 20 Bone + 2 Vine, or sold by the Eternal |
 | **Whipclaw** | For any Summoner. +6% summon damage. When you are hit, it spurs your pack: for 3 seconds your minions, sentries and whips deal 50% more damage | Dropped by Prototype-01 (always) |
 | **Eternal Crown** | The Summoner's capstone: +14% summon damage and +2 minions. Beast Tamer: Ferocity fills 30% faster, and the Primal Form hits 12% harder. Tech Summoner: scrap fills the bar 30% faster, and the suit's plates are 10% thicker. Advanced Summoner: Command fills 30% faster, and the Ascension's echoes carry 5% more of the hit | **Soul of the Pack** + 1 Avenger Emblem + 12 Luminite Bar |
+| **Shepherd's Bell** | For any Summoner. +5% summon damage. A foe struck by your whip takes 5% more damage from your summons for 4 seconds | 6 Gold/Platinum Bar + 4 Leather + 6 Revenite Bar |
+| **Menagerie Ring** | For any Summoner. +8% summon damage. A foe struck by your whip takes 5% more damage from your summons for 4 seconds. +2% summon damage for each different kind of summon you have out, up to 8% | **Shepherd's Bell** + 1 Summoner Emblem + 10 Spider Fang + 8 Soul of Light |
+| **Choirstone** | For any Summoner. +10% summon damage. Keeps the Bell's mark and the Ring's bonus for a mixed herd. Every 25 blows of your summons ring out at once: 6% of what they dealt, to every foe within 10 tiles of the last | **Menagerie Ring** + 6 Beetle Husk + 8 Ectoplasm |
+| **Broodmoth Wings** | For any Summoner. Allows flight and slow fall. Your army lifts you: every minion slot in use is more flight time, up to 0.75 seconds | 20 Soul of Flight + 12 Spider Fang + 10 Soul of Night |
+| **Swarmqueen Wings** | For any Summoner. Allows flight and slow fall. Your army lifts you: every minion slot in use is more flight time, up to 1.25 seconds | **Broodmoth Wings** + 12 Bee Wax + 8 Ectoplasm |
+| **Fourfold Wings** | Four wings, one of each Soul. Allows flight and slow fall, and hovering with Down while flying. Hold Down without flying to dive: the ground breaks where you land, for 170 melee damage within 11 tiles. Out of flight, they drink your mana for 2 more seconds; every minion slot in use adds flight time, up to 1.25 seconds. +10% ranged critical strike chance while you are in the air | **Meteorfall Wings** + 8 Refined Prototype Core + 10 Luminite Bar + 20 Soul of Flight |
 
 > The Legion Standard and the Herald's Horn can be worn together (two slots); the Warlord's Banner
 > joins them into one. The Herald's Horn used to be called the Overclock Governor: if you had it, you
@@ -185,10 +191,10 @@ Eternal Crown ──────────────────────
 
 ## 10. Weapons by stage -- the legion
 
-**The staves.** Each creature takes **half a slot** (two per slot) and **hits harder the more of
-them are alive**: **5% per other one**, up to **+30%** (seven creatures). Since 0.12 **each one
+**The staves.** The Wisp and the Spirit Soldier take **half a slot** (two per slot); the others,
+which are your size, **one**. All of them **hit harder the more of them are alive**: **5% per other one**, up to **+30%** (seven creatures). Since 0.12 **each one
 fights in its own way**: the wisps come from every side, the soldiers make a wall, the golem holds,
-the sentinel strings threads. Per slot, each staff hits between **0.90x and 0.95x** the vanilla
+the sentinel strings threads. With no foe near they **follow you**, in file, behind you; stand still and **each goes about its own business** around you. Per slot, each staff hits between **0.86x and 0.93x** the vanilla
 summon of its stage (with the synergy maxed). The strong ones **are fused** from the ones you
 already have, which are spent.
 
@@ -203,20 +209,20 @@ the marked foe and the bar fills twice as fast on it.
 | From the start | **Wisp Lantern** | 5 · 10 mana | **Left:** WISP: a swarm that bites from every side. **Right:** One great flame, thrown at the cursor | 12 Wood + 6 Torch |
 | From the start | **Training Whip** | 8 | Only the tip cracks: 160% there | 10 Wood |
 | From the start | **Leather Lash** | 15 | **Left:** Tags foes, and weakens beasts to tame. **Right:** The lasso: drags a small foe to your feet | **Training Whip** + 6 Leather + 6 Iron/Lead Bar |
-| The evil biome, the jungle, the Underworld | **Thorn Lash** | 23 | **Left:** Poison; barbs that miss take root. **Right:** A volley of 5 poison barbs | 8 Stinger + 4 Vine + 6 Jungle Spores |
+| The evil biome, the jungle, the Underworld | **Thorn Lash** | 23 | **Left:** Poison; barbs that miss take root. **Right:** A volley of 5 poison barbs | 1 Snapthorn + 4 Vine |
 | The evil biome, the jungle, the Underworld | **Revenite Lash** | 16 | A cord to your nearest creature, that flies into the foe | 13 Revenite Bar |
 | The evil biome, the jungle, the Underworld | **Bloodfang Whip** | 25 | Bites going and tears coming back; tagged foes bleed | **Leather Lash** + 8 Demonite/Crimtane Bar + 6 Shadow Scale/Tissue Sample |
 | The evil biome, the jungle, the Underworld | **Molten Lash** | 40 | **Left:** Sets tagged foes ablaze. **Hold left:** A ring of fire that grows; let go and it lashes | **Leather Lash** + 10 Hellstone Bar |
 | After Skeletron | **Spirit Banner** | 10 · 10 mana | SOLDIER: a wall of shields that stops shots | **Wisp Lantern** + 15 Bone |
-| After Skeletron | **Construct Core** | 14 · 12 mana | CONSTRUCT: rises over the foe and falls on it | **Spirit Banner** + **Wisp Lantern** + 10 Hellstone Bar |
-| Early hardmode | **Fusion Matrix** | 26 · 12 mana | GOLEM: holds the foe and squeezes, ignoring armour | **Construct Core** + **Spirit Banner** + 10 Mythril/Orichalcum Bar + 6 Soul of Light |
+| After Skeletron | **Construct Core** | 27 · 12 mana | CONSTRUCT: rises over the foe and falls on it | **Spirit Banner** + **Wisp Lantern** + 1 Imp Staff |
 | Early hardmode | **Fusion Whip** | 26 | Two summons strike together for a moment | Your gift when you awaken |
 | Early hardmode | **Fusion Lash** | 38 | **Left:** Every lash gathers a soul, up to 5. **Right:** Bring the ball of souls down | **Molten Lash** + 6 Mythril/Orichalcum Bar + 6 Soul of Light |
-| After the mechanical bosses | **Sentinel Beacon** | 28 · 14 mana | SENTINEL: a ring of threads that shocks what is inside | **Fusion Matrix** + **Construct Core** + 12 Hallowed Bar + 8 Soul of Sight |
+| Early hardmode | **Fusion Matrix** | 48 · 12 mana | GOLEM: holds the foe and squeezes, ignoring armour | **Construct Core** + **Spirit Banner** + 1 Spider Staff + 6 Mythril/Orichalcum Bar + 6 Soul of Light |
+| After the mechanical bosses | **Sentinel Beacon** | 53 · 14 mana | SENTINEL: a ring of threads that shocks what is inside | **Fusion Matrix** + **Construct Core** + 1 Optic Staff |
 | After the mechanical bosses | **Nullsteel Lash** | 40 | Its tip comes out behind the foe, up to 24 tiles away, through walls | **Revenite Lash** + 10 Nullsteel Bar |
-| After Plantera | **Phantom Reliquary** | 60 · 14 mana | **Left:** LANCER: two lines cross in the foe. **Right:** Mark one: they all charge it for 200% | **Sentinel Beacon** + **Fusion Matrix** + 10 Spectre Bar |
-| After the Moon Lord | **Singularity Core** | 72 · 16 mana | WRAITH: comes out of the foe's own shadow | **Phantom Reliquary** + **Sentinel Beacon** + 12 Luminite Bar + 8 Nebula Fragment |
+| After Plantera | **Phantom Reliquary** | 114 · 14 mana | **Left:** LANCER: two lines cross in the foe. **Right:** Mark one: they all charge it for 200% | **Sentinel Beacon** + **Fusion Matrix** + 10 Spectre Bar |
 | After the Moon Lord | **Legion Lash** | 100 | A ghost rider with every lash; every 4th, a row of 5 | **Fusion Lash** + 10 Luminite Bar + 6 Nebula Fragment |
+| After the Moon Lord | **Singularity Core** | 138 · 16 mana | WRAITH: comes out of the foe's own shadow | **Phantom Reliquary** + **Sentinel Beacon** + 1 Stardust Cell Staff + 12 Luminite Bar |
 
 **Vanilla summons work too:** the bar fills with their hits and the Ascension makes them shine, hit
 harder and throw echoes. Mix whatever you like: what counts is having **every slot filled**.
@@ -263,8 +269,8 @@ the Ascension with every foe you kill.
 | **Queen Bee** | Wisp Lantern (5), Bloodfang Whip (25) | Revenite (22) | Soul of the Pack, Feral Claws (your whip) | Fight in the open: clear her nest before you wake her |
 | **Skeletron** | Wisp Lantern (5), Molten Lash (40) | Packmaster's (14) | Soul of the Pack, Pygmy Necklace (Witch Doctor) | Mark a hand, then the other, then the head. Finish before dawn |
 | **Deerclops** | Spirit Banner (10), Molten Lash (40) | Packmaster's (14) | Commander's Sigil, Soul of the Pack, Pygmy Necklace, Bewitching Table | Do not run far: away from everyone it cannot be hurt |
-| **Prototype-01** | Construct Core (14), Molten Lash (40) | Packmaster's (14) | Commander's Sigil, Soul of the Pack, Pygmy Necklace, Lightning Boots | It copies YOUR class. Its attacks come in order, then it rests with the core bare: whip it then |
-| **Wall of Flesh** | Construct Core (14), Molten Lash (40) | Packmaster's (14) | Commander's Sigil, Whipclaw, Summoning Potion, Bewitching Table | A long bridge across the Underworld; keep the whip on the mouth |
+| **Prototype-01** | Construct Core (27), Molten Lash (40) | Packmaster's (14) | Commander's Sigil, Soul of the Pack, Pygmy Necklace, Lightning Boots | It copies YOUR class. Its attacks come in order, then it rests with the core bare: whip it then |
+| **Wall of Flesh** | Construct Core (27), Molten Lash (40) | Packmaster's (14) | Commander's Sigil, Whipclaw, Summoning Potion, Bewitching Table | A long bridge across the Underworld; keep the whip on the mouth |
 
 **How to call Prototype-01:** with the **Corrupted Soul Core**. The Eternal sells it for 3 gold once
 you carry a class Soul, or it is made at an anvil (2 Ancient Battery + 6 Energy Crystal + 10 Damaged
@@ -287,17 +293,17 @@ you, the **Whipclaw**) and the **Prototype Learning Module**, which gives **+5% 
 
 | Boss | Weapons | Armour | Accessories | How |
 |---|---|---|---|---|
-| **Queen Slime** | Fusion Matrix (26), Fusion Whip (26) | Herald (22) | Commander's Sigil, Wings, Summoner Emblem | Mark her, not her slimes. At half life she flies |
-| **The Twins** | Fusion Matrix (26), Fusion Lash (38) | Herald (22) | Commander's Sigil, Wings, Summoner Emblem | Mark one until it falls, then the other |
-| **The Destroyer** | Sentinel Beacon (28), Fusion Lash (38) | Herald (22) | Commander's Sigil, Wings, Pygmy Necklace | Mark any segment and stay high. Its probes drop hearts |
-| **Skeletron Prime** | Sentinel Beacon (28), Fusion Lash (38) | Herald (22) | Commander's Sigil, Wings, Summoner Emblem | Mark the head, not the arms. Only at night |
-| **Prototype-02** | Sentinel Beacon (28), Nullsteel Lash (40) | Legion (34) | Commander's Sigil, Avenger Emblem | Woken with the Awakened Soul Core, once the 3 mechanical bosses are down |
-| **Plantera** | Sentinel Beacon (28), Nullsteel Lash (40) | Legion (34) | Commander's Sigil, Avenger Emblem, Charm of Myths | Dig a wide arena in the underground jungle before you break the bulb |
-| **Golem** | Phantom Reliquary (60), Nullsteel Lash (40) | Legion (34) | Warlord's Banner, Hercules Beetle, Pygmy Necklace | It barely moves: your pack does the work, you jump its fists |
-| **Duke Fishron / Empress of Light** | Phantom Reliquary (60), Nullsteel Lash (40) | Ascendant (37) | Warlord's Banner, Pygmy Necklace, Master Ninja Gear | Duke: on the beach, run in circles. Empress: only at night |
-| **Lunatic Cultist + Pillars** | Phantom Reliquary (60), Nullsteel Lash (40) | Ascendant (37) | Warlord's Banner, Pygmy Necklace, Celestial Shell | Never mark his copies. Then the 4 Pillars: kill their armies to drop the shields |
-| **Moon Lord** | Phantom Reliquary (60), Nullsteel Lash (40) | Ascendant (37) | Warlord's Banner, Pygmy Necklace, Ankh Shield | Mark each eye while it is open: the hands, the head, then the core |
-| **After the Moon Lord** | Singularity Core (72), Legion Lash (100) | Ascendant (37) | Eternal Crown, Covenant of the Host | Luminite and the Pillars' fragments make your last pieces |
+| **Queen Slime** | Fusion Matrix (48), Fusion Whip (26) | Herald (22) | Commander's Sigil, Wings, Summoner Emblem | Mark her, not her slimes. At half life she flies |
+| **The Twins** | Fusion Matrix (48), Fusion Lash (38) | Herald (22) | Commander's Sigil, Wings, Summoner Emblem | Mark one until it falls, then the other |
+| **The Destroyer** | Sentinel Beacon (53), Fusion Lash (38) | Herald (22) | Commander's Sigil, Wings, Pygmy Necklace | Mark any segment and stay high. Its probes drop hearts |
+| **Skeletron Prime** | Sentinel Beacon (53), Fusion Lash (38) | Herald (22) | Commander's Sigil, Wings, Summoner Emblem | Mark the head, not the arms. Only at night |
+| **Prototype-02** | Sentinel Beacon (53), Nullsteel Lash (40) | Legion (34) | Commander's Sigil, Avenger Emblem | Woken with the Awakened Soul Core, once the 3 mechanical bosses are down |
+| **Plantera** | Sentinel Beacon (53), Nullsteel Lash (40) | Legion (34) | Commander's Sigil, Avenger Emblem, Charm of Myths | Dig a wide arena in the underground jungle before you break the bulb |
+| **Golem** | Phantom Reliquary (114), Nullsteel Lash (40) | Legion (34) | Warlord's Banner, Hercules Beetle, Pygmy Necklace | It barely moves: your pack does the work, you jump its fists |
+| **Duke Fishron / Empress of Light** | Phantom Reliquary (114), Nullsteel Lash (40) | Ascendant (37) | Warlord's Banner, Pygmy Necklace, Master Ninja Gear | Duke: on the beach, run in circles. Empress: only at night |
+| **Lunatic Cultist + Pillars** | Phantom Reliquary (114), Nullsteel Lash (40) | Ascendant (37) | Warlord's Banner, Pygmy Necklace, Celestial Shell | Never mark his copies. Then the 4 Pillars: kill their armies to drop the shields |
+| **Moon Lord** | Phantom Reliquary (114), Nullsteel Lash (40) | Ascendant (37) | Warlord's Banner, Pygmy Necklace, Ankh Shield | Mark each eye while it is open: the hands, the head, then the core |
+| **After the Moon Lord** | Singularity Core (138), Legion Lash (100) | Ascendant (37) | Eternal Crown, Covenant of the Host | Luminite and the Pillars' fragments make your last pieces |
 
 **How to call Prototype-02:** with the **Awakened Soul Core**. In hardmode the Eternal sells it for
 12 gold, or it is made from 6 Prototype Core + 3 Soul of Might + 3 Soul of Sight + 3 Soul of Fright.

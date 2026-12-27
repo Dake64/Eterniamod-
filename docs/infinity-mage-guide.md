@@ -200,16 +200,16 @@ su tooltip y una **FIRMA** que rinde más dentro del pozo.
 | Cuándo | Arma | Daño | Qué hace | Cómo se consigue |
 |---|---|---|---|---|
 | Desde el principio | **Mana Spark** | 10 · 4 de maná | **Izquierdo:** Cada hechizo deja una luz sobre tu cabeza, 4 como máximo. **Derecho:** Lánzalas gratis; las 4 vuelan como una estrella | 10 Wood + 3 Fallen Star |
-| Desde el principio | **Starlit Wand** | 16 · 8 de maná | Las estrellas quedan donde apuntas, unidas por una línea que corta; la 5.ª estalla | **Mana Spark** + 6 Fallen Star + 6 Sapphire |
+| Desde el principio | **Starlit Wand** | 16 · 8 de maná | Las estrellas quedan donde apuntas, unidas por una línea que corta; la 5.ª estalla | **Mana Spark** + 1 Sapphire/Emerald Staff + 6 Fallen Star |
 | Bioma maligno, jungla e Inframundo | **Revenite Scepter** | 17 · 6 de maná | **Izquierdo:** Clavos, 4 como máximo, con rayos entre ellos. **Derecho:** Arráncalos todos | 13 Revenite Bar |
-| Bioma maligno, jungla e Inframundo | **Wellspring Tome** | 35 · 16 de maná | Su copa se llena mientras no lanzas; el siguiente hechizo la vacía entera | 12 Hellstone Bar + 8 Obsidian + 10 Fallen Star |
+| Bioma maligno, jungla e Inframundo | **Wellspring Tome** | 35 · 16 de maná | Su copa se llena mientras no lanzas; el siguiente hechizo la vacía entera | 1 Ruby/Diamond Staff + 8 Hellstone Bar + 10 Fallen Star |
 | Inicio del hardmode | **Infinity Tome** | 38 · 8 de maná | **Izquierdo:** Los talismanes se pegan al enemigo, 6 como máximo. **Derecho:** Quémalos todos; con el 6.º se cierra un sello | Tu regalo al despertar |
-| Inicio del hardmode | **Arcane Siphon** | 49 · 16 de maná | **Mantén el izquierdo:** Hasta 3 enemigos en hilos que beben maná para ti | **Wellspring Tome** + 8 Soul of Light + 8 Soul of Night + 8 Crystal Shard |
-| Tras los jefes mecánicos | **Recursion Scepter** | 56 · 20 de maná | **Izquierdo:** Cristales que persiguen. **Derecho:** Parte en dos cada cristal que vuela, hasta 3 veces | **Starlit Wand** + 10 Hallowed Bar + 8 Soul of Sight |
+| Inicio del hardmode | **Arcane Siphon** | 49 · 16 de maná | **Mantén el izquierdo:** Hasta 3 enemigos en hilos que beben maná para ti | **Wellspring Tome** + 1 Crystal Storm + 8 Soul of Night |
+| Tras los jefes mecánicos | **Recursion Scepter** | 56 · 20 de maná | **Izquierdo:** Cristales que persiguen. **Derecho:** Parte en dos cada cristal que vuela, hasta 3 veces | **Starlit Wand** + 1 Rainbow Rod + 6 Hallowed Bar |
 | Tras los jefes mecánicos | **Nullsteel Scepter** | 44 · 8 de maná | **Mantén el izquierdo:** Una bola de metal del alma se balancea desde tu cursor | **Revenite Scepter** + 10 Nullsteel Bar |
 | Tras Plantera | **Loopstaff** | 64 · 24 de maná | Un anillo que golpea al ir y al volver; atrápalo y pega más | **Recursion Scepter** + 10 Chlorophyte Bar + 6 Ectoplasm |
 | Tras Plantera | **Boundless Orb** | 81 · 28 de maná | **Mantén el izquierdo:** Un agujero que arrastra enemigos y crece; suelta y estalla | **Arcane Siphon** + 10 Spectre Bar + 8 Nullsteel Bar |
-| Tras el Moon Lord | **Codex of the Infinite** | 71 · 32 de maná | **Mantén el izquierdo:** Se abren puertas detrás de ti, 9 como máximo; suelta y llueven | **Loopstaff** + **Boundless Orb** + 10 Luminite Bar + 8 Nebula Fragment |
+| Tras el Moon Lord | **Codex of the Infinite** | 71 · 32 de maná | **Mantén el izquierdo:** Se abren puertas detrás de ti, 9 como máximo; suelta y llueven | **Loopstaff** + **Boundless Orb** + 1 Nebula Blaze + 10 Luminite Bar |
 
 En la Sobrecarga, **las gotas que te orbitan disparan** con cada una de tus armas. Lo que disparan
 las gotas nunca paga: el sifón y el maná que devuelve una firma solo cuentan en tus propios
@@ -266,6 +266,12 @@ Eternal Grimoire ─────────────────────
 | **Soul of Ember** | Para cualquier Mago. +6% de daño mágico, +40 de maná, y el maná vuelve más rápido | 12 Fallen Star + 8 Silver/Tungsten Bar, o lo vende el Eterno |
 | **Crown Shard** | Para cualquier Mago. +6% de daño mágico, +4% de crítico mágico. Cuando te golpean, su runa despierta: durante 3 s tus hechizos cuestan la mitad | Cae de Prototype-01 (siempre) |
 | **Eternal Grimoire** | La pieza final del Mago: sirve a todas sus mecánicas a la vez (elementos, Corrupción, el peaje de los no muertos y el pozo, que pesa un 5% más). Con el Infinity Loop, la Ruinstone o el Elemental Nexus forja un pacto | **Soul of Ember** + 1 Avenger Emblem + 12 Luminite Bar |
+| **Inkwell of Stars** | Para cualquier Mago. +4% de crítico mágico, +20 de maná. Un enemigo que muere por tu magia devuelve 20 de maná, una vez por segundo como mucho | 1 Black Ink + 8 Fallen Star + 8 Revenite Bar |
+| **Leyline Lantern** | Para cualquier Mago. +10% de daño y +4% de crítico mágico, +40 de maná. Lo mismo que el Inkwell; y si te quedas quieto un segundo encuentras la línea ley: +10% de daño mágico y el maná vuelve mucho más rápido hasta que te muevas | **Inkwell of Stars** + 1 Sorcerer Emblem + 12 Crystal Shard + 8 Soul of Light |
+| **Starfall Astrolabe** | Para cualquier Mago. +10% de daño y +6% de crítico mágico, +60 de maná. Lo mismo que la Lantern, y cada 120 de maná o de Energía Maldita que gastas cae una estrella sobre el último enemigo que tocaste, con el 12% de los hechizos que la alimentaron | **Leyline Lantern** + 6 Beetle Husk + 8 Ectoplasm |
+| **Vellum Wings** | Para cualquier Mago. Vuelo y caída lenta. Cuando se acaba el vuelo, sigue pulsando Saltar: beben tu maná 1 segundo más | 20 Soul of Flight + 1 Spell Tome + 10 Crystal Shard |
+| **Starwritten Wings** | Para cualquier Mago. Vuelo y caída lenta. Cuando se acaba el vuelo, sigue pulsando Saltar: beben tu maná 2 segundos más | **Vellum Wings** + 15 Fallen Star + 8 Ectoplasm |
+| **Fourfold Wings** | Cuatro alas, una de cada Alma. Hacen lo de las cuatro: el picado (170 de daño en 11 casillas), 2 s más de vuelo con maná, quedarte quieto en el aire, +10% de crítico a distancia en el aire y más vuelo por cada hueco de invocación | **Meteorfall Wings** + 8 Refined Prototype Core + 10 Luminite Bar + 20 Soul of Flight |
 
 **Vanilla que cuenta:** todo el daño mágico y de "todo" (Sorcerer / Celestial Emblem, Avenger /
 Destroyer Emblem, Magic Cuffs / Celestial Cuffs, pociones de Magic Power y Mana Regeneration),

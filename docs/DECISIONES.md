@@ -741,6 +741,44 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   *Por qué:* lo publicado no se puede retirar del todo.
 - **D-046** · 2026-10-06 · Nada de enlaces a GitHub para los jugadores; la puerta es el Discord.
   *Por qué:* pedido del dueño, para que los jugadores entren a la comunidad.
+- **D-096** · 2026-12-27 · **Alas de clase: nueve pares, dos por clase y uno que son las cuatro.** Vuelan como las de vanilla de su etapa
+  (100, 170 y 180 ticks; nunca más); lo propio es lo que hacen (`ClassWingPlayer`): el Guerrero cae en picado con Abajo y rompe el suelo; el
+  Mago, sin vuelo, sigue volando con su maná; el Ranger se queda quieto en el aire y apunta mejor; al Invocador lo sube su ejército. Las
+  primeras, con Almas de Vuelo; las segundas, tras Plantera, de las primeras; las Fourfold, tras Moon Lord, de cualquiera de las segundas y
+  los núcleos del Prototype-02. Lo vigila `ClassWingsSourceSmokeTest`. *Por qué:* el dueño: "mete tambien alas de accesorios".
+- **D-095** · 2026-12-27 · **Una línea de tres accesorios por clase, para cualquiera de sus subclases.** Cada paso se hace del anterior, da todo
+  lo que daba y no se lleva a la vez que él (D-032): antes del Muro, principio del hardmode y tras Golem. Guerrero: cómo abre, remata y
+  derriba; Mago: lo que devuelve el maná; Ranger: el disparo, la distancia y el último enemigo; Invocador: a quién señala el látigo y una
+  manada variada. Ninguno toca la mecánica de una subclase: eso es de su familia. Los golpes que añaden no cuentan como golpes de arma, así
+  que no se alimentan solos. Lo vigila `ClassLinesSourceSmokeTest`. *Por qué:* el dueño: "si puedes meta mas accesorios"; entre el Alma y la
+  pieza Eterna no había nada para quien aún no tiene subclase o cambia de ella.
+- **D-094** · 2026-12-27 · **59 armas de subclase piden un arma de Terraria,** antes del Muro y después. Una por receta como mucho, del mismo
+  oficio (un arco en un arco, un libro en un libro, una lanza en el escudo), nunca más tardía que el arma que hace, y solo de las que se
+  consiguen siempre (hechas, compradas, de cofres comunes o de un jefe que la da segura). Cuando los dos males o los dos metales tienen la
+  suya, vale cualquiera de las dos (`EterniaRecipeGroups`). Amplía D-083. La lista está en `tests/data/VanillaWeapons.ps1`; lo vigilan
+  `VanillaWeaponRecipesSourceSmokeTest` y `RecipeLinesSourceSmokeTest`. *Por qué:* el dueño: "las armas vanilla que sean receta para armas de
+  subclases de prehardmode y hardmode".
+- **D-093** · 2026-12-27 · **Tus invocaciones no matan lo que podrías domar: lo rinden.** Cuando un golpe suyo la dejaría por debajo del 20 %
+  (o la mataría), la criatura cae RENDIDA, lleves lo que lleves en la mano y sin marcarla, si llevas su comida **o** si aún no tienes una de
+  su especie. En el suelo ninguna invocación la toca, y deja de sangrar y de arder. También cae si la iba a rematar la herida que abrieron.
+  Para que se pueda seguir cazando: sin su comida, solo una de cada especie a la vez, y la que se levanta sin haber comido ya puede morir; si
+  ya tienes una de su especie y no llevas comida, muere como siempre. El látigo sigue la misma regla para no matarla de un golpe. Amplía D-089,
+  que pedía látigo en la mano, marcada y comida, las tres. Lo vigila `BeastTamingSourceSmokeTest`. *Por qué:* el dueño: "si mis invocaciones
+  atacan a una bestia que puedo domar la matan y no me da la opcion de tamearla".
+- **D-092** · 2026-12-27 · **Sin enemigos y contigo parado, cada invocación hace su vida alrededor de ti.** A medio segundo de pararte dejan
+  la fila de D-091 y cada una va a un sitio libre, se queda un rato, mira, a veces hace un gesto suyo y se va a otro. Nunca encima de tu
+  cuerpo ni donde no la ves; se apartan si te acercas y cruzan por encima de tu cabeza. Si te alejas unos 150 píxeles, vuelven a la fila.
+  Cada clase de invocación tiene su costumbre (`SummonHabit`: rango, altura, paso, descansos) y ninguna la repite; la cuña de Omega da su propia
+  ronda. Es solo visual y sin red: cada pantalla la calcula. Lo vigila `SummonCampSourceSmokeTest`. *Por qué:* el dueño: "no me gustan que las
+  invocaciones se queden asi de estaticas [...] que se sintieran que tuviera vida como las invocaciones de terraria vanilla".
+- **D-091** · 2026-12-27 · **Las invocaciones te siguen, y cada una ocupa según su tamaño.**
+  *Seguir:* legión, drones, falange y bestias van en una sola fila detrás de ti (`SummonCampPlayer`), nunca a menos de 58 píxeles, y no
+  arrancan hasta que te alejas 84 más; si te das la vuelta te dejan pasar y vuelven a ponerse detrás. Sustituye al campamento a los dos lados.
+  *Huecos* (`SummonSize`): pequeña ½ (Wisp, Spirit Soldier, Scout y las criaturas pequeñas), de tu tamaño 1, grande 2 (Missile, Omega,
+  Griffin, Manticore, Phoenix), de leyenda 3 (Hydra, Star Dragon). El daño va con el hueco: lo que pega un hueco lleno casi no cambia. Las
+  placas del traje y la chatarra cuentan huecos, no drones. PRIMAL FORM: la líder x1,8 (era x2,5), dos x1,4 (era x1,8), toda la manada x1,1.
+  Cambia el "medio hueco cada criatura" de D-052 y los tamaños de D-053 y D-054. Lo vigilan `SummonSizeSourceSmokeTest` y
+  `SummonCampSourceSmokeTest`. *Por qué:* el dueño: "el espacio que ocupan los minions balancealos y haz que te sigan no que se queden a tu lado".
 - **D-090** · 2026-12-26 · **Las bestias del mod se cazan: son enormes, avisan antes de cada ataque y descansan después.** Las cinco
   (Griffin, Manticore, Phoenix, Hydra, Star Dragon) tienen dos hojas de los mismos diez cuadros: la salvaje, que es también su PRIMAL FORM,
   y una pequeña, la que te sigue. Todas salen de `node tools/gen_beasts.js`; el cuerpo que golpea y el punto de donde sale cada disparo,

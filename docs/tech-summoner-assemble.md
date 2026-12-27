@@ -75,7 +75,7 @@ completo.
   a la chatarra y al traje.
 - Duración, descanso, grosor de las placas, chatarra por pieza y daño de las armas: los fija la
   simulación (paso 9). **Cifras de partida:** el traje dura 10 / 12 / 14 s según el escalón y la
-  Q descansa 15 / 12 / 10 s; las placas, un 10 % de tu vida máxima por dron pegado; la barra se
+  Q descansa 15 / 12 / 10 s; las placas, un 10 % de tu vida máxima por hueco de dron pegado; la barra se
   llena con unas 20 piezas.
 
 ## 5. Multijugador
@@ -149,7 +149,7 @@ decidió y da los pasos para probarlo.
 - **El traje:** dura 10 s en todos los escalones (paso 9; antes 10 / 12 / 14). Con tu clic, cada dron pegado
   dispara SU disparo al cursor, 1,5 veces más rápido que suelto, y la mano espera (no se usa
   ningún arma, ni pico, ni bloque; las pociones sí). Te giras hacia el cursor al disparar.
-- **Las placas:** 10 % de tu vida máxima por cada dron pegado. Un golpe que cabe entero en las
+- **Las placas:** 10 % de tu vida máxima por cada hueco de dron pegado (por dron hasta la D-091). Un golpe que cabe entero en las
   placas se esquiva (`ConsumableDodge`: no pierdes vida, te da los frames de inmunidad de
   siempre y suena a metal); uno más grande pasa con menos fuerza (`ModifyHurtInfo`) y las rompe
   cuando de verdad te pega (`OnHurt`: si un Cinturón Negro te salva, siguen ahí). Rotas: "PLATES

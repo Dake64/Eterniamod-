@@ -92,7 +92,7 @@ deploy one first" and spends nothing):
   no pickaxe, no blocks; **potions work**). Its strength is **your whole fleet's**: what all the
   stuck drones would deal per second, **x1.1** (x1.3 from Plantera), plus your gear's bonuses.
   So every drone counts, whatever its kind.
-- **The plates:** **10% of your max life for each stuck drone**, and they take the blows before
+- **The plates:** **10% of your max life for each slot of stuck drones**, and they take the blows before
   you do. A blow that fits entirely in the plates **costs you no life** (it sounds like metal); a
   bigger one comes through weaker and breaks them. Broken: **"PLATES BROKEN!"**, the drones fall
   throwing sparks and **take 5 s to reboot** (they don't fight or count for another Q).
@@ -219,6 +219,12 @@ Eternal Crown ──────────────────────
 | **Soul of the Pack** | For any Summoner. +6% summon damage, +1 minion | 8 Leather + 20 Bone + 2 Vine, or sold by the Eternal |
 | **Whipclaw** | For any Summoner. +6% summon damage. When you are hit, it spurs your pack: for 3 seconds your minions, sentries and whips deal 50% more damage | Dropped by Prototype-01 (always) |
 | **Eternal Crown** | The Summoner's capstone: +14% summon damage and +2 minions. Beast Tamer: Ferocity fills 30% faster, and the Primal Form hits 12% harder. Tech Summoner: scrap fills the bar 30% faster, and the suit's plates are 10% thicker. Advanced Summoner: Command fills 30% faster, and the Ascension's echoes carry 5% more of the hit | **Soul of the Pack** + 1 Avenger Emblem + 12 Luminite Bar |
+| **Shepherd's Bell** | For any Summoner. +5% summon damage. A foe struck by your whip takes 5% more damage from your summons for 4 seconds | 6 Gold/Platinum Bar + 4 Leather + 6 Revenite Bar |
+| **Menagerie Ring** | For any Summoner. +8% summon damage. A foe struck by your whip takes 5% more damage from your summons for 4 seconds. +2% summon damage for each different kind of summon you have out, up to 8% | **Shepherd's Bell** + 1 Summoner Emblem + 10 Spider Fang + 8 Soul of Light |
+| **Choirstone** | For any Summoner. +10% summon damage. Keeps the Bell's mark and the Ring's bonus for a mixed herd. Every 25 blows of your summons ring out at once: 6% of what they dealt, to every foe within 10 tiles of the last | **Menagerie Ring** + 6 Beetle Husk + 8 Ectoplasm |
+| **Broodmoth Wings** | For any Summoner. Allows flight and slow fall. Your army lifts you: every minion slot in use is more flight time, up to 0.75 seconds | 20 Soul of Flight + 12 Spider Fang + 10 Soul of Night |
+| **Swarmqueen Wings** | For any Summoner. Allows flight and slow fall. Your army lifts you: every minion slot in use is more flight time, up to 1.25 seconds | **Broodmoth Wings** + 12 Bee Wax + 8 Ectoplasm |
+| **Fourfold Wings** | Four wings, one of each Soul. Allows flight and slow fall, and hovering with Down while flying. Hold Down without flying to dive: the ground breaks where you land, for 170 melee damage within 11 tiles. Out of flight, they drink your mana for 2 more seconds; every minion slot in use adds flight time, up to 1.25 seconds. +10% ranged critical strike chance while you are in the air | **Meteorfall Wings** + 8 Refined Prototype Core + 10 Luminite Bar + 20 Soul of Flight |
 
 > The three Summoner covenants (the Host's, the Wild's and the Machine's) share the Eternal Crown:
 > none can be worn with another or with the Crown.
@@ -242,8 +248,8 @@ Energy Crystal and sometimes a Plasma Core; **Dungeon** enemies (Angry Bones, Da
 Skull), Damaged Circuit and sometimes an Ancient Battery; the **Martian invasion**, Energy
 Crystal, Plasma Core and Ancient Battery. There are batteries in chests too.
 
-**The kits.** Each drone takes **one slot**. Per slot, each drone hits between **0.90x and 0.96x**
-the vanilla summon of its stage. Since 0.12 **each model flies and fights in its own way**.
+**The kits.** The Scout takes **half a slot**; the Missile and the Omega, machines of war, **two**;
+the others, **one**. Per slot, each drone hits between **0.89x and 0.96x** the vanilla summon of its stage. Since 0.12 **each model flies and fights in its own way**.
 
 **The whips** are the Tech Summoner's only. Outside the suit they **mark**: your drones attack the
 marked foe and hit it harder.
@@ -255,21 +261,21 @@ marked foe and hit it harder.
 |---|---|---|---|---|
 | From the start | **Training Whip** | 8 | Only the tip cracks: 160% there | 10 Wood |
 | From the start | **Leather Lash** | 15 | **Left:** Tags foes, and weakens beasts to tame. **Right:** The lasso: drags a small foe to your feet | **Training Whip** + 6 Leather + 6 Iron/Lead Bar |
-| The evil biome, the jungle, the Underworld | **Thorn Lash** | 23 | **Left:** Poison; barbs that miss take root. **Right:** A volley of 5 poison barbs | 8 Stinger + 4 Vine + 6 Jungle Spores |
+| The evil biome, the jungle, the Underworld | **Thorn Lash** | 23 | **Left:** Poison; barbs that miss take root. **Right:** A volley of 5 poison barbs | 1 Snapthorn + 4 Vine |
 | The evil biome, the jungle, the Underworld | **Revenite Lash** | 16 | A cord to your nearest creature, that flies into the foe | 13 Revenite Bar |
 | The evil biome, the jungle, the Underworld | **Bloodfang Whip** | 25 | Bites going and tears coming back; tagged foes bleed | **Leather Lash** + 8 Demonite/Crimtane Bar + 6 Shadow Scale/Tissue Sample |
 | The evil biome, the jungle, the Underworld | **Molten Lash** | 40 | **Left:** Sets tagged foes ablaze. **Hold left:** A ring of fire that grows; let go and it lashes | **Leather Lash** + 10 Hellstone Bar |
-| After Skeletron | **Repeater Drone Kit** | 20 · 10 mana | REPEATER: flies over the foe firing 5 rounds | **Scout Drone Kit** + 1 Drone Chassis + 1 Servo Core + 1 Command Chip + 10 Energetic Fragment |
-| After Skeletron | **Scout Drone Kit** | 35 · 10 mana | SCOUT: lights the foe, and every drone's shots bend to it | 1 Drone Chassis + 1 Servo Core + 1 Command Chip |
+| After Skeletron | **Scout Drone Kit** | 18 · 10 mana | SCOUT: lights the foe, and every drone's shots bend to it | 1 Drone Chassis + 1 Servo Core + 1 Command Chip |
+| After Skeletron | **Repeater Drone Kit** | 20 · 10 mana | REPEATER: flies over the foe firing 5 rounds | **Scout Drone Kit** + 1 Minishark + 1 Drone Chassis + 1 Servo Core + 1 Command Chip |
 | After Skeletron | **Tesla Drone Kit** | 39 · 12 mana | TESLA: a fence of lightning between two of them | **Scout Drone Kit** + 1 Drone Chassis + 1 Servo Core + 1 Command Chip + 4 Plasma Core |
 | Early hardmode | **Tech Whip** | 32 | A claw: picks up scrap and hurls it with the next lash | Your gift when you awaken |
 | Early hardmode | **Circuit Lash** | 37 | Stays plugged in: current runs from the foe to your drones | 8 Mythril/Orichalcum Bar + 10 Damaged Circuit |
 | Early hardmode | **Plasma Drone Kit** | 63 · 12 mana | PLASMA: a bomber, two bombs a pass | **Tesla Drone Kit** + 1 Drone Chassis + 1 Servo Core + 1 Command Chip + 4 Plasma Core + 8 Mythril/Orichalcum Bar |
 | After the mechanical bosses | **Rail Drone Kit** | 125 · 14 mana | RAIL: a sniper whose round goes through 3 foes | **Repeater Drone Kit** + 2 Drone Chassis + 1 Servo Core + 1 Command Chip + 6 Ancient Battery + 8 Hallowed Bar |
 | After the mechanical bosses | **Nullsteel Lash** | 40 | Its tip comes out behind the foe, up to 24 tiles away, through walls | **Revenite Lash** + 10 Nullsteel Bar |
-| After Plantera | **Missile Drone Kit** | 258 · 15 mana | MISSILE: three missiles that seek and burst | **Plasma Drone Kit** + 2 Drone Chassis + 1 Servo Core + 2 Command Chip + 10 Ancient Battery + 8 Chlorophyte Bar + 6 Ectoplasm |
+| After Plantera | **Missile Drone Kit** | 510 · 15 mana | MISSILE: three missiles that seek and burst | **Plasma Drone Kit** + 2 Drone Chassis + 1 Servo Core + 2 Command Chip + 10 Ancient Battery + 8 Chlorophyte Bar + 6 Ectoplasm |
 | After the Moon Lord | **Omega Lash** | 108 | **Left:** Marks the foe for the whole fleet. **Hold right:** Draw a route and 5 drones fly it firing | **Circuit Lash** + 10 Luminite Bar + 8 Ancient Battery |
-| After the Moon Lord | **Omega Drone Kit** | 143 · 16 mana | **Left:** OMEGA: a wedge that never stops firing. **Right:** 3 or more join into a WARSHIP for 6 s | **Missile Drone Kit** + 1 Drone Chassis + 1 Servo Core + 1 Command Chip + 8 Ancient Battery + 10 Luminite Bar |
+| After the Moon Lord | **Omega Drone Kit** | 282 · 16 mana | **Left:** OMEGA: a wedge that never stops firing. **Right:** 3 or more join into a WARSHIP for 6 s | **Missile Drone Kit** + 1 Drone Chassis + 1 Servo Core + 1 Command Chip + 8 Ancient Battery + 10 Luminite Bar |
 
 **Vanilla summons fight too**, but they **don't drop scrap and don't join the suit**: the suit is
 made of drones. Fill your slots with drones.
@@ -325,8 +331,8 @@ and the Omega hit several at once, and Scrap Furnace holds the suit longer with 
 | **Eater / Brain** | Thorn Lash (23), Leather Lash (15) | Animite (16) | Soul of the Pack, Band of Regeneration, Feral Claws (your whip) | Eater: whip any segment. Brain: the Creepers first |
 | **Queen Bee** | Bloodfang Whip (25), Thorn Lash (23) | Revenite (22) | Soul of the Pack, Feral Claws (your whip) | Fight in the open: clear her nest before you wake her |
 | **Skeletron** | Molten Lash (40), Bloodfang Whip (25) | Packmaster's (14) | Soul of the Pack, Pygmy Necklace (Witch Doctor) | Mark a hand, then the other, then the head. Finish before dawn |
-| **Deerclops** | Repeater Drone Kit (20), Scout Drone Kit (35) | Packmaster's (14) | Capacitor Bank, Soul of the Pack, Pygmy Necklace, Bewitching Table | Do not run far: away from everyone it cannot be hurt |
-| **Prototype-01** | Tesla Drone Kit (39), Scout Drone Kit (35) | Packmaster's (14) | Capacitor Bank, Soul of the Pack, Pygmy Necklace, Lightning Boots | It copies YOUR class. Its attacks come in order, then it rests with the core bare: whip it then |
+| **Deerclops** | Repeater Drone Kit (20), Scout Drone Kit (18) | Packmaster's (14) | Capacitor Bank, Soul of the Pack, Pygmy Necklace, Bewitching Table | Do not run far: away from everyone it cannot be hurt |
+| **Prototype-01** | Tesla Drone Kit (39), Scout Drone Kit (18) | Packmaster's (14) | Capacitor Bank, Soul of the Pack, Pygmy Necklace, Lightning Boots | It copies YOUR class. Its attacks come in order, then it rests with the core bare: whip it then |
 | **Wall of Flesh** | Tesla Drone Kit (39), Molten Lash (40) | Packmaster's (14) | Capacitor Bank, Whipclaw, Summoning Potion, Bewitching Table | A long bridge across the Underworld; keep the whip on the mouth |
 
 **How to call Prototype-01:** with the **Corrupted Soul Core**. The Eternal sells it for 3 gold once
@@ -356,11 +362,11 @@ you, the **Whipclaw**) and the **Prototype Learning Module**, which gives **+5% 
 | **Skeletron Prime** | Rail Drone Kit (125), Circuit Lash (37) | Salvager's (22) | Fusion Capacitor, Reactive Plating, Wings, Summoner Emblem | Mark the head, not the arms. Only at night |
 | **Prototype-02** | Rail Drone Kit (125), Nullsteel Lash (40) | Exoframe (34) | Fusion Capacitor, Reactive Plating, Avenger Emblem | Woken with the Awakened Soul Core, once the 3 mechanical bosses are down |
 | **Plantera** | Rail Drone Kit (125), Nullsteel Lash (40) | Exoframe (34) | Fusion Capacitor, Reactive Plating, Avenger Emblem, Charm of Myths | Dig a wide arena in the underground jungle before you break the bulb |
-| **Golem** | Missile Drone Kit (258), Rail Drone Kit (125) | Exoframe (34) | Assembly Core, Hercules Beetle, Pygmy Necklace | It barely moves: your pack does the work, you jump its fists |
-| **Duke Fishron / Empress of Light** | Missile Drone Kit (258), Rail Drone Kit (125) | Dreadnought (37) | Assembly Core, Pygmy Necklace, Master Ninja Gear | Duke: on the beach, run in circles. Empress: only at night |
-| **Lunatic Cultist + Pillars** | Missile Drone Kit (258), Rail Drone Kit (125) | Dreadnought (37) | Assembly Core, Pygmy Necklace, Celestial Shell | Never mark his copies. Then the 4 Pillars: kill their armies to drop the shields |
-| **Moon Lord** | Missile Drone Kit (258), Rail Drone Kit (125) | Dreadnought (37) | Assembly Core, Pygmy Necklace, Ankh Shield | Mark each eye while it is open: the hands, the head, then the core |
-| **After the Moon Lord** | Omega Drone Kit (143), Omega Lash (108) | Dreadnought (37) | Eternal Crown, Covenant of the Machine | Luminite and the Pillars' fragments make your last pieces |
+| **Golem** | Missile Drone Kit (510), Rail Drone Kit (125) | Exoframe (34) | Assembly Core, Hercules Beetle, Pygmy Necklace | It barely moves: your pack does the work, you jump its fists |
+| **Duke Fishron / Empress of Light** | Missile Drone Kit (510), Rail Drone Kit (125) | Dreadnought (37) | Assembly Core, Pygmy Necklace, Master Ninja Gear | Duke: on the beach, run in circles. Empress: only at night |
+| **Lunatic Cultist + Pillars** | Missile Drone Kit (510), Rail Drone Kit (125) | Dreadnought (37) | Assembly Core, Pygmy Necklace, Celestial Shell | Never mark his copies. Then the 4 Pillars: kill their armies to drop the shields |
+| **Moon Lord** | Missile Drone Kit (510), Rail Drone Kit (125) | Dreadnought (37) | Assembly Core, Pygmy Necklace, Ankh Shield | Mark each eye while it is open: the hands, the head, then the core |
+| **After the Moon Lord** | Omega Drone Kit (282), Omega Lash (108) | Dreadnought (37) | Eternal Crown, Covenant of the Machine | Luminite and the Pillars' fragments make your last pieces |
 
 **How to call Prototype-02:** with the **Awakened Soul Core**. In hardmode the Eternal sells it for
 12 gold, or it is made from 6 Prototype Core + 3 Soul of Might + 3 Soul of Sight + 3 Soul of Fright.

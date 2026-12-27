@@ -132,22 +132,22 @@ te gusta pelear**.
 | Desde el principio | **Silverlight Rapier** | 10 | **Izquierdo:** Puntadas rápidas y una estocada larga cada tres. **Derecho:** Atraviesas al enemigo sin que te toque | **Training Blade** + 8 Silver/Tungsten Bar |
 | Desde el principio | **Hunter's Warblade** | 15 | **Izquierdo:** Hoja plegable: corta y rápida, o larga y pesada. **Derecho:** La cambias; el cambio también golpea | **Serrated Iron Blade** + 10 Gold/Platinum Bar |
 | Bioma maligno, jungla e Inframundo | **Dread Reaver** | 19 | Cada corte arrastra enemigos; el tercero es la siega, doble a los que agonizan | Cae de Eye of Cthulhu (50%) |
-| Bioma maligno, jungla e Inframundo | **Corruptor's Ripper** | 16 | **Izquierdo:** Reveses bajos y una estocada que escupe llama maldita. **Derecho:** Deja sus fauces en el suelo como trampa | **Serrated Iron Blade** + 8 Demonite/Crimtane Bar + 5 Shadow Scale/Tissue Sample |
+| Bioma maligno, jungla e Inframundo | **Corruptor's Ripper** | 16 | **Izquierdo:** Reveses bajos y una estocada que escupe llama maldita. **Derecho:** Deja sus fauces en el suelo como trampa | **Serrated Iron Blade** + 1 Light's Bane/Blood Butcherer + 5 Shadow Scale/Tissue Sample |
 | Bioma maligno, jungla e Inframundo | **Revenite Cleaver** | 22 | Late un corazón en ella: corta con el latido y pega mucho más | 14 Revenite Bar |
-| Bioma maligno, jungla e Inframundo | **Molten Gutripper** | 25 | **Mantén el izquierdo** para calentarla; suéltala al rojo blanco y parte el suelo | **Hunter's Warblade** + 10 Hellstone Bar |
-| Bioma maligno, jungla e Inframundo | **Thornrender** | 24 | **Izquierdo:** Cada corte planta una espina, hasta 6. **Derecho:** Florecen todas a la vez | 12 Bee Wax + 8 Stinger + 6 Jungle Spores, o cae de Queen Bee (33.3%) |
+| Bioma maligno, jungla e Inframundo | **Molten Gutripper** | 25 | **Mantén el izquierdo** para calentarla; suéltala al rojo blanco y parte el suelo | **Hunter's Warblade** + 1 Volcano |
+| Bioma maligno, jungla e Inframundo | **Thornrender** | 24 | **Izquierdo:** Cada corte planta una espina, hasta 6. **Derecho:** Florecen todas a la vez | 1 Blade of Grass + 12 Bee Wax, o cae de Queen Bee (33.3%) |
 | Tras Skeletron | **Bonewarden Sabre** | 19 | **Izquierdo:** Su espinazo llega a 15 casillas y dobla las esquinas. **Mantén el izquierdo** para dejarla estirada | Cofres de la Mazmorra, o cae de enemigos de la Mazmorra (1.7%) |
 | Tras Skeletron | **Soulforged Sabre** | 30 | **Izquierdo:** Devuelve los disparos enemigos; cada uno carga una cadena de alma. **Derecho:** Una guardia que desvía todo disparo | 10 Prototype Core, o cae de Prototype-01 (siempre) |
 | Inicio del hardmode | **Bloodletter Blade** | 30 | **Izquierdo:** Dos cortes y una embestida a través del enemigo. **Derecho:** Dale el 5% de tu vida: crece durante 8 s | Tu regalo al despertar |
 | Inicio del hardmode | **Quicksilver Fang** | 32 | Daga, espada o lanza: toma la forma que pide la distancia | **Silverlight Rapier** + 10 Mythril/Orichalcum Bar |
 | Inicio del hardmode | **Sanguine Cleaver** | 48 | **Izquierdo:** Cortes anchos y pesados. **Mantén el derecho** en tres pasos: el último lanza la guillotina | **Molten Gutripper** + 10 Adamantite/Titanium Bar |
-| Tras los jefes mecánicos | **Hallowed Bloodletter** | 62 | **Izquierdo:** Tres almas: cortes anchos, estocadas largas o dos hojas que giran. **Derecho:** Pasas a la siguiente alma | **Quicksilver Fang** + 10 Hallowed Bar + 5 Soul of Might + 5 Soul of Sight + 5 Soul of Fright |
+| Tras los jefes mecánicos | **Hallowed Bloodletter** | 62 | **Izquierdo:** Tres almas: cortes anchos, estocadas largas o dos hojas que giran. **Derecho:** Pasas a la siguiente alma | **Quicksilver Fang** + 1 Excalibur + 5 Soul of Might + 5 Soul of Sight + 5 Soul of Fright |
 | Tras los jefes mecánicos | **Nullsteel Reaver** | 62 | De cerca es una espada; de lejos corta por una grieta donde apuntas | **Revenite Cleaver** + 10 Nullsteel Bar |
-| Tras los jefes mecánicos | **Chlorophyte Hemoblade** | 64 | **Mantén el izquierdo:** Lanzada, sierra donde está el cursor y suelta pétalos que persiguen | **Thornrender** + 12 Chlorophyte Bar |
+| Tras los jefes mecánicos | **Chlorophyte Hemoblade** | 64 | **Mantén el izquierdo:** Lanzada, sierra donde está el cursor y suelta pétalos que persiguen | **Thornrender** + 1 Chlorophyte Saber |
 | Tras los jefes mecánicos | **Soulforged Greatsaber** | 70 | **Izquierdo:** Cortes pesados; cuatro que acierten cargan una celda de alma, 3 como máximo. **Derecho:** Aprieta el gatillo cuando muerde | **Soulforged Sabre** + 8 Refined Prototype Core, o cae de Prototype-02 (siempre) |
-| Tras Plantera | **Crimson Requiem** | 92 | **Izquierdo:** Dos cortes y una campanada; la quinta marca del enemigo estalla. **Mantén el derecho:** Pétalos de sangre siguen tu cursor | **Hallowed Bloodletter** + 1 Broken Hero Sword + 6 Hallowed Bar + 8 Chlorophyte Bar, o cae de Mothron (25%) |
+| Tras Plantera | **Crimson Requiem** | 92 | **Izquierdo:** Dos cortes y una campanada; la quinta marca del enemigo estalla. **Mantén el derecho:** Pétalos de sangre siguen tu cursor | **Hallowed Bloodletter** + 1 Night's Edge + 1 Broken Hero Sword + 8 Chlorophyte Bar, o cae de Mothron (25%) |
 | Tras Golem | **Titan's Gutcleaver** | 84 | **Izquierdo:** Un tajo que rompe el suelo y otro que lanza enemigos al aire. **Derecho:** Salta y cae con la hoja por delante | **Sanguine Cleaver** + 8 Beetle Husk + 8 Chlorophyte Bar |
-| Tras el Moon Lord | **Exsanguinator** | 112 | **Izquierdo:** Cada estocada llena el tanque de sangre. **Derecho:** La inyectas entera: el enemigo revienta por dentro | **Crimson Requiem** + 12 Luminite Bar + 10 Solar Fragment |
+| Tras el Moon Lord | **Exsanguinator** | 112 | **Izquierdo:** Cada estocada llena el tanque de sangre. **Derecho:** La inyectas entera: el enemigo revienta por dentro | **Crimson Requiem** + 1 Solar Eruption + 12 Luminite Bar |
 
 **El tajo a distancia:** casi todas tus espadas lanzan además un **tajo de sangrado** que vuela,
 hace sangrar y carga la gota. Úsalo contra jefes voladores. Antes del Muro hace el 70 % del daño de
@@ -199,6 +199,12 @@ Eternal Bulwark ─────────────────────�
 | **Soul of Steel** | Para cualquier Guerrero. +6% de daño cuerpo a cuerpo, +3% de crítico, +4 de defensa | 12 Iron/Lead Bar + 6 Leather, o lo vende el Eterno |
 | **Chainbound Pauldron** | Para cualquier Guerrero. +6% de daño cuerpo a cuerpo, +5 de defensa. Cuando te golpean, sus cadenas responden: tu siguiente golpe o pulso de escudo en 3 s hace un 50% más de daño | Cae de Prototype-01 (siempre) |
 | **Eternal Bulwark** | La pieza final del Guerrero: sirve a TODAS sus mecánicas a la vez (Combo, Crimson Trail y aura), así que encaja con cualquier subclase | **Soul of Steel** + 1 Avenger Emblem + 12 Luminite Bar |
+| **First Blood Spur** | Para cualquier Guerrero. +4% de crítico cuerpo a cuerpo. El primer golpe a un enemigo con toda su vida hace un 40% más | 1 Shackle + 8 Revenite Bar + 6 Shadow Scale/Tissue Sample |
+| **Headsman's Buckle** | Para cualquier Guerrero. +10% de daño y +4% de crítico cuerpo a cuerpo. El primer golpe a un enemigo entero hace un 40% más; a los que tienen menos de un cuarto de vida, un 20% más | **First Blood Spur** + 1 Warrior Emblem + 8 Wraithite Bar + 8 Soul of Night |
+| **Giantfall Gorget** | Para cualquier Guerrero. +10% de daño y +6% de crítico cuerpo a cuerpo, +6 de defensa. Lo mismo que la Buckle, y cada quinto golpe seguido al mismo enemigo pega dos veces, la segunda por el 35% | **Headsman's Buckle** + 6 Beetle Husk + 8 Nullsteel Bar |
+| **Ironfeather Wings** | Para cualquier Guerrero. Vuelo y caída lenta. Mantén Abajo en el aire para caer en picado: el suelo se rompe donde aterrizas, 45 de daño en 7 casillas | 20 Soul of Flight + 10 Feather + 10 Wraithite Bar |
+| **Meteorfall Wings** | Para cualquier Guerrero. Vuelo y caída lenta. El mismo picado: 95 de daño en 9 casillas | **Ironfeather Wings** + 8 Nullsteel Bar + 8 Ectoplasm |
+| **Fourfold Wings** | Cuatro alas, una de cada Alma. Hacen lo de las cuatro: el picado (170 de daño en 11 casillas), 2 s más de vuelo con maná, quedarte quieto en el aire, +10% de crítico a distancia en el aire y más vuelo por cada hueco de invocación | **Meteorfall Wings** + 8 Refined Prototype Core + 10 Luminite Bar + 20 Soul of Flight |
 
 > Los accesorios del Rastro **no hacen nada antes del Muro**: ahí todavía no tienes la gota.
 

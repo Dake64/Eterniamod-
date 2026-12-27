@@ -42,7 +42,12 @@ module.exports = {
     tech: { who: "Tech Summoner", cls: "Summoner", file: "tech-summoner-guide.md", accent: [100, 215, 205], what: "drone",
         weapons: [...of("Weapons.Summoner", "DroneKit"), "TechWhip", "CircuitLash", "OmegaLash", ...whips], classSet: "Packmaster", sets: ["Salvager", "Exoframe", "Dreadnought"],
         accessories: ["CapacitorBank", "FusionCapacitor", "ReactivePlating", "AssemblyCore", "MachineCovenant"] },
-    // for every subclass of the class: the first one, the prototype's (its form is yours), and the capstone
+    // for every subclass of the class: the first one, the prototype's (its form is yours), and the capstone; then the line of
+    // three that grows with you (D-095) and the wings (D-096)
     any: { Warrior: ["SoulOfSteel", "ChainboundPauldron", "EternalBulwark"], Mage: ["SoulOfEmber", "CrownShard", "EternalGrimoire"],
-        Ranger: ["SoulOfTheHunt", "Chainstring", "EternalSight"], Summoner: ["SoulOfThePack", "Whipclaw", "EternalCrown"] }
+        Ranger: ["SoulOfTheHunt", "Chainstring", "EternalSight"], Summoner: ["SoulOfThePack", "Whipclaw", "EternalCrown"] },
+    line: { Warrior: ["FirstBloodSpur", "HeadsmansBuckle", "GiantfallGorget"], Mage: ["InkwellOfStars", "LeylineLantern", "StarfallAstrolabe"],
+        Ranger: ["FletchersSatchel", "LongshotMonocle", "RicochetCompass"], Summoner: ["ShepherdsBell", "MenagerieRing", "Choirstone"] },
+    wings: { Warrior: ["IronfeatherWings", "MeteorfallWings", "FourfoldWings"], Mage: ["VellumWings", "StarwrittenWings", "FourfoldWings"],
+        Ranger: ["KestrelWings", "WindreaderWings", "FourfoldWings"], Summoner: ["BroodmothWings", "SwarmqueenWings", "FourfoldWings"] }
 };

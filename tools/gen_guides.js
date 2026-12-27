@@ -183,7 +183,7 @@ function creatures(hard) {
             // the wild one, one screen pixel to each art pixel: as large beside the others as in the game
             const s = 0.5; pic = `<img class="px" src="${uri(b)}" style="width:${b.w * s}px;height:${b.h * s}px">`;
         }
-        return `<div class="c${own ? " great" : ""} box">${pic || "<i></i>"}<div><h4>${name} <span class="dmg">${r[5]}</span></h4>${esc(r[1])}<br><small>${esc(r[2])} \u00b7 eats ${esc(r[3])} \u00b7 ${r[4]} slot${r[4] === "2" ? "s" : ""}${r[7] ? " \u00b7 " + esc(r[7]) : ""}</small></div></div>`;
+        return `<div class="c${own ? " great" : ""} box">${pic || "<i></i>"}<div><h4>${name} <span class="dmg">${r[5]}</span></h4>${esc(r[1])}<br><small>${esc(r[2])} \u00b7 eats ${esc(r[3])} \u00b7 ${r[4]} slot${Number(r[4]) > 1 ? "s" : ""}${r[7] ? " \u00b7 " + esc(r[7]) : ""}</small></div></div>`;
     });
     return `<h3>${hard ? "THE CREATURES ONLY A BEAST TAMER CAN TAME" : "THE CREATURES ANY SUMMONER CAN TAME"}</h3><div class="creatures">${list.join("")}</div>`;
 }
@@ -220,6 +220,8 @@ function accessories(id) {
     const tiers = [...new Set(fam.map(tier))].sort((a, b) => a - b);
     let h = `<h3>YOUR FAMILY: THEY FUSE UNTIL THE WHOLE FAMILY FITS IN ONE SLOT</h3>${tiers.map(t => { const l = fam.filter(k => tier(k) === t); return `<div class="grid">${l.map(k => one(k, l.length === 1)).join("")}</div>` + (t && t !== tiers[tiers.length - 1] ? '<div class="down"></div>' : '<div style="height:9px"></div>'); }).join("")}`;
     h += `<h3>FOR ANY ${u.cls.toUpperCase()}</h3><div class="grid">${U.any[u.cls].map((k, i) => one(k, i === 2)).join("")}</div>`;
+    h += `<h3>FOR ANY ${u.cls.toUpperCase()}: ONE THAT GROWS WITH YOU, EACH MADE FROM THE ONE BEFORE</h3><div class="grid">${U.line[u.cls].map(k => one(k, true)).join("")}</div>`;
+    h += `<h3>THE WINGS OF A ${u.cls.toUpperCase()}</h3><div class="grid">${U.wings[u.cls].map((k, i) => one(k, i === 2)).join("")}</div>`;
     return page(card, `${card.title}: ALL THE ACCESSORIES`, "What each one does, and what it is made from", h);
 }
 

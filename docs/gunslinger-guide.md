@@ -168,20 +168,20 @@ una tiene su **firma**:
 | Cuándo | Arma | Daño | Qué hace | Cómo se consigue |
 |---|---|---|---|---|
 | Desde el principio | **Rattler SMG** | 5 | **Izquierdo:** Supresión: una bala de cada cinco envenena. **Derecho:** La víbora ataca y se queda en su enemigo | 14 Iron/Lead Bar + 10 Gel |
-| Desde el principio | **Twin Derringer** | 7 | **Izquierdo:** Pistolas: el arma izquierda. Altérnalas para acelerar. **Derecho:** El arma derecha | **Scrap Pistol** + 6 Silver/Tungsten Bar |
+| Desde el principio | **Twin Derringer** | 7 | **Izquierdo:** Pistolas: el arma izquierda. Altérnalas para acelerar. **Derecho:** El arma derecha | **Scrap Pistol** + 1 Flintlock Pistol + 6 Silver/Tungsten Bar |
 | Desde el principio | **Scrap Pistol** | 9 | **Izquierdo:** Pistola: 8 balas; vacía, la lanzas y estalla. **Derecho:** Lánzala ya | 8 Iron/Lead Bar + 5 Wood |
-| Bioma maligno, jungla e Inframundo | **Chatterbox** | 9 | **Izquierdo:** Escopeta: a quien está pegado a la boca lo muerde. **Derecho:** Los dos cañones: 8 perdigones | 12 Gold/Platinum Bar + 1 Illegal Gun Parts |
-| Bioma maligno, jungla e Inframundo | **Hellfire Repeater** | 58 | **Izquierdo:** Rifle: fuego en cada bala. **Derecho:** Tira de la palanca: un anillo de fuego y un tiro más fuerte | 14 Hellstone Bar |
-| Inicio del hardmode | **Autoloader** | 12 | **Izquierdo:** Escopeta: 5 perdigones, 7 en el aire. **Derecho:** El disparo te lanza al lado contrario, dos veces | **Chatterbox** + 10 Adamantite/Titanium Bar + 8 Soul of Light |
+| Bioma maligno, jungla e Inframundo | **Chatterbox** | 9 | **Izquierdo:** Escopeta: a quien está pegado a la boca lo muerde. **Derecho:** Los dos cañones: 8 perdigones | 1 Boomstick + 8 Gold/Platinum Bar + 1 Illegal Gun Parts |
+| Bioma maligno, jungla e Inframundo | **Hellfire Repeater** | 58 | **Izquierdo:** Rifle: fuego en cada bala. **Derecho:** Tira de la palanca: un anillo de fuego y un tiro más fuerte | 1 Musket/The Undertaker + 10 Hellstone Bar |
+| Inicio del hardmode | **Autoloader** | 12 | **Izquierdo:** Escopeta: 5 perdigones, 7 en el aire. **Derecho:** El disparo te lanza al lado contrario, dos veces | **Chatterbox** + 1 Shotgun + 6 Adamantite/Titanium Bar + 8 Soul of Light |
 | Inicio del hardmode | **Training Pistol** | 38 | **Izquierdo:** Pistola. **Derecho:** Duelo: cuando el reloj hace clic, DESENFUNDA al 600% | Tu regalo al despertar (el Eterno también vende uno) |
-| Inicio del hardmode | **Mythril Ripper** | 66 | **Izquierdo:** Revólver: los puntos débiles se ven un 30% más grandes. **Derecho:** Dispara todas las balas de golpe | **Twin Derringer** + 10 Mythril/Orichalcum Bar + 6 Soul of Light |
-| Tras los jefes mecánicos | **Twin Vortex SMG** | 13 | **Izquierdo:** Supresión: dos armas, y una te cubre la espalda. **Derecho:** Gun kata: en todas direcciones a la vez | **Rattler SMG** + 8 Hallowed Bar + 8 Soul of Sight |
+| Inicio del hardmode | **Mythril Ripper** | 66 | **Izquierdo:** Revólver: los puntos débiles se ven un 30% más grandes. **Derecho:** Dispara todas las balas de golpe | **Twin Derringer** + 1 Phoenix Blaster + 6 Mythril/Orichalcum Bar + 6 Soul of Light |
+| Tras los jefes mecánicos | **Twin Vortex SMG** | 13 | **Izquierdo:** Supresión: dos armas, y una te cubre la espalda. **Derecho:** Gun kata: en todas direcciones a la vez | **Rattler SMG** + 1 Minishark + 8 Hallowed Bar + 8 Soul of Sight |
 | Tras los jefes mecánicos | **Suppressor** | 56 | Pistola: deja de disparar y te desvaneces; el tiro desde la sombra pega 500% | **Mythril Ripper** + 8 Hallowed Bar + 8 Soul of Night |
 | Tras los jefes mecánicos | **Frost Sweeper** | 18 | **Izquierdo:** Escopeta: seis perdigones de escarcha. **Derecho:** Un muro de hielo; dispárale y sale volando | **Autoloader** + 8 Hallowed Bar + 8 Soul of Might + 30 Ice Block |
 | Tras los jefes mecánicos | **Chlorophyte Autogun** | 86 | **Izquierdo:** Rifle: los puntos débiles sueltan esporas. **Derecho:** Planta una flor que dispara contigo | **Hellfire Repeater** + 12 Chlorophyte Bar |
 | Tras Plantera | **Spectral Shredder** | 145 | **Izquierdo:** Rifle: las balas atraviesan muros. **Derecho:** Deja tu fantasma; otra vez y cambias de sitio con él | **Chlorophyte Autogun** + 10 Spectre Bar |
 | Tras Golem | **Storm Minigun** | 25 | **Izquierdo:** Supresión: se junta una tormenta sobre ti; completa, suéltala al 1400%. **Derecho:** Gira los cañones | Cae de Martian Saucer (25%) |
-| Tras Golem | **Vortex Ripper** | 180 | **Izquierdo:** Rifle: balas muy rápidas. **Derecho:** Estasis: hasta 9 se paran en el aire y luego salen todas | **Spectral Shredder** + 14 Vortex Fragment |
+| Tras Golem | **Vortex Ripper** | 180 | **Izquierdo:** Rifle: balas muy rápidas. **Derecho:** Estasis: hasta 9 se paran en el aire y luego salen todas | **Spectral Shredder** + 1 Vortex Beater |
 | Tras el Moon Lord | **Singularity Barrage** | 43 | **Izquierdo:** Supresión: se abren cañones detrás de ti, 5 como máximo. **Derecho:** Se derrumban en el cursor | **Twin Vortex SMG** + 14 Luminite Bar + 12 Vortex Fragment |
 
 Las de vanilla también sirven (Handgun, Venus Magnum y Sniper Rifle son pistolas y rifles de lujo
@@ -227,6 +227,12 @@ Eternal Sight ──────────────────────
 | **Soul of the Hunt** | Para cualquier Ranger. +6% de daño a distancia, +3% de crítico, +5% de velocidad al moverte | 8 Leather + 12 Feather + 8 Iron/Lead Bar, o lo vende el Eterno |
 | **Chainstring** | Para cualquier Ranger. +6% de daño y +4% de crítico a distancia. Cuando te golpean, se tensa: tu siguiente disparo en 3 s hace un 50% más de daño, y una flecha o bala atraviesa a todos los enemigos | Cae de Prototype-01 (siempre) |
 | **Eternal Sight** | La pieza final del Ranger. +14% de daño y +8% de crítico a distancia. Energy Gunner: tus disparos de energía calientan un 15% menos y la Descarga paga un 10% más. Archer: la Concentración sube un 30% más rápido y los Disparos Perfectos pegan un 15% más. Gunslinger: tus balas ven los puntos débiles un 15% más grandes y cada verbo dura un 10% más | **Soul of the Hunt** + 1 Avenger Emblem + 12 Luminite Bar |
+| **Fletcher's Satchel** | Para cualquier Ranger. +4% de crítico a distancia. 15% de no gastar munición. Cada octavo disparo hace un 40% más | 8 Leather + 6 Feather + 6 Revenite Bar |
+| **Longshot Monocle** | Para cualquier Ranger. +8% de daño y +4% de crítico a distancia. Lo mismo que la Satchel, y +1% de daño por cada 5 casillas que te separan del enemigo, hasta un 12% | **Fletcher's Satchel** + 1 Ranger Emblem + 4 Lens + 8 Soul of Light |
+| **Ricochet Compass** | Para cualquier Ranger. +10% de daño y +8% de crítico a distancia. Lo mismo que el Monocle, y un disparo que mata salta al enemigo más cercano (hasta 20 casillas) con el 75% de su daño | **Longshot Monocle** + 6 Beetle Husk + 8 Shroomite Bar |
+| **Kestrel Wings** | Para cualquier Ranger. Vuelo y caída lenta. Mantén Abajo mientras vuelas para quedarte quieto en el aire. +6% de crítico a distancia en el aire | 20 Soul of Flight + 15 Feather + 10 Soul of Light |
+| **Windreader Wings** | Para cualquier Ranger. Vuelo y caída lenta. Mantén Abajo mientras vuelas para quedarte quieto en el aire. +10% de crítico a distancia en el aire | **Kestrel Wings** + 8 Shroomite Bar + 8 Ectoplasm |
+| **Fourfold Wings** | Cuatro alas, una de cada Alma. Hacen lo de las cuatro: el picado (170 de daño en 11 casillas), 2 s más de vuelo con maná, quedarte quieto en el aire, +10% de crítico a distancia en el aire y más vuelo por cada hueco de invocación | **Meteorfall Wings** + 8 Refined Prototype Core + 10 Luminite Bar + 20 Soul of Flight |
 
 ## 12. 🔁 El bucle de combate
 

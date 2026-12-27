@@ -141,6 +141,11 @@ entra: va a `PENDIENTES_Y_RIESGOS.md` como duda.
   proyectil y el enemigo juntos, se lo salta a ciertas distancias. Se arregla en `Colliding` con la línea recorrida (`GunRound`).
 - **`TextureAssets.MagicPixel` mide 1x1000, no 1x1** (2026-12-26, medido con `tools/xnbdump`): al pintarla en una posición con escala hay
   que darle el trozo `new Rectangle(0, 0, 1, 1)`; dentro de un rectángulo de destino da igual. Lo vigila `MagicPixelSourceSmokeTest`.
+- **Alas de un mod que se quedan quietas en el aire (2026-12-27, leído en `Player.Update` y `WingMovement`):** el `hover` de `WingStats` solo cambia
+  la velocidad de lado. Frenar la subida (x0,9, y a cero entre -2 y 1) lo hace el juego solo para sus alas 22, 28, 30, 31, 33, 35, 37 y 45, por
+  número. En un mod se hace en `ModPlayer.PreUpdateMovement` (`ClassWingPlayer`).
+- **La hoja de unas alas puestas:** 4 poses en vertical, alto total 248; el ancho es libre, porque el juego las centra 9 px detrás del jugador.
+- **Saber a qué velocidad aterrizas:** el último tick de la caída lo recorta el suelo; hay que mirar los dos últimos.
 - **Usar un arma en el motor real sin abrir el juego:** `tools/engine-bench.ps1` (la cabecera explica los casos).
 
 ## Workshop

@@ -8,11 +8,40 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P1 · Doce accesorios, nueve alas y armas de Terraria en las recetas (D-094 a D-096), sin mirar en el juego (2026-12-27).** Mirar:
+  - las alas puestas, de pie, volando, planeando y mirando a los dos lados, con y sin armadura; la luz de Meteorfall, Starwritten y Windreader;
+  - Guerrero: en el aire, Abajo sin Saltar: cae rápido y al aterrizar rompe el suelo. Ranger: Saltar y Abajo a la vez: se queda quieto. Mago:
+    sigue con Saltar cuando se acaba el vuelo: baja el maná. Invocador: con más invocaciones vuela más;
+  - que el picado no estorbe a quien usa Abajo para atravesar plataformas (solo empieza si ya está cayendo);
+  - los accesorios: el brillo al matar (Inkwell), el anillo azul al quedarse quieto (Lantern), la estrella (Astrolabe), el salto (Compass), el
+    aro rosa (Bell, Choirstone). Si suenan demasiado, se bajan en `ClassLinePlayer`;
+  - en la guía de fabricación, que las 59 armas pidan la de Terraria con su nombre. Falta en dos jugadores.
+- **P2 · Cuánto vale una línea de clase frente a la familia de la subclase.** Medidas solas, no juntas con el equipo entero. La
+  más fuerte es el Astrolabe (+34 % si el Mago está quieto): la primera a bajar si se nota. Si alguien deja su
+  familia por la línea, bajar la línea.
+- **P1 · Tus invocaciones rinden lo que podrías domar (D-093), sin mirar en el juego (2026-12-27).** Mirar:
+  - de noche, con invocaciones y sin látigo: el primer Demon Eye cae y se queda ahí 30 s; los demás mueren. Domado uno, sin comida mueren todos;
+  - con su comida en la bolsa caen todos: que no estorbe al cazar. Si molesta, se deja caer solo a la primera de cada especie;
+  - una rendida no despista a las invocaciones, que siguen con otra cosa. Un Invocador que no quiera domar pierde poco: una criatura por especie;
+  - en dos jugadores (nunca probado): cae para quien la hirió con sus invocaciones, y las del otro tampoco la tocan en el suelo.
+- **P1 · Las invocaciones con vida propia (D-092), sin mirar en el juego (2026-12-27).** Mirar:
+  - quédate parado un segundo, con pocas y con muchas, de varias clases: se reparten, no paran quietas todas a la vez y no se ponen encima;
+  - acércate a una (se aparta), aléjate (vuelven a la fila), ponte en una casa, en una cueva baja y en una plataforma;
+  - si te distraen o van demasiado lejos o deprisa, se baja por clase en su `SummonHabit` (`Far`, `Pace`, `Least`/`Most`);
+  - en una cueva baja no tienen por dónde cruzar y se quedan todas a un lado, algo juntas. Falta en dos jugadores: cada pantalla las mueve por
+    su cuenta y puede haber pequeñas diferencias de sitio hasta que pelean.
+- **P1 · Las invocaciones te siguen y ocupan según su tamaño (D-091), sin mirar en el juego (2026-12-27).** Mirar:
+  - con 3 y con 10 invocaciones: andar, correr, parar, girarte, saltar, subir una cuesta y un túnel estrecho. Van detrás de ti, se juntan al
+    parar y no se ponen encima; al darte la vuelta las cruzas un momento;
+  - cada bastón, kit y criatura dice cuántos huecos ocupa, y ARMY sube eso. Con 6 huecos: 3 Omega, o 2 Hydras;
+  - que una invocación grande no se sienta floja por ser menos: por hueco pega lo mismo;
+  - la líder en PRIMAL FORM (x1,8) se nota. Falta en dos jugadores: las filas de los dos no se mezclan.
 - **P1 · Las cinco bestias grandes (D-090), sin mirar en el juego (2026-12-26).** Vistas en imágenes y probadas en el motor. Mirar, en
   hardmode: que el aviso se vea con tiempo de apartarse; que la Mantícora y la Hidra no se atasquen en terreno real (cuevas de la jungla,
   dunas); que la domada pequeña se lea y no estorbe; que la PRIMAL FORM, ahora del tamaño salvaje, no tape la pantalla (la Hidra y el Dragón,
   y la manada entera tras Moon Lord). Falta en dos jugadores: los actos van en `NPC.ai`, y cada pantalla mueve y dibuja.
-- **P2 · "Pocas y grandes" (parte de la propuesta de las bestias, falta el sí del dueño).** Simulado: Griffin, Manticore y Phoenix a 2 huecos con
+- **P2 · "Pocas y grandes" (parte de la propuesta de las bestias). RESUELTO (2026-12-27):** el dueño lo pidió; hecho en D-091, con la forma a
+  x1,8 y x1,4. Lo que se había simulado: Griffin, Manticore y Phoenix a 2 huecos con
   el doble de daño, Hydra y Star Dragon a 3 con vez y media. Como la PRIMAL FORM transforma por número, la Q valdría más tras Plantera (de +51 %
   a +72 %, bajando además la forma a x1,7 y x1,6). Sin tocar hasta que lo decida.
 - **P3 · `gen_poster.ps1` dibuja mal los accesorios animados** (sale la tira entera de cuadros). El póster de la 0.12 ya sale de
@@ -41,7 +70,7 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
     la gota se llena de maná y late al desbordar. Cursed Mage: el frasco sube, avisa del colapso en rojo y el tubo de al lado es la energía;
   - con dos jugadores: cada uno ve la apertura del otro, y los efectos de pantalla solo en la suya.
 - **P2 · Las guías hablan de "la barra sobre tu cabeza".** Las once de D-086, en español y en inglés. Se cambian con la versión que lo lleve.
-- **P1 · El campamento de las invocaciones, sin mirar en el juego (2026-12-26).** Ya no se ponen encima: esperan a los dos lados, a 48 píxeles
+- **P1 · El campamento de las invocaciones. REEMPLAZADO (2026-12-27)** por la fila que te sigue (D-091). Era: ya no se ponen encima: esperan a los dos lados, a 48 píxeles
   de aire o más. Medido en el motor (`engine-bench`, modos `rest`, `restturn` y `resthill`), no visto. Mirar: 3 y 10 invocaciones quietas, andar,
   girarse, un túnel estrecho (ahí atraviesan la pared, como antes) y las bestias domadas. Las de la Necromancer (sin terminar) siguen igual.
 - **P1 · La cortina bajo los látigos, arreglada y sin mirar (2026-12-26).** El dueño la vio jugando la 0.12: una franja marrón enorme colgaba
@@ -932,7 +961,7 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   ahora piden ectoplasma. Las parejas de tras Moon Lord (1,2 x Raven; el Kaleidoscope para el
   látigo) son provisionales, como las del Advanced Summoner.
 - **P1 · La simulación del Beast Tamer (paso 9), sin jugar** (2026-12-09). Mirar: que la líder sola
-  en su forma (x2,5) se note sin romper el inicio de hardmode; que la manada entera tras Moon Lord no
+  en su forma (x1,8 desde D-091) se note sin romper el inicio de hardmode; que la manada entera tras Moon Lord no
   barra a los jefes; que la WILD HUNT se repita una vez y no más ("THE HUNT GOES ON!" una sola vez
   seguida); cuánto aguantan las criaturas contra un jefe (1 s sin recibir golpes tras cada uno) y si
   el látigo de domador alcanza en Expert. La simulación SUPONE cuántos tiros de un abanico dan a un
@@ -1188,6 +1217,8 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 - ~~¿La corrección de las invocaciones va en la 0.11.2?~~ **NO: todo sale como 0.12 (2026-12-26)**, y la 0.11.2 ya no hace falta. La 0.11.2 preparada solo trae el icono del Eterno, y en la versión
   pública el Beast Tamer, el Advanced Summoner y el Tech Summoner no tienen invocaciones. Son 5 archivos y unas 10 líneas; ya
   probado en una copia. Recomendado: sí, antes de subirla.
+- **¿Le gusta el Prototype-02 completo? (2026-12-27.)** Boceto enviado: ocho brazos, un par por clase. Con su sí se hace en el juego (hojas,
+  aparejo, una partitura con los ataques de las cuatro formas, fase 3).
 - **¿Qué pasa con la rareza del arma que se gasta? (2026-12-26.)** Cada arma nueva saca la suya al azar, así que una Legendary gastada
   en la siguiente se pierde. Opciones: dejarlo así; o que la nueva herede la de la vieja con un escalón menos.
 - ~~¿Le entramos al **Energy Gunner** como siguiente subclase?~~ **SÍ (2026-12-05):** D-051.

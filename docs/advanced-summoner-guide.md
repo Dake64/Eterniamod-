@@ -23,8 +23,8 @@ también. Tu identidad es: **llenar el ejército → marcar al enemigo → ASCEN
   pegan **un 20 % más** y cada golpe lanza un **ECO** a otro enemigo. Luego la Q **descansa**.
 - **Tres niveles** (§6): la Ascensión; tras Plantera el eco **salta a dos enemigos**; tras Moon Lord
   pega más, el eco lleva el doble y al terminar **cada invocación estalla** contra un enemigo.
-- **La legión** (§10): siete bastones propios. Cada criatura ocupa **medio hueco** y tiene su
-  **firma**; los bastones fuertes **se funden** de los que ya tienes.
+- **La legión** (§10): siete bastones propios. Las criaturas pequeñas ocupan **medio hueco** y las
+  demás **uno**, y cada una tiene su **firma**; los bastones fuertes **se funden** de los que ya tienes.
 - Al promover ganas **+1 hueco de invocación** y **+10 % de velocidad de látigo**; tu rama del
   árbol te da **4 huecos más** (solo a ti).
 - Lo verás todo: sobre tu cabeza, **la barra COMMAND** con su porcentaje (y **x2** cuando golpean
@@ -175,6 +175,12 @@ Eternal Crown ──────────────────────
 | **Soul of the Pack** | Para cualquier Invocador. +6% de daño de invocación, +1 invocación | 8 Leather + 20 Bone + 2 Vine, o lo vende el Eterno |
 | **Whipclaw** | Para cualquier Invocador. +6% de daño de invocación. Cuando te golpean, espolea a tu manada: durante 3 s tus invocaciones, centinelas y látigos hacen un 50% más de daño | Cae de Prototype-01 (siempre) |
 | **Eternal Crown** | La pieza final del Invocador: +14% de daño de invocación y +2 invocaciones. Beast Tamer: la Ferocidad sube un 30% más rápido y la PRIMAL FORM pega un 12% más. Tech Summoner: la chatarra llena la barra un 30% más rápido y las placas del traje son un 10% más gruesas. Advanced Summoner: el Mando sube un 30% más rápido y los ecos de la Ascensión llevan un 5% más del golpe | **Soul of the Pack** + 1 Avenger Emblem + 12 Luminite Bar |
+| **Shepherd's Bell** | Para cualquier Invocador. +5% de daño de invocación. Un enemigo tocado por tu látigo recibe un 5% más de tus invocaciones durante 4 s | 6 Gold/Platinum Bar + 4 Leather + 6 Revenite Bar |
+| **Menagerie Ring** | Para cualquier Invocador. +8% de daño de invocación. Lo mismo que la Bell, y +2% por cada clase distinta de invocación que tengas fuera, hasta un 8% | **Shepherd's Bell** + 1 Summoner Emblem + 10 Spider Fang + 8 Soul of Light |
+| **Choirstone** | Para cualquier Invocador. +10% de daño de invocación. Lo mismo que el Ring, y cada 25 golpes de tus invocaciones suenan a la vez: el 6% de lo que hicieron, a todo enemigo a 10 casillas del último | **Menagerie Ring** + 6 Beetle Husk + 8 Ectoplasm |
+| **Broodmoth Wings** | Para cualquier Invocador. Vuelo y caída lenta. Tu ejército te lleva: cada hueco de invocación usado es más vuelo, hasta 0,75 s | 20 Soul of Flight + 12 Spider Fang + 10 Soul of Night |
+| **Swarmqueen Wings** | Para cualquier Invocador. Vuelo y caída lenta. Tu ejército te lleva: cada hueco de invocación usado es más vuelo, hasta 1,25 s | **Broodmoth Wings** + 12 Bee Wax + 8 Ectoplasm |
+| **Fourfold Wings** | Cuatro alas, una de cada Alma. Hacen lo de las cuatro: el picado (170 de daño en 11 casillas), 2 s más de vuelo con maná, quedarte quieto en el aire, +10% de crítico a distancia en el aire y más vuelo por cada hueco de invocación | **Meteorfall Wings** + 8 Refined Prototype Core + 10 Luminite Bar + 20 Soul of Flight |
 
 > El Legion Standard y el Herald's Horn se pueden llevar a la vez (dos huecos); el Warlord's Banner
 > los junta en uno. El Herald's Horn se llamaba Overclock Governor: si lo tenías, lo conservas con
@@ -186,10 +192,10 @@ Eternal Crown ──────────────────────
 
 ## 10. Armas por etapa — la legión
 
-**Los bastones.** Cada criatura ocupa **medio hueco** (dos por hueco) y **pega más cuantas más haya
-vivas**: un **5 % por cada otra**, hasta **+30 %** (siete criaturas). Desde la 0.12 **cada una pelea
+**Los bastones.** El Wisp y el Spirit Soldier ocupan **medio hueco** (dos por hueco); las demás,
+que son de tu tamaño, **uno**. Todas **pegan más cuantas más haya vivas**: un **5 % por cada otra**, hasta **+30 %** (siete criaturas). Desde la 0.12 **cada una pelea
 a su manera**: los wisps llegan de todos lados, los soldados hacen un muro, el golem sujeta, el
-centinela tiende hilos. Por hueco, cada bastón pega entre **0,90× y 0,95×** la invocación de vanilla
+centinela tiende hilos. Sin enemigos cerca **te siguen** en fila, detrás de ti; si te paras, **cada una hace su vida** a tu alrededor. Por hueco, cada bastón pega entre **0,86× y 0,93×** la invocación de vanilla
 de su etapa (con la sinergia al máximo). Los fuertes **se funden** de los que ya tienes, que se
 gastan.
 
@@ -204,20 +210,20 @@ marcado y la barra se llena el doble sobre él.
 | Desde el principio | **Wisp Lantern** | 5 · 10 de maná | **Izquierdo:** WISP: un enjambre que muerde por todos lados. **Derecho:** Una gran llama lanzada al cursor | 12 Wood + 6 Torch |
 | Desde el principio | **Training Whip** | 8 | Solo la punta restalla: 160% ahí | 10 Wood |
 | Desde el principio | **Leather Lash** | 15 | **Izquierdo:** Marca enemigos y debilita a las bestias por domar. **Derecho:** El lazo: arrastra a un enemigo pequeño hasta tus pies | **Training Whip** + 6 Leather + 6 Iron/Lead Bar |
-| Bioma maligno, jungla e Inframundo | **Thorn Lash** | 23 | **Izquierdo:** Veneno; las púas que fallan echan raíz. **Derecho:** Una ráfaga de 5 púas venenosas | 8 Stinger + 4 Vine + 6 Jungle Spores |
+| Bioma maligno, jungla e Inframundo | **Thorn Lash** | 23 | **Izquierdo:** Veneno; las púas que fallan echan raíz. **Derecho:** Una ráfaga de 5 púas venenosas | 1 Snapthorn + 4 Vine |
 | Bioma maligno, jungla e Inframundo | **Revenite Lash** | 16 | Una cuerda a tu criatura más cercana, que vuela contra el enemigo | 13 Revenite Bar |
 | Bioma maligno, jungla e Inframundo | **Bloodfang Whip** | 25 | Muerde al ir y desgarra al volver; los marcados sangran | **Leather Lash** + 8 Demonite/Crimtane Bar + 6 Shadow Scale/Tissue Sample |
 | Bioma maligno, jungla e Inframundo | **Molten Lash** | 40 | **Izquierdo:** Prende a los marcados. **Mantén el izquierdo:** Un anillo de fuego que crece; suelta y azota | **Leather Lash** + 10 Hellstone Bar |
 | Tras Skeletron | **Spirit Banner** | 10 · 10 de maná | SOLDIER: un muro de escudos que para disparos | **Wisp Lantern** + 15 Bone |
-| Tras Skeletron | **Construct Core** | 14 · 12 de maná | CONSTRUCT: sube sobre el enemigo y le cae encima | **Spirit Banner** + **Wisp Lantern** + 10 Hellstone Bar |
-| Inicio del hardmode | **Fusion Matrix** | 26 · 12 de maná | GOLEM: sujeta al enemigo y aprieta, sin contar su armadura | **Construct Core** + **Spirit Banner** + 10 Mythril/Orichalcum Bar + 6 Soul of Light |
+| Tras Skeletron | **Construct Core** | 27 · 12 de maná | CONSTRUCT: sube sobre el enemigo y le cae encima | **Spirit Banner** + **Wisp Lantern** + 1 Imp Staff |
 | Inicio del hardmode | **Fusion Whip** | 26 | Dos invocaciones golpean juntas un momento | Tu regalo al despertar |
 | Inicio del hardmode | **Fusion Lash** | 38 | **Izquierdo:** Cada latigazo junta un alma, hasta 5. **Derecho:** Deja caer la bola de almas | **Molten Lash** + 6 Mythril/Orichalcum Bar + 6 Soul of Light |
-| Tras los jefes mecánicos | **Sentinel Beacon** | 28 · 14 de maná | SENTINEL: un anillo de hilos que electrocuta lo que queda dentro | **Fusion Matrix** + **Construct Core** + 12 Hallowed Bar + 8 Soul of Sight |
+| Inicio del hardmode | **Fusion Matrix** | 48 · 12 de maná | GOLEM: sujeta al enemigo y aprieta, sin contar su armadura | **Construct Core** + **Spirit Banner** + 1 Spider Staff + 6 Mythril/Orichalcum Bar + 6 Soul of Light |
+| Tras los jefes mecánicos | **Sentinel Beacon** | 53 · 14 de maná | SENTINEL: un anillo de hilos que electrocuta lo que queda dentro | **Fusion Matrix** + **Construct Core** + 1 Optic Staff |
 | Tras los jefes mecánicos | **Nullsteel Lash** | 40 | Su punta sale detrás del enemigo, hasta a 24 casillas, a través de los muros | **Revenite Lash** + 10 Nullsteel Bar |
-| Tras Plantera | **Phantom Reliquary** | 60 · 14 de maná | **Izquierdo:** LANCER: dos filas que se cruzan en el enemigo. **Derecho:** Marca a uno: cargan todos al 200% | **Sentinel Beacon** + **Fusion Matrix** + 10 Spectre Bar |
-| Tras el Moon Lord | **Singularity Core** | 72 · 16 de maná | WRAITH: sale de la propia sombra del enemigo | **Phantom Reliquary** + **Sentinel Beacon** + 12 Luminite Bar + 8 Nebula Fragment |
+| Tras Plantera | **Phantom Reliquary** | 114 · 14 de maná | **Izquierdo:** LANCER: dos filas que se cruzan en el enemigo. **Derecho:** Marca a uno: cargan todos al 200% | **Sentinel Beacon** + **Fusion Matrix** + 10 Spectre Bar |
 | Tras el Moon Lord | **Legion Lash** | 100 | Un jinete fantasma con cada latigazo; cada 4.º, una fila de 5 | **Fusion Lash** + 10 Luminite Bar + 6 Nebula Fragment |
+| Tras el Moon Lord | **Singularity Core** | 138 · 16 de maná | WRAITH: sale de la propia sombra del enemigo | **Phantom Reliquary** + **Sentinel Beacon** + 1 Stardust Cell Staff + 12 Luminite Bar |
 
 **Las invocaciones de vanilla también sirven:** la barra se llena con sus golpes y la Ascensión
 las hace brillar, pegar más y lanzar ecos. Mezcla lo que quieras: lo que cuenta es tener **todos
@@ -264,8 +270,8 @@ cada enemigo que matas.
 | **Queen Bee** | Wisp Lantern (5), Bloodfang Whip (25) | Revenite (22) | Soul of the Pack, Feral Claws (your whip) | Pelea a cielo abierto: limpia su colmena antes de despertarla |
 | **Skeletron** | Wisp Lantern (5), Molten Lash (40) | Packmaster's (14) | Soul of the Pack, Pygmy Necklace (Witch Doctor) | Marca una mano, luego la otra, luego la cabeza. Acaba antes del amanecer |
 | **Deerclops** | Spirit Banner (10), Molten Lash (40) | Packmaster's (14) | Commander's Sigil, Soul of the Pack, Pygmy Necklace, Bewitching Table | No corras lejos: lejos de todos no se le puede hacer daño |
-| **Prototype-01** | Construct Core (14), Molten Lash (40) | Packmaster's (14) | Commander's Sigil, Soul of the Pack, Pygmy Necklace, Lightning Boots | Copia TU clase. Sus ataques van en orden y luego descansa con el núcleo al aire: azótalo ahí |
-| **Wall of Flesh** | Construct Core (14), Molten Lash (40) | Packmaster's (14) | Commander's Sigil, Whipclaw, Summoning Potion, Bewitching Table | Un puente largo por el Inframundo; no le quites el látigo a la boca |
+| **Prototype-01** | Construct Core (27), Molten Lash (40) | Packmaster's (14) | Commander's Sigil, Soul of the Pack, Pygmy Necklace, Lightning Boots | Copia TU clase. Sus ataques van en orden y luego descansa con el núcleo al aire: azótalo ahí |
+| **Wall of Flesh** | Construct Core (27), Molten Lash (40) | Packmaster's (14) | Commander's Sigil, Whipclaw, Summoning Potion, Bewitching Table | Un puente largo por el Inframundo; no le quites el látigo a la boca |
 
 **Cómo llamar a Prototype-01:** con el **Corrupted Soul Core**. Lo vende el Eterno por 3 de oro en
 cuanto llevas un Alma de clase, o se fabrica en un yunque (2 Ancient Battery + 6 Energy Crystal + 10
@@ -288,17 +294,17 @@ ti, **Whipclaw**) y el **Prototype Learning Module**, que da **+5 % de experienc
 
 | Jefe | Armas | Armadura | Accesorios | Cómo |
 |---|---|---|---|---|
-| **Queen Slime** | Fusion Matrix (26), Fusion Whip (26) | Herald (22) | Commander's Sigil, Wings, Summoner Emblem | Márcala a ella, no a sus slimes. A media vida vuela |
-| **The Twins** | Fusion Matrix (26), Fusion Lash (38) | Herald (22) | Commander's Sigil, Wings, Summoner Emblem | Marca a uno hasta que caiga, luego al otro |
-| **The Destroyer** | Sentinel Beacon (28), Fusion Lash (38) | Herald (22) | Commander's Sigil, Wings, Pygmy Necklace | Marca cualquier segmento y quédate arriba. Sus sondas sueltan corazones |
-| **Skeletron Prime** | Sentinel Beacon (28), Fusion Lash (38) | Herald (22) | Commander's Sigil, Wings, Summoner Emblem | Marca la cabeza, no los brazos. Solo de noche |
-| **Prototype-02** | Sentinel Beacon (28), Nullsteel Lash (40) | Legion (34) | Commander's Sigil, Avenger Emblem | Se despierta con el Awakened Soul Core, cuando han caído los 3 jefes mecánicos |
-| **Plantera** | Sentinel Beacon (28), Nullsteel Lash (40) | Legion (34) | Commander's Sigil, Avenger Emblem, Charm of Myths | Cava una arena ancha en la jungla subterránea antes de romper el bulbo |
-| **Golem** | Phantom Reliquary (60), Nullsteel Lash (40) | Legion (34) | Warlord's Banner, Hercules Beetle, Pygmy Necklace | Casi no se mueve: tu manada trabaja y tú saltas sus puños |
-| **Duke Fishron / Empress of Light** | Phantom Reliquary (60), Nullsteel Lash (40) | Ascendant (37) | Warlord's Banner, Pygmy Necklace, Master Ninja Gear | Duque: en la playa, corre en círculos. Emperatriz: solo de noche |
-| **Lunatic Cultist + Pillars** | Phantom Reliquary (60), Nullsteel Lash (40) | Ascendant (37) | Warlord's Banner, Pygmy Necklace, Celestial Shell | Nunca marques a sus copias. Luego los 4 Pilares: mata a sus ejércitos para bajar los escudos |
-| **Moon Lord** | Phantom Reliquary (60), Nullsteel Lash (40) | Ascendant (37) | Warlord's Banner, Pygmy Necklace, Ankh Shield | Marca cada ojo mientras está abierto: las manos, la cabeza y luego el núcleo |
-| **After the Moon Lord** | Singularity Core (72), Legion Lash (100) | Ascendant (37) | Eternal Crown, Covenant of the Host | La Luminite y los fragmentos de los Pilares hacen tus últimas piezas |
+| **Queen Slime** | Fusion Matrix (48), Fusion Whip (26) | Herald (22) | Commander's Sigil, Wings, Summoner Emblem | Márcala a ella, no a sus slimes. A media vida vuela |
+| **The Twins** | Fusion Matrix (48), Fusion Lash (38) | Herald (22) | Commander's Sigil, Wings, Summoner Emblem | Marca a uno hasta que caiga, luego al otro |
+| **The Destroyer** | Sentinel Beacon (53), Fusion Lash (38) | Herald (22) | Commander's Sigil, Wings, Pygmy Necklace | Marca cualquier segmento y quédate arriba. Sus sondas sueltan corazones |
+| **Skeletron Prime** | Sentinel Beacon (53), Fusion Lash (38) | Herald (22) | Commander's Sigil, Wings, Summoner Emblem | Marca la cabeza, no los brazos. Solo de noche |
+| **Prototype-02** | Sentinel Beacon (53), Nullsteel Lash (40) | Legion (34) | Commander's Sigil, Avenger Emblem | Se despierta con el Awakened Soul Core, cuando han caído los 3 jefes mecánicos |
+| **Plantera** | Sentinel Beacon (53), Nullsteel Lash (40) | Legion (34) | Commander's Sigil, Avenger Emblem, Charm of Myths | Cava una arena ancha en la jungla subterránea antes de romper el bulbo |
+| **Golem** | Phantom Reliquary (114), Nullsteel Lash (40) | Legion (34) | Warlord's Banner, Hercules Beetle, Pygmy Necklace | Casi no se mueve: tu manada trabaja y tú saltas sus puños |
+| **Duke Fishron / Empress of Light** | Phantom Reliquary (114), Nullsteel Lash (40) | Ascendant (37) | Warlord's Banner, Pygmy Necklace, Master Ninja Gear | Duque: en la playa, corre en círculos. Emperatriz: solo de noche |
+| **Lunatic Cultist + Pillars** | Phantom Reliquary (114), Nullsteel Lash (40) | Ascendant (37) | Warlord's Banner, Pygmy Necklace, Celestial Shell | Nunca marques a sus copias. Luego los 4 Pilares: mata a sus ejércitos para bajar los escudos |
+| **Moon Lord** | Phantom Reliquary (114), Nullsteel Lash (40) | Ascendant (37) | Warlord's Banner, Pygmy Necklace, Ankh Shield | Marca cada ojo mientras está abierto: las manos, la cabeza y luego el núcleo |
+| **After the Moon Lord** | Singularity Core (138), Legion Lash (100) | Ascendant (37) | Eternal Crown, Covenant of the Host | La Luminite y los fragmentos de los Pilares hacen tus últimas piezas |
 
 **Cómo llamar a Prototype-02:** con el **Awakened Soul Core**. En hardmode lo vende el Eterno por 12
 de oro, o se fabrica con 6 Prototype Core + 3 Soul of Might + 3 Soul of Sight + 3 Soul of Fright.

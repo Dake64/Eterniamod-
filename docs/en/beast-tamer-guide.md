@@ -62,9 +62,10 @@ The **P** key opens your menu (Soul / Stats / Passives / Codex / **Stable** in t
 **The five steps:**
 
 1. **Carry its food** in your inventory (each one's diet is in §10). With it, your whip and your
-   summons never kill the creature. Without it, it falls all the same, but it can die.
+   summons never kill the creature. Without it they don't either, **if you have none of its kind
+   yet** (one at a time); if you already have one, it can die.
 2. **Weaken it** below **20%** of its life (30% with Gentle Hand).
-3. **Lash it with your whip**: it is **SUBDUED**. It falls to the ground and lies still, doesn't
+3. **Lash it with your whip, or let your summons do it**: it is **SUBDUED**. It falls to the ground and lies still, doesn't
    fight, and shows a **taming bar** and a **time line** (**30 s**; 45 with Patient Hunter). Under it,
    what it eats: **feed** if you have it, **bring** if you don't.
 4. **Feed it**: with its food in your hand, **click on it** (15 tiles away at most). Each meal fills
@@ -73,7 +74,8 @@ The **P** key opens your menu (Soul / Stats / Passives / Codex / **Stable** in t
    **Tamer's Whistle**.
 
 - **If anyone hits it** while it's subdued (you or another player), the bar drops 10% and the
-  taming comes out worse. If time runs out, it gets up and fights again.
+  taming comes out worse. Summons don't touch it. If time runs out, it gets up and fights again; if
+  you never fed it and don't carry its food, that one can die.
 - **Perfect food** (golden critters, the Golden Delight, the Golden Carp) fills the bar on its own
   and adds quality.
 - **Quality** (0-100): half of how clean the taming was, +20 for a perfect meal, and more if the
@@ -116,7 +118,7 @@ taming what's new.
 ## 6. Life and healing
 
 - Its life comes from **your max life** by its size: small **40%**, normal **70%**, large
-  **120%**, and **+3% per level**.
+  **120%**, of legend (Hydra, Star Dragon) **160%**, and **+3% per level**.
 - Foes hurt it: a body with its damage, a shot with double. The original creature's defense takes
   off half its value. After every blow, **1 s** in which it can't be hurt.
 - **At 0 it faints**: it leaves the fight and the whistle **won't call it** until it eats. It is
@@ -169,7 +171,7 @@ With the bar full, press the key:
   - The mythics also fire **a fan**: 5 spines the Manticore, a ring of 8 flames the Phoenix,
     3 venom streams the Hydra, 7 stars the Dragon. The five **grow to their wild size**.
 - The bar goes back to 0. When it ends, **the key rests 15 s**.
-- **The fewer transform, the stronger each one:** the leader alone ×2.5; two (after Plantera) ×1.8
+- **The fewer transform, the stronger each one:** the leader alone ×1.8; two (after Plantera) ×1.4
   each; the whole pack (after the Moon Lord) ×1.1 each. Gear and the branch multiply on top ("the
   form hits X% harder").
 
@@ -177,8 +179,8 @@ With the bar full, press the key:
 
 | Tier | When | What changes |
 |---|---|---|
-| **AWAKENED** | On awakening (the Wall) | Your leader: 12 s, ×2.5. 15 s rest. |
-| **DEEPENED** | When **Plantera** dies | **Two creatures** (the leader and the highest-level one), ×1.8 each, **14 s**. **12 s** rest. Ferocity fills 20% faster, drains 15% slower and the form hits 10% harder. |
+| **AWAKENED** | On awakening (the Wall) | Your leader: 12 s, ×1.8. 15 s rest. |
+| **DEEPENED** | When **Plantera** dies | **Two creatures** (the leader and the highest-level one), ×1.4 each, **14 s**. **12 s** rest. Ferocity fills 20% faster, drains 15% slower and the form hits 10% harder. |
 | **PERFECTED** | When the **Moon Lord** dies | **The whole pack**, ×1.1 each, **16 s**. **10 s** rest. Ferocity fills 40% faster, drains 30% slower and the form hits 20% harder. |
 
 > 🔔 When Plantera dies (and later the Moon Lord), about two seconds later the Awakening ceremony
@@ -210,11 +212,11 @@ the Beast Tamer.
 | **Unicorn** | the Hallow | walks | fruit or mushrooms | 1 | 32 | 15 | gallops |
 | **Pigron** | ice caves | flies | meat | 1 | 31 | 15 | |
 | **Basilisk** | underground desert | walks | meat | 1 | 33 | 15 | |
-| **Griffin** (new) | the Hallow's sky | flies | its delicacy | 1 | 34 | 15 | form: SKYFALL |
-| **Manticore** (new) | desert, after a mechanical boss | walks | its delicacy | 1 | 36 | 20 | spines that poison |
-| **Phoenix** (new) | Underworld, after a mechanical boss | flies | its delicacy | 1 | 40 | 20 | burns; reborn once every time you call it |
-| **Hydra** (new, mini-boss) | jungle, after Plantera | walks | its delicacy | 2 | 170 | 25 | spits venom |
-| **Star Dragon** (new) | space, after the Moon Lord | flies | its delicacy | 2 | 210 | 30 | star breath |
+| **Griffin** (new) | the Hallow's sky | flies | its delicacy | 2 | 63 | 15 | form: SKYFALL |
+| **Manticore** (new) | desert, after a mechanical boss | walks | its delicacy | 2 | 68 | 20 | spines that poison |
+| **Phoenix** (new) | Underworld, after a mechanical boss | flies | its delicacy | 2 | 77 | 20 | burns; reborn once every time you call it |
+| **Hydra** (new, mini-boss) | jungle, after Plantera | walks | its delicacy | 3 | 245 | 25 | spits venom |
+| **Star Dragon** (new) | space, after the Moon Lord | flies | its delicacy | 3 | 300 | 30 | star breath |
 
 **The delicacies** are cooked at the Cooking Pot: **Griffin's** (cooked fish, 6 pixie dust, 2
 souls of flight), **Manticore's** (fish, 4 antlion mandibles, a soul of might), **Phoenix's** (3
@@ -316,6 +318,12 @@ Eternal Crown ──────────────────────
 | **Soul of the Pack** | For any Summoner. +6% summon damage, +1 minion | 8 Leather + 20 Bone + 2 Vine, or sold by the Eternal |
 | **Whipclaw** | For any Summoner. +6% summon damage. When you are hit, it spurs your pack: for 3 seconds your minions, sentries and whips deal 50% more damage | Dropped by Prototype-01 (always) |
 | **Eternal Crown** | The Summoner's capstone: +14% summon damage and +2 minions. Beast Tamer: Ferocity fills 30% faster, and the Primal Form hits 12% harder. Tech Summoner: scrap fills the bar 30% faster, and the suit's plates are 10% thicker. Advanced Summoner: Command fills 30% faster, and the Ascension's echoes carry 5% more of the hit | **Soul of the Pack** + 1 Avenger Emblem + 12 Luminite Bar |
+| **Shepherd's Bell** | For any Summoner. +5% summon damage. A foe struck by your whip takes 5% more damage from your summons for 4 seconds | 6 Gold/Platinum Bar + 4 Leather + 6 Revenite Bar |
+| **Menagerie Ring** | For any Summoner. +8% summon damage. A foe struck by your whip takes 5% more damage from your summons for 4 seconds. +2% summon damage for each different kind of summon you have out, up to 8% | **Shepherd's Bell** + 1 Summoner Emblem + 10 Spider Fang + 8 Soul of Light |
+| **Choirstone** | For any Summoner. +10% summon damage. Keeps the Bell's mark and the Ring's bonus for a mixed herd. Every 25 blows of your summons ring out at once: 6% of what they dealt, to every foe within 10 tiles of the last | **Menagerie Ring** + 6 Beetle Husk + 8 Ectoplasm |
+| **Broodmoth Wings** | For any Summoner. Allows flight and slow fall. Your army lifts you: every minion slot in use is more flight time, up to 0.75 seconds | 20 Soul of Flight + 12 Spider Fang + 10 Soul of Night |
+| **Swarmqueen Wings** | For any Summoner. Allows flight and slow fall. Your army lifts you: every minion slot in use is more flight time, up to 1.25 seconds | **Broodmoth Wings** + 12 Bee Wax + 8 Ectoplasm |
+| **Fourfold Wings** | Four wings, one of each Soul. Allows flight and slow fall, and hovering with Down while flying. Hold Down without flying to dive: the ground breaks where you land, for 170 melee damage within 11 tiles. Out of flight, they drink your mana for 2 more seconds; every minion slot in use adds flight time, up to 1.25 seconds. +10% ranged critical strike chance while you are in the air | **Meteorfall Wings** + 8 Refined Prototype Core + 10 Luminite Bar + 20 Soul of Flight |
 
 > The Beastlord's Collar and the Primal Totem can be worn together (two slots; that way the Fang's
 > share counts twice); the Wildheart Mantle joins them in one and counts the Fang once. The Covenant
@@ -340,13 +348,13 @@ hold.**
 | From the start | **Tamer's Whistle** | — | **Left:** Calls your pack, the leader first. **Right:** The Stable. HOLD: they come to your side, unhurt for 3 s | 8 Wood |
 | From the start | **Training Whip** | 8 | Only the tip cracks: 160% there | 10 Wood |
 | From the start | **Leather Lash** | 15 | **Left:** Tags foes, and weakens beasts to tame. **Right:** The lasso: drags a small foe to your feet | **Training Whip** + 6 Leather + 6 Iron/Lead Bar |
-| The evil biome, the jungle, the Underworld | **Thorn Lash** | 23 | **Left:** Poison; barbs that miss take root. **Right:** A volley of 5 poison barbs | 8 Stinger + 4 Vine + 6 Jungle Spores |
+| The evil biome, the jungle, the Underworld | **Thorn Lash** | 23 | **Left:** Poison; barbs that miss take root. **Right:** A volley of 5 poison barbs | 1 Snapthorn + 4 Vine |
 | The evil biome, the jungle, the Underworld | **Revenite Lash** | 16 | A cord to your nearest creature, that flies into the foe | 13 Revenite Bar |
 | The evil biome, the jungle, the Underworld | **Bloodfang Whip** | 25 | Bites going and tears coming back; tagged foes bleed | **Leather Lash** + 8 Demonite/Crimtane Bar + 6 Shadow Scale/Tissue Sample |
 | The evil biome, the jungle, the Underworld | **Molten Lash** | 40 | **Left:** Sets tagged foes ablaze. **Hold left:** A ring of fire that grows; let go and it lashes | **Leather Lash** + 10 Hellstone Bar |
 | Early hardmode | **Beast Whip** | 30 | Heals your creatures 6%; two of them jump on the foe | Your gift when you awaken |
-| Early hardmode | **Beastcaller Whip** | 32 | Heals 8%. Crack it up, ahead or down: three orders for the pack | **Leather Lash** + 8 Mythril/Orichalcum Bar + 4 Leather |
-| After the mechanical bosses | **Feral Lash** | 45 | Two whips; where they cross, a cut for 35% more | **Bloodfang Whip** + 10 Hallowed Bar + 8 Soul of Might |
+| Early hardmode | **Beastcaller Whip** | 32 | Heals 8%. Crack it up, ahead or down: three orders for the pack | **Leather Lash** + 1 Spinal Tap + 8 Mythril/Orichalcum Bar |
+| After the mechanical bosses | **Feral Lash** | 45 | Two whips; where they cross, a cut for 35% more | **Bloodfang Whip** + 1 Durendal + 8 Soul of Might |
 | After the mechanical bosses | **Nullsteel Lash** | 40 | Its tip comes out behind the foe, up to 24 tiles away, through walls | **Revenite Lash** + 10 Nullsteel Bar |
 | After Plantera | **Wildmend Lash** | 66 | Heals 10%, and opens flowers that keep healing | **Beastcaller Whip** + 14 Chlorophyte Bar + 2 Life Fruit + 4 Ectoplasm |
 | After Plantera | **Savage Lash** | 80 | **Left:** Bleeds and poisons. **Hold left:** It winds round the foe and tightens | **Feral Lash** + 12 Chlorophyte Bar + 6 Ectoplasm |
@@ -373,8 +381,8 @@ fills the bar at once. With the WILD HUNT, the form repeats once in a row.
 - ❌ **The key does nothing** → check `Esc → Controls → Class Skill`. If the bar doesn't say
   **READY**, it isn't full yet; if it says **rest**, the key is resting; if **"No creature is
   out"** appears, blow the whistle.
-- ❌ **I can't subdue it / the lash killed it** → you don't carry its food (without it the hit
-  can kill it), it wasn't below 20%, it's a hardmode one and you're not a Beast Tamer yet, or it's a boss.
+- ❌ **I can't subdue it / the lash killed it** → you don't carry its food (without it, and
+  with one of its kind already in your Stable, the hit can kill it), it wasn't below 20%, it's a hardmode one and you're not a Beast Tamer yet, or it's a boss.
 - ❌ **Ferocity won't climb** → nothing bleeds from your wound: your creatures aren't biting, or
   you only hold a tamer whip (it opens no wound).
 - ❌ **My creatures don't level up** → they only level at your side while you're a Beast Tamer

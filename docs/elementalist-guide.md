@@ -243,17 +243,17 @@ se suma encima.
 | Desde el principio | **Boreal Staff** | 21 · 6 de maná | **Mantén el izquierdo:** Hasta 6 lanzas de hielo detrás de ti; suelta y salen. Agua | Cofres de las cuevas de hielo |
 | Desde el principio | **Granite Core** | 26 · 8 de maná | **Izquierdo:** Tierra: hasta 5 piedras giran a tu alrededor y paran disparos pequeños. **Derecho:** Lánzalas todas | Cae de enemigos de granito (8.3%) |
 | Desde el principio | **Spark Rod** | 14 · 7 de maná | Fuego: petardos que rebotan y se encienden entre ellos | Cae de King Slime (50%) |
-| Bioma maligno, jungla e Inframundo | **Magma Tome** | 46 · 9 de maná | Fuego: lava en arco que corre por el suelo | **Ember Spark** + 12 Hellstone Bar + 10 Obsidian |
+| Bioma maligno, jungla e Inframundo | **Magma Tome** | 46 · 9 de maná | Fuego: lava en arco que corre por el suelo | **Ember Spark** + 1 Wand of Sparking/Frosting + 12 Hellstone Bar |
 | Tras Skeletron | **Elemental Sage Scepter** | 31 · 10 de maná | **Izquierdo:** Dos elementos distintos en un enemigo REACCIONAN. **Derecho:** Lanza los cuatro a la vez | Cae de Skeletron (50%) |
-| Inicio del hardmode | **Storm Orb** | 58 · 11 de maná | **Izquierdo:** Viento: una nube lanza rayos y se carga. **Derecho:** Un gran rayo que salta | **Gale Scepter** + 10 Adamantite/Titanium Bar + 8 Soul of Light |
+| Inicio del hardmode | **Storm Orb** | 58 · 11 de maná | **Izquierdo:** Viento: una nube lanza rayos y se carga. **Derecho:** Un gran rayo que salta | **Gale Scepter** + 1 Thunder Zapper/Nimbus Rod + 6 Adamantite/Titanium Bar + 8 Soul of Light |
 | Inicio del hardmode | **Elemental Apprentice Staff** | 66 · 8 de maná | Tu elemento, como una bola que vuelve: batéala y la tercera estalla | Tu regalo al despertar |
 | Inicio del hardmode | **Hurricane Staff** | 73 · 12 de maná | **Mantén el izquierdo:** Un tornado sigue tu cursor; suelta y estalla. Viento | Cae de Pirate Captain (33.3%) |
-| Inicio del hardmode | **Phoenix Staff** | 75 · 10 de maná | **Mantén el izquierdo:** Guías un ave de fuego; deja un huevo y vuelve a nacer. Fuego | **Magma Tome** + 10 Mythril/Orichalcum Bar |
-| Inicio del hardmode | **Glacial Scepter** | 82 · 11 de maná | **Izquierdo:** Agua: un cristal de invierno. **Derecho:** Un muro de hielo; rómpelo y sale volando en pedazos | 12 Adamantite/Titanium Bar + 25 Ice Block |
+| Inicio del hardmode | **Phoenix Staff** | 75 · 10 de maná | **Mantén el izquierdo:** Guías un ave de fuego; deja un huevo y vuelve a nacer. Fuego | **Magma Tome** + 1 Flower of Fire/Flamelash + 6 Mythril/Orichalcum Bar |
+| Inicio del hardmode | **Glacial Scepter** | 82 · 11 de maná | **Izquierdo:** Agua: un cristal de invierno. **Derecho:** Un muro de hielo; rómpelo y sale volando en pedazos | 1 Ice Rod + 8 Adamantite/Titanium Bar |
 | Tras Golem | **Grimoire of the Four Elements** | 95 · 14 de maná | **Izquierdo:** Cuatro sellos sobre tu cabeza: su ORDEN decide el quinto hechizo. **Derecho:** Pasa la página | **Phoenix Staff** + **Glacial Scepter** + **Storm Orb** + **Hurricane Staff** + **Seismic Scepter** |
 | Tras Golem | **Seismic Scepter** | 136 · 12 de maná | **Mantén el izquierdo:** Algo cava hasta tu cursor; suelta y sale una corona de roca. Tierra | Cae de Golem (50%) |
 | Tras Golem | **Cataclysm Staff** | 190 · 14 de maná | **Mantén el izquierdo:** Se abre un círculo en el cielo; suelta y cae un cometa de tu elemento | Cae de Nebula Pillar (50%) |
-| Tras el Moon Lord | **Heart of Gaia** | 156 · 16 de maná | **Izquierdo:** Tu elemento; cada hechizo hace crecer el árbol. **Derecho:** Planta el Árbol del Mundo | **Grimoire of the Four Elements** + 15 Luminite Bar + 8 Nebula Fragment |
+| Tras el Moon Lord | **Heart of Gaia** | 156 · 16 de maná | **Izquierdo:** Tu elemento; cada hechizo hace crecer el árbol. **Derecho:** Planta el Árbol del Mundo | **Grimoire of the Four Elements** + 1 Nebula Arcanum + 15 Luminite Bar |
 
 **Los bastones de varios elementos** (el de promoción, el Sage, el Cataclysm y el Heart of Gaia)
 usan tu elemento si eres Elementalista, y los cuatro por turno para cualquier otro. Todos rinden
@@ -302,6 +302,12 @@ Eternal Grimoire ─────────────────────
 | **Soul of Ember** | Para cualquier Mago. +6% de daño mágico, +40 de maná, y el maná vuelve más rápido | 12 Fallen Star + 8 Silver/Tungsten Bar, o lo vende el Eterno |
 | **Crown Shard** | Para cualquier Mago. +6% de daño mágico, +4% de crítico mágico. Cuando te golpean, su runa despierta: durante 3 s tus hechizos cuestan la mitad | Cae de Prototype-01 (siempre) |
 | **Eternal Grimoire** | La pieza final del Mago: sirve a todas sus mecánicas a la vez (elementos, Corrupción, el peaje de los no muertos y el pozo, que pesa un 5% más). Con el Infinity Loop, la Ruinstone o el Elemental Nexus forja un pacto | **Soul of Ember** + 1 Avenger Emblem + 12 Luminite Bar |
+| **Inkwell of Stars** | Para cualquier Mago. +4% de crítico mágico, +20 de maná. Un enemigo que muere por tu magia devuelve 20 de maná, una vez por segundo como mucho | 1 Black Ink + 8 Fallen Star + 8 Revenite Bar |
+| **Leyline Lantern** | Para cualquier Mago. +10% de daño y +4% de crítico mágico, +40 de maná. Lo mismo que el Inkwell; y si te quedas quieto un segundo encuentras la línea ley: +10% de daño mágico y el maná vuelve mucho más rápido hasta que te muevas | **Inkwell of Stars** + 1 Sorcerer Emblem + 12 Crystal Shard + 8 Soul of Light |
+| **Starfall Astrolabe** | Para cualquier Mago. +10% de daño y +6% de crítico mágico, +60 de maná. Lo mismo que la Lantern, y cada 120 de maná o de Energía Maldita que gastas cae una estrella sobre el último enemigo que tocaste, con el 12% de los hechizos que la alimentaron | **Leyline Lantern** + 6 Beetle Husk + 8 Ectoplasm |
+| **Vellum Wings** | Para cualquier Mago. Vuelo y caída lenta. Cuando se acaba el vuelo, sigue pulsando Saltar: beben tu maná 1 segundo más | 20 Soul of Flight + 1 Spell Tome + 10 Crystal Shard |
+| **Starwritten Wings** | Para cualquier Mago. Vuelo y caída lenta. Cuando se acaba el vuelo, sigue pulsando Saltar: beben tu maná 2 segundos más | **Vellum Wings** + 15 Fallen Star + 8 Ectoplasm |
+| **Fourfold Wings** | Cuatro alas, una de cada Alma. Hacen lo de las cuatro: el picado (170 de daño en 11 casillas), 2 s más de vuelo con maná, quedarte quieto en el aire, +10% de crítico a distancia en el aire y más vuelo por cada hueco de invocación | **Meteorfall Wings** + 8 Refined Prototype Core + 10 Luminite Bar + 20 Soul of Flight |
 
 **Vanilla que cuenta:** todo el daño mágico y de "todo" (Sorcerer / Celestial Emblem, Avenger /
 Destroyer Emblem, pociones de Magic Power), el crítico mágico, y **el maná** (Mana Flower, Magic /

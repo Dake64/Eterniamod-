@@ -133,22 +133,22 @@ whip of bone, one beats like a heart. Pick by damage **and by how you like to fi
 | From the start | **Silverlight Rapier** | 10 | **Left:** Quick stitches, and a lunge after every three. **Right:** Pass through the foe untouched | **Training Blade** + 8 Silver/Tungsten Bar |
 | From the start | **Hunter's Warblade** | 15 | **Left:** A folding blade: short and quick, or long and heavy. **Right:** Change it; the change strikes too | **Serrated Iron Blade** + 10 Gold/Platinum Bar |
 | The evil biome, the jungle, the Underworld | **Dread Reaver** | 19 | Every cut drags foes in; the third is the harvest, double on the dying | Dropped by Eye of Cthulhu (50%) |
-| The evil biome, the jungle, the Underworld | **Corruptor's Ripper** | 16 | **Left:** Low backhand cuts and a stab that spits cursed flame. **Right:** Leave its jaws in the ground as a trap | **Serrated Iron Blade** + 8 Demonite/Crimtane Bar + 5 Shadow Scale/Tissue Sample |
+| The evil biome, the jungle, the Underworld | **Corruptor's Ripper** | 16 | **Left:** Low backhand cuts and a stab that spits cursed flame. **Right:** Leave its jaws in the ground as a trap | **Serrated Iron Blade** + 1 Light's Bane/Blood Butcherer + 5 Shadow Scale/Tissue Sample |
 | The evil biome, the jungle, the Underworld | **Revenite Cleaver** | 22 | A heart beats in it: cut on the beat for a far heavier blow | 14 Revenite Bar |
-| The evil biome, the jungle, the Underworld | **Molten Gutripper** | 25 | **Hold left** to heat it; let go white-hot to split the ground | **Hunter's Warblade** + 10 Hellstone Bar |
-| The evil biome, the jungle, the Underworld | **Thornrender** | 24 | **Left:** Every cut plants a thorn, up to 6. **Right:** They all bloom at once | 12 Bee Wax + 8 Stinger + 6 Jungle Spores, or dropped by Queen Bee (33.3%) |
+| The evil biome, the jungle, the Underworld | **Molten Gutripper** | 25 | **Hold left** to heat it; let go white-hot to split the ground | **Hunter's Warblade** + 1 Volcano |
+| The evil biome, the jungle, the Underworld | **Thornrender** | 24 | **Left:** Every cut plants a thorn, up to 6. **Right:** They all bloom at once | 1 Blade of Grass + 12 Bee Wax, or dropped by Queen Bee (33.3%) |
 | After Skeletron | **Bonewarden Sabre** | 19 | **Left:** Its spine lashes out 15 tiles and bends round walls. **Hold left** to keep it stretched | Chests of the Dungeon, or dropped by Dungeon enemies (1.7%) |
 | After Skeletron | **Soulforged Sabre** | 30 | **Left:** Cuts enemy shots back at them; each one charges a chain of soul. **Right:** A guard that turns every shot | 10 Prototype Core, or dropped by Prototype-01 (always) |
 | Early hardmode | **Bloodletter Blade** | 30 | **Left:** Two cuts, then a dash through the foe. **Right:** Give it 5% of your life: it grows for 8 s | Your gift when you awaken |
 | Early hardmode | **Quicksilver Fang** | 32 | Dagger, sword or spear: it takes the shape the distance asks for | **Silverlight Rapier** + 10 Mythril/Orichalcum Bar |
 | Early hardmode | **Sanguine Cleaver** | 48 | **Left:** Wide, heavy cuts. **Hold right** through three steps: the last throws the guillotine | **Molten Gutripper** + 10 Adamantite/Titanium Bar |
-| After the mechanical bosses | **Hallowed Bloodletter** | 62 | **Left:** Three souls: wide cuts, long thrusts or two spinning blades. **Right:** Pass to the next soul | **Quicksilver Fang** + 10 Hallowed Bar + 5 Soul of Might + 5 Soul of Sight + 5 Soul of Fright |
+| After the mechanical bosses | **Hallowed Bloodletter** | 62 | **Left:** Three souls: wide cuts, long thrusts or two spinning blades. **Right:** Pass to the next soul | **Quicksilver Fang** + 1 Excalibur + 5 Soul of Might + 5 Soul of Sight + 5 Soul of Fright |
 | After the mechanical bosses | **Nullsteel Reaver** | 62 | Up close a sword; far away it cuts through a rift where you point | **Revenite Cleaver** + 10 Nullsteel Bar |
-| After the mechanical bosses | **Chlorophyte Hemoblade** | 64 | **Hold left:** Thrown, it saws where your cursor is and sheds hunting petals | **Thornrender** + 12 Chlorophyte Bar |
+| After the mechanical bosses | **Chlorophyte Hemoblade** | 64 | **Hold left:** Thrown, it saws where your cursor is and sheds hunting petals | **Thornrender** + 1 Chlorophyte Saber |
 | After the mechanical bosses | **Soulforged Greatsaber** | 70 | **Left:** Heavy cuts; four that land load a soul cell, 3 at most. **Right:** Pull the trigger as it bites | **Soulforged Sabre** + 8 Refined Prototype Core, or dropped by Prototype-02 (always) |
-| After Plantera | **Crimson Requiem** | 92 | **Left:** Two cuts and a toll; the fifth mark on a foe goes off. **Hold right:** Petals of blood follow your cursor | **Hallowed Bloodletter** + 1 Broken Hero Sword + 6 Hallowed Bar + 8 Chlorophyte Bar, or dropped by Mothron (25%) |
+| After Plantera | **Crimson Requiem** | 92 | **Left:** Two cuts and a toll; the fifth mark on a foe goes off. **Hold right:** Petals of blood follow your cursor | **Hallowed Bloodletter** + 1 Night's Edge + 1 Broken Hero Sword + 8 Chlorophyte Bar, or dropped by Mothron (25%) |
 | After Golem | **Titan's Gutcleaver** | 84 | **Left:** A chop that breaks the ground and a heave that throws foes up. **Right:** Leap and fall blade first | **Sanguine Cleaver** + 8 Beetle Husk + 8 Chlorophyte Bar |
-| After the Moon Lord | **Exsanguinator** | 112 | **Left:** Every thrust draws blood into the barrel. **Right:** Inject it all: the foe bursts from inside | **Crimson Requiem** + 12 Luminite Bar + 10 Solar Fragment |
+| After the Moon Lord | **Exsanguinator** | 112 | **Left:** Every thrust draws blood into the barrel. **Right:** Inject it all: the foe bursts from inside | **Crimson Requiem** + 1 Solar Eruption + 12 Luminite Bar |
 
 **The slash that flies:** almost all your swords also throw a **bleeding slash** that opens wounds
 and fills the drop. Use it against flying bosses. Before the Wall it deals 70% of the sword's
@@ -200,6 +200,12 @@ Eternal Bulwark ─────────────────────�
 | **Soul of Steel** | For any Warrior. +6% melee damage, +3% crit, +4 defense | 12 Iron/Lead Bar + 6 Leather, or sold by the Eternal |
 | **Chainbound Pauldron** | For any Warrior. +6% melee damage, +5 defense. When you are hit, its chains answer: your next melee or shield strike within 3 seconds deals 50% more damage | Dropped by Prototype-01 (always) |
 | **Eternal Bulwark** | The Warrior's capstone. Shores up EVERY Warrior mechanic at once -- Combo, Crimson Trail and the aura -- so it fits whichever subclass you took | **Soul of Steel** + 1 Avenger Emblem + 12 Luminite Bar |
+| **First Blood Spur** | For any Warrior. +4% melee critical strike chance. The first blow on a foe at full life deals 40% more damage | 1 Shackle + 8 Revenite Bar + 6 Shadow Scale/Tissue Sample |
+| **Headsman's Buckle** | For any Warrior. +10% melee damage, +4% melee critical strike chance. The first blow on a foe at full life deals 40% more damage. Foes below a quarter of their life take 20% more from your blows | **First Blood Spur** + 1 Warrior Emblem + 8 Wraithite Bar + 8 Soul of Night |
+| **Giantfall Gorget** | For any Warrior. +10% melee damage, +6% melee critical strike chance, +6 defense. The first blow on a foe at full life deals 40% more damage, and foes below a quarter of their life take 20% more. Every fifth blow in a row on the same foe lands twice, the second for 35% | **Headsman's Buckle** + 6 Beetle Husk + 8 Nullsteel Bar |
+| **Ironfeather Wings** | For any Warrior. Allows flight and slow fall. Hold Down in the air to dive: the ground breaks where you land, for 45 melee damage within 7 tiles | 20 Soul of Flight + 10 Feather + 10 Wraithite Bar |
+| **Meteorfall Wings** | For any Warrior. Allows flight and slow fall. Hold Down in the air to dive: the ground breaks where you land, for 95 melee damage within 9 tiles | **Ironfeather Wings** + 8 Nullsteel Bar + 8 Ectoplasm |
+| **Fourfold Wings** | Four wings, one of each Soul. Allows flight and slow fall, and hovering with Down while flying. Hold Down without flying to dive: the ground breaks where you land, for 170 melee damage within 11 tiles. Out of flight, they drink your mana for 2 more seconds; every minion slot in use adds flight time, up to 1.25 seconds. +10% ranged critical strike chance while you are in the air | **Meteorfall Wings** + 8 Refined Prototype Core + 10 Luminite Bar + 20 Soul of Flight |
 
 > The Trail accessories **do nothing before the Wall**: you do not have the drop yet.
 
