@@ -9,6 +9,7 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Buffs;
 using Eternia.Content.Items.Weapons.Summoner;
+using Eternia.Content.Players;
 using Eternia.Content.Projectiles.Guardian;
 using Eternia.Content.Projectiles.Summoner.SummonMoves;
 using Eternia.Content.Tech;
@@ -30,6 +31,12 @@ namespace Eternia.Content.Projectiles.Summoner
         protected override Vector2 Bulk => new Vector2(44f, 52f);
         public override float ShotSpeed => 12f;
         public override float Range => 640f;
+
+        // It drifts, and when another is near a current runs from one to the other: they are testing the wire.
+        protected override SummonHabit Habit => Manner;
+        private static readonly SummonHabit Manner = new() { Far = 170f, Low = 20f, High = 160f, Pace = 1.8f, Loose = 26f, Least = 30, Most = 120 };
+        private const int TestTicks = 14;
+        private const float TestReach = 210f;
 
         protected override int ShotType => ModContent.ProjectileType<FencePulse>();
 
@@ -131,6 +138,14 @@ namespace Eternia.Content.Projectiles.Summoner
 
         protected override void Before()
         {
+            if (Antic is >= 0 and < TestTicks && Partner is Projectile other && Vector2.DistanceSquared(other.Center, Projectile.Center) < TestReach * TestReach)
+            {
+                Color tone = AssembleRules.SuitColor(Suit);
+                float k = (float)Math.Sin(MathHelper.Pi * (Antic + 1f) / (TestTicks + 1f));
+                ShotFx.Arc(Projectile.Center, other.Center, tone, 8f, Projectile.identity * 11, k * 0.7f, 2);
+                ShotFx.Halo(other.Center, tone, 1, k * 0.5f);
+            }
+
             if (Charge > 0.75f)
             {
                 ShotFx.Halo(Projectile.Center - new Vector2(0f, 16f), AssembleRules.SuitColor(Suit), 2, (Charge - 0.75f) * 2.4f);

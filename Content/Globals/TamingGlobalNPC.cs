@@ -12,6 +12,7 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
 using ETERNIA;
+using Eternia.Content.NPCs;
 using Eternia.Content.NPCs.Mythic;
 using Eternia.Content.Players;
 using Eternia.Content.Projectiles.Summoner.WhipMoves;
@@ -29,6 +30,14 @@ namespace Eternia.Content.Globals
     // food in hand, click it: BeastTamingPlayer) and each meal is digested into the bar. Every hit
     // it takes costs bar and quality. Full bar: it leaves without loot and joins the tamer's
     // Stable. If the time runs out, or its tamer leaves, it wakes and fights again. No luck.
+    //
+    // YOUR SUMMONS DO NOT KILL WHAT YOU COULD TAME (D-093, 2026-12-27). The owner: "si mis invocaciones atacan a una bestia
+    // que puedo domar la matan y no me da la opcion de tamearla". They spared it only with the whip in hand, the creature
+    // marked and its food in the bag, all three. Now what they would kill falls subdued instead, whatever you hold, when you
+    // carry its food or when you have none of its kind yet (Spares); and once it is down they do not touch it. So that a
+    // Summoner still gets to farm: without its food only one of each kind lies there at a time, and one that got up unfed
+    // (LetGo) can be killed. A wound that goes on bleeding is theirs too: the strike leaves a CLAIM on the creature, and for
+    // a few seconds whatever takes it under the line makes it fall.
     //
     // Multiplayer (D-037): the SERVER writes all of this. The tamer's client asks with a packet
     // (TameSubdue, TameFeed); the state rides SendExtraAI; the server tells the tamer the result
@@ -55,6 +64,21 @@ namespace Eternia.Content.Globals
         // Patient Hunter (the Beast branch, step 6): its tamer's node, told to the server with the
         // strike. It stays down longer and eats twice as fast.
         public bool Patient;
+
+        // It lay there, nobody fed it, and it got up: without its food in the bag it is prey like any other.
+        public bool LetGo;
+
+        // Whose it is to subdue if it goes under the line by itself (a wound, a burn), at what share of its life, until when.
+        private int claimer = -1;
+        private bool claimGentle;
+        private bool claimPatient;
+        private uint claimUntil;
+
+        // The last blow was the game's own finishing one: what a wound that bleeds does at 0 life.
+        private bool bledOut;
+
+        // On the tamer's client alone: when it last told the server of its claim.
+        private uint claimTold;
 
         public static TamingGlobalNPC Of(NPC npc) =>
             npc.active && npc.TryGetGlobalNPC(out TamingGlobalNPC taming) ? taming : null;
@@ -125,12 +149,47 @@ namespace Eternia.Content.Globals
             return !species.TamerOnly || player.GetModPlayer<BeastTamerPlayer>().IsActiveBeastTamer();
         }
 
-        // Would this strike of the local player's subdue it? A Summoner's whip, or what a whip sends. And
-        // your summons', on the foe your whip marked, while the whip is in your hand and its food in your
-        // bag: they used to kill the creature you were taming (D-089).
-        private bool StrikeCanSubdue(NPC npc, Projectile projectile, out TameSpecies species)
+        // Would your summons, or your whip, leave it alive for you (D-093)? With its food in the bag, always. Without it, only
+        // a kind you do not have yet, one at a time, and once. On the tamer's own client: it keeps the Stable.
+        private bool Spares(NPC npc, Player player, TameSpecies species)
+        {
+            var stable = player.GetModPlayer<BeastTamingPlayer>();
+
+            if (stable.StableFull)
+            {
+                return false;
+            }
+
+            if (TameFood.Carries(player, species.Diet))
+            {
+                return true;
+            }
+
+            if (LetGo || stable.Has(species))
+            {
+                return false;
+            }
+
+            for (int i = 0; i < Main.maxNPCs; i++)
+            {
+                NPC other = Main.npc[i];
+
+                if (other.active && i != npc.whoAmI && TameSpeciesRegistry.ByType(other.type) == species &&
+                    Of(other) is TamingGlobalNPC down && down.Subdued && down.Tamer == player.whoAmI)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        // Would this strike of the local player's subdue it? A Summoner's whip, or what a whip sends; and
+        // your summons', if they spare it (D-093).
+        private bool StrikeCanSubdue(NPC npc, Projectile projectile, out TameSpecies species, out bool whip)
         {
             species = null;
+            whip = false;
 
             if (Subdued || projectile.owner != Main.myPlayer)
             {
@@ -147,30 +206,29 @@ namespace Eternia.Content.Globals
 
             if (ProjectileID.Sets.IsAWhip[projectile.type] || projectile.ModProjectile is WhipSpell or HeldWhip)
             {
+                whip = true;
                 return true;
             }
 
-            int held = player.HeldItem.shoot;
-
-            return held > ProjectileID.None && ProjectileID.Sets.IsAWhip[held] &&
-                player.HasMinionAttackTargetNPC && player.MinionAttackTargetNPC == npc.whoAmI &&
-                AdvancedSummonerPlayer.IsSummonHit(projectile) && TameFood.Carries(player, species.Diet);
+            return AdvancedSummonerPlayer.IsSummonHit(projectile) && Spares(npc, player, species);
         }
+
+        // Once it is down your summons, and anyone's, leave it alone: those already on top of it do it no harm.
+        public override bool? CanBeHitByProjectile(NPC npc, Projectile projectile) =>
+            Subdued && AdvancedSummonerPlayer.IsSummonHit(projectile) ? false : null;
 
         public override void ModifyHitByProjectile(NPC npc, Projectile projectile, ref NPC.HitModifiers modifiers)
         {
-            if (!StrikeCanSubdue(npc, projectile, out TameSpecies species))
+            if (!StrikeCanSubdue(npc, projectile, out TameSpecies species, out _))
             {
                 return;
             }
 
             Player player = Main.player[projectile.owner];
 
-            // With its food in the bag the strike never kills: it leaves the creature at 1 life at
-            // least, so a tiny bat can be taken with one lash. Without it a Summoner who only wants
-            // to kill bats keeps killing them.
-            if (TameFood.Carries(player, species.Diet) &&
-                !player.GetModPlayer<BeastTamingPlayer>().StableFull)
+            // What it spares it never kills: it leaves the creature at 1 life at least, so a tiny bat
+            // can be taken with one lash. A Summoner who only wants to kill bats keeps killing them.
+            if (Spares(npc, player, species))
             {
                 modifiers.SetMaxDamage(Math.Max(1, npc.life - 1));
             }
@@ -178,7 +236,7 @@ namespace Eternia.Content.Globals
 
         public override void OnHitByProjectile(NPC npc, Projectile projectile, NPC.HitInfo hit, int damageDone)
         {
-            if (!StrikeCanSubdue(npc, projectile, out TameSpecies species) || npc.life <= 0)
+            if (!StrikeCanSubdue(npc, projectile, out TameSpecies species, out bool whip) || npc.life <= 0)
             {
                 return;
             }
@@ -192,9 +250,15 @@ namespace Eternia.Content.Globals
             {
                 // Only to whoever carries its food: a Summoner farming bats is not told about taming
                 // on every lash.
-                if (TameFood.Carries(player, species.Diet))
+                if (whip && TameFood.Carries(player, species.Diet))
                 {
                     taming.Hint(npc, "weaken it to tame!");
+                }
+
+                // what this strike opened may still take it under the line: then it falls too
+                if (Spares(npc, player, species))
+                {
+                    TellClaim(npc, tamer);
                 }
 
                 return;
@@ -212,17 +276,50 @@ namespace Eternia.Content.Globals
             }
             else
             {
-                ModPacket packet = Mod.GetPacket();
-                packet.Write((byte)EterniaMessageType.TameSubdue);
-                packet.Write((short)npc.whoAmI);
-                // The Beast branch's two taming nodes: the server holds no passives (Gentle Hand, Patient
-                // Hunter).
-                packet.Write((byte)((tamer.SubdueLife > TamingRules.SubdueLife ? 1 : 0) | (tamer.PatientHunter ? 2 : 0)));
-                packet.Send();
+                AskServer(npc, tamer);
+            }
+        }
+
+        // The server subdues it if it is under the line, and if not keeps the claim (ETERNIA.HandlePacket).
+        private void AskServer(NPC npc, BeastTamerPlayer tamer)
+        {
+            ModPacket packet = Mod.GetPacket();
+            packet.Write((byte)EterniaMessageType.TameSubdue);
+            packet.Write((short)npc.whoAmI);
+            // The Beast branch's two taming nodes: the server holds no passives (Gentle Hand, Patient
+            // Hunter).
+            packet.Write((byte)((tamer.SubdueLife > TamingRules.SubdueLife ? 1 : 0) | (tamer.PatientHunter ? 2 : 0)));
+            packet.Send();
+        }
+
+        private void TellClaim(NPC npc, BeastTamerPlayer tamer)
+        {
+            if (Main.netMode == NetmodeID.SinglePlayer)
+            {
+                Claim(npc, tamer.Player.whoAmI, tamer.SubdueLife > TamingRules.SubdueLife, tamer.PatientHunter);
+            }
+            else if (claimTold == 0 || Main.GameUpdateCount - claimTold > TamingRules.ClaimTicks / 4)
+            {
+                claimTold = Main.GameUpdateCount;
+                AskServer(npc, tamer);
             }
         }
 
         // --- What the server (or singleplayer) decides -----------------------------------------
+
+        // Hurt by this player's summons or whip, and to be spared: under the line within a few seconds, it falls.
+        public static void Claim(NPC npc, int player, bool gentle, bool patient)
+        {
+            if (Of(npc) is TamingGlobalNPC taming && !taming.Subdued)
+            {
+                taming.claimer = player;
+                taming.claimGentle = gentle;
+                taming.claimPatient = patient;
+                taming.claimUntil = Main.GameUpdateCount + TamingRules.ClaimTicks;
+            }
+        }
+
+        private bool Claimed => claimer >= 0 && Main.GameUpdateCount < claimUntil && Main.player[claimer].active;
 
         public static void StartSubdue(NPC npc, int tamer, bool patient)
         {
@@ -241,6 +338,20 @@ namespace Eternia.Content.Globals
             taming.Pending = 0f;
             taming.Clean = 100;
             taming.PerfectMeal = false;
+            taming.claimer = -1;
+
+            // what it was bleeding and burning from ends here, or it would die on the ground (and what it had yet to lose of
+            // it: up to four blows more, a tick later)
+            npc.GetGlobalNPC<BleedGlobalNPC>().Close();
+            npc.lifeRegenCount = 0;
+
+            for (int i = NPC.maxBuffs - 1; i >= 0; i--)
+            {
+                if (npc.buffType[i] > 0)
+                {
+                    npc.DelBuff(i);
+                }
+            }
 
             // Whatever it was doing, it stops here and drops.
             npc.velocity = new Vector2(0f, 1f);
@@ -282,6 +393,7 @@ namespace Eternia.Content.Globals
 
         private void Wake(NPC npc)
         {
+            LetGo = Progress <= 0f && Pending <= 0f;
             Subdued = false;
             Tamer = -1;
             Progress = 0f;
@@ -346,6 +458,19 @@ namespace Eternia.Content.Globals
             {
                 fallenFrame = -1;
                 falling = false;
+
+                if (claimer >= 0 && Main.netMode != NetmodeID.MultiplayerClient)
+                {
+                    if (!Claimed)
+                    {
+                        claimer = -1;
+                    }
+                    else if (npc.life <= npc.lifeMax * TamingRules.SubdueLifeFor(claimGentle))
+                    {
+                        StartSubdue(npc, claimer, claimPatient);
+                    }
+                }
+
                 return true;
             }
 
@@ -500,7 +625,15 @@ namespace Eternia.Content.Globals
         {
             if (!Subdued)
             {
-                return true;
+                // it bled out in the claim of who opened the wound
+                if (!bledOut || !Claimed || Main.netMode == NetmodeID.MultiplayerClient)
+                {
+                    return true;
+                }
+
+                npc.life = Math.Max(1, npc.life);
+                StartSubdue(npc, claimer, claimPatient);
+                return false;
             }
 
             if (Kept(npc))
@@ -522,6 +655,8 @@ namespace Eternia.Content.Globals
         // Every hit while it is down costs the bar and the quality (rule 3).
         public override void HitEffect(NPC npc, NPC.HitInfo hit)
         {
+            bledOut = hit.InstantKill;
+
             if (!Subdued || Main.netMode == NetmodeID.MultiplayerClient)
             {
                 return;
@@ -537,6 +672,7 @@ namespace Eternia.Content.Globals
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
             bitWriter.WriteBit(Subdued);
+            bitWriter.WriteBit(LetGo);
 
             if (Subdued)
             {
@@ -555,6 +691,7 @@ namespace Eternia.Content.Globals
             bool was = Subdued;
 
             Subdued = bitReader.ReadBit();
+            LetGo = bitReader.ReadBit();
 
             if (Subdued)
             {

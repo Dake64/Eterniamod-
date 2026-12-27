@@ -57,13 +57,14 @@ namespace Eternia.Content.Taming
         public const float SwoopSpeed = 2.2f;
 
         // THE FORM'S STRENGTH, by the world's tier (step 9): the fewer creatures turn, the stronger
-        // each -- the leader alone hits x2.5; the two of Plantera x1.8 each; the whole pack of the
-        // Moon Lord x1.1 each. The gear and the tiers' "the form hits X% harder" multiply it. Until
+        // each -- the leader alone hits x1.8; the two of Plantera x1.4 each; the whole pack of the
+        // Moon Lord x1.1 each. (x2.5 and x1.8 until D-091, 2026-12-26: a great beast takes the room, and has the
+        // strength, of two now, so the one that turns is twice as much of the pack.) The gear and the tiers' "the form hits X% harder" multiply it. Until
         // 2026-12-09 it was x1.6 at every tier, and against a boss the key was worth +9% early in
         // hardmode and +291% after the Moon Lord (the siblings: +11-17% and +94-114%); now +20% and
         // +111% (toolssim_beast_primal.ps1).
-        public const float AwakenedDamageMult = 2.5f;
-        public const float DeepenedDamageMult = 1.8f;
+        public const float AwakenedDamageMult = 1.8f;
+        public const float DeepenedDamageMult = 1.4f;
         public const float PerfectedDamageMult = 1.1f;
 
         public static float DamageMult(int tier) =>

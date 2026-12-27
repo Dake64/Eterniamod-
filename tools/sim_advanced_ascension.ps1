@@ -63,16 +63,16 @@ $A = @{
     EchoCooldownTicks = 10; MaxNovas = 12; MinRestTicks = 180; BannerRestCutTicks = 120
 }
 
-# LegionMinion: half a slot each; the swarm synergy.
-$L = @{ SlotCost = 0.5; SwarmPer = 0.05; SwarmCap = 0.30 }
+# LegionMinion: the swarm synergy (a legionnaire's slots are its size: D-091).
+$L = @{ SwarmPer = 0.05; SwarmCap = 0.30 }
 
 # The legion staves (SummonDpsSourceSmokeTest weighs them): damage, ticks between lunges, the share of
 # defense the hit still meets, the armour penetration its signature leaves on the boss.
 $staves = @{
-    'Fusion Matrix'     = @{ Damage = 26; Ticks = 42; DefKept = 0.75; Pen = 0 }
-    'Sentinel Beacon'   = @{ Damage = 28; Ticks = 36; DefKept = 1.0;  Pen = 8 }
-    'Phantom Reliquary' = @{ Damage = 60; Ticks = 30; DefKept = 1.0;  Pen = 0 }
-    'Singularity Core'  = @{ Damage = 72; Ticks = 30; DefKept = 0.5;  Pen = 0 }
+    'Fusion Matrix'     = @{ Slots = 1.0; Damage = 48; Ticks = 42; DefKept = 0.75; Pen = 0 }
+    'Sentinel Beacon'   = @{ Slots = 1.0; Damage = 53; Ticks = 36; DefKept = 1.0;  Pen = 8 }
+    'Phantom Reliquary' = @{ Slots = 1.0; Damage = 114; Ticks = 30; DefKept = 1.0;  Pen = 0 }
+    'Singularity Core'  = @{ Slots = 1.0; Damage = 138; Ticks = 30; DefKept = 0.5;  Pen = 0 }
 }
 
 function Run($b, [string]$policy, $r) {
@@ -81,7 +81,7 @@ function Run($b, [string]$policy, $r) {
     $g = $b.Gear
     $tier = $b.Tier
 
-    $count = [int]($b.Slots / $L.SlotCost)
+    $count = [int]($b.Slots / $s.Slots)
     $synergy = 1 + [Math]::Min($L.SwarmCap, ($count - 1) * $L.SwarmPer)
     $marked = -not $Unmarked
 

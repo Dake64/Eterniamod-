@@ -179,6 +179,7 @@ namespace Eternia.Content.Projectiles.Summoner
             Projectile.localAI[2] = 0f;
 
             NPC target = FindTarget(player);
+            roams = false;
 
             switch (species.Family)
             {
@@ -510,6 +511,23 @@ namespace Eternia.Content.Projectiles.Summoner
             return species.AuraColor;
         }
 
+        // --- With nothing to hunt (D-092) ------------------------------------------------------------
+        //
+        // What each is like while you stay somewhere: a bat never stops, a great flyer goes round in wide curves, a beast on
+        // foot strolls, stops, looks about, and now and then jumps or stretches. It does not cross you: it is flesh.
+        private static readonly SummonHabit Flutters = new() { Far = 170f, Low = 30f, High = 185f, Pace = 3.4f, Loose = 13f, Least = 2, Most = 30, Floats = 1f };
+        private static readonly SummonHabit Hovers = new() { Far = 170f, Low = 20f, High = 165f, Pace = 2.2f, Loose = 22f, Least = 14, Most = 80, Floats = 0.8f };
+        private static readonly SummonHabit Soars = new() { Far = 260f, Low = 60f, High = 215f, Pace = 3f, Loose = 40f, Least = 4, Most = 40, Floats = 0.9f };
+        private static readonly SummonHabit Strolls = new() { OnFoot = true, Crosses = false, Far = 190f, High = 0f, Pace = 1.5f, Least = 40, Most = 170 };
+
+        private const int StretchTicks = 34;
+
+        private SummonErrand errand;
+        private bool roams;
+
+        private static SummonHabit HabitOf(TameSpecies species) =>
+            species.Family == TameFamily.Walker ? Strolls : species.Small != null ? Soars : species.Family == TameFamily.Flyer && species.Speed >= 10f ? Flutters : Hovers;
+
         // --- Moving -------------------------------------------------------------------------------
 
         private void FlyerAI(Player player, TameSpecies species, NPC target)
@@ -711,6 +729,16 @@ namespace Eternia.Content.Projectiles.Summoner
         {
             float toPlayer = Vector2.Distance(Projectile.Center, player.Center);
 
+            // With no prey: wherever it strolls to while you stay, and its place behind you when you go.
+            SummonCampPlayer camp = player.GetModPlayer<SummonCampPlayer>();
+            float home = player.Center.X;
+            roams = target == null && !FlyingHome && camp.Roam(Projectile, Projectile.Size, Strolls, out errand);
+
+            if (target == null)
+            {
+                home = roams ? errand.To.X : camp.Place(Projectile, Projectile.Size, 0f, walks: true).X;
+            }
+
             // Left behind, stuck, or you went up a long way: it flies back to you.
             if (!FlyingHome && (toPlayer > 560f || stuckTimer > 90 || player.Center.Y < Projectile.Center.Y - 320f))
             {
@@ -723,12 +751,13 @@ namespace Eternia.Content.Projectiles.Summoner
             if (FlyingHome)
             {
                 Projectile.tileCollide = false;
-                Steer(player.Center + new Vector2(-30f * player.direction, -20f), 12f, 10f);
+                Vector2 way = new Vector2(home, player.Center.Y - 20f);
+                Steer(way, Math.Max(12f, player.velocity.Length() + 4f), 10f);
 
-                // It lands beside you once you stand on the ground and it is clear of the walls.
+                // It lands behind you once you stand on the ground and it is clear of the walls.
                 Rectangle feet = Feet;
 
-                if (toPlayer < 100f && player.velocity.Y == 0f &&
+                if (Vector2.DistanceSquared(Projectile.Center, way) < 80f * 80f && player.velocity.Y == 0f &&
                     !Collision.SolidCollision(feet.TopLeft(), feet.Width, feet.Height))
                 {
                     FlyingHome = false;
@@ -750,14 +779,14 @@ namespace Eternia.Content.Projectiles.Summoner
 
             float goalX = target != null
                 ? target.Center.X
-                : player.Center.X + player.GetModPlayer<SummonCampPlayer>().Follow(Projectile.width);
+                : home;
             float dx = goalX - Projectile.Center.X;
 
             // Through a platform when what it wants is below it.
             float goalBottom = target != null ? target.Bottom.Y : player.Bottom.Y;
             fallThrough = goalBottom > Projectile.Bottom.Y + 16f;
 
-            float speed = species.Speed * Pace;
+            float speed = roams ? Math.Min(species.Speed, species.Hops ? 2.6f : Strolls.Pace) : species.Speed * Pace;
 
             // It strikes by touch: near enough is well inside its prey, not beside it. (A fixed 20 pixels left a fast one
             // standing a step short of a small foe, and it never struck again, until 2026-12-26.)
@@ -799,7 +828,7 @@ namespace Eternia.Content.Projectiles.Summoner
                     if (++hopTimer >= (target != null ? 18 : 36) && Math.Abs(dx) > (target != null ? near : 16f))
                     {
                         hopTimer = 0;
-                        Projectile.velocity.Y = target != null ? -7.5f : -5.5f;
+                        Projectile.velocity.Y = target != null ? -7.5f : roams ? -4.6f : -5.5f;
                         Projectile.velocity.X = target != null ? MathHelper.Clamp(dx / HopTicks, -speed, speed) : MathHelper.Clamp(dx / StrollTicks, -speed, speed);
                     }
                 }
@@ -830,6 +859,17 @@ namespace Eternia.Content.Projectiles.Summoner
                 {
                     Projectile.velocity.Y = -8.5f;
                 }
+
+                // a small one jumps for joy; a great one stretches (AnimateBeast)
+                if (roams && landed && species.Small == null && errand.Antic is 0 or 24)
+                {
+                    Projectile.velocity.Y = -4.2f;
+                }
+            }
+
+            if (roams)
+            {
+                camp.Apart(Projectile, Projectile.Size, flat: true);
             }
 
             // Not getting anywhere on its own: counts towards flying home.
@@ -866,24 +906,35 @@ namespace Eternia.Content.Projectiles.Summoner
 
         private void IdleInAir(Player player, float speed, float inertia)
         {
-            Vector2 idle = player.Center + new Vector2(player.GetModPlayer<SummonCampPlayer>().Follow(Projectile.width), -50f);
-            float distance = Vector2.Distance(Projectile.Center, idle);
+            SummonCampPlayer camp = player.GetModPlayer<SummonCampPlayer>();
+            SummonHabit habit = HabitOf(Species);
+            roams = Vector2.DistanceSquared(Projectile.Center, player.Center) < 1600f * 1600f && camp.Roam(Projectile, Projectile.Size, habit, out errand);
 
-            if (distance > 1600f)
+            if (roams)
+            {
+                camp.Stroll(Projectile, Projectile.Size, habit, errand);
+                return;
+            }
+
+            Vector2 idle = camp.Place(Projectile, Projectile.Size, 30f);
+
+            if (Vector2.DistanceSquared(Projectile.Center, idle) > 1600f * 1600f)
             {
                 Projectile.Center = idle;
                 Projectile.velocity = Vector2.Zero;
                 return;
             }
 
-            if (distance > 24f)
+            // quick from far away, slowing as it arrives
+            Vector2 way = (idle - Projectile.Center) * 0.2f;
+            float top = Math.Max(speed, player.velocity.Length() + 4f);
+
+            if (way.LengthSquared() > top * top)
             {
-                Steer(idle, speed, inertia);
+                way = Vector2.Normalize(way) * top;
             }
-            else
-            {
-                Projectile.velocity *= 0.9f;
-            }
+
+            Projectile.velocity = Vector2.Lerp(Projectile.velocity, way, 2.5f / inertia);
         }
 
         private NPC FindTarget(Player player)
@@ -1061,14 +1112,18 @@ namespace Eternia.Content.Projectiles.Summoner
             {
                 Projectile.spriteDirection = target.Center.X > Projectile.Center.X ? 1 : -1;
             }
+            else if (roams && errand.Stays)
+            {
+                Projectile.spriteDirection = errand.Look;
+            }
             else if (Math.Abs(Projectile.velocity.X) > 0.2f)
             {
                 Projectile.spriteDirection = Projectile.velocity.X > 0f ? 1 : -1;
             }
             else if (target == null)
             {
-                // waiting by you, it looks where you look
-                Projectile.spriteDirection = Main.player[Projectile.owner].GetModPlayer<SummonCampPlayer>().Facing;
+                // waiting, it looks at you
+                Projectile.spriteDirection = Main.player[Projectile.owner].Center.X < Projectile.Center.X ? -1 : 1;
             }
 
             float angle = (float)Math.Atan2(Projectile.velocity.Y, Projectile.velocity.X);
@@ -1133,7 +1188,8 @@ namespace Eternia.Content.Projectiles.Summoner
                 return true;
             }
 
-            if (every > 0 && shotClock > every - GatherShown)
+            // it stretches: on its feet, with nothing to hunt
+            if (every > 0 && shotClock > every - GatherShown || roams && species.Family == TameFamily.Walker && errand.Antic is >= 0 and < StretchTicks)
             {
                 Projectile.frame = BeastSheet.GatherFrame;
                 return true;
@@ -1158,7 +1214,8 @@ namespace Eternia.Content.Projectiles.Summoner
                 return;
             }
 
-            if (++Projectile.frameCounter >= species.AnimTicks)
+            // (a stroll is half as fast as a run, and so are its legs)
+            if (++Projectile.frameCounter >= species.AnimTicks * (roams && walker ? 2 : 1))
             {
                 Projectile.frameCounter = 0;
                 Projectile.frame++;

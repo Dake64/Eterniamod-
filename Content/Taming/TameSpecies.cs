@@ -27,7 +27,7 @@ namespace Eternia.Content.Taming
         public TameFamily Family;
         public TameDiet Diet;
 
-        // Minion slots: 0.5 small, 1 normal, 2 large.
+        // Minion slots, by its size: SummonSize (0.5 small, 1 normal, 2 large, 3 huge).
         public float Slots = 1f;
 
         // Before quality and level (D-053 section 8; the balance step fixes the numbers).

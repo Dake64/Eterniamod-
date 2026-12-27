@@ -16,7 +16,7 @@ namespace Eternia.Content.Items.Weapons.Summoner
 
         public override void SetDefaults()
         {
-            SetStaffDefaults(28, 30, ItemRarityID.Pink, mana: 14);
+            SetStaffDefaults(53, 30, ItemRarityID.Pink, mana: 14);
             Item.width = 52;
             Item.height = 52;
         }

@@ -8,6 +8,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Items.Weapons.Summoner;
+using Eternia.Content.Players;
 using Eternia.Content.Projectiles.Summoner.SummonMoves;
 using Eternia.Content.Tech;
 
@@ -26,6 +27,10 @@ namespace Eternia.Content.Projectiles.Summoner
         protected override Vector2 Bulk => new Vector2(64f, 42f);
         public override float ShotSpeed => 13f;
         public override float Range => 680f;
+
+        // A bomber on patrol: wide, slow turns, hardly ever stopping.
+        protected override SummonHabit Habit => Manner;
+        private static readonly SummonHabit Manner = new() { Far = 260f, Low = 60f, High = 195f, Pace = 2.6f, Loose = 38f, Least = 8, Most = 50 };
 
         protected override int ShotType => ModContent.ProjectileType<PlasmaBomb>();
 

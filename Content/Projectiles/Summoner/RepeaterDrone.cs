@@ -7,6 +7,7 @@ using Terraria.Audio;
 using Terraria.ID;
 
 using Eternia.Content.Items.Weapons.Summoner;
+using Eternia.Content.Players;
 using Eternia.Content.Tech;
 
 namespace Eternia.Content.Projectiles.Summoner
@@ -27,6 +28,11 @@ namespace Eternia.Content.Projectiles.Summoner
         protected override Vector2 Bulk => new Vector2(62f, 42f);
         public override float ShotSpeed => 12f;
         public override float Range => 600f;
+
+        // It cannot keep still: long passes from side to side, and a roll at the end of one.
+        protected override SummonHabit Habit => Manner;
+        private static readonly SummonHabit Manner = new() { Far = 240f, Low = 50f, High = 190f, Pace = 3.4f, Loose = 24f, Least = 24, Most = 70 };
+        private const int RollTicks = 28;
 
         protected override int Magazine => RepeaterDroneKit.Magazine;
 
@@ -70,7 +76,8 @@ namespace Eternia.Content.Projectiles.Summoner
             }
         }
 
-        protected override float Banks(NPC target) => MathHelper.Clamp(Projectile.velocity.X * 0.035f, -0.45f, 0.45f);
+        protected override float Banks(NPC target) => MathHelper.Clamp(Projectile.velocity.X * 0.035f, -0.45f, 0.45f) +
+            MathHelper.TwoPi * Projectile.spriteDirection * MathHelper.SmoothStep(0f, 1f, Through(RollTicks));
 
         protected override void Before()
         {

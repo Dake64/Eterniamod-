@@ -107,7 +107,8 @@ foreach ($k in $order) {
     $kit = Read-Code "Content\Items\Weapons\Summoner\${k}DroneKit.cs"
     $src = Read-Code "Content\Projectiles\Summoner\${k}Drone.cs"
     $drone[$k] = @{ Damage = [double][regex]::Match($kit, 'SetKitDefaults\((\d+),').Groups[1].Value
-                    Ticks = [double][regex]::Match($src, 'override int ShotCooldown => (\d+);').Groups[1].Value }
+                    Ticks = [double][regex]::Match($src, 'override int ShotCooldown => (\d+);').Groups[1].Value
+                    Slots = $(switch ([regex]::Match($src, 'override float Slots => SummonSize\.(\w+);').Groups[1].Value) { 'Small' { 0.5 } 'Large' { 2.0 } 'Huge' { 3.0 } default { 1.0 } }) }
 }
 
 # --- One fight ------------------------------------------------------------------------------------------
@@ -121,9 +122,9 @@ function Run($b, [string]$policy, $r) {
     foreach ($k in $b.Fleet) {
         $cd = if ($has["Rapid Cycling"]) { [Math]::Floor($drone[$k].Ticks * $A.RapidCyclingCadence) } else { $drone[$k].Ticks }
         $pd = [Math]::Floor($drone[$k].Damage * $r.DroneMult * (1 + $b.Summon))
-        $chance = if ($r.PiecesPerDroneSecond -gt 0) { $r.PiecesPerDroneSecond * $drone[$k].Ticks / 60.0 } else { $r.PieceChance }
+        $chance = if ($r.PiecesPerDroneSecond -gt 0) { $r.PiecesPerDroneSecond * $drone[$k].Slots * $drone[$k].Ticks / 60.0 } else { $r.PieceChance }
         $fleet += @{ Kind = $k; Pd = $pd; Cd = $cd; Off = ($i * 7) % $cd; Chance = $chance }
-        $count[$k] = 1 + $(if ($count.Contains($k)) { $count[$k] } else { 0 })
+        $count[$k] = $drone[$k].Slots + $(if ($count.Contains($k)) { $count[$k] } else { 0 })
         $i++
     }
     $kinds = @($count.Keys | Sort-Object @{ Expression = { $count[$_] }; Descending = $true }, @{ Expression = { $order.IndexOf($_) }; Descending = $true })
@@ -207,7 +208,7 @@ function Run($b, [string]$policy, $r) {
 
 # --- The builds -----------------------------------------------------------------------------------------
 # The same stages, slots, summon damage and boss defense as the Advanced Summoner's and the Beast Tamer's,
-# so the three Summoners weigh alike. Every slot holds a drone of the stage (step 8's peers): Plasma early
+# so the three Summoners weigh alike (a Missile and an Omega fill two slots: D-091). Every slot holds a drone of the stage (step 8's peers): Plasma early
 # in hardmode, Rail after the mechanical bosses, Missiles after Plantera with Rails to ride as the turret,
 # Omegas after the Moon Lord with Missiles and Rails. Gear: the hooks the outfit sets -- Gain (the Bank's
 # x1.3 in each piece that carries it: the Fusion Capacitor and the Reactive Plating each, the Core once,
@@ -245,9 +246,9 @@ function Many($kind, $n) { @(1..$n | ForEach-Object { $kind }) }
 $builds = @(
     (Build "Early HM, 7 Plasma, Salvager+Cap+Plating"       (Many 'Plasma' 7) 0.50 25 1 $early @('Salvager', 'Capacitor', 'Plating')),
     (Build "Post-mech, 9 Rail, Exoframe+Cap+Plating"        (Many 'Rail' 9) 0.75 30 1 $mid @('Exoframe', 'Capacitor', 'Plating')),
-    (Build "After Plantera, 6 Missile+4 Rail, Exoframe+Core" ((Many 'Missile' 6) + (Many 'Rail' 4)) 0.95 26 2 $late @('Exoframe', 'Core')),
-    (Build "Moon Lord fight, 8 Mis.+5 Rail, Dread.+Core+Crn" ((Many 'Missile' 8) + (Many 'Rail' 5)) 1.15 50 2 $late @('Dreadnought', 'Core', 'Crown')),
-    (Build "After Moon Lord, 9 Omega+3 Mis.+3 Rail, Dr.+Cov" ((Many 'Omega' 9) + (Many 'Missile' 3) + (Many 'Rail' 3)) 1.35 50 3 $full @('Dreadnought', 'Covenant'))
+    (Build "After Plantera, 3 Missile+4 Rail, Exoframe+Core" ((Many 'Missile' 3) + (Many 'Rail' 4)) 0.95 26 2 $late @('Exoframe', 'Core')),
+    (Build "Moon Lord fight, 4 Mis.+5 Rail, Dread.+Core+Crn" ((Many 'Missile' 4) + (Many 'Rail' 5)) 1.15 50 2 $late @('Dreadnought', 'Core', 'Crown')),
+    (Build "After Moon Lord, 5 Omega+1 Mis.+3 Rail, Dr.+Cov" ((Many 'Omega' 5) + (Many 'Missile' 1) + (Many 'Rail' 3)) 1.35 50 3 $full @('Dreadnought', 'Covenant'))
 )
 
 $ruleSets = [ordered]@{

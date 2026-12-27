@@ -9,6 +9,7 @@ using Terraria.ID;
 using Eternia.Content.Globals;
 using Eternia.Content.Items.Weapons.Summoner;
 using Eternia.Content.Particles;
+using Eternia.Content.Players;
 using Eternia.Content.Projectiles.Guardian;
 
 namespace Eternia.Content.Projectiles.Summoner
@@ -43,6 +44,13 @@ namespace Eternia.Content.Projectiles.Summoner
         public override float Inertia => 13f;
 
         protected override float OwnLight => 0.3f;
+
+        // A stone with somewhere to be: slowly along the ground, and a hop now and then, that ends in a little dust.
+        protected override SummonHabit Habit => Manner;
+        private static readonly SummonHabit Manner = new() { OnFoot = true, Far = 160f, High = 10f, Pace = 1.4f, Loose = 20f, Least = 40, Most = 130 };
+        private const int HopTicks = 22;
+
+        protected override Vector2 Shift => new Vector2(0f, -30f * (float)Math.Sin(MathHelper.Pi * Through(HopTicks)));
 
         public override void SetDefaults()
         {
@@ -126,6 +134,11 @@ namespace Eternia.Content.Projectiles.Summoner
         protected override void LegionAI(NPC target)
         {
             shows = Math.Max(0, shows - 1);
+
+            if (Antic == HopTicks && !Main.dedServ)
+            {
+                ParticleBursts.Puff(Projectile.Bottom + new Vector2(0f, 6f), new Color(150, 160, 176), 2, 18);
+            }
             Lighting.AddLight(Projectile.Center, Cyan.ToVector3() * 0.3f);
         }
 

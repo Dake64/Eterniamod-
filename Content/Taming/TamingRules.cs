@@ -5,6 +5,7 @@ using Terraria.ModLoader;
 using Eternia.Content.Globals;
 using Eternia.Content.Items.Weapons.Promotion;
 using Eternia.Content.Items.Weapons.Summoner;
+using Eternia.Content.Progression;
 
 namespace Eternia.Content.Taming
 {
@@ -24,6 +25,10 @@ namespace Eternia.Content.Taming
         // farming them -- but for this first moment: the lash that is already coming does not take
         // it before you see it on the ground (D-089).
         public const int MercyTicks = 90;
+
+        // How long after a summon's or a whip's strike a creature that goes under the line by itself, bleeding or burning, still
+        // falls for whoever struck it (D-093).
+        public const int ClaimTicks = 8 * 60;
 
         // A meal is digested into the taming bar over this long.
         public const int MealTicks = 90;
@@ -106,16 +111,17 @@ namespace Eternia.Content.Taming
         public const int MaxNameLength = 16;
 
         // LIFE (D-053 rule 7, step 3). A creature's life is a share of YOUR maximum life by its
-        // size -- small 40%, normal 70%, large 120% -- and +3% for every level past the first. It
+        // size -- small 40%, normal 70%, large 120%, huge 160% -- and +3% for every level past the first. It
         // grows with you; what leaves an old creature behind is its ceiling of damage, not its life.
         // Provisional, as the rest (step 9).
         public const float SmallLifeShare = 0.40f;
         public const float NormalLifeShare = 0.70f;
         public const float LargeLifeShare = 1.20f;
+        public const float HugeLifeShare = 1.60f;
         public const float LifePerLevel = 0.03f;
 
         public static float SizeLifeShare(float slots) =>
-            slots < 1f ? SmallLifeShare : slots > 1f ? LargeLifeShare : NormalLifeShare;
+            slots < 1f ? SmallLifeShare : slots > SummonSize.Large ? HugeLifeShare : slots > 1f ? LargeLifeShare : NormalLifeShare;
 
         // lifeMult: the Beast branch's Thick Hide (1 without it).
         public static int MaxLife(TameSpecies species, int level, int ownerLifeMax, float lifeMult = 1f) =>

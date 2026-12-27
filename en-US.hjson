@@ -1974,7 +1974,7 @@ Mods: {
 					'''
 					Calls your pack, the leader first, as many as your minion slots hold
 					Right-click: the Stable, where you choose the pack, its leader and their names
-					Small creatures take half a slot; large ones, two
+					Small creatures take half a slot; large ones two, the greatest three
 					A fainted creature stays in the Stable until you feed it there
 					To tame: weaken a creature and lash it with a whip: it falls. Then click it with its food in your hand
 					'''
@@ -2185,7 +2185,7 @@ Mods: {
 					'''
 					The seed of the legion -- the only one crafted from raw materials.
 					Everything stronger is FUSED from staves you own, which are consumed.
-					Legion minions cost half a slot; each hits 5% harder
+					Every legion minion hits 5% harder
 					per other one alive, up to 30%. SPARK: the Wisp sets foes on fire.
 					'''
 			}

@@ -96,7 +96,7 @@ $cards = @(
        Code = @(@($player, 'HasTech\("Spare Chassis"\) \? 1 : 0'), @($player, 'Player\.maxMinions \+= branchSlots;')) },
     @{ Node = "Reinforced Plating"; Card = "the suit's plates are 15% thicker"
        Code = @(@($player, 'reinforcedPlating = on && HasTech\("Reinforced Plating"\)'), @($player, 'reinforcedPlating \? AssembleRules\.ReinforcedPlates : 0f'),
-                @($player, 'AssembleRules\.Plates\(drones\.Count, Player\.statLifeMax2, WornPlateMult\(\)\)')) },
+                @($player, 'AssembleRules\.Plates\(SlotsOf\(drones\), Player\.statLifeMax2, WornPlateMult\(\)\)')) },
     @{ Node = "Calibrated Arms"; Card = "the suit's weapon hits 10% harder"
        Code = @(@($player, 'calibratedArms = on && HasTech\("Calibrated Arms"\)'), @($player, 'calibratedArms \? AssembleRules\.CalibratedDamage : 0f'),
                 @($weapon, 'tech\.SuitDamageMult \* AssembleRules\.ShotSeconds\(kind\)')) },

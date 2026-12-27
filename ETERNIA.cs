@@ -143,6 +143,11 @@ namespace ETERNIA
                         {
                             TamingGlobalNPC.StartSubdue(npc, whoAmI, (branch & 2) != 0);
                         }
+                        else if (npc.active && npc.life > 0)
+                        {
+                            // not yet: if its wounds take it there, it falls for this player (D-093)
+                            TamingGlobalNPC.Claim(npc, whoAmI, gentleHand, (branch & 2) != 0);
+                        }
                     }
 
                     break;

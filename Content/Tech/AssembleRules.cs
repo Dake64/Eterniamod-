@@ -22,7 +22,7 @@ namespace Eternia.Content.Tech
         // What one piece puts in the bar: twenty pieces fill it.
         public const float ScrapPerPiece = 5f;
 
-        // A drone knocks PiecesPerDroneSecond pieces off what it hits for every second of its fire, so
+        // A drone knocks PiecesPerDroneSecond pieces off what it hits for every second of its fire and every slot it takes, so
         // a slow, heavy drone (the Rail, the Missile) scavenges as much as a quick one: each shot's
         // chance is that share of the seconds it stands for. (Until step 9 it was 30% a shot, so the
         // quick drones filled the bar three times faster, and a fleet filled it in two to five
@@ -30,7 +30,7 @@ namespace Eternia.Content.Tech
         // ENDLESS ASSEMBLY), and PiecesOnKill fall when the foe dies to your fleet.
         public const float PiecesPerDroneSecond = 0.14f;
 
-        public static float DronePieceChance(int shotCooldown) => PiecesPerDroneSecond * shotCooldown / 60f;
+        public static float DronePieceChance(int shotCooldown, float slots) => PiecesPerDroneSecond * slots * shotCooldown / 60f;
 
         public const float PieceChance = 0.30f;
         public const int PiecesOnKill = 3;
@@ -84,11 +84,12 @@ namespace Eternia.Content.Tech
         // However much the gear and the tree cut it, the key rests at least this long.
         public const int MinRestTicks = 5 * 60;
 
-        // The plates: a share of your max life for every drone stuck to you.
-        public const float PlatePerDrone = 0.10f;
+        // The plates: a share of your max life for every minion slot of drones stuck to you (for every drone until D-091,
+        // when they all took one).
+        public const float PlatePerSlot = 0.10f;
 
-        public static int Plates(int drones, int lifeMax, float plateMult) =>
-            Math.Max(1, (int)Math.Round(lifeMax * PlatePerDrone * drones * plateMult));
+        public static int Plates(float slots, int lifeMax, float plateMult) =>
+            Math.Max(1, (int)Math.Round(lifeMax * PlatePerSlot * slots * plateMult));
 
         // Plates broken: the drones fall, sparking, and reboot this long before they fight again.
         public const int RebootTicks = 5 * 60;

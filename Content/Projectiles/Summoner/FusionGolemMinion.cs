@@ -8,6 +8,7 @@ using Terraria.ID;
 
 using Eternia.Content.Items.Weapons.Summoner;
 using Eternia.Content.Particles;
+using Eternia.Content.Players;
 using Eternia.Content.Projectiles.Mage;
 
 namespace Eternia.Content.Projectiles.Summoner
@@ -22,8 +23,14 @@ namespace Eternia.Content.Projectiles.Summoner
         public const int AttackTicks = 42;
         public const float DefenseKept = 0.75f;
 
+        // Heavy: it walks with a lurch, stops for a long while, and lifts its arms of stone over its head to show them.
+        protected override SummonHabit Habit => Manner;
+        private static readonly SummonHabit Manner = new() { OnFoot = true, Far = 150f, High = 3f, Pace = 1.1f, Loose = 18f, Least = 60, Most = 170 };
+        private const int FlexTicks = 64;
+        private float Flex => Math.Min(1f, 2.6f * (float)Math.Sin(MathHelper.Pi * Through(FlexTicks)));
+
         // (its sheet is taller than its body: its feet go on the ground)
-        protected override Vector2 Shift => new Vector2(0f, -8f);
+        protected override Vector2 Shift => new Vector2(0f, -8f - (Errand.Count > 0 && !Errand.Stays ? 4f * Math.Abs((float)Math.Sin(Projectile.Center.X * 0.075f)) : 0f));
 
         private const int SqueezeTicks = 8;
 
@@ -115,7 +122,9 @@ namespace Eternia.Content.Projectiles.Summoner
                 float high = arm == 0 ? -1f : 1f;
                 Vector2 shoulder = Projectile.Center + new Vector2(way * (arm == 0 ? 17f : -16f), -14f) * Projectile.scale;
                 Vector2 hangs = shoulder + new Vector2(way * (13f - 20f * arm), 22f + 2f * (float)Math.Sin(Main.GameUpdateCount * 0.08f + arm));
-                Vector2 fist = hangs, elbow = (shoulder + hangs) / 2f + new Vector2(way * (8f - 14f * arm), 0f);
+                float beat = 3f * (float)Math.Sin(Antic * 0.4f);
+                hangs = Vector2.Lerp(hangs, shoulder + new Vector2(way * (6f - 12f * arm), -26f - beat), Flex);
+                Vector2 fist = hangs, elbow = (shoulder + hangs) / 2f + new Vector2(way * (8f - 14f * arm) * (1f + 0.6f * Flex), 0f);
 
                 if (foe != null)
                 {

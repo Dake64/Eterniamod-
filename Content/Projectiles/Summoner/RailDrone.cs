@@ -8,6 +8,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Items.Weapons.Summoner;
+using Eternia.Content.Players;
 using Eternia.Content.Projectiles.Summoner.SummonMoves;
 using Eternia.Content.Tech;
 
@@ -29,6 +30,15 @@ namespace Eternia.Content.Projectiles.Summoner
         protected override Vector2 Bulk => new Vector2(64f, 34f);
         public override float ShotSpeed => 18f;
         public override float Range => 820f;
+
+        // A sniper: it finds a height, stays there for long, and runs its sight along the ground.
+        protected override SummonHabit Habit => Manner;
+        private static readonly SummonHabit Manner = new() { Far = 210f, Low = 70f, High = 195f, Pace = 2f, Loose = 30f, Least = 110, Most = 260, Floats = 0.4f };
+        private const int SweepTicks = 90;
+        private const float SightLength = 170f;
+
+        // How far down its barrel points while it does: down, along and up again.
+        private float Sweep => 0.5f * (float)Math.Sin(MathHelper.Pi * Through(SweepTicks));
 
         protected override int ShotType => ModContent.ProjectileType<RailRound>();
 
@@ -65,7 +75,7 @@ namespace Eternia.Content.Projectiles.Summoner
             if (target == null)
             {
                 aims = false;
-                return base.Banks(target);
+                return base.Banks(target) + Projectile.spriteDirection * Sweep;
             }
 
             float turn = (target.Center - Projectile.Center).ToRotation();
@@ -75,6 +85,23 @@ namespace Eternia.Content.Projectiles.Summoner
 
         protected override void Behind()
         {
+            if (!aims && Sweep > 0.02f)
+            {
+                Vector2 along = new Vector2(Projectile.spriteDirection, 0f).RotatedBy(Projectile.rotation), gun = Projectile.Center + along * 29f;
+                ArtCells.Begin();
+
+                for (float s = 0f; s < SightLength; s += 2f)
+                {
+                    if ((int)(s / 2f + Main.GameUpdateCount * 0.5f) % 5 != 0)
+                    {
+                        ArtCells.Dot(gun + along * s, new Color(255, 50, 60) with { A = 0 } * (0.5f * (1f - s / SightLength) * Math.Min(1f, Sweep * 4f)));
+                    }
+                }
+
+                ArtCells.End(Color.White, Color.Transparent);
+                return;
+            }
+
             if (!aims || Charge < SightFrom)
             {
                 return;

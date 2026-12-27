@@ -7,6 +7,7 @@ using Terraria.Audio;
 using Terraria.ID;
 
 using Eternia.Content.Particles;
+using Eternia.Content.Players;
 using Eternia.Content.Projectiles.Guardian;
 using Eternia.Content.Projectiles.Mage;
 
@@ -32,6 +33,13 @@ namespace Eternia.Content.Projectiles.Summoner
         public static readonly Color Violet = new Color(190, 90, 255);
         public static readonly Color Dark = new Color(52, 20, 88);
         public static readonly Color Black = new Color(14, 8, 26);
+
+        // Never where you left it: it hangs there, sinks into its own shadow and comes up out of it somewhere else.
+        protected override SummonHabit Habit => Manner;
+        private static readonly SummonHabit Manner = new() { Far = 180f, Low = 4f, High = 70f, Pace = 2.1f, Loose = 28f, Least = 40, Most = 130, Floats = 0.7f };
+        private const float SinkStep = 0.045f;
+        private float sunk;
+        private float drop;
 
         private bool under;
         private Vector2 pool;
@@ -117,7 +125,45 @@ namespace Eternia.Content.Projectiles.Summoner
         {
             under = false;
             base.Rest(player);
+
+            // every other errand it goes under the ground
+            if (Errand.Count == 0 || Errand.Stays || Errand.Count % 2 == 0)
+            {
+                return;
+            }
+
+            if (sunk <= 0f)
+            {
+                float? floor = ShieldGround.Floor(Projectile.Center.X, Projectile.Center.Y + Body / 2f, 2, 9);
+
+                if (floor == null)
+                {
+                    return;
+                }
+
+                pool = new Vector2(Projectile.Center.X, floor.Value);
+                drop = floor.Value - Projectile.Center.Y + Body / 2f;
+            }
+
+            Projectile.velocity = Vector2.Zero;
+            sunk += SinkStep * 2f;
+
+            if (sunk < 1f)
+            {
+                return;
+            }
+
+            Projectile.Center = Errand.To;
+            pool = new Vector2(Errand.To.X, ShieldGround.Floor(Errand.To.X, Errand.To.Y + Body / 2f, 2, 9) ?? Errand.To.Y + Body / 2f);
+            drop = pool.Y - Errand.To.Y + Body / 2f;
+
+            if (!Main.dedServ)
+            {
+                ParticleBursts.Sparks(pool, Violet, 3, 2.5f, 18);
+            }
         }
+
+        protected override Vector2 Shift => new Vector2(0f, drop * sunk * sunk);
 
         protected override void Spent()
         {
@@ -125,7 +171,7 @@ namespace Eternia.Content.Projectiles.Summoner
 
         protected override float Lean => under ? 0f : Projectile.velocity.X * 0.03f;
 
-        protected override float CutAt => under ? pool.Y : float.MaxValue;
+        protected override float CutAt => under || sunk > 0f ? pool.Y : float.MaxValue;
 
         // Its claws tear all the way up.
         public override void ModifyDamageHitbox(ref Rectangle hitbox)
@@ -138,7 +184,8 @@ namespace Eternia.Content.Projectiles.Summoner
 
         protected override void LegionAI(NPC target)
         {
-            open = MathHelper.Clamp(open + (under ? 0.1f : -0.1f), 0f, 1f);
+            sunk = MathHelper.Clamp(sunk - SinkStep, 0f, target != null ? sunk * 0.8f : 1f);
+            open = MathHelper.Clamp(open + (under || sunk > 0.1f ? 0.1f : -0.1f), 0f, 1f);
             Lighting.AddLight(Projectile.Center, Violet.ToVector3() * 0.35f);
         }
 

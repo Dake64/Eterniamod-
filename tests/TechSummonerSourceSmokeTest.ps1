@@ -274,13 +274,13 @@ $rules = Read-File "Content\Tech\AssembleRules.cs"
 foreach ($pin in @('public const int SuitTicks = 10 \* 60;', 'public const int RestTicks = 15 \* 60;',
                    'SuitPower\(int tier\) => tier >= MechanicTier\.Deepened \? 1\.3f : 1\.1f;', 'public const float TurretShare = 0\.4f;',
                    'public const float PiecesPerDroneSecond = 0\.14f;',
-                   'DronePieceChance\(int shotCooldown\) => PiecesPerDroneSecond \* shotCooldown / 60f;')) {
+                   'DronePieceChance\(int shotCooldown, float slots\) => PiecesPerDroneSecond \* slots \* shotCooldown / 60f;')) {
     if ($rules -notmatch $pin) { throw "AssembleRules changed ('$pin'): run tools\sim_tech_assemble.ps1 again and keep the key beside its siblings." }
 }
 # A drone's shot carries its own chance of scrap (the seconds it stands for): a slow drone scavenges as
 # much as a quick one.
 $droneBase = Read-File "Content\Projectiles\Summoner\DroneMinion.cs"
-foreach ($pin in @('float chance = AssembleRules\.DronePieceChance\(ShotCooldown\);', 'laser\.PieceChance = chance;', 'missile\.PieceChance = chance;')) {
+foreach ($pin in @('float chance = AssembleRules\.DronePieceChance\(ShotCooldown, Projectile\.minionSlots\);', 'laser\.PieceChance = chance;', 'missile\.PieceChance = chance;')) {
     if ($droneBase -notmatch $pin) { throw "A drone gives its shot its share of the scrap ('$pin')." }
 }
 $player = Read-File "Content\Players\TechSummonerPlayer.cs"

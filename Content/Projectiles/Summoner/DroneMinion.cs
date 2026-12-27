@@ -13,6 +13,7 @@ using Terraria.ModLoader;
 using Eternia.Content.Buffs;
 using Eternia.Content.Particles;
 using Eternia.Content.Players;
+using Eternia.Content.Progression;
 using Eternia.Content.Tech;
 
 namespace Eternia.Content.Projectiles.Summoner
@@ -161,7 +162,7 @@ namespace Eternia.Content.Projectiles.Summoner
             Projectile.height = 26;
             Projectile.friendly = true;
             Projectile.minion = true;
-            Projectile.minionSlots = 1f;
+            Projectile.minionSlots = Slots;
             Projectile.DamageType = DamageClass.Summon;
             Projectile.penetrate = -1;
             Projectile.timeLeft = 18000;
@@ -193,6 +194,7 @@ namespace Eternia.Content.Projectiles.Summoner
             Rank = drones.Report(Projectile);
             Ranks = Math.Max(Rank + 1, drones.CountOf(Type));
             Face = 0;
+            Antic = -1;
 
             Projectile.tileCollide = RebootTicks > 0;
             Projectile.scale = DockTicks > 0 ? 0.7f : 1f;
@@ -228,7 +230,7 @@ namespace Eternia.Content.Projectiles.Summoner
             }
             else
             {
-                Hover(player);
+                Idle(player);
 
                 if (Mine && Stored < Magazine && ++Projectile.ai[0] >= ShotCooldown)
                 {
@@ -242,7 +244,8 @@ namespace Eternia.Content.Projectiles.Summoner
                 }
                 else
                 {
-                    Projectile.spriteDirection = player.direction;
+                    // waiting, it looks at you
+                    Projectile.spriteDirection = player.Center.X < Projectile.Center.X ? -1 : 1;
                 }
             }
 
@@ -385,7 +388,7 @@ namespace Eternia.Content.Projectiles.Summoner
             }
         }
 
-        // Hold its post by the engineer.
+        // Follow the engineer.
         private void Hover(Player player)
         {
             Vector2 station = Station(player);
@@ -400,12 +403,39 @@ namespace Eternia.Content.Projectiles.Summoner
             Glide(station, Math.Max(MoveSpeed, player.velocity.Length() + 4f));
         }
 
-        // The room it takes in the camp: its drawing (one frame of its sheet).
+        // With no foe and the engineer staying: it goes about its own business (D-092), or follows.
+        private void Idle(Player player)
+        {
+            SummonCampPlayer camp = player.GetModPlayer<SummonCampPlayer>();
+
+            if (Vector2.DistanceSquared(Projectile.Center, player.Center) > 1600f * 1600f || !camp.Roam(Projectile, Bulk, Habit, out SummonErrand errand))
+            {
+                Hover(player);
+                return;
+            }
+
+            Antic = errand.Antic;
+            camp.Stroll(Projectile, Bulk, Habit, errand);
+            Face = errand.Stays ? errand.Look : Math.Abs(Projectile.velocity.X) > 0.3f ? Math.Sign(Projectile.velocity.X) : Projectile.spriteDirection;
+        }
+
+        // How it spends its time while the engineer stands still (null: it has a post of its own), and how far into its antic it
+        // is (-1: none).
+        protected abstract SummonHabit Habit { get; }
+        protected int Antic { get; private set; } = -1;
+
+        // How far through an antic this long, 0 to 1 (0 before it and after it).
+        protected float Through(int ticks) => Antic >= 0 && Antic < ticks ? Antic / (float)ticks : 0f;
+
+        // The room it takes in the file behind the engineer: its drawing (one frame of its sheet).
         protected abstract Vector2 Bulk { get; }
 
-        // Its post by the engineer: a place on a flank, at the height of your head.
+        // The minion slots it takes (D-091): a light airframe half a slot, a machine of war two.
+        protected virtual float Slots => SummonSize.Normal;
+
+        // Where it goes with no foe: after the engineer, at the height of your head.
         protected virtual Vector2 Station(Player player) =>
-            player.GetModPlayer<SummonCampPlayer>().Place(Bulk, 26f);
+            player.GetModPlayer<SummonCampPlayer>().Place(Projectile, Bulk, 26f);
 
         private void Fire(Player player, NPC target)
         {
@@ -460,7 +490,7 @@ namespace Eternia.Content.Projectiles.Summoner
             ConfigureShot(shot);
 
             // Its share of the scrap: a slow drone's shot stands for more seconds of fire (step 9).
-            float chance = AssembleRules.DronePieceChance(ShotCooldown);
+            float chance = AssembleRules.DronePieceChance(ShotCooldown, Projectile.minionSlots);
 
             if (shot.ModProjectile is DroneLaser laser)
             {
@@ -497,7 +527,7 @@ namespace Eternia.Content.Projectiles.Summoner
                 NPC chosen = Main.npc[player.MinionAttackTargetNPC];
 
                 if (chosen.CanBeChasedBy() &&
-                    Vector2.Distance(Projectile.Center, chosen.Center) < range * 1.5f && Vector2.Distance(player.Center, chosen.Center) < range * 2f)
+                    Math.Min(Vector2.Distance(Projectile.Center, chosen.Center), Vector2.Distance(player.Center, chosen.Center)) < range * 1.5f && Vector2.Distance(player.Center, chosen.Center) < range * 2f)
                 {
                     return chosen;
                 }
@@ -513,7 +543,8 @@ namespace Eternia.Content.Projectiles.Summoner
                     continue;
                 }
 
-                float distance = Vector2.Distance(Projectile.Center, npc.Center);
+                // (from the engineer as well: it goes behind them, and what comes at them comes at it)
+                float distance = Math.Min(Vector2.Distance(Projectile.Center, npc.Center), Vector2.Distance(player.Center, npc.Center));
 
                 // (it flies to its foes now: never so far that it leaves its engineer)
                 if (distance < best && Vector2.Distance(player.Center, npc.Center) < range + 160f)

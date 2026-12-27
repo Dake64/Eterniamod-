@@ -385,7 +385,7 @@ namespace Eternia.Content.Players
 
             int tier = MechanicTier.Current();
 
-            // The suit is the drone you have most of; a tie goes to the more advanced. From Plantera the
+            // The suit is the drone you have most of (in minion slots); a tie goes to the more advanced. From Plantera the
             // next kinds ride it as turrets (the tier says how many). The suit's drones go on first, so
             // the arm (body slot 0) is one of them; the turrets' next, at the shoulders.
             List<SuitKind> kinds = RankKinds(drones);
@@ -411,7 +411,7 @@ namespace Eternia.Content.Players
             SuitTimer = duration;
             SuitDuration = duration;
             SuitPower = AssembleRules.SuitPower(tier);
-            MaxPlates = AssembleRules.Plates(drones.Count, Player.statLifeMax2, WornPlateMult());
+            MaxPlates = AssembleRules.Plates(SlotsOf(drones), Player.statLifeMax2, WornPlateMult());
             Plates = MaxPlates;
 
             // Full Load: a fifth of the bar stays.
@@ -722,14 +722,27 @@ namespace Eternia.Content.Players
             return false;
         }
 
-        // The kinds of drone out, most first; a tie goes to the more advanced. Called once, on the key.
-        private static List<SuitKind> RankKinds(List<DroneMinion> drones)
+        private static float SlotsOf(List<DroneMinion> drones)
         {
-            var counts = new Dictionary<SuitKind, int>();
+            float slots = 0f;
 
             foreach (DroneMinion drone in drones)
             {
-                counts[drone.Suit] = counts.TryGetValue(drone.Suit, out int n) ? n + 1 : 1;
+                slots += drone.Projectile.minionSlots;
+            }
+
+            return slots;
+        }
+
+        // The kinds of drone out, most first, by the minion slots they fill; a tie goes to the more advanced. Called once, on
+        // the key.
+        private static List<SuitKind> RankKinds(List<DroneMinion> drones)
+        {
+            var counts = new Dictionary<SuitKind, float>();
+
+            foreach (DroneMinion drone in drones)
+            {
+                counts[drone.Suit] = counts.GetValueOrDefault(drone.Suit) + drone.Projectile.minionSlots;
             }
 
             var kinds = new List<SuitKind>(counts.Keys);

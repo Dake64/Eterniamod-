@@ -6,7 +6,8 @@ $ErrorActionPreference = "Stop"
 # Summoners of one stage weigh alike:
 #
 # 1. EVERY DRONE, per minion SLOT, on ONE foe: the kit's damage x the shots a second (one every
-#    ShotCooldown ticks; a bolt, a railshot or a missile strikes that foe once) sits at 0.85x-1x the
+#    ShotCooldown ticks; a bolt, a railshot or a missile strikes that foe once), over the slots it takes
+#    (one each until D-091, 2026-12-26: SummonSize), sits at 0.85x-1x the
 #    vanilla summon of its stage. The suit (ASSEMBLE), the branch, the gear and the tiers go on top; the
 #    drone alone matches vanilla at best. Each drone keeps its own rhythm (the Omega and the Repeater
 #    quick, the Rail and the Missile slow and heavy); only the damage was moved.
@@ -88,7 +89,8 @@ foreach ($file in Get-ChildItem -Path (Join-Path $repoRoot "Content\Items\Weapon
 }
 
 $droneBase = Read-File "Content\Projectiles\Summoner\DroneMinion.cs"
-if ($droneBase -notmatch 'Projectile\.minionSlots = 1f;') { throw "A drone takes one minion slot (TechDps weighs one drone a slot)." }
+if ($droneBase -notmatch 'Projectile\.minionSlots = Slots;') { throw "A drone takes the minion slots of its size (TechDps weighs it by them)." }
+$sizes = @{ Small = 0.5; Normal = 1.0; Large = 2.0; Huge = 3.0 }
 if ($droneBase -notmatch 'if \(Projectile\.ai\[0\] < cooldown \|\| Main\.myPlayer != Projectile\.owner\)' -or
     $droneBase -notmatch 'ShotType,\s*Projectile\.damage,') {
     throw "A drone fires one shot of its own damage every ShotCooldown ticks (TechDps reads them so)."
@@ -107,7 +109,9 @@ foreach ($d in $line) {
     if (-not $m.Success) { throw "$($d.Drone): no ShotCooldown found." }
     $ticks = [double]$m.Groups[1].Value
 
-    $dps = $damage * 60.0 / $ticks
+    $size = [regex]::Match($droneSrc, 'override float Slots => SummonSize\.(\w+);').Groups[1].Value
+    $slots = if ($size) { $sizes[$size] } else { 1.0 }
+    $dps = $damage * 60.0 / $ticks / $slots
     $ref = $vanilla[$d.Vs]
     $ratio = $dps / $ref
     $report += "{0} {1:0.00}x" -f $d.Drone, $ratio

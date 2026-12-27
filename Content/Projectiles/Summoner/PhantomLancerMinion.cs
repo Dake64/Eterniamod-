@@ -8,6 +8,7 @@ using Terraria.ID;
 
 using Eternia.Content.Items.Weapons.Summoner;
 using Eternia.Content.Particles;
+using Eternia.Content.Players;
 
 namespace Eternia.Content.Projectiles.Summoner
 {
@@ -42,6 +43,15 @@ namespace Eternia.Content.Projectiles.Summoner
         public override float Inertia => 10f;
 
         protected override float OwnLight => 0.6f;
+
+        // A rider with a restless horse: it trots from one side to the other, and rears up where it stops.
+        protected override SummonHabit Habit => Manner;
+        private static readonly SummonHabit Manner = new() { OnFoot = true, Far = 240f, High = 8f, Pace = 3.2f, Loose = 16f, Least = 40, Most = 130 };
+        private const int RearTicks = 40;
+        private float Rears => (float)Math.Sin(MathHelper.Pi * Through(RearTicks));
+        private bool Trots => Errand.Count > 0 && !Errand.Stays && !Lunging;
+
+        protected override Vector2 Shift => new Vector2(0f, Trots ? -5f * Math.Abs((float)Math.Sin(Projectile.Center.X * 0.05f)) : -7f * Rears);
 
         public override void SetStaticDefaults()
         {
@@ -119,7 +129,8 @@ namespace Eternia.Content.Projectiles.Summoner
             base.Rest(player);
         }
 
-        protected override float Lean => Lunging ? MathHelper.WrapAngle(Projectile.velocity.ToRotation() - (Projectile.velocity.X < 0f ? MathHelper.Pi : 0f)) * 0.6f : Projectile.velocity.X * 0.01f;
+        protected override float Lean => Lunging ? MathHelper.WrapAngle(Projectile.velocity.ToRotation() - (Projectile.velocity.X < 0f ? MathHelper.Pi : 0f)) * 0.6f
+            : Projectile.velocity.X * 0.01f - Projectile.spriteDirection * 0.42f * Rears + (Trots ? 0.05f * (float)Math.Sin(Projectile.Center.X * 0.05f) : 0f);
 
         protected override void LegionAI(NPC target)
         {

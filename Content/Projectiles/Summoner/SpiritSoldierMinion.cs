@@ -9,6 +9,7 @@ using Terraria.ID;
 using Eternia.Content.Items.Weapons.Summoner;
 using Eternia.Content.Particles;
 using Eternia.Content.Players;
+using Eternia.Content.Progression;
 using Eternia.Content.Projectiles.Guardian;
 using Eternia.Content.Projectiles.Ranger.EnergyMoves;
 
@@ -39,8 +40,15 @@ namespace Eternia.Content.Projectiles.Summoner
 
         public override int AttackInterval => AttackTicks;
         protected override Vector2 Bulk => new Vector2(44f, 52f);
+        protected override float Slots => SummonSize.Small;
         public override float MoveSpeed => 9.5f;
         public override float Inertia => 12f;
+
+        // Off duty: it walks its round, stops, looks one way and the other, and now and then drills with its spear.
+        protected override SummonHabit Habit => Manner;
+        private static readonly SummonHabit Manner = new() { OnFoot = true, Far = 180f, High = 3f, Pace = 1.35f, Loose = 12f, Least = 50, Most = 150 };
+        private const int DrillTicks = 44;
+        private float drill;
 
         // The last foes this soldier struck (whoAmI), oldest overwritten first; -1 = empty. Made in
         // SetDefaults, which runs for each soldier, so no two share it.
@@ -125,20 +133,39 @@ namespace Eternia.Content.Projectiles.Summoner
             }
         }
 
-        // With no foe near they stand before you, looking where you look.
+        // With no foe near they march behind you, shield by shield; where you stay, they break ranks.
         protected override void Rest(Player player)
         {
             LegionMinionPlayer legion = Legion;
+            drill = 0f;
+
+            if (player.GetModPlayer<SummonCampPlayer>().Camped)
+            {
+                base.Rest(player);
+
+                if (Rank == 0)
+                {
+                    legion.PhalanxFoe = -1;
+                    legion.PhalanxAt = Projectile.Center;
+                }
+
+                // two thrusts at nobody, its spear held level
+                float level = (float)Math.Sin(MathHelper.Pi * Through(DrillTicks));
+                drill = Antic is >= 8 and < 36 ? Math.Max(0f, (float)Math.Sin((Antic - 8) / 14f * MathHelper.Pi % MathHelper.Pi)) : 0f;
+                Vector2 held = Vector2.Lerp(new Vector2(Face * 0.3f, -1f), new Vector2(Face, -0.08f), Math.Min(1f, level * 1.6f));
+                spear = Vector2.Lerp(spear, held, 0.22f).SafeNormalize(-Vector2.UnitY);
+                return;
+            }
 
             if (Rank == 0)
             {
                 legion.PhalanxFoe = -1;
                 SummonCampPlayer camp = player.GetModPlayer<SummonCampPlayer>();
                 legion.PhalanxFace = camp.Facing;
-                // the last row leaves you the same air as everyone else's camp, and the camp leaves them their ground
-                float front = SummonCampPlayer.Clear + Bulk.X / 2f + 5f + (Ranks - 1) / Files * RankGap;
-                camp.Hold(front + Bulk.X / 2f);
-                Vector2 to = Standing(player.MountedCenter + new Vector2(camp.Facing * front, 0f));
+                // the first rank is the nearest to you, and the others that follow you come after the last
+                float wide = Bulk.X + 10f;
+                camp.Hold(SummonCampPlayer.Clear + wide + (Ranks - 1) / Files * RankGap);
+                Vector2 to = Standing(new Vector2(camp.Leash(legion.PhalanxAt.X, SummonCampPlayer.Clear, wide), camp.Past(8).Y - player.height / 2f));
                 legion.PhalanxAt = Vector2.DistanceSquared(legion.PhalanxAt, to) > 900f * 900f ? to : Vector2.Lerp(legion.PhalanxAt, to, 0.2f);
             }
 
@@ -207,7 +234,7 @@ namespace Eternia.Content.Projectiles.Summoner
         }
 
         // How far the spear is out, 0 to 1: out in three ticks, back in the rest.
-        private float Thrust => !Lunging ? 0f : SinceStrike < 3 ? (SinceStrike + 1) / 3f : MathHelper.Clamp(1f - (SinceStrike - 3) / (float)(ThrustTicks - 3), 0f, 1f);
+        private float Thrust => !Lunging ? drill * 0.8f : SinceStrike < 3 ? (SinceStrike + 1) / 3f : MathHelper.Clamp(1f - (SinceStrike - 3) / (float)(ThrustTicks - 3), 0f, 1f);
 
         protected override void Behind(Color light)
         {

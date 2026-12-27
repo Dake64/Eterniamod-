@@ -29,7 +29,7 @@ namespace Eternia.Content.Items.Weapons.Summoner
         protected abstract int DroneType { get; }
 
         public override void ModifyTooltips(List<TooltipLine> tooltips) =>
-            GunSignatures.AddLines(Mod, tooltips, SummonGestures.LeftOf(Name), SummonGestures.RightOf(Name));
+            GunSignatures.AddLines(Mod, tooltips, SummonGestures.LeftOf(Name), SummonGestures.RightOf(Name), SummonSize.LineOf(DroneType));
 
         protected void SetKitDefaults(int damage, int useTime, int rare, int mana = 10)
         {

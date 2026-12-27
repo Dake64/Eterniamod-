@@ -30,7 +30,8 @@
 # Dragons, with the gear's "the form hits X% harder" on top, almost four times the pack. The WILD HUNT,
 # unbounded, kept the pack PRIMAL 98-99% of a fight where prey die. A creature pressed against the boss
 # of its stage fainted in 8-15 s (3-6 s in Expert). "now": the step 9 pass --
-#   * the fewer turn, the stronger each: the leader alone x2.5, two x1.8, the whole pack x1.1;
+#   * the fewer turn, the stronger each: the leader alone x2.5, two x1.8, the whole pack x1.1 (x1.8 and x1.4 since
+#     D-091, 2026-12-26: a great beast fills two or three slots and hits for them, so there are fewer of them);
 #   * a PRIMAL fan's shots are plain ones (the fan is the gift; the body carries the form's strength);
 #   * the WILD HUNT goes on once (PrimalFormRules.WildHuntChains): 88-89% where prey die, 78-79% without;
 #   * a creature cannot be hurt for a second after a blow (TamingRules.HurtImmuneTicks 60, was 40):
@@ -230,11 +231,11 @@ function Build($name, $pack, $summon, $def, $tier, $tree, $parts) {
     @{ Name = $name; Pack = $pack; Summon = $summon; Defense = $def; Tier = $tier; Tree = $tree; Gear = (Gear $parts) }
 }
 $builds = @(
-    (Build "Early HM, 7 slots: Griffin+6, Wildst.+Col+Tot" @('Griffin', 'Basilisk', 'Griffin', 'Unicorn', 'Basilisk', 'Pigron', 'Unicorn') 0.50 25 1 $early @('Wildstalker', 'Collar', 'Totem')),
-    (Build "Post-mech, 9: Manticore+8, Alphahide+Col+Tot" @('Manticore', 'Manticore', 'Phoenix', 'Manticore', 'Phoenix', 'Manticore', 'Phoenix', 'Manticore', 'Phoenix') 0.75 30 1 $mid @('Alphahide', 'Collar', 'Totem')),
-    (Build "After Plantera, 10: 5 Hydras, Alphahide+Mantle" @('Hydra', 'Hydra', 'Hydra', 'Hydra', 'Hydra') 0.95 26 2 $late @('Alphahide', 'Mantle')),
-    (Build "Moon Lord fight, 13: 6 Hydras+1, Primeval+Mntl" @('Hydra', 'Hydra', 'Hydra', 'Hydra', 'Hydra', 'Hydra', 'Manticore') 1.15 50 2 $late @('Primeval', 'Mantle')),
-    (Build "After Moon Lord, 15: 7 Star Dragons+1, Pr.+Cov" @('StarDragon', 'StarDragon', 'StarDragon', 'StarDragon', 'StarDragon', 'StarDragon', 'StarDragon', 'Manticore') 1.35 50 3 $full @('Primeval', 'Covenant'))
+    (Build "Early HM, 7 slots: 2 Griffins+3, Wildst.+Col+Tot" @('Griffin', 'Basilisk', 'Griffin', 'Unicorn', 'Pigron') 0.50 25 1 $early @('Wildstalker', 'Collar', 'Totem')),
+    (Build "Post-mech, 9: 2 Mant.+2 Phoenix+1, Alph.+Col+Tot" @('Manticore', 'Phoenix', 'Manticore', 'Phoenix', 'Unicorn') 0.75 30 1 $mid @('Alphahide', 'Collar', 'Totem')),
+    (Build "After Plantera, 10: 3 Hydras+1, Alphahide+Mantle" @('Hydra', 'Hydra', 'Hydra', 'Unicorn') 0.95 26 2 $late @('Alphahide', 'Mantle')),
+    (Build "Moon Lord fight, 13: 4 Hydras+1, Primeval+Mntl" @('Hydra', 'Hydra', 'Hydra', 'Hydra', 'Unicorn') 1.15 50 2 $late @('Primeval', 'Mantle')),
+    (Build "After Moon Lord, 15: 5 Star Dragons, Pr.+Cov" @('StarDragon', 'StarDragon', 'StarDragon', 'StarDragon', 'StarDragon') 1.35 50 3 $full @('Primeval', 'Covenant'))
 )
 
 $ruleSets = [ordered]@{
@@ -287,7 +288,7 @@ foreach ($name in $names) {
 # body's damage (the game mode's enemy damage; not re-read from the DLL). The tamer whip of the stage heals
 # its share of the creature's life a swing (x Mending Lash, + the Alphahide set), on half the swings
 # (estimate: the creature is not always under the lash). Your life: 500.
-$lifeShares = @{ Small = (Const $tr 'SmallLifeShare'); Normal = (Const $tr 'NormalLifeShare'); Large = (Const $tr 'LargeLifeShare') }
+$lifeShares = @{ Small = (Const $tr 'SmallLifeShare'); Normal = (Const $tr 'NormalLifeShare'); Large = (Const $tr 'LargeLifeShare'); Huge = (Const $tr 'HugeLifeShare') }
 $perLevel = Const $tr 'LifePerLevel'
 $thick = Const $tr 'ThickHideLife'
 $mending = Const $tr 'MendingLashMult'
@@ -305,7 +306,7 @@ foreach ($immune in 40, (Const $tr 'HurtImmuneTicks')) {
 "  {0,-48} {1,-13} {2,5} {3,10} {4,13} {5,13} {6,16}" -f "build", "boss", "life", "blow c/E", "faint c/E", "in form c/E", "whip heal a s"
 foreach ($fight in $fights) {
     $b = $builds[$fight.Build]; $s = $species[$b.Pack[0]]; $t = $b.Tree
-    $share = if ($s.Slots -lt 1) { $lifeShares.Small } elseif ($s.Slots -gt 1) { $lifeShares.Large } else { $lifeShares.Normal }
+    $share = if ($s.Slots -lt 1) { $lifeShares.Small } elseif ($s.Slots -gt 2) { $lifeShares.Huge } elseif ($s.Slots -gt 1) { $lifeShares.Large } else { $lifeShares.Normal }
     $level = [Math]::Ceiling($s.MaxLevel / 2)
     $lifeMult = $(if ($t -contains "Thick Hide") { 1 + $thick } else { 1.0 }) + $(if ($b.Gear.Parts -contains 'Alphahide') { 0.20 } else { 0.0 }) +
                 $(if (@($b.Gear.Parts | ? { $_ -in 'Collar', 'Mantle', 'Covenant' }).Count -gt 0) { 0.10 } else { 0.0 })

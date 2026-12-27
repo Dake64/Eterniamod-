@@ -7,8 +7,9 @@ $ErrorActionPreference = "Stop"
 # member, up to +60%).
 #
 # THE WINDOW: a legion staff's damage per second on ONE foe, per minion SLOT -- its damage x the
-# lunges a second (one every AttackInterval ticks) x the swarm synergy AT ITS CAP x the two
-# legionnaires a slot holds (they cost half a slot each) -- sits between 0.85x and 1x the vanilla
+# lunges a second (one every AttackInterval ticks) x the swarm synergy AT ITS CAP x the
+# legionnaires a slot holds (SummonSize: two of the small ones, one of the others; two of any until D-091,
+# 2026-12-26) -- sits between 0.85x and 1x the vanilla
 # summon of its stage, per slot, each minion hitting as often as its own hit cooldown lets it.
 # The Command bar, the Ascension, the tree and the gear go on top; the staff alone matches vanilla
 # at best.
@@ -70,9 +71,8 @@ $provisional = @{ 'Moon Lord (1.2x Raven Staff)' = 1.2 * 55 * 60.0 / 10 }
 $base = "Content\Projectiles\Summoner\LegionMinion.cs"
 $swarmCap = Const $base "SwarmBonusCap"
 $swarmPer = Const $base "SwarmBonusPer"
-$slotMatch = [regex]::Match((Read-File $base), 'minionSlots\s*=\s*([0-9.]+)f;')
-if (-not $slotMatch.Success) { throw "LegionMinion sets no minionSlots (SummonDps reads it)." }
-$perSlot = 1.0 / [double]$slotMatch.Groups[1].Value
+if ((Read-File $base) -notmatch 'Projectile\.minionSlots = Slots;') { throw "A legionnaire takes the minion slots of its size (SummonDps weighs it by them)." }
+$sizes = @{ Small = 0.5; Normal = 1.0; Large = 2.0; Huge = 3.0 }
 
 # Its stage is its recipe's: when a player can hold it.
 $line = @(
@@ -112,6 +112,8 @@ foreach ($w in $line) {
     $minionSrc = Read-File "Content\Projectiles\Summoner\$($w.Minion).cs"
     if ($minionSrc -notmatch 'AttackInterval\s*=>\s*AttackTicks;') { throw "$($w.Minion) strikes on AttackTicks (SummonDps reads it)." }
     $ticks = Const "Content\Projectiles\Summoner\$($w.Minion).cs" "AttackTicks"
+    $size = [regex]::Match($minionSrc, 'override float Slots => SummonSize\.(\w+);').Groups[1].Value
+    $perSlot = 1.0 / $(if ($size) { $sizes[$size] } else { 1.0 })
 
     if ($vanilla.Contains($w.Vs)) {
         $v = $vanilla[$w.Vs]

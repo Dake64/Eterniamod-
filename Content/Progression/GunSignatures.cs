@@ -55,7 +55,7 @@ namespace Eternia.Content.Progression
         // After the item's own numbers, before its words.
         public static void AddLines(Mod mod, List<TooltipLine> tooltips, string gun) => AddLines(mod, tooltips, LeftOf(gun), RightOf(gun));
 
-        public static void AddLines(Mod mod, List<TooltipLine> tooltips, string left, string right)
+        public static void AddLines(Mod mod, List<TooltipLine> tooltips, string left, string right, string last = "")
         {
             var lines = new List<TooltipLine>();
 
@@ -67,6 +67,11 @@ namespace Eternia.Content.Progression
             if (right.Length > 0)
             {
                 lines.Add(new TooltipLine(mod, "GunSecond", $"RIGHT CLICK - {right}") { OverrideColor = LineColor });
+            }
+
+            if (last.Length > 0)
+            {
+                lines.Add(new TooltipLine(mod, "GunLast", last) { OverrideColor = LineColor });
             }
 
             int at = tooltips.FindLastIndex(t => t.Mod == "Terraria" && (t.Name == "Knockback" || t.Name == "Speed" || t.Name == "CritChance" || t.Name == "Damage"));

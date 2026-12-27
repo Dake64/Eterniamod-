@@ -6,6 +6,8 @@ using Terraria;
 using Terraria.ID;
 
 using Eternia.Content.Particles;
+using Eternia.Content.Players;
+using Eternia.Content.Progression;
 
 namespace Eternia.Content.Projectiles.Summoner
 {
@@ -25,7 +27,23 @@ namespace Eternia.Content.Projectiles.Summoner
 
         public override int AttackInterval => AttackTicks;
         protected override Vector2 Bulk => new Vector2(30f, 36f);
+        protected override float Slots => SummonSize.Small;
         protected override float Floats => 34f;
+
+        // Fireflies: from one place to another all the time, and a loop for the joy of it.
+        protected override SummonHabit Habit => Manner;
+        private static readonly SummonHabit Manner = new() { Far = 150f, Low = 14f, High = 165f, Pace = 3.1f, Loose = 15f, Least = 6, Most = 44, Floats = 0.9f };
+        private const int LoopTicks = 34;
+
+        protected override void Rest(Player player)
+        {
+            base.Rest(player);
+
+            if (Antic >= 0 && Antic < LoopTicks)
+            {
+                Projectile.velocity = new Vector2(Errand.Look * 3.4f, 0f).RotatedBy(-Errand.Look * MathHelper.TwoPi * Antic / LoopTicks);
+            }
+        }
         public override float LungeSpeed => 18f;
         public override float MoveSpeed => 11.5f;
         public override float Inertia => 9f;

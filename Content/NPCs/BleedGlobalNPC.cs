@@ -79,6 +79,15 @@ namespace Eternia.Content.NPCs
         // modifiers that read it run on the striking client, which is the one that set it.
         public int DeathmarkTimer;
 
+        // The wound closes: a creature that lies subdued does not bleed to death (D-093).
+        public void Close()
+        {
+            BleedTimer = 0;
+            BleedOwner = -1;
+            BleedDamage = 0;
+            BeastWound = false;
+        }
+
         // The one way a wound is opened, on every side. Sets the timer, the owner and the
         // damage, lifts the buff immunity (nothing is immune to a Warrior's wound -- worm
         // bosses and buff-immune NPCs alike), and applies the vanilla debuff so the icon shows:
@@ -96,6 +105,12 @@ namespace Eternia.Content.NPCs
 
             var bleed =
                 target.GetGlobalNPC<BleedGlobalNPC>();
+
+            // nor does a beast open one on what lies subdued
+            if (beast && Globals.TamingGlobalNPC.Of(target)?.Subdued == true)
+            {
+                return;
+            }
 
             // A beast wound never takes over a Warrior's wound that is still open: it would swap
             // a class-gated, affinity-grown wound for the beasts' fixed one (online, a Warrior

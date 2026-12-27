@@ -221,8 +221,8 @@ namespace Eternia.Content.Taming
             {
                 Id = "Griffin", DisplayName = "Griffin", AuraColor = new Color(255, 210, 90),
                 SourceNPCs = new int[] { ModContent.NPCType<Griffin>() }, TamerOnly = true, MaxLevel = 15,
-                Family = TameFamily.Flyer, Diet = TameDiet.GriffinDelicacy, Slots = 1f,
-                BaseDamage = 34, Knockback = 4f, FoodNeeded = 4, Speed = 12f, Inertia = 12f,
+                Family = TameFamily.Flyer, Diet = TameDiet.GriffinDelicacy, Slots = 2f,
+                BaseDamage = 63, Knockback = 4f, FoodNeeded = 4, Speed = 12f, Inertia = 12f,
                 AnimStart = 0, AnimFrames = BeastSheet.MoveFrames, AnimTicks = 5, Rotation = TameRotation.Tilt,
                 Skyfall = true, Small = BeastSheets.GriffinTamed, Wild = BeastSheets.Griffin
             },
@@ -232,8 +232,8 @@ namespace Eternia.Content.Taming
             {
                 Id = "Manticore", DisplayName = "Manticore", AuraColor = new Color(255, 110, 60),
                 SourceNPCs = new int[] { ModContent.NPCType<Manticore>() }, TamerOnly = true, MaxLevel = 20,
-                Family = TameFamily.Walker, Diet = TameDiet.ManticoreDelicacy, Slots = 1f,
-                BaseDamage = 36, Knockback = 5f, FoodNeeded = 5, Speed = 8f,
+                Family = TameFamily.Walker, Diet = TameDiet.ManticoreDelicacy, Slots = 2f,
+                BaseDamage = 68, Knockback = 5f, FoodNeeded = 5, Speed = 8f,
                 AnimStart = 0, AnimFrames = BeastSheet.MoveFrames, AnimTicks = 6, IdleFrame = 0,
                 HitBuff = BuffID.Poisoned, HitBuffTicks = 300,
                 Shot = ModContent.ProjectileType<ManticoreSpike>(), ShotTicks = 70, ShotSpeed = 13f,
@@ -243,8 +243,8 @@ namespace Eternia.Content.Taming
             {
                 Id = "Phoenix", DisplayName = "Phoenix", AuraColor = new Color(255, 140, 40),
                 SourceNPCs = new int[] { ModContent.NPCType<Phoenix>() }, TamerOnly = true, MaxLevel = 20,
-                Family = TameFamily.Flyer, Diet = TameDiet.PhoenixDelicacy, Slots = 1f,
-                BaseDamage = 40, Knockback = 3f, FoodNeeded = 5, Speed = 11f, Inertia = 13f,
+                Family = TameFamily.Flyer, Diet = TameDiet.PhoenixDelicacy, Slots = 2f,
+                BaseDamage = 77, Knockback = 3f, FoodNeeded = 5, Speed = 11f, Inertia = 13f,
                 AnimStart = 0, AnimFrames = BeastSheet.MoveFrames, AnimTicks = 5, Rotation = TameRotation.Tilt,
                 HitBuff = BuffID.OnFire3, HitBuffTicks = 240, Reborn = true,
                 Shot = ModContent.ProjectileType<PhoenixFlame>(), ShotTicks = 0, ShotSpeed = 9f,
@@ -256,8 +256,8 @@ namespace Eternia.Content.Taming
             {
                 Id = "Hydra", DisplayName = "Hydra", AuraColor = new Color(110, 235, 120),
                 SourceNPCs = new int[] { ModContent.NPCType<Hydra>() }, TamerOnly = true, MaxLevel = 25,
-                Family = TameFamily.Walker, Diet = TameDiet.HydraDelicacy, Slots = 2f,
-                BaseDamage = 170, Knockback = 6f, FoodNeeded = 6, Speed = 6f,
+                Family = TameFamily.Walker, Diet = TameDiet.HydraDelicacy, Slots = 3f,
+                BaseDamage = 245, Knockback = 6f, FoodNeeded = 6, Speed = 6f,
                 AnimStart = 0, AnimFrames = BeastSheet.MoveFrames, AnimTicks = 8, IdleFrame = 0,
                 HitBuff = BuffID.Venom, HitBuffTicks = 240,
                 Shot = ModContent.ProjectileType<HydraVenom>(), ShotTicks = 50, ShotSpeed = 11f, ShotLift = 2.5f,
@@ -269,8 +269,8 @@ namespace Eternia.Content.Taming
             {
                 Id = "StarDragon", DisplayName = "Star Dragon", AuraColor = new Color(140, 200, 255),
                 SourceNPCs = new int[] { ModContent.NPCType<StarDragon>() }, TamerOnly = true, MaxLevel = 30,
-                Family = TameFamily.Flyer, Diet = TameDiet.StarDragonDelicacy, Slots = 2f,
-                BaseDamage = 210, Knockback = 4f, FoodNeeded = 6, Speed = 13f, Inertia = 14f,
+                Family = TameFamily.Flyer, Diet = TameDiet.StarDragonDelicacy, Slots = 3f,
+                BaseDamage = 300, Knockback = 4f, FoodNeeded = 6, Speed = 13f, Inertia = 14f,
                 AnimStart = 0, AnimFrames = BeastSheet.MoveFrames, AnimTicks = 6, Rotation = TameRotation.Tilt,
                 Shot = ModContent.ProjectileType<StarBreath>(), ShotTicks = 60, ShotSpeed = 14f,
                 PrimalShots = 7, PrimalSpread = 0.5f, PrimalShotTicks = 45, Small = BeastSheets.StarDragonTamed, Wild = BeastSheets.StarDragon

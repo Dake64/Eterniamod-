@@ -4,6 +4,8 @@ using Microsoft.Xna.Framework;
 
 using Terraria;
 
+using Eternia.Content.Players;
+using Eternia.Content.Progression;
 using Eternia.Content.Projectiles.Mage;
 using Eternia.Content.Tech;
 
@@ -20,7 +22,13 @@ namespace Eternia.Content.Projectiles.Summoner
         public override SuitKind Suit => SuitKind.Scout;
         public override int ShotCooldown => 48;
         protected override Vector2 Bulk => new Vector2(42f, 38f);
+        protected override float Slots => SummonSize.Small;
         public override float Range => 560f;
+
+        // Curious: it darts, stops dead, and runs its lamp over the ground.
+        protected override SummonHabit Habit => Manner;
+        private static readonly SummonHabit Manner = new() { Far = 210f, Low = 40f, High = 185f, Pace = 4.4f, Loose = 11f, Least = 16, Most = 90 };
+        private const int ScanTicks = 60;
 
         protected override void Flies(Player player, NPC target)
         {
@@ -44,11 +52,40 @@ namespace Eternia.Content.Projectiles.Summoner
             if (Fleet.Lit == null)
             {
                 lit = 0f;
+                float scan = Through(ScanTicks);
+
+                if (scan > 0f)
+                {
+                    int way = Projectile.spriteDirection;
+                    Vector2 at = Projectile.Center + new Vector2(way * (64f + 40f * (float)Math.Sin(MathHelper.TwoPi * scan)), 74f);
+                    Lamp(at, 0.55f * (float)Math.Sin(MathHelper.Pi * scan));
+                }
+
                 return;
             }
 
+            Lamp(spot, lit);
+
+            // four corners round what it has found
+            float half = 20f + 3f * (float)Math.Sin(Main.GameUpdateCount * 0.12f);
+            ArtCells.Begin();
+
+            for (int i = 0; i < 4; i++)
+            {
+                Vector2 corner = new Vector2(i % 2 == 0 ? -1f : 1f, i < 2 ? -1f : 1f);
+                Vector2 at = spot + corner * half;
+                ArtCells.Line(at, at - new Vector2(corner.X * 8f, 0f), Color.White with { A = 0 } * lit);
+                ArtCells.Line(at, at - new Vector2(0f, corner.Y * 8f), Color.White with { A = 0 } * lit);
+            }
+
+            ArtCells.End(Color.White, Color.Transparent);
+        }
+
+        // From its lens to a point of the world.
+        private void Lamp(Vector2 to, float strong)
+        {
             Color tone = AssembleRules.SuitColor(Suit);
-            Vector2 lens = Projectile.Center + new Vector2(Projectile.spriteDirection * 7f, 3f), way = spot - lens;
+            Vector2 lens = Projectile.Center + new Vector2(Projectile.spriteDirection * 7f, 3f), way = to - lens;
             float far = way.Length();
             way /= Math.Max(1f, far);
             ArtCells.Begin();
@@ -63,22 +100,8 @@ namespace Eternia.Content.Projectiles.Summoner
 
                 // rows of a scan running down it
                 bool line = (int)(s - Main.GameUpdateCount * 1.2f + 4000f) % 22 < 2;
-                return tone with { A = 0 } * ((Math.Abs(b) > wide - 2.5f ? 0.4f : line ? 0.32f : 0.13f) * lit);
+                return tone with { A = 0 } * ((Math.Abs(b) > wide - 2.5f ? 0.4f : line ? 0.32f : 0.13f) * strong);
             });
-            ArtCells.End(Color.White, Color.Transparent);
-
-            // four corners round what it has found
-            float half = 20f + 3f * (float)Math.Sin(Main.GameUpdateCount * 0.12f);
-            ArtCells.Begin();
-
-            for (int i = 0; i < 4; i++)
-            {
-                Vector2 corner = new Vector2(i % 2 == 0 ? -1f : 1f, i < 2 ? -1f : 1f);
-                Vector2 at = spot + corner * half;
-                ArtCells.Line(at, at - new Vector2(corner.X * 8f, 0f), Color.White with { A = 0 } * lit);
-                ArtCells.Line(at, at - new Vector2(0f, corner.Y * 8f), Color.White with { A = 0 } * lit);
-            }
-
             ArtCells.End(Color.White, Color.Transparent);
         }
     }

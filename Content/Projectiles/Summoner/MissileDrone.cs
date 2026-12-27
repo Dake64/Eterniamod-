@@ -9,6 +9,8 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Items.Weapons.Summoner;
 using Eternia.Content.Particles;
+using Eternia.Content.Players;
+using Eternia.Content.Progression;
 using Eternia.Content.Tech;
 
 namespace Eternia.Content.Projectiles.Summoner
@@ -23,8 +25,13 @@ namespace Eternia.Content.Projectiles.Summoner
         public override SuitKind Suit => SuitKind.Missile;
         public override int ShotCooldown => 52;
         protected override Vector2 Bulk => new Vector2(60f, 48f);
+        protected override float Slots => SummonSize.Large;
         public override float ShotSpeed => 7f;
         public override float Range => 720f;
+
+        // As heavy as it looks: slow to start and slow to stop, and it sinks under its load and climbs again.
+        protected override SummonHabit Habit => Manner;
+        private static readonly SummonHabit Manner = new() { Far = 180f, Low = 40f, High = 165f, Pace = 1.5f, Loose = 44f, Least = 40, Most = 130, Floats = 0.8f };
 
         protected override int ShotType => ModContent.ProjectileType<DroneMissile>();
 
@@ -38,6 +45,16 @@ namespace Eternia.Content.Projectiles.Summoner
         }
 
         protected override int Magazine => MissileDroneKit.Salvo;
+
+        protected override float Banks(NPC target)
+        {
+            if (Antic == 0)
+            {
+                Projectile.velocity.Y += 1.5f;
+            }
+
+            return base.Banks(target);
+        }
 
         protected override void Loads(Player player, NPC target) => Store(Magazine * 2);
 

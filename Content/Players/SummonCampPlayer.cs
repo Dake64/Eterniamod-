@@ -5,106 +5,602 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
 
+using Eternia.Content.Projectiles.Guardian;
+
 namespace Eternia.Content.Players
 {
-    // WHERE YOUR SUMMONS WAIT (the owner, 2026-12-26: "me gustaria que las invocaciones no se pongan tan cerca del
-    // personaje, se ve feo asi"). They stood on a ring 60 pixels wide, each at the place its number gave it: a lancer 72
-    // wide covered you, one of every eight stood under the floor, and the ninth on top of the first.
+    // YOUR SUMMONS FOLLOW YOU (D-091, 2026-12-26; the owner: "haz que te sigan, no que se queden a tu lado"). With no foe
+    // near they used to stand in fixed places on your two flanks, moving with you as if nailed to you; before that, on top
+    // of you ("no se pongan tan cerca del personaje, se ve feo").
     //
-    // Now they camp on your two flanks, whatever they are, legion and fleet together: Clear pixels of air round you, each
-    // as much room as its drawing takes, the next row over the first one's heads, and never in the ground. They keep their
-    // side when you turn round, so nothing crosses over you. Each asks for its place every tick, in the engine's order, so
-    // every client works out the same camp and nothing travels.
+    // Now they walk behind you as if on a leash. You go, and they wait until you are Slack pixels farther; then they come,
+    // in file, over the ground you went over, jumping where you jumped (Past). You stop, and they close up behind you,
+    // never nearer than Clear. You turn back through them, and they let you by and come after you again: nobody runs
+    // across you to keep a place. Many of them make several rows, as many as the file needs to stay a flock and not a tail.
+    //
+    // Whatever they are, legion, fleet and pack, they are one file: each asks for its place every tick with the room its
+    // drawing takes (Place), and the file is laid out again from those that asked. Every client works out the same one and
+    // nothing travels.
+    //
+    // THEY LIVE (D-092, 2026-12-27). The owner, of an army standing in rows: "no me gusta que se queden asi de estaticas [...]
+    // me gustaria que se movieran dentro de un rango y que se sintieran que tuvieran vida como las de terraria vanilla".
+    // Measured in the engine: a vanilla raven is still 1% of the time and goes about a place of 180 by 140 pixels; ours were
+    // still 100% of it. So once you stand a moment they break the file and each goes its own way round you (Roam): it picks
+    // somewhere free, goes there as fast as its kind goes (SummonHabit), stays a while, looks about, now and then does a
+    // little thing of its own, and goes again. They step aside when you come near, push each other apart as vanilla's do, and
+    // cross to your other side over your head, never through you. Walk CampWide away and they come after you in the file.
+    // Where each goes comes out of its identity and how many errands it has run, the same on every screen.
     public class SummonCampPlayer : ModPlayer
     {
-        // From your middle to the first of them, and how far the camp goes before it starts another row.
+        // From your middle to the first of them, how far you get before they start after you, and how much of that they
+        // keep once you stand still.
         public const float Clear = 58f;
-        public const float Far = 270f;
+        public const float Slack = 84f;
+        private const float Settled = 20f;
+
         private const float Gap = 6f;
+        private const float Shortest = 300f;
+        private const float WalkersFile = 330f;
 
-        private readonly float[] reach = { Clear, Clear };
-        private readonly float[] ahead = new float[2];
-        private readonly float[] taken = new float[2];
-        private float row;
-        private float tallest;
-        private float train;
-        private int turned;
+        private const float Walk = 1.2f;
+        private const int TurnTicks = 8;
+        private const int StopTicks = 14;
 
-        // The way you look, once you have kept it a moment: what stands before you or walks behind you does not run across you
-        // at every glance back.
+        // You stand still this long and they spread out; you go this far from there and they follow.
+        private const int SpreadTicks = 30;
+        private const float CampWide = 150f;
+        private const float CampTall = 130f;
+
+        // It got there; it will not get there; it starts its antic this long after it came.
+        private const float There = 22f;
+        private const int LongestWay = 420;
+        private const int AnticAfter = 14;
+        private const int Tries = 8;
+        private const int Remembered = 90;
+        private const int Most = 96;
+
+        private struct Seat
+        {
+            public int Who;
+            public Vector2 Body;
+            public bool Walks;
+            public bool Asked;
+            public int Row;
+            public float Near;
+            public float Up;
+
+            // its errand: it is out of the file, and at what
+            public bool Out;
+            public bool Stays;
+            public Vector2 Spot;
+            public int Count;
+            public int Since;
+            public int Stay;
+        }
+
+        private readonly Seat[] file = new Seat[Most];
+        private readonly Vector2[] past = new Vector2[Remembered];
+        private int seated;
+        private int now;
+        private int turning;
+        private int still;
+        private int stood;
+        private Vector2 camp;
+        private float front = Clear;
+        private float held = Clear;
+        private float end = Clear;
+
+        // The way you are going, or went last: they are on the other side.
         public int Facing { get; private set; } = 1;
-        private const int Glance = 30;
+
+        private bool Walking => still < StopTicks;
+
+        // You are staying here: they are spread out round you.
+        public bool Camped { get; private set; }
 
         public override void ResetEffects()
         {
+            Remember();
+            bool turned = Turned();
+            Settle();
+
+            // those that did not ask have gone, or have a foe
+            int kept = 0;
+
+            for (int i = 0; i < seated; i++)
+            {
+                if (file[i].Asked)
+                {
+                    file[kept] = file[i];
+                    file[kept++].Asked = false;
+                }
+            }
+
+            seated = kept;
+
             // what the phalanx took last tick is out of bounds in this one
-            for (int side = 0; side < 2; side++)
+            front = held;
+            held = Clear;
+
+            // you walked through them: the first is the last now
+            if (turned)
             {
-                taken[side] = Math.Max(Clear, ahead[side]);
-                ahead[side] = 0f;
+                AboutFace();
             }
 
-            row = 0f;
-            Start();
-            train = Clear;
+            LayOut();
+        }
 
-            if (Player.direction == Facing)
+        private void Remember()
+        {
+            // carried elsewhere at once (a mirror, a teleporter): that way was not walked
+            if (Vector2.DistanceSquared(past[now], Player.Bottom) > 400f * 400f)
             {
-                turned = 0;
+                Array.Fill(past, Player.Bottom);
             }
-            else if (++turned >= Glance)
+
+            now = (now + 1) % Remembered;
+            past[now] = Player.Bottom;
+        }
+
+        // Where your feet were this many ticks ago.
+        public Vector2 Past(int ticks) => past[(now - Math.Clamp(ticks, 0, Remembered - 1) + Remembered) % Remembered];
+
+        private bool Turned()
+        {
+            float speed = Player.velocity.X;
+            still = Math.Abs(speed) > Walk ? 0 : Math.Min(still + 1, StopTicks);
+
+            if (still > 0 || Math.Sign(speed) == Facing)
             {
-                Facing = Player.direction;
-                turned = 0;
+                turning = 0;
+                return false;
+            }
+
+            if (++turning < TurnTicks)
+            {
+                return false;
+            }
+
+            Facing = -Facing;
+            turning = 0;
+            return true;
+        }
+
+        private void Settle()
+        {
+            stood = Math.Abs(Player.velocity.X) > Walk || Math.Abs(Player.velocity.Y) > Walk ? 0 : Math.Min(stood + 1, SpreadTicks);
+
+            if (Camped)
+            {
+                Camped = Math.Abs(Player.Bottom.X - camp.X) < CampWide && Math.Abs(Player.Bottom.Y - camp.Y) < CampTall;
+            }
+
+            if (!Camped && stood == SpreadTicks)
+            {
+                Camped = true;
+                camp = Player.Bottom;
             }
         }
 
-        private void Start()
+        // Each row the other way round.
+        private void AboutFace()
         {
-            reach[0] = taken[0];
-            reach[1] = taken[1];
+            for (int i = 0; i < seated; i++)
+            {
+                int j = i;
+
+                while (j + 1 < seated && file[j + 1].Row == file[i].Row && file[j + 1].Walks == file[i].Walks)
+                {
+                    j++;
+                }
+
+                Array.Reverse(file, i, j - i + 1);
+                i = j;
+            }
+        }
+
+        // Those on foot in one file on the ground; those in the air over them, in rows, each row a little out of step.
+        private void LayOut()
+        {
+            float at = front, tallest = 0f, area = 0f;
+
+            for (int i = 0; i < seated; i++)
+            {
+                ref Seat seat = ref file[i];
+
+                if (!seat.Walks)
+                {
+                    area += (seat.Body.X + Gap) * (seat.Body.Y + Gap);
+                    continue;
+                }
+
+                if (at > front && at + seat.Body.X > front + WalkersFile)
+                {
+                    at = front + 24f;
+                }
+
+                seat.Row = 0;
+                seat.Near = at;
+                seat.Up = 0f;
+                at += seat.Body.X + Gap;
+                tallest = Math.Max(tallest, seat.Body.Y + Gap);
+            }
+
+            float length = Math.Max(Shortest, (float)Math.Sqrt(area) * 1.5f), start = front, up = tallest;
+            end = at;
+            at = front;
             tallest = 0f;
-        }
+            int row = 0;
 
-        // A place for one this large that floats this high over the ground: its middle.
-        public Vector2 Place(Vector2 body, float over)
-        {
-            int side = reach[0] <= reach[1] ? 0 : 1;
-
-            // no room left on either flank: the row above. (One alone in its row always fits.)
-            if (reach[side] + body.X > Math.Max(Far, taken[side] + body.X))
+            for (int i = 0; i < seated; i++)
             {
-                row += tallest + Gap;
-                Start();
-                side = reach[0] <= reach[1] ? 0 : 1;
+                ref Seat seat = ref file[i];
+
+                if (seat.Walks)
+                {
+                    continue;
+                }
+
+                if (at > start && at + seat.Body.X > front + length)
+                {
+                    row++;
+                    up += tallest;
+                    tallest = 0f;
+                    start = at = front + row % 2 * 22f;
+                }
+
+                seat.Row = row;
+                seat.Near = at;
+                seat.Up = up;
+                at += seat.Body.X + Gap;
+                tallest = Math.Max(tallest, seat.Body.Y + Gap);
             }
 
-            float x = reach[side] + body.X / 2f;
-            reach[side] += body.X + Gap;
-            tallest = Math.Max(tallest, body.Y + over);
-            float at = Player.Center.X + (side == 0 ? -x : x);
-            return new Vector2(at, Ground(at, body.X / 4f, Player.Bottom.Y) - row - over - body.Y / 2f);
+            end = Math.Max(end, at);
         }
 
-        // The phalanx stands before you, out to here: the others leave it that ground.
-        public void Hold(float upTo)
+        // A summon with no foe asks where it goes, saying the room it takes, how high it floats and whether it goes on foot
+        // (then only x counts: the ground is its own business). The answer is its middle.
+        public Vector2 Place(Projectile who, Vector2 body, float over, bool walks = false)
         {
-            int side = Facing < 0 ? 0 : 1;
-            ahead[side] = Math.Max(ahead[side], upTo + Gap);
-        }
+            int i = Sit(who, body, over, walks);
 
-        // Your tamed creatures follow you, one behind another: where this one's middle goes, left or right of yours.
-        public float Follow(float width)
-        {
-            if (train + width > Far + Clear)
+            if (i < 0)
             {
-                train = Clear;
+                return new Vector2(Leash(who.Center.X, end, body.X), Player.Center.Y - over);
             }
 
-            float behind = train + width / 2f;
-            train += width + Gap;
-            return -Facing * behind;
+            ref Seat seat = ref file[i];
+            float x = Leash(who.Center.X, seat.Near, body.X);
+
+            if (walks)
+            {
+                return new Vector2(x, Player.Center.Y);
+            }
+
+            // it goes over the ground you went over, a little after you, and it is never quite still
+            float time = Main.GameUpdateCount, own = who.identity * 1.7f, feet = Past(4 + (int)(seat.Near / 9f)).Y;
+            float sway = 9f * (float)Math.Sin(time * 0.023f + own * 1.3f), drift = 5f - 5f * (float)Math.Sin(time * 0.045f + own);
+            return new Vector2(x + sway, Ground(x, body.X / 4f, feet) - seat.Up - over - body.Y / 2f - drift);
         }
+
+        // Its seat in the file, which it keeps for as long as it asks (-1: there are too many).
+        private int Sit(Projectile who, Vector2 body, float over, bool walks)
+        {
+            int i = 0;
+
+            while (i < seated && file[i].Who != who.whoAmI)
+            {
+                i++;
+            }
+
+            // a new one goes last until the file is laid out again
+            if (i == seated)
+            {
+                if (seated == Most)
+                {
+                    return -1;
+                }
+
+                file[seated++] = new Seat { Who = who.whoAmI, Near = end };
+            }
+
+            ref Seat seat = ref file[i];
+            seat.Asked = true;
+            seat.Walks = walks;
+            seat.Body = new Vector2(body.X, body.Y + (walks ? 0f : over));
+            return i;
+        }
+
+        // --- Spread out round you -------------------------------------------------------------------------------------
+
+        // What a summon with no foe is at. False: you are on your way (or there is no room here), and it follows in the file.
+        public bool Roam(Projectile who, Vector2 body, SummonHabit habit, out SummonErrand errand)
+        {
+            errand = default;
+            int i = habit == null || !Camped ? -1 : Sit(who, body, 0f, habit.OnFoot && !habit.Crosses);
+
+            if (i < 0)
+            {
+                Return(who);
+                return false;
+            }
+
+            ref Seat seat = ref file[i];
+
+            // it stays a moment where the file left it, and each sets out in its own time
+            if (!seat.Out)
+            {
+                seat.Out = seat.Stays = true;
+                seat.Spot = who.Center;
+                seat.Since = 0;
+                seat.Stay = 6 + (int)(50f * Roll(who.identity, seat.Count, 1));
+            }
+
+            seat.Since++;
+            bool there = habit.OnFoot ? Math.Abs(who.Center.X - seat.Spot.X) < There : Vector2.DistanceSquared(who.Center, seat.Spot) < There * There;
+
+            if (!seat.Stays && (there || seat.Since > LongestWay))
+            {
+                seat.Stays = true;
+                seat.Spot = there ? seat.Spot : who.Center;
+                seat.Since = 0;
+                seat.Stay = habit.Least + (int)((habit.Most - habit.Least) * Roll(who.identity, seat.Count, 2));
+            }
+
+            // its time here is over, or you came too near, or it is a long way off
+            float room = Clear * 0.8f + body.X / 2f, away = Math.Abs(seat.Spot.X - Player.Center.X);
+            bool near = away < room && seat.Spot.Y + body.Y / 2f > Player.position.Y - 16f;
+
+            if (seat.Stays && seat.Since >= seat.Stay || near || away > Clear + habit.Far * 2.3f + CampWide)
+            {
+                if (!Choose(i, who, body, habit))
+                {
+                    Return(who);
+                    return false;
+                }
+            }
+
+            // looking about: at you as often as not
+            float look = Roll(who.identity, seat.Count * 31 + seat.Since / 48, 3);
+            int you = Player.Center.X < who.Center.X ? -1 : 1;
+
+            errand.To = seat.Spot;
+            errand.Stays = seat.Stays;
+            errand.Since = seat.Since;
+            errand.Count = seat.Count;
+            errand.Look = look < 0.5f ? you : look < 0.75f ? 1 : -1;
+            errand.Antic = seat.Stays && seat.Since >= AnticAfter && Roll(who.identity, seat.Count, 4) < 0.5f ? seat.Since - AnticAfter : -1;
+            return true;
+        }
+
+        // Back in the file.
+        private void Return(Projectile who)
+        {
+            for (int i = 0; i < seated; i++)
+            {
+                if (file[i].Who == who.whoAmI)
+                {
+                    file[i].Out = false;
+                    return;
+                }
+            }
+        }
+
+        // Somewhere else to be: in sight of you, off your body, out of the walls, and as far from where the others are or go as
+        // it can find.
+        private bool Choose(int mine, Projectile who, Vector2 body, SummonHabit habit)
+        {
+            ref Seat seat = ref file[mine];
+            seat.Count++;
+
+            // the more there are, the wider they spread
+            float crowd = 1f + 0.4f * Math.Min(1f, seated / 12f), best = float.MinValue, headroom = Player.position.Y - 26f;
+            int side = who.Center.X < Player.Center.X ? -1 : 1;
+            bool crosses = habit.Crosses && !Collision.SolidCollision(new Vector2(Player.Center.X - body.X / 2f, headroom - body.Y - 20f), (int)body.X, (int)body.Y);
+            Vector2 pick = Vector2.Zero;
+
+            // all of them on one side of you for want of air over your head: farther out, then
+            float wide = habit.Far * crowd * (habit.Crosses && !crosses ? 1.6f : 1f);
+
+            for (int n = 0; n < Tries; n++)
+            {
+                int draw = 10 + n * 4;
+                float far = Roll(who.identity, seat.Count, draw), up = habit.Low + (habit.High - habit.Low) * (habit.OnFoot ? 1f : crowd) * Roll(who.identity, seat.Count, draw + 1);
+
+                // under a low roof: nothing so far, so lower and nearer each time
+                if (best == float.MinValue)
+                {
+                    far *= 1f - n / (float)Tries;
+                    up *= 1f - n / (float)Tries;
+                }
+
+                int to = crosses && Roll(who.identity, seat.Count, draw + 2) < 0.4f ? -side : side;
+                float x = Player.Center.X + to * (Clear + body.X / 2f + far * wide);
+
+                // high enough, it may be over your head
+                if (crosses && !habit.OnFoot && camp.Y - up < headroom && Roll(who.identity, seat.Count, draw + 3) < 0.4f)
+                {
+                    x = Player.Center.X + to * far * Clear;
+                }
+
+                float? floor = ShieldGround.Floor(x, camp.Y, 5, 9);
+
+                if (floor == null && habit.OnFoot)
+                {
+                    continue;
+                }
+
+                Vector2 spot = new Vector2(x, (floor ?? camp.Y) - up - body.Y / 2f - 2f);
+
+                if (Collision.SolidCollision(spot - new Vector2(body.X * 0.3f, body.Y / 2f), (int)(body.X * 0.6f), (int)body.Y - 4) ||
+                    !Collision.CanHitLine(Player.Center - Vector2.One, 2, 2, spot - Vector2.One, 2, 2))
+                {
+                    continue;
+                }
+
+                // a step away is no errand
+                float free = Vector2.DistanceSquared(spot, who.Center) < 60f * 60f ? -80f : 0f, others = 160f;
+
+                for (int j = 0; j < seated; j++)
+                {
+                    if (j != mine && file[j].Out)
+                    {
+                        others = Math.Min(others, Vector2.Distance(spot, file[j].Spot) - (body.X + file[j].Body.X) * 0.3f);
+                    }
+                }
+
+                if (free + others > best)
+                {
+                    best = free + others;
+                    pick = spot;
+                }
+            }
+
+            seat.Stays = false;
+            seat.Since = 0;
+            seat.Spot = pick;
+            return best > float.MinValue;
+        }
+
+        // It goes there, in its own way; and while it stays it floats about, or stands on its feet.
+        public void Stroll(Projectile who, Vector2 body, SummonHabit habit, in SummonErrand errand)
+        {
+            float own = Roll(who.identity, 7, 5), pace = habit.Pace * (0.85f + 0.35f * own), time = Main.GameUpdateCount;
+            bool over = Over(who.Center, errand.To, body, out Vector2 to);
+
+            if (errand.Stays && !over)
+            {
+                Vector2 hangs = habit.OnFoot ? Vector2.Zero : new Vector2((float)Math.Cos(time * 0.031f + own * 40f), 1.3f * (float)Math.Sin(time * 0.052f + own * 60f)) * habit.Floats;
+                // (a little nudge does not take it away from where it is)
+                hangs += habit.OnFoot ? Vector2.Zero : (errand.To - who.Center) * 0.03f;
+                who.velocity = Vector2.Lerp(who.velocity, hangs, habit.OnFoot ? 0.12f : 0.06f);
+            }
+            else
+            {
+                Vector2 way = to - who.Center;
+                float far = Math.Max(1f, habit.OnFoot && !over ? Math.Abs(way.X) : way.Length());
+
+                // from a long way off, or over you, it does not dawdle
+                pace = Math.Max(over ? Math.Max(pace * 1.5f, 3.4f) : pace, far > 360f ? far * 0.022f : 0f);
+                Vector2 goes = way / far * Math.Min(pace, 0.5f + far * 0.06f);
+                who.velocity = Vector2.Lerp(who.velocity, goes, 1f / (over ? Math.Min(habit.Loose, 14f) : habit.Loose));
+            }
+
+            Apart(who, body, habit.OnFoot);
+
+            // off the floor (but not off a roof it has to come down through)
+            if (!habit.OnFoot && ShieldGround.Floor(who.Center.X, who.Center.Y, 1, 4) is float under && who.Center.Y + body.Y / 2f > under - 2f && errand.To.Y < under)
+            {
+                who.velocity.Y = Math.Min(who.velocity.Y, 0f) - 0.12f;
+            }
+
+            if (habit.OnFoot && !over)
+            {
+                float floor = ShieldGround.Floor(who.Center.X + Math.Sign(who.velocity.X) * 6f, who.Center.Y + body.Y / 2f - 4f, 4, 12) ?? camp.Y;
+
+                // what it stands on is a roof, and it goes under it
+                if (floor < camp.Y - 96f && errand.To.Y > floor)
+                {
+                    floor = errand.To.Y + body.Y / 2f + 2f;
+                }
+
+                float feet = floor - body.Y / 2f - 2f - who.Center.Y;
+                who.velocity.Y = MathHelper.Lerp(who.velocity.Y, MathHelper.Clamp(feet * 0.22f, -6f, 6f), 0.4f);
+            }
+        }
+
+        // The free air over your head, up to this much.
+        public float Headroom(float most)
+        {
+            int column = (int)(Player.Center.X / 16f), top = (int)(Player.position.Y / 16f);
+
+            for (int up = 1; up * 16f < most; up++)
+            {
+                if (WorldGen.InWorld(column, top - up, 2) && WorldGen.SolidTile(column, top - up))
+                {
+                    return (up - 1) * 16f;
+                }
+            }
+
+            return most;
+        }
+
+        // The way to the other side of you goes over your head: up at your side, across, and down. True while it is on it.
+        private bool Over(Vector2 from, Vector2 end, Vector2 body, out Vector2 to)
+        {
+            float room = Clear - 8f + body.X / 2f, mine = from.X - Player.Center.X, its = end.X - Player.Center.X;
+            float height = Player.position.Y - 24f - body.Y / 2f;
+            bool above = Math.Abs(its) < room;
+            to = end;
+
+            if (Math.Abs(mine) >= room && (above ? from.Y <= height : Math.Sign(mine) == Math.Sign(its)) || above && from.Y <= height)
+            {
+                return false;
+            }
+
+            // up first, then across
+            to = new Vector2(Player.Center.X + (from.Y > height + 8f && Math.Abs(mine) >= room - 12f ? Math.Sign(mine) * (room + 6f) : (above ? its : Math.Sign(its) * (room + 30f))), height - 22f);
+            return true;
+        }
+
+        // Two that lie over each other drift apart, as vanilla's do.
+        public void Apart(Projectile who, Vector2 body, bool flat)
+        {
+            for (int j = 0; j < seated; j++)
+            {
+                Projectile other = Main.projectile[file[j].Who];
+
+                if (file[j].Who == who.whoAmI || !file[j].Out)
+                {
+                    continue;
+                }
+
+                Vector2 between = who.Center - other.Center;
+
+                if (Math.Abs(between.X) < (body.X + file[j].Body.X) * 0.42f && Math.Abs(between.Y) < (body.Y + file[j].Body.Y) * 0.42f)
+                {
+                    who.velocity.X += between.X > 0f || between.X == 0f && who.whoAmI > other.whoAmI ? 0.05f : -0.05f;
+                    who.velocity.Y += flat ? 0f : between.Y > 0f ? 0.04f : -0.04f;
+                }
+            }
+        }
+
+        // From 0 to 1, always the same for the same three.
+        public static float Roll(int who, int count, int draw)
+        {
+            uint n = (uint)(who * 7919 + count * 104729 + draw * 1299709);
+            n = (n ^ n >> 15) * 2246822519u;
+            n = (n ^ n >> 13) * 3266489917u;
+            return ((n ^ n >> 16) & 0xFFFF) / 65536f;
+        }
+
+        // --- The file -------------------------------------------------------------------------------------------------
+
+        // THE LEASH: where one this wide, that is here and may come this near, goes. Between the two ends of it, nowhere.
+        public float Leash(float x, float near, float width)
+        {
+            float edge = (Player.Center.X - x) * Facing - width / 2f, far = near + (Walking ? Slack : Settled);
+
+            if (edge < near)
+            {
+                // you are walking away from it, or past it: it lets you
+                if (!Walking || edge < -far - width)
+                {
+                    edge = near;
+                }
+            }
+            else
+            {
+                edge = Math.Min(edge, far);
+            }
+
+            return Player.Center.X - Facing * (edge + width / 2f);
+        }
+
+        // The phalanx is a block of its own, the first behind you, this deep: the others come after it.
+        public void Hold(float upTo) => held = Math.Max(held, upTo + Gap);
 
         // Up to five blocks of rising ground lift them; a wall does not.
         private static float Ground(float x, float half, float feet) =>

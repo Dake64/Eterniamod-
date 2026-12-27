@@ -9,6 +9,7 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Buffs;
 using Eternia.Content.Particles;
+using Eternia.Content.Players;
 
 namespace Eternia.Content.Projectiles.Summoner
 {
@@ -39,6 +40,12 @@ namespace Eternia.Content.Projectiles.Summoner
         public override float Inertia => 8f;
 
         protected override float OwnLight => 0.7f;
+
+        // An eye that watches: it drifts from one height to another, stops, looks. Near another, a spark runs between them.
+        protected override SummonHabit Habit => Manner;
+        private static readonly SummonHabit Manner = new() { Far = 180f, Low = 8f, High = 165f, Pace = 1.7f, Loose = 30f, Least = 30, Most = 120, Floats = 0.7f };
+        private const int GreetTicks = 12;
+        private const float GreetReach = 190f;
 
         // The next one round the ring (null: it stands alone, or that one is not in its place yet).
         private ArcSentinelMinion Next
@@ -83,7 +90,28 @@ namespace Eternia.Content.Projectiles.Summoner
         {
         }
 
-        protected override float Lean => 0f;
+        protected override float Lean => MathHelper.Clamp(Projectile.velocity.X * 0.05f, -0.2f, 0.2f) * (posted ? 0f : 1f);
+
+        // The nearest of its kind, when it is near.
+        private Projectile Neighbour()
+        {
+            Projectile near = null;
+            float best = GreetReach * GreetReach;
+
+            for (int i = 0; i < Ranks; i++)
+            {
+                Projectile other = Legion.Member(Type, i);
+                float far = other == null || other.whoAmI == Projectile.whoAmI ? best : Vector2.DistanceSquared(other.Center, Projectile.Center);
+
+                if (far < best)
+                {
+                    best = far;
+                    near = other;
+                }
+            }
+
+            return near;
+        }
 
         // Its thread and its current harm.
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
@@ -154,6 +182,13 @@ namespace Eternia.Content.Projectiles.Summoner
 
         protected override void Before(Color light)
         {
+            if (Antic is >= 0 and < GreetTicks && Neighbour() is Projectile other)
+            {
+                float k = (float)Math.Sin(MathHelper.Pi * (Antic + 1f) / (GreetTicks + 1f));
+                ShotFx.Arc(Projectile.Center, other.Center, Azure, 9f, Projectile.identity * 7 + Errand.Count * 31, k * 0.7f, 2);
+                ShotFx.Halo(other.Center, Azure, 1, k * 0.5f);
+            }
+
             if (Lunging)
             {
                 ShotFx.Flare(Projectile.Center - new Vector2(0f, 4f), Pale, 6, 1f - SinceStrike / (float)ArcTicks);

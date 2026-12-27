@@ -121,7 +121,7 @@ $posters = @{
     Cards = @(
       @{ Icon='Content\Items\Weapons\Promotion\BeastWhip.png';     Head='TAMING';      Text='Bring a creature under 20%, lash it and feed it: it joins your Stable' }
       @{ Icon='Content\Items\Weapons\Summoner\BloodfangWhip.png'; Head='FEROCITY';    Text="Your creatures' bites open a wound, and the blood fills the bar" }
-      @{ Icon='Content\Items\Weapons\Summoner\AlphasLash.png';    Head='PRIMAL FORM'; Text="Q: your leader turns primal, x2.5, with its family's own attack" }
+      @{ Icon='Content\Items\Weapons\Summoner\AlphasLash.png';    Head='PRIMAL FORM'; Text="Q: your leader turns primal, x1.8, with its family's own attack" }
     )
     Sets = @(
       @{ Stage='EARLY HARDMODE';              Name='WILDSTALKER'; Head='WildstalkerHood'; Body='WildstalkerCoat'; Legs='WildstalkerBoots'; Bonus='The Blood: Ferocity fills 25% faster' }

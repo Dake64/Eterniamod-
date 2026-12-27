@@ -1,3 +1,5 @@
+using System;
+
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -8,11 +10,13 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Buffs;
 using Eternia.Content.Players;
+using Eternia.Content.Progression;
 
 namespace Eternia.Content.Projectiles.Summoner
 {
     // Base for every Advanced Summoner legion minion. Two things make the legion a legion:
-    //   1) each one costs only HALF a minion slot, so you field twice the bodies, and
+    //   1) they are many: the small ones (the Wisp, the Spirit Soldier) take HALF a minion slot, the others one, as big
+    //      as you (all seven took half a slot until D-091, 2026-12-26: thirty bodies in the last army), and
     //   2) SWARM SYNERGY -- every legion minion hits harder for each other one alive.
     //
     // THE LUNGE (D-052, step 5, 2026-12-06): a legionnaire circles its foe and lunges THROUGH it
@@ -20,8 +24,7 @@ namespace Eternia.Content.Projectiles.Summoner
     // interval, so one lunge strikes a foe once. Until then it sat on the foe striking four times
     // a second, two to a slot: 2.4x to 2.7x the vanilla summon of its stage, per slot, and four
     // times with the whole army. Now each strikes about as hard as the vanilla summon of its
-    // stage, half as often, so a slot -- two of them, the synergy at its cap -- deals 0.85x to 1x
-    // that summon (SummonDpsSourceSmokeTest). The signatures are each minion's own.
+    // stage, half as often, so a slot -- the synergy at its cap -- deals 0.85x to 1x that summon (SummonDpsSourceSmokeTest). The signatures are each minion's own.
     //
     // ITS OWN WAY TO FIGHT (D-077, 2026-12-25). All seven circled and lunged, one drawing or another. The lunge is now
     // only the WINDOW in which a legionnaire harms (Strike: once per AttackInterval, whatever it does with it), and each
@@ -106,7 +109,7 @@ namespace Eternia.Content.Projectiles.Summoner
             Projectile.height = 24;
             Projectile.friendly = true;
             Projectile.minion = true;
-            Projectile.minionSlots = 0.5f; // half a slot: twice the legion
+            Projectile.minionSlots = Slots;
             Projectile.DamageType = DamageClass.Summon;
             Projectile.penetrate = -1;
             Projectile.timeLeft = 18000;
@@ -142,6 +145,8 @@ namespace Eternia.Content.Projectiles.Summoner
             Rank = legion.ReportLegionMinion(Projectile);
             Ranks = System.Math.Max(Rank + 1, legion.CountOf(Type));
             Face = 0;
+            Errand = default;
+            Antic = -1;
 
             // A fresh legionnaire starts part-way through its count, so a swarm lunges in turn,
             // not all at once.
@@ -233,7 +238,18 @@ namespace Eternia.Content.Projectiles.Summoner
         // With no foe near.
         protected virtual void Rest(Player player) => Idle(player);
 
-        // The room it takes in the camp: its drawing (one frame of its sheet), and how high it floats.
+        // The minion slots it takes.
+        protected virtual float Slots => SummonSize.Normal;
+
+        // How it spends its time while you stand still (D-092), what it is at, and how far into its antic it is (-1: none).
+        protected abstract SummonHabit Habit { get; }
+        protected SummonErrand Errand { get; private set; }
+        protected int Antic { get; private set; } = -1;
+
+        // How far through an antic this long, 0 to 1 (0 before it and after it).
+        protected float Through(int ticks) => Antic >= 0 && Antic < ticks ? Antic / (float)ticks : 0f;
+
+        // The room it takes in the file behind you: its drawing (one frame of its sheet), and how high it floats.
         protected abstract Vector2 Bulk { get; }
         protected virtual float Floats => 0f;
 
@@ -346,19 +362,32 @@ namespace Eternia.Content.Projectiles.Summoner
 
         private void Idle(Player player)
         {
-            Vector2 place = player.GetModPlayer<SummonCampPlayer>().Place(Bulk, Floats);
+            SummonCampPlayer camp = player.GetModPlayer<SummonCampPlayer>();
+
+            // you are staying: it goes about its own business round you
+            if (camp.Roam(Projectile, Bulk, Habit, out SummonErrand errand) && !Strayed(player, errand.To))
+            {
+                Errand = errand;
+                Antic = errand.Antic;
+                camp.Stroll(Projectile, Bulk, Habit, errand);
+                Face = errand.Stays ? errand.Look : Math.Abs(Projectile.velocity.X) > 0.3f ? Math.Sign(Projectile.velocity.X) : Projectile.spriteDirection;
+                return;
+            }
+
+            Errand = default;
+            Vector2 place = camp.Place(Projectile, Bulk, Floats);
 
             if (Strayed(player, place))
             {
                 return;
             }
 
-            Glide(place, System.Math.Max(MoveSpeed, player.velocity.Length() + 4f));
+            Glide(place, Math.Max(MoveSpeed, player.velocity.Length() + 4f));
 
-            // in its place, it looks where you look
-            if (Vector2.DistanceSquared(Projectile.Center, place) < 12f * 12f)
+            // waiting, it looks at you
+            if (Math.Abs(Projectile.velocity.X) < 0.8f)
             {
-                Face = player.direction;
+                Face = player.Center.X < Projectile.Center.X ? -1 : 1;
             }
         }
 
@@ -385,7 +414,8 @@ namespace Eternia.Content.Projectiles.Summoner
                     continue;
                 }
 
-                float distance = Vector2.Distance(Projectile.Center, npc.Center);
+                // (from you as well: it goes behind you, and what comes at you comes at it)
+                float distance = Math.Min(Vector2.Distance(Projectile.Center, npc.Center), Vector2.Distance(player.Center, npc.Center));
 
                 if (distance < maxDistance)
                 {

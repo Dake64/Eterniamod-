@@ -18,7 +18,7 @@ namespace Eternia.Content.Items.Weapons.Summoner
 {
     // THE TAMER'S WHISTLE (D-053): one item calls your tamed creatures, every summon the taming
     // gives you. Blowing it sends home the ones out and calls your PACK -- the leader first, then
-    // the rest newest first -- as many as your minion slots hold (small 0.5, normal 1, large 2).
+    // the rest newest first -- as many as your minion slots hold (SummonSize: 0.5 to 3 each).
     // Right-click opens the Stable (step 2), where the pack and its leader are chosen. Handed over
     // with your first tame; a spare is carved from wood.
     // TWO WHISTLES (D-077, 2026-12-25; a shepherd's): a short one calls the pack. A long one -- hold the button -- brings

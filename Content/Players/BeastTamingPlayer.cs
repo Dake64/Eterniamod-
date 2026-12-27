@@ -60,6 +60,20 @@ namespace Eternia.Content.Players
 
         public int StableCount => Stable.Count;
 
+        // One of its kind is in the Stable already.
+        public bool Has(TameSpecies species)
+        {
+            foreach (TamedCreature creature in Stable)
+            {
+                if (creature.Entry == species)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         public TamedCreature FindCreature(int id)
         {
             foreach (TamedCreature creature in Stable)

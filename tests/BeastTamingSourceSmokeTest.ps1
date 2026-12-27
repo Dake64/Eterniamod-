@@ -85,9 +85,24 @@ if ($npc -notmatch "(?s)private bool Kept\(NPC npc\).*?TamingRules\.MercyTicks.*
 if ($npc -notmatch "npc\.velocity = new Vector2\(0f, 1f\);" -or $npc -notmatch "(?s)public override void FindFrame\(NPC npc, int frameHeight\).*?npc\.frame\.Y = fallenFrame;") {
     throw "It stops where it is, drops, and lies still: its animation too."
 }
-if ($npc -notmatch "projectile\.ModProjectile is WhipSpell or HeldWhip" -or $npc -notmatch "(?s)MinionAttackTargetNPC == npc\.whoAmI.*?IsSummonHit\(projectile\) && TameFood\.Carries") {
-    throw "What a whip sends subdues too, and so do your summons on the foe it marked (whip in hand, its food in the bag): they used to kill it."
+if ($npc -notmatch "projectile\.ModProjectile is WhipSpell or HeldWhip") { throw "What a whip sends subdues too." }
+
+# YOUR SUMMONS DO NOT KILL WHAT YOU COULD TAME (D-093, 2026-12-27). The owner: "si mis invocaciones atacan a una bestia que puedo
+# domar la matan y no me da la opcion de tamearla". Until then they spared it only with the whip in hand, the creature marked
+# and its food in the bag. Measured in the engine: tools\engine-bench.ps1 "HornetStaff|Beast Tamer|0|0|tamepack".
+$spares = [regex]::Match($npc, "(?s)private bool Spares\(NPC npc, Player player, TameSpecies species\).*?\n        \}").Value
+if ($spares -notmatch "StableFull" -or $spares -notmatch "TameFood\.Carries" -or $spares -notmatch "LetGo \|\| stable\.Has\(species\)" -or $spares -notmatch "down\.Tamer == player\.whoAmI") {
+    throw "They spare it with its food in the bag; without it only a kind you do not have, one at a time and once: a Summoner must still be able to farm."
 }
+if ($npc -notmatch "IsSummonHit\(projectile\) && Spares\(npc, player, species\)" -or $npc -match "player\.HeldItem") {
+    throw "A summon's strike subdues what it spares, whatever its owner holds and marked or not."
+}
+if ($npc -notmatch "Subdued && AdvancedSummonerPlayer\.IsSummonHit\(projectile\) \? false : null") { throw "Down, no summon touches it." }
+if ($npc -notmatch "(?s)public override bool CheckDead.*?!bledOut \|\| !Claimed.*?StartSubdue\(npc, claimer, claimPatient\)") {
+    throw "Bleeding to death from what your summons opened, it falls too."
+}
+if ($npc -notmatch "(?s)void StartSubdue.*?BleedGlobalNPC>\(\)\.Close\(\).*?lifeRegenCount = 0.*?DelBuff") { throw "Down, it stops bleeding and burning." }
+if ($npc -notmatch "WriteBit\(LetGo\)" -or $npc -notmatch "LetGo = bitReader\.ReadBit") { throw "The tamer's client has to know that it was let go." }
 if ($npc -notmatch "has \? ""feed"" : ""bring""") { throw "Under the bar: feed what you have, or bring what you do not." }
 if ($npc -notmatch "SetMaxDamage\(Math\.Max\(1, npc\.life - 1\)\)") {
     throw "With its food in the bag, the subduing strike (and any hit once it is down) must never kill it."
@@ -353,7 +368,7 @@ $form = Read-File "Content\Taming\PrimalFormRules.cs"
 foreach ($req in 'FillPerBleeding = 4f', 'BleedingCounted = 3', 'FillPerPrey = 10f', 'CalmTicks = 5 \* 60', 'DrainSeconds = 30f',
                  'Scale = 1\.5f', 'SpeedMult = 1\.4f', 'LifeMult = 1\.5f',
                  # Step 9 (tools\sim_beast_primal.ps1): the fewer turn, the stronger each (it was x1.6 at every tier).
-                 'AwakenedDamageMult = 2\.5f', 'DeepenedDamageMult = 1\.8f', 'PerfectedDamageMult = 1\.1f',
+                 'AwakenedDamageMult = 1\.8f', 'DeepenedDamageMult = 1\.4f', 'PerfectedDamageMult = 1\.1f',
                  'tier >= MechanicTier\.Perfected \? PerfectedDamageMult :\s*tier >= MechanicTier\.Deepened \? DeepenedDamageMult :\s*AwakenedDamageMult;',
                  '16 \* 60 :', '14 \* 60 :', '12 \* 60;', '10 \* 60 :', '12 \* 60 :', '15 \* 60;',
                  'MechanicTier\.Perfected \? int\.MaxValue', 'MechanicTier\.Deepened \? 2') {

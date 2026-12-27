@@ -111,16 +111,12 @@ foreach ($pin in @('ASCENSION', 'REST', 'COMMAND - READY', 'ARMY')) {
     if ($hud -notmatch $pin) { throw "The Advanced Summoner's bar must show '$pin'." }
 }
 
-# --- Legion minions: half-slot swarm -----------------------------------------
+# --- Legion minions: a swarm (their slots: SummonSizeSourceSmokeTest) --------
 
 $minionBase = Read-File "Content\Projectiles\Summoner\LegionMinion.cs"
 
 if ($minionBase -notmatch "abstract class LegionMinion\s*:\s*ModProjectile") {
     throw "LegionMinion should be the base legion minion."
-}
-
-if ($minionBase -notmatch "minionSlots\s*=\s*0\.5f") {
-    throw "Legion minions should cost half a minion slot."
 }
 
 if ($minionBase -notmatch "LegionCount" -or $minionBase -notmatch "SwarmBonusPer") {

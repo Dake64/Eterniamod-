@@ -12,7 +12,7 @@ using Eternia.Content.Progression;
 
 namespace Eternia.Content.Items.Weapons.Summoner
 {
-    // Base for every legion staff. Legion minions cost half a slot, so these fill a roster fast --
+    // Base for every legion staff. Legion minions are many, so these fill a roster fast --
     // and the Advanced Summoner's Command fills fastest with every slot filled (D-052).
     //
     // OBTENTION: the Advanced Summoner neither tames (Beast Tamer) nor assembles parts (Tech
@@ -40,7 +40,7 @@ namespace Eternia.Content.Items.Weapons.Summoner
         protected abstract int MinionType { get; }
 
         public override void ModifyTooltips(List<TooltipLine> tooltips) =>
-            GunSignatures.AddLines(Mod, tooltips, SummonGestures.LeftOf(Name), SummonGestures.RightOf(Name));
+            GunSignatures.AddLines(Mod, tooltips, SummonGestures.LeftOf(Name), SummonGestures.RightOf(Name), SummonSize.LineOf(MinionType));
 
         protected void SetStaffDefaults(int damage, int useTime, int rare, int mana = 10)
         {
