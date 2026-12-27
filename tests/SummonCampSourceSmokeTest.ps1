@@ -15,6 +15,11 @@ $ErrorActionPreference = "Stop"
 #   - every kind of summon has a way of its own (Habit), all of them different; only the Omega wedge flies its own round;
 #   - it is only for when there is no foe, and nobody goes where your body is or out of your sight;
 #   - it is the same on every screen (a roll from the summon's identity, never a random number) and sends nothing.
+# ON FOOT (D-098, 2026-12-27). Of ten riders in three rows over each other: "me gustaria que esos se movieran en el piso, no
+# uno encima de otro, se ve raro". What has legs goes on them, following you and while you stay:
+#   - the legion's on foot (OnFoot in their habit) ask for a place on the ground and march to it; they never Glide there;
+#   - their file has one row, closed up as they are more, and its order is the one they are in, so none runs through another;
+#   - the ground is the floor under the way you went, slopes and half blocks too, and the air only if you fly far over it.
 # Where they really go is measured in the engine: tools\engine-bench.ps1 "PhantomReliquary|Advanced Summoner|12|1000|walk"
 # and "...|12|1300|idle", which is also how vanilla's were measured.
 
@@ -30,10 +35,14 @@ if ($camp -match 'Player\.direction') { throw "They follow the way you WALK: a g
 if ($camp -notmatch 'if \(\+\+turning < TurnTicks\)') { throw "A step back should not turn the whole file." }
 if ($camp -notmatch 'edge = Math\.Min\(edge, far\);') { throw "Inside its leash a summon stays where it is." }
 
-if ((Read-Summon "LegionMinion") -notmatch 'camp\.Place\(Projectile, Bulk, Floats\)') { throw "The legion should follow in the file." }
+if ((Read-Summon "LegionMinion") -notmatch 'camp\.Place\(Projectile, Bulk, Floats, walks: Habit\.OnFoot\)') { throw "The legion should follow in the file." }
+if ((Read-Summon "LegionMinion") -notmatch '(?s)if \(Habit\.OnFoot\)\s*\{\s*camp\.March\(Projectile, Bulk, place\.X, pace\);\s*\}\s*else\s*\{\s*Glide\(place, pace\);') { throw "What has legs should march on the ground, and only the others glide." }
+foreach ($rider in "PhantomLancer", "SpiritSoldier", "FusionGolem", "ArcaneConstruct") { if ((Read-Summon "$($rider)Minion") -notmatch 'SummonHabit Manner = new\(\) \{ OnFoot = true,') { throw "$rider goes on foot." } }
+if ($camp -notmatch 'at \+= \(seat\.Body\.X \+ Gap\) \* closed;' -or $camp -notmatch 'closed = Math\.Min\(1f, WalkersFile / ') { throw "Those on foot should make one file, closed up as they are more, never rows over each other." }
+if ($camp -notmatch 'if \(turned \|\| fresh \|\| stayed && !Camped\)\s*\{\s*InStep\(\);') { throw "The file on foot should be in the order they are in when it forms." }
+if ($camp -notmatch 'Stand\(who, body, Highest\(at, body\.X, went, Deep\) \?\? Highest\(at, body\.X, Player\.Bottom\.Y, Deep\) \?\? Player\.Bottom\.Y\);' -or $camp -notmatch 'tile\.IsHalfBlock' -or $camp -notmatch 'SlopeType\.SlopeDownLeft') { throw "Those on foot should have the floor of the way you went under them, slopes too." }
 if ((Read-Summon "DroneMinion") -notmatch 'GetModPlayer<SummonCampPlayer>\(\)\.Place\(Projectile, Bulk, 26f\)') { throw "The drones should follow in the file." }
-if ((Read-Summon "SpiritSoldierMinion") -notmatch 'camp\.Leash\(legion\.PhalanxAt\.X, SummonCampPlayer\.Clear, wide\)') { throw "The phalanx marches behind you as one block, on the same leash." }
-if ((Read-Summon "SpiritSoldierMinion") -notmatch 'camp\.Hold\(SummonCampPlayer\.Clear \+ wide \+ \(Ranks - 1\) / Files \* RankGap\);') { throw "What follows you comes after the phalanx's last row." }
+if ((Read-Summon "SpiritSoldierMinion") -notmatch '(?s)protected override void Rest\(Player player\)\s*\{.*?base\.Rest\(player\);.*?legion\.PhalanxAt = Projectile\.Center;') { throw "With no foe the soldiers march in the file like the others; the wall of shields forms from where the first of them is." }
 if (([regex]::Matches((Read-Summon "TamedCreatureMinion"), 'camp\.Place\(Projectile, Projectile\.Size, ')).Count -ne 2) { throw "The tamed creatures, on foot and in the air, should follow in the same file." }
 
 foreach ($kind in "LegionMinion", "DroneMinion") {

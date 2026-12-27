@@ -3,6 +3,7 @@ using System;
 using Microsoft.Xna.Framework;
 
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Projectiles.Guardian;
@@ -30,6 +31,12 @@ namespace Eternia.Content.Players
     // little thing of its own, and goes again. They step aside when you come near, push each other apart as vanilla's do, and
     // cross to your other side over your head, never through you. Walk CampWide away and they come after you in the file.
     // Where each goes comes out of its identity and how many errands it has run, the same on every screen.
+    //
+    // ON FOOT (D-098, 2026-12-27). The owner, of ten riders in three rows over each other: "me gustaria que esos se movieran
+    // en el piso, no uno encima de otro, se ve raro". What has legs goes on them: one behind the other, each on the floor of
+    // the way you went (March), closing up as they are more so that the last is still in sight. They run up what you
+    // climbed and fall off what you jumped from; only when you fly far over the ground do they ride through the air after
+    // you, still one behind the other. The nearest is always the first (InStep), so they never run through each other.
     public class SummonCampPlayer : ModPlayer
     {
         // From your middle to the first of them, how far you get before they start after you, and how much of that they
@@ -40,7 +47,16 @@ namespace Eternia.Content.Players
 
         private const float Gap = 6f;
         private const float Shortest = 300f;
-        private const float WalkersFile = 330f;
+
+        // Those on foot: how long their file may be, how far out they go while you stay, how much of the way you went is
+        // remembered, and how high you fly before they leave the ground (and come back to it), in tiles.
+        private const float WalkersFile = 620f;
+        private const int Crumbs = 96;
+        private const float CrumbEvery = 10f;
+        private const float Leap = 70f;
+        private const int Deep = 40;
+        private const int LeavesGround = 26;
+        private const int BackOnGround = 18;
 
         private const float Walk = 1.2f;
         private const int TurnTicks = 8;
@@ -56,6 +72,7 @@ namespace Eternia.Content.Players
         private const int LongestWay = 420;
         private const int AnticAfter = 14;
         private const int Tries = 8;
+        private const int TriesOnFoot = 14;
         private const int Remembered = 90;
         private const int Most = 96;
 
@@ -80,15 +97,21 @@ namespace Eternia.Content.Players
 
         private readonly Seat[] file = new Seat[Most];
         private readonly Vector2[] past = new Vector2[Remembered];
+        private readonly Vector2[] trail = new Vector2[Crumbs];
+        private int crumb;
+        private float closed = 1f;
+        private bool fresh;
+        private bool aloft;
         private int seated;
         private int now;
         private int turning;
         private int still;
         private int stood;
         private Vector2 camp;
-        private float front = Clear;
-        private float held = Clear;
         private float end = Clear;
+
+        // Where the last of them may be.
+        public float Tail => end + Slack;
 
         // The way you are going, or went last: they are on the other side.
         public int Facing { get; private set; } = 1;
@@ -101,7 +124,7 @@ namespace Eternia.Content.Players
         public override void ResetEffects()
         {
             Remember();
-            bool turned = Turned();
+            bool turned = Turned(), stayed = Camped;
             Settle();
 
             // those that did not ask have gone, or have a foe
@@ -118,15 +141,18 @@ namespace Eternia.Content.Players
 
             seated = kept;
 
-            // what the phalanx took last tick is out of bounds in this one
-            front = held;
-            held = Clear;
-
             // you walked through them: the first is the last now
             if (turned)
             {
                 AboutFace();
             }
+
+            if (turned || fresh || stayed && !Camped)
+            {
+                InStep();
+            }
+
+            fresh = false;
 
             LayOut();
         }
@@ -137,10 +163,39 @@ namespace Eternia.Content.Players
             if (Vector2.DistanceSquared(past[now], Player.Bottom) > 400f * 400f)
             {
                 Array.Fill(past, Player.Bottom);
+                Array.Fill(trail, Player.Bottom);
             }
 
             now = (now + 1) % Remembered;
             past[now] = Player.Bottom;
+
+            if (Vector2.DistanceSquared(trail[crumb], Player.Bottom) > CrumbEvery * CrumbEvery)
+            {
+                crumb = (crumb + 1) % Crumbs;
+                trail[crumb] = Player.Bottom;
+            }
+
+            float? under = Footing(Player.Center.X, Player.Bottom.Y, LeavesGround + 1);
+            aloft = under == null || under - Player.Bottom.Y > (aloft ? BackOnGround : LeavesGround) * 16f;
+        }
+
+        // How high your feet were when you went by x: the last time, if it was more than one.
+        private float WentBy(float x)
+        {
+            float y = Player.Bottom.Y, nearest = Math.Abs(Player.Bottom.X - x);
+
+            for (int i = 0; i < Crumbs && nearest > CrumbEvery; i++)
+            {
+                Vector2 at = trail[(crumb - i + Crumbs) % Crumbs];
+
+                if (Math.Abs(at.X - x) < nearest)
+                {
+                    nearest = Math.Abs(at.X - x);
+                    y = at.Y;
+                }
+            }
+
+            return y;
         }
 
         // Where your feet were this many ticks ago.
@@ -200,10 +255,49 @@ namespace Eternia.Content.Players
             }
         }
 
+        // Those on foot in the order they are in now, the nearest to you first.
+        private void InStep()
+        {
+            for (int i = 1; i < seated; i++)
+            {
+                for (int j = i, k; file[j].Walks && (k = BeforeIt(j)) >= 0 && Ahead(j) > Ahead(k); j = k)
+                {
+                    (file[j], file[k]) = (file[k], file[j]);
+                }
+            }
+        }
+
+        private int BeforeIt(int i)
+        {
+            do
+            {
+                i--;
+            }
+            while (i >= 0 && !file[i].Walks);
+
+            return i;
+        }
+
+        private float Ahead(int i) => Main.projectile[file[i].Who].Center.X * Facing;
+
+        // The ground those on foot need, side by side.
+        private float Afoot()
+        {
+            float all = 0f;
+
+            for (int i = 0; i < seated; i++)
+            {
+                all += file[i].Walks ? file[i].Body.X + Gap : 0f;
+            }
+
+            return all;
+        }
+
         // Those on foot in one file on the ground; those in the air over them, in rows, each row a little out of step.
         private void LayOut()
         {
-            float at = front, tallest = 0f, area = 0f;
+            float at = Clear, tallest = 0f, area = 0f;
+            closed = Math.Min(1f, WalkersFile / Math.Max(1f, Afoot()));
 
             for (int i = 0; i < seated; i++)
             {
@@ -215,21 +309,16 @@ namespace Eternia.Content.Players
                     continue;
                 }
 
-                if (at > front && at + seat.Body.X > front + WalkersFile)
-                {
-                    at = front + 24f;
-                }
-
                 seat.Row = 0;
                 seat.Near = at;
                 seat.Up = 0f;
-                at += seat.Body.X + Gap;
+                at += (seat.Body.X + Gap) * closed;
                 tallest = Math.Max(tallest, seat.Body.Y + Gap);
             }
 
-            float length = Math.Max(Shortest, (float)Math.Sqrt(area) * 1.5f), start = front, up = tallest;
+            float length = Math.Max(Shortest, (float)Math.Sqrt(area) * 1.5f), start = Clear, up = tallest;
             end = at;
-            at = front;
+            at = Clear;
             tallest = 0f;
             int row = 0;
 
@@ -242,12 +331,12 @@ namespace Eternia.Content.Players
                     continue;
                 }
 
-                if (at > start && at + seat.Body.X > front + length)
+                if (at > start && at + seat.Body.X > Clear + length)
                 {
                     row++;
                     up += tallest;
                     tallest = 0f;
-                    start = at = front + row % 2 * 22f;
+                    start = at = Clear + row % 2 * 22f;
                 }
 
                 seat.Row = row;
@@ -304,6 +393,7 @@ namespace Eternia.Content.Players
                 }
 
                 file[seated++] = new Seat { Who = who.whoAmI, Near = end };
+                fresh = true;
             }
 
             ref Seat seat = ref file[i];
@@ -313,13 +403,114 @@ namespace Eternia.Content.Players
             return i;
         }
 
+        // One on foot goes there (Place): over the floor, in its own column; the game adds the velocity after the AI.
+        public void March(Projectile who, Vector2 body, float x, float pace)
+        {
+            who.velocity.X = MathHelper.Lerp(who.velocity.X, MathHelper.Clamp((x - who.Center.X) * 0.3f, -pace, pace), 0.25f);
+            Elbow(who, body, closed, 0.35f);
+            float at = who.Center.X + who.velocity.X * 1.5f, went = WentBy(at);
+
+            if (aloft)
+            {
+                who.velocity.Y = MathHelper.Lerp(who.velocity.Y, MathHelper.Clamp((went - body.Y / 2f - who.Center.Y) * 0.3f, -pace, pace), 0.3f);
+                return;
+            }
+
+            // (you came down from so high that there is no floor to be seen from there: the one at your own height)
+            Stand(who, body, Highest(at, body.X, went, Deep) ?? Highest(at, body.X, Player.Bottom.Y, Deep) ?? Player.Bottom.Y);
+        }
+
+        // Two on foot in the same place make room for each other (they have only the ground to do it on).
+        public void Elbow(Projectile who, Vector2 body, float share, float push)
+        {
+            for (int j = 0; j < seated; j++)
+            {
+                if (!file[j].Walks || file[j].Who == who.whoAmI || file[j].Out && !file[j].Stays)
+                {
+                    continue;
+                }
+
+                Vector2 between = who.Center - Main.projectile[file[j].Who].Center;
+
+                if (Math.Abs(between.X) < (body.X + file[j].Body.X) * 0.5f * share && Math.Abs(between.Y) < body.Y)
+                {
+                    who.velocity.X += between.X > 0f || between.X == 0f && who.whoAmI > file[j].Who ? push : -push;
+                }
+            }
+        }
+
+        // On its feet: it falls to the floor, keeps to it as it goes down a hill, and climbs onto what is higher.
+        private static void Stand(Projectile who, Vector2 body, float floor)
+        {
+            float drop = floor - body.Y / 2f - 2f - who.Center.Y;
+
+            who.velocity.Y = drop > 0f
+                ? Math.Min(drop, Math.Max(Math.Min(Math.Max(who.velocity.Y, 0f) + 0.6f, 16f), drop < 24f ? drop * 0.45f : 0f))
+                : Math.Max(drop * 0.3f, -11f);
+        }
+
+        // The floor under a body this wide.
+        private static float? Highest(float x, float wide, float feet, int down)
+        {
+            float? floor = null;
+
+            for (int i = -1; i <= 1; i++)
+            {
+                if (Footing(x + i * wide * 0.2f, feet, down) is float here && !(here > floor))
+                {
+                    floor = here;
+                }
+            }
+
+            return floor;
+        }
+
+        // The floor at x for feet that were this high: up to eight blocks over them if they are in the ground, and this many
+        // under them if they are not. Slopes and half blocks as they are.
+        private static float? Footing(float x, float feet, int down)
+        {
+            int column = (int)(x / 16f), row = (int)((feet - 1f) / 16f);
+
+            if (Rock(column, row))
+            {
+                for (int up = 1; up <= 8; up++)
+                {
+                    if (!Rock(column, row - up))
+                    {
+                        return Surface(column, row - up + 1, x);
+                    }
+                }
+
+                return feet;
+            }
+
+            for (int under = 1; under <= down; under++)
+            {
+                if (Rock(column, row + under) || WorldGen.InWorld(column, row + under, 2) && Main.tile[column, row + under].HasUnactuatedTile && Main.tileSolidTop[Main.tile[column, row + under].TileType])
+                {
+                    return Surface(column, row + under, x);
+                }
+            }
+
+            return null;
+        }
+
+        private static bool Rock(int column, int row) => WorldGen.InWorld(column, row, 2) && WorldGen.SolidOrSlopedTile(column, row);
+
+        private static float Surface(int column, int row, float x)
+        {
+            Tile tile = Main.tile[column, row];
+            float into = x - column * 16f;
+            return row * 16f + (tile.IsHalfBlock ? 8f : tile.Slope == SlopeType.SlopeDownLeft ? into : tile.Slope == SlopeType.SlopeDownRight ? 16f - into : 0f);
+        }
+
         // --- Spread out round you -------------------------------------------------------------------------------------
 
         // What a summon with no foe is at. False: you are on your way (or there is no room here), and it follows in the file.
         public bool Roam(Projectile who, Vector2 body, SummonHabit habit, out SummonErrand errand)
         {
             errand = default;
-            int i = habit == null || !Camped ? -1 : Sit(who, body, 0f, habit.OnFoot && !habit.Crosses);
+            int i = habit == null || !Camped ? -1 : Sit(who, body, 0f, habit.OnFoot);
 
             if (i < 0)
             {
@@ -339,6 +530,13 @@ namespace Eternia.Content.Players
             }
 
             seat.Since++;
+
+            // (pushed aside where it stands, that is where it is)
+            if (seat.Stays && habit.OnFoot)
+            {
+                seat.Spot.X = who.Center.X;
+            }
+
             bool there = habit.OnFoot ? Math.Abs(who.Center.X - seat.Spot.X) < There : Vector2.DistanceSquared(who.Center, seat.Spot) < There * There;
 
             if (!seat.Stays && (there || seat.Since > LongestWay))
@@ -353,7 +551,7 @@ namespace Eternia.Content.Players
             float room = Clear * 0.8f + body.X / 2f, away = Math.Abs(seat.Spot.X - Player.Center.X);
             bool near = away < room && seat.Spot.Y + body.Y / 2f > Player.position.Y - 16f;
 
-            if (seat.Stays && seat.Since >= seat.Stay || near || away > Clear + habit.Far * 2.3f + CampWide)
+            if (seat.Stays && seat.Since >= seat.Stay || near || away > Clear + Math.Max(habit.Far * 2.3f, habit.OnFoot ? WalkersFile : 0f) + CampWide)
             {
                 if (!Choose(i, who, body, habit))
                 {
@@ -403,8 +601,21 @@ namespace Eternia.Content.Players
 
             // all of them on one side of you for want of air over your head: farther out, then
             float wide = habit.Far * crowd * (habit.Crosses && !crosses ? 1.6f : 1f);
+            int tries = Tries, more = 0;
 
-            for (int n = 0; n < Tries; n++)
+            // those on foot have only the ground: as much of it as they need, and they jump over you only to where there is room
+            if (habit.OnFoot)
+            {
+                tries = TriesOnFoot;
+                wide = Math.Max(wide, Math.Min(WalkersFile, Afoot() * (crosses ? 0.6f : 1.15f)));
+
+                for (int j = 0; j < seated; j++)
+                {
+                    more += j == mine || !file[j].Walks || !file[j].Out ? 0 : file[j].Spot.X < Player.Center.X == side < 0 ? 1 : -1;
+                }
+            }
+
+            for (int n = 0; n < tries; n++)
             {
                 int draw = 10 + n * 4;
                 float far = Roll(who.identity, seat.Count, draw), up = habit.Low + (habit.High - habit.Low) * (habit.OnFoot ? 1f : crowd) * Roll(who.identity, seat.Count, draw + 1);
@@ -412,11 +623,11 @@ namespace Eternia.Content.Players
                 // under a low roof: nothing so far, so lower and nearer each time
                 if (best == float.MinValue)
                 {
-                    far *= 1f - n / (float)Tries;
-                    up *= 1f - n / (float)Tries;
+                    far *= 1f - n / (float)tries;
+                    up *= 1f - n / (float)tries;
                 }
 
-                int to = crosses && Roll(who.identity, seat.Count, draw + 2) < 0.4f ? -side : side;
+                int to = crosses && (habit.OnFoot ? more > 0 : Roll(who.identity, seat.Count, draw + 2) < 0.4f) ? -side : side;
                 float x = Player.Center.X + to * (Clear + body.X / 2f + far * wide);
 
                 // high enough, it may be over your head
@@ -447,7 +658,11 @@ namespace Eternia.Content.Players
                 {
                     if (j != mine && file[j].Out)
                     {
-                        others = Math.Min(others, Vector2.Distance(spot, file[j].Spot) - (body.X + file[j].Body.X) * 0.3f);
+                        // (on foot it would have to go through the ones on the way there)
+                        free -= habit.OnFoot && file[j].Walks && (file[j].Spot.X - who.Center.X) * (file[j].Spot.X - spot.X) < 0f ? 26f : 0f;
+                        others = Math.Min(others, habit.OnFoot && file[j].Walks
+                            ? Math.Abs(spot.X - file[j].Spot.X) - (body.X + file[j].Body.X) * 0.5f
+                            : Vector2.Distance(spot, file[j].Spot) - (body.X + file[j].Body.X) * 0.3f);
                     }
                 }
 
@@ -470,6 +685,13 @@ namespace Eternia.Content.Players
             float own = Roll(who.identity, 7, 5), pace = habit.Pace * (0.85f + 0.35f * own), time = Main.GameUpdateCount;
             bool over = Over(who.Center, errand.To, body, out Vector2 to);
 
+            // on foot it runs up to you first, and jumps over you from there
+            if (over && habit.OnFoot && Math.Abs(who.Center.X - Player.Center.X) > Clear + body.X / 2f + Leap)
+            {
+                over = false;
+                to.X = Player.Center.X;
+            }
+
             if (errand.Stays && !over)
             {
                 Vector2 hangs = habit.OnFoot ? Vector2.Zero : new Vector2((float)Math.Cos(time * 0.031f + own * 40f), 1.3f * (float)Math.Sin(time * 0.052f + own * 60f)) * habit.Floats;
@@ -488,7 +710,14 @@ namespace Eternia.Content.Players
                 who.velocity = Vector2.Lerp(who.velocity, goes, 1f / (over ? Math.Min(habit.Loose, 14f) : habit.Loose));
             }
 
-            Apart(who, body, habit.OnFoot);
+            if (!habit.OnFoot)
+            {
+                Apart(who, body);
+            }
+            else if (errand.Stays && !over)
+            {
+                Elbow(who, body, 1f, 0.13f);
+            }
 
             // off the floor (but not off a roof it has to come down through)
             if (!habit.OnFoot && ShieldGround.Floor(who.Center.X, who.Center.Y, 1, 4) is float under && who.Center.Y + body.Y / 2f > under - 2f && errand.To.Y < under)
@@ -498,7 +727,7 @@ namespace Eternia.Content.Players
 
             if (habit.OnFoot && !over)
             {
-                float floor = ShieldGround.Floor(who.Center.X + Math.Sign(who.velocity.X) * 6f, who.Center.Y + body.Y / 2f - 4f, 4, 12) ?? camp.Y;
+                float floor = Highest(who.Center.X + who.velocity.X * 1.5f, body.X, who.Center.Y + body.Y / 2f, Deep) ?? camp.Y;
 
                 // what it stands on is a roof, and it goes under it
                 if (floor < camp.Y - 96f && errand.To.Y > floor)
@@ -506,8 +735,7 @@ namespace Eternia.Content.Players
                     floor = errand.To.Y + body.Y / 2f + 2f;
                 }
 
-                float feet = floor - body.Y / 2f - 2f - who.Center.Y;
-                who.velocity.Y = MathHelper.Lerp(who.velocity.Y, MathHelper.Clamp(feet * 0.22f, -6f, 6f), 0.4f);
+                Stand(who, body, floor);
             }
         }
 
@@ -546,7 +774,7 @@ namespace Eternia.Content.Players
         }
 
         // Two that lie over each other drift apart, as vanilla's do.
-        public void Apart(Projectile who, Vector2 body, bool flat)
+        private void Apart(Projectile who, Vector2 body)
         {
             for (int j = 0; j < seated; j++)
             {
@@ -562,7 +790,7 @@ namespace Eternia.Content.Players
                 if (Math.Abs(between.X) < (body.X + file[j].Body.X) * 0.42f && Math.Abs(between.Y) < (body.Y + file[j].Body.Y) * 0.42f)
                 {
                     who.velocity.X += between.X > 0f || between.X == 0f && who.whoAmI > other.whoAmI ? 0.05f : -0.05f;
-                    who.velocity.Y += flat ? 0f : between.Y > 0f ? 0.04f : -0.04f;
+                    who.velocity.Y += between.Y > 0f ? 0.04f : -0.04f;
                 }
             }
         }
@@ -598,9 +826,6 @@ namespace Eternia.Content.Players
 
             return Player.Center.X - Facing * (edge + width / 2f);
         }
-
-        // The phalanx is a block of its own, the first behind you, this deep: the others come after it.
-        public void Hold(float upTo) => held = Math.Max(held, upTo + Gap);
 
         // Up to five blocks of rising ground lift them; a wall does not.
         private static float Ground(float x, float half, float feet) =>

@@ -740,7 +740,7 @@ namespace Eternia.Content.Projectiles.Summoner
             }
 
             // Left behind, stuck, or you went up a long way: it flies back to you.
-            if (!FlyingHome && (toPlayer > 560f || stuckTimer > 90 || player.Center.Y < Projectile.Center.Y - 320f))
+            if (!FlyingHome && (toPlayer > Math.Max(560f, camp.Tail + 60f) || stuckTimer > 90 || player.Center.Y < Projectile.Center.Y - 320f))
             {
                 FlyingHome = true;
                 stuckTimer = 0;
@@ -869,7 +869,7 @@ namespace Eternia.Content.Projectiles.Summoner
 
             if (roams)
             {
-                camp.Apart(Projectile, Projectile.Size, flat: true);
+                camp.Elbow(Projectile, Projectile.Size, 0.84f, 0.05f);
             }
 
             // Not getting anywhere on its own: counts towards flying home.

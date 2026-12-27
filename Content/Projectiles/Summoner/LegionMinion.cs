@@ -147,6 +147,7 @@ namespace Eternia.Content.Projectiles.Summoner
             Face = 0;
             Errand = default;
             Antic = -1;
+            Steps = false;
 
             // A fresh legionnaire starts part-way through its count, so a swarm lunges in turn,
             // not all at once.
@@ -177,6 +178,8 @@ namespace Eternia.Content.Projectiles.Summoner
                 else if (lungeLeft == 0)
                 {
                     Rest(player);
+                    Steps = Habit.OnFoot && Math.Abs(Projectile.velocity.X) > 0.5f;
+                    Stride += Steps ? Math.Min(Math.Abs(Projectile.velocity.X), 7f) * 0.05f : 0f;
                 }
             }
 
@@ -245,6 +248,10 @@ namespace Eternia.Content.Projectiles.Summoner
         protected abstract SummonHabit Habit { get; }
         protected SummonErrand Errand { get; private set; }
         protected int Antic { get; private set; } = -1;
+
+        // It goes along the ground with nothing to fight, and how far into its step it is.
+        protected bool Steps { get; private set; }
+        protected float Stride { get; private set; }
 
         // How far through an antic this long, 0 to 1 (0 before it and after it).
         protected float Through(int ticks) => Antic >= 0 && Antic < ticks ? Antic / (float)ticks : 0f;
@@ -370,19 +377,29 @@ namespace Eternia.Content.Projectiles.Summoner
                 Errand = errand;
                 Antic = errand.Antic;
                 camp.Stroll(Projectile, Bulk, Habit, errand);
-                Face = errand.Stays ? errand.Look : Math.Abs(Projectile.velocity.X) > 0.3f ? Math.Sign(Projectile.velocity.X) : Projectile.spriteDirection;
+                Face = errand.Stays && !(Habit.OnFoot && Math.Abs(Projectile.velocity.X) > 0.5f) ? errand.Look : Math.Abs(Projectile.velocity.X) > 0.3f ? Math.Sign(Projectile.velocity.X) : Projectile.spriteDirection;
                 return;
             }
 
             Errand = default;
-            Vector2 place = camp.Place(Projectile, Bulk, Floats);
+            Vector2 place = camp.Place(Projectile, Bulk, Floats, walks: Habit.OnFoot);
 
             if (Strayed(player, place))
             {
                 return;
             }
 
-            Glide(place, Math.Max(MoveSpeed, player.velocity.Length() + 4f));
+            float pace = Math.Max(MoveSpeed, player.velocity.Length() + 4f);
+
+            // what has legs goes on them (D-098)
+            if (Habit.OnFoot)
+            {
+                camp.March(Projectile, Bulk, place.X, pace);
+            }
+            else
+            {
+                Glide(place, pace);
+            }
 
             // waiting, it looks at you
             if (Math.Abs(Projectile.velocity.X) < 0.8f)

@@ -133,22 +133,25 @@ namespace Eternia.Content.Projectiles.Summoner
             }
         }
 
-        // With no foe near they march behind you, shield by shield; where you stay, they break ranks.
+        // With no foe near they march behind you, one behind the other, their spears up (in files over each other until D-098);
+        // where you stay, they break ranks.
         protected override void Rest(Player player)
         {
             LegionMinionPlayer legion = Legion;
+            SummonCampPlayer camp = player.GetModPlayer<SummonCampPlayer>();
             drill = 0f;
+            base.Rest(player);
 
-            if (player.GetModPlayer<SummonCampPlayer>().Camped)
+            // the wall of shields forms where the first of them is
+            if (Rank == 0)
             {
-                base.Rest(player);
+                legion.PhalanxFoe = -1;
+                legion.PhalanxAt = Projectile.Center;
+                legion.PhalanxFace = camp.Facing;
+            }
 
-                if (Rank == 0)
-                {
-                    legion.PhalanxFoe = -1;
-                    legion.PhalanxAt = Projectile.Center;
-                }
-
+            if (camp.Camped)
+            {
                 // two thrusts at nobody, its spear held level
                 float level = (float)Math.Sin(MathHelper.Pi * Through(DrillTicks));
                 drill = Antic is >= 8 and < 36 ? Math.Max(0f, (float)Math.Sin((Antic - 8) / 14f * MathHelper.Pi % MathHelper.Pi)) : 0f;
@@ -157,26 +160,7 @@ namespace Eternia.Content.Projectiles.Summoner
                 return;
             }
 
-            if (Rank == 0)
-            {
-                legion.PhalanxFoe = -1;
-                SummonCampPlayer camp = player.GetModPlayer<SummonCampPlayer>();
-                legion.PhalanxFace = camp.Facing;
-                // the first rank is the nearest to you, and the others that follow you come after the last
-                float wide = Bulk.X + 10f;
-                camp.Hold(SummonCampPlayer.Clear + wide + (Ranks - 1) / Files * RankGap);
-                Vector2 to = Standing(new Vector2(camp.Leash(legion.PhalanxAt.X, SummonCampPlayer.Clear, wide), camp.Past(8).Y - player.height / 2f));
-                legion.PhalanxAt = Vector2.DistanceSquared(legion.PhalanxAt, to) > 900f * 900f ? to : Vector2.Lerp(legion.PhalanxAt, to, 0.2f);
-            }
-
-            Vector2 place = Place(legion);
-            Face = legion.PhalanxFace;
-            spear = Vector2.Lerp(spear, new Vector2(Face * 0.3f, -1f), 0.15f).SafeNormalize(-Vector2.UnitY);
-
-            if (!Strayed(player, place))
-            {
-                Glide(place, MoveSpeed * 1.7f);
-            }
+            spear = Vector2.Lerp(spear, new Vector2(camp.Facing * 0.3f, -1f), 0.15f).SafeNormalize(-Vector2.UnitY);
         }
 
         protected override void Spent()

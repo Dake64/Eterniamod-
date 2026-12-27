@@ -30,7 +30,7 @@ namespace Eternia.Content.Projectiles.Summoner
         private float Flex => Math.Min(1f, 2.6f * (float)Math.Sin(MathHelper.Pi * Through(FlexTicks)));
 
         // (its sheet is taller than its body: its feet go on the ground)
-        protected override Vector2 Shift => new Vector2(0f, -8f - (Errand.Count > 0 && !Errand.Stays ? 4f * Math.Abs((float)Math.Sin(Projectile.Center.X * 0.075f)) : 0f));
+        protected override Vector2 Shift => new Vector2(0f, -8f - (Steps ? 4f * Math.Abs((float)Math.Sin(Stride * 1.5f)) : 0f));
 
         private const int SqueezeTicks = 8;
 
