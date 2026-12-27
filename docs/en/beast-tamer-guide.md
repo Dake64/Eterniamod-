@@ -36,7 +36,7 @@ which ones come out. Your identity is: **tame → pick your pack → make them b
 ## 2. How you become a Beast Tamer
 
 **Before hardmode you are NOT a Beast Tamer**: you're a base Summoner. **But you can already
-tame** the 15 creatures from before the Wall and start your collection (they don't level up yet).
+tame** the 15 creatures from before the Wall and start your collection, and they **already level up** by fighting.
 You become one by **killing the Wall of Flesh at level 20**, and your subclass is decided by your
 **highest affinity** among the Summoner's (**Beast**, **Fusion**, **Tech**).
 
@@ -109,8 +109,8 @@ your slots (**PACK** turns red if they don't fit). The resting and the fainted d
 
 **The leader** is the first one you tame, until you choose another: it's the one that transforms.
 
-**Levels:** every point of damage a creature deals is a point of experience, **only at your side
-while you are a Beast Tamer** (dummies, critters and statues don't count). Level L to L+1 takes
+**Levels:** every point of damage a creature deals is a point of experience, **with any
+Summoner**, even before you have a subclass (dummies, critters and statues don't count). Level L to L+1 takes
 100 × L × L. Each species has its **ceiling** (10 before the Wall; 15, 20, 25 and 30 in hardmode)
 and at it hits **15% harder**, spread over the levels. A bat will never hit like a griffin: keep
 taming what's new.
@@ -386,8 +386,8 @@ fills the bar at once. With the WILD HUNT, the form repeats once in a row.
   with one of its kind already in your Stable, the hit can kill it), it wasn't below 20%, it's a hardmode one and you're not a Beast Tamer yet, or it's a boss.
 - ❌ **Ferocity won't climb** → nothing bleeds from your wound: your creatures aren't biting, or
   you only hold a tamer whip (it opens no wound).
-- ❌ **My creatures don't level up** → they only level at your side while you're a Beast Tamer
-  (not before promotion); dummies and statues don't count; or they're at their ceiling.
+- ❌ **My creatures don't level up** → they only level while you wear your Summoner Soul; dummies
+  and statues don't count; or they're at their ceiling.
 - ❌ **The whistle doesn't call it** → it has fainted (**FEED** in the Stable), it's resting (set
   it **IN PACK**) or it doesn't fit in your slots (**PACK** in red).
 - ❌ **I'm looking for my six old beasts** → they left in 0.10: their staves are keepsakes and the

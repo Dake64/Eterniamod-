@@ -69,7 +69,8 @@ if ($rules -notmatch "RarityQuality\(" -or $rules -notmatch "public static int Q
 $npc = Read-File "Content\Globals\TamingGlobalNPC.cs"
 
 if ($npc -notmatch "ProjectileID\.Sets\.IsAWhip") { throw "A whip strike subdues." }
-if ($npc -notmatch "SoulId\.Summoner" -or $npc -notmatch "species\.TamerOnly" -or $npc -notmatch "IsActiveBeastTamer") {
+$who = Read-File "Content\Players\BeastTamingPlayer.cs"
+if ($who -notmatch 'IsSummoner\(\)\s*\{[^}]*HasClassSoulNow && soul\.EffectiveSoul == SoulId\.Summoner' -or $npc -notmatch 'if \(!player\.GetModPlayer<BeastTamingPlayer>\(\)\.IsSummoner\(\)\)' -or $npc -notmatch "species\.TamerOnly" -or $npc -notmatch "IsActiveBeastTamer") {
     throw "Any Summoner subdues; a TamerOnly creature needs the Beast Tamer."
 }
 # EVERY creature falls at the line, its food in the bag or not (D-089, 2026-12-26). The owner: "cuando quiero tamear un ojo
@@ -152,7 +153,7 @@ if ($foodItem -notmatch "CanUseItem" -or $foodItem -notmatch "FindFeedTarget") {
 }
 
 $whistle = Read-File "Content\Items\Weapons\Summoner\TamerWhistle.cs"
-if ($whistle -notmatch "SoulId\.Summoner" -or $whistle -notmatch "CallPack" -or $whistle -notmatch "RecipeGroupID\.Wood") {
+if ($whistle -notmatch "IsSummoner\(\)" -or $whistle -notmatch "CallPack" -or $whistle -notmatch "RecipeGroupID\.Wood") {
     throw "The Tamer's Whistle is a Summoner's call, and a spare is carved from wood."
 }
 if (-not (Test-Path (Join-Path $repoRoot "Content\Items\Weapons\Summoner\TamerWhistle.png"))) {
@@ -198,7 +199,8 @@ foreach ($staff in "WolfFangTotem", "BoarhideTotem", "RaptorTalon", "UrsineTotem
 # --- Step 2: the Stable -----------------------------------------------------------------------------
 # A page of the Eternia menu (P) with every creature: its name (typed), its quality, its level and
 # experience, its damage, IN PACK / RESTING, the LEADER and RELEASE. The whistle calls the pack,
-# the leader first. A creature levels up from the damage it deals, only at a Beast Tamer's side.
+# the leader first. A creature levels up from the damage it deals, at any Summoner's side (D-100, 2026-12-27, the
+# owner: "veo que matan pero no veo que suban de nivel ni ganen experiencia"; until then only at a Beast Tamer's).
 
 $creature = Read-File "Content\Taming\TamedCreature.cs"
 if ($creature -notmatch '\["InPack"\] = InPack' -or $creature -notmatch '!tag\.ContainsKey\("InPack"\) \|\| tag\.GetBool\("InPack"\)') {
@@ -226,9 +228,9 @@ if ($tamingPlayer -notmatch '(?s)if \(leader != null && leader\.InPack\).*?TryCa
     throw "The whistle must call the leader first, then the rest of the pack -- never a resting creature."
 }
 $gain = [regex]::Match($tamingPlayer, '(?s)public void GainExperience\(.*?\n        \}').Value
-if ($gain -notmatch 'Player\.whoAmI != Main\.myPlayer' -or $gain -notmatch 'IsActiveBeastTamer\(\)' -or
+if ($gain -notmatch 'Player\.whoAmI != Main\.myPlayer' -or $gain -notmatch '\|\| !IsSummoner\(\)\)' -or $gain -match 'IsActiveBeastTamer' -or
     $gain -notmatch 'species\.MaxLevel' -or $gain -notmatch 'minion\.originalDamage = creature\.Damage') {
-    throw "GainExperience: its owner's client only, a Beast Tamer only, up to the ceiling, and the minion hits harder at once."
+    throw "GainExperience: its owner's client only, at any Summoner's side (D-100), up to the ceiling, and the minion hits harder at once."
 }
 if ($tamingPlayer -notmatch 'public void Release\(TamedCreature creature\)' -or $tamingPlayer -notmatch 'SendHome\(creature\.Id\)') {
     throw "Releasing a creature sends its minion home."

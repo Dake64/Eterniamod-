@@ -8,6 +8,8 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P1 · Las criaturas suben de nivel con cualquier Invocador (D-100), sin mirar en el juego (2026-12-27).** Mirar: con un Invocador sin subclase,
+  la barra del Establo sube al pelear y sale "Slime: level 2!"; con otra Alma no sube. Medido en el banco: tras 15 s contra un enemigo, las tres del nivel 1 al 2.
 - **P1 · Las invocaciones a pie (D-098) y las Winged Terraspark Boots (D-099), sin mirar en el juego (2026-12-27).** Mirar:
   - con muchos Phantom Lancers: camina en llano (una fila por el suelo), sube una cuesta, salta un hueco, date la vuelta (te dejan pasar),
     vuela muy alto (te siguen por el aire) y aterriza (vuelven al suelo); parado, pasean a los dos lados;
@@ -1235,8 +1237,8 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 - ~~¿La corrección de las invocaciones va en la 0.11.2?~~ **NO: todo sale como 0.12 (2026-12-26)**, y la 0.11.2 ya no hace falta. La 0.11.2 preparada solo trae el icono del Eterno, y en la versión
   pública el Beast Tamer, el Advanced Summoner y el Tech Summoner no tienen invocaciones. Son 5 archivos y unas 10 líneas; ya
   probado en una copia. Recomendado: sí, antes de subirla.
-- **¿Las criaturas suben de nivel con cualquier Invocador? (2026-12-27.)** Hoy solo ganan experiencia si eres Beast Tamer; el dueño vio que las suyas
-  matan y no suben (su personaje aún no tiene subclase). Propuesto: que ganen con cualquier Invocador. Espera su sí.
+- ~~**¿Las criaturas suben de nivel con cualquier Invocador? (2026-12-27.)**~~ **SÍ ("haz todo", 2026-12-27):** D-100. Antes solo ganaban experiencia si eres Beast Tamer; el dueño vio que las suyas
+  matan y no suben (su personaje aún no tiene subclase).
 - ~~**¿Le gusta el Prototype-02 completo? (2026-12-27.)**~~ **SÍ ("si hazlo", 2026-12-27):** en el juego, D-097.
 - **¿Se borran los ataques viejos de los Prototipos? (2026-12-27.)** *(Corregido el mismo día: no se puede borrar la lista entera.)* El 02 ya no usa la
   lista compartida de `PrototypeBoss` (embestida, plasma, lanza, drones, latigazo), pero el **01 todavía dispara** varios (en el banco, el de Mago:

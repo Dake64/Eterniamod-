@@ -35,7 +35,7 @@ y dibujos del mod, nada copiado de esos juegos.
    la golpea mientras (tú o un enemigo), la barra baja y la doma sale peor. Si tardas demasiado,
    se levanta y vuelve a pelear. **Sin suerte:** protegida hasta llenar la barra, es tuya.
 4. **Quién doma:** cualquier Invocador doma las criaturas de antes del Muro (empieza la colección
-   antes de promover). Las de hardmode, las más difíciles y **subir de nivel**, solo el Beast Tamer
+   antes de promover) y las ve **subir de nivel** (D-100). Las de hardmode, las más difíciles, solo el Beast Tamer
    (D-014: cada subclase del Invocador consigue sus invocaciones a su manera).
 5. **Calidad y niveles:** una criatura es mejor si era **rara** (las rarezas del mod: Rare,
    Legendary, Mythic…) y si la domaste **sin que la golpearan**. Después **sube de nivel peleando**
@@ -330,7 +330,7 @@ El dueño: "si continua" (tras el commit del paso 1, `60cc684`).
   dice). **La primera** que domas es el líder hasta que elijas otro. El líder siempre está en el
   grupo; sacarlo del grupo le quita el mando.
 - **Niveles** (regla 5): cada punto de daño que hace una criatura es un punto de experiencia,
-  **solo al lado de un Beast Tamer** (antes de promover no crecen; la página lo dice). Los muñecos,
+  **al lado de cualquier Invocador** (D-100; hasta el 2026-12-27, solo de un Beast Tamer). Los muñecos,
   los bichos y lo que sale de estatuas no cuentan. Del nivel L al L+1 hacen falta 100 x L x L; las
   15 de antes del Muro paran en el **10** (28.500 de daño). Cada nivel: **+3 % de daño** (sumado a
   la calidad: calidad 100 y nivel 10 = +42 %). Al subir: "Name: level N!", un sonido y su daño sube

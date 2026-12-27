@@ -126,7 +126,7 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   querer. **El sistema viejo se borró** (las 6 bestias, su base `BeastMinion`, sus dibujos y el
   registro viejo); los 6 bastones quedan como recuerdo porque una partida vieja los lleva.
   **El Establo** (paso 2) deja elegir el grupo y su líder, poner nombres y **soltar** una criatura
-  (dos clics; el Establo tiene tope de 60). Los niveles solo crecen al lado de un Beast Tamer.
+  (dos clics; el Establo tiene tope de 60). Los niveles solo crecen al lado de un Beast Tamer (desde D-100, de cualquier Invocador).
   **La vida** (paso 3, aprobado "si a todo") sale de la vida máxima del jugador por tamaño (40/70/120
   %, +3 % por nivel); los **látigos de domador** son tres: el Beast Whip (promover), el Beastcaller
   Whip (primero de hardmode) y la **Wildmend Lash** nueva (tras Plantera); curan al pasar por encima
@@ -741,6 +741,10 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   *Por qué:* lo publicado no se puede retirar del todo.
 - **D-046** · 2026-10-06 · Nada de enlaces a GitHub para los jugadores; la puerta es el Discord.
   *Por qué:* pedido del dueño, para que los jugadores entren a la comunidad.
+- **D-100** · 2026-12-27 · **Las criaturas domadas suben de nivel con cualquier Invocador**, también antes de tener subclase. Mismo ritmo y mismo
+  techo por especie. Lo del Beast Tamer sigue siendo suyo: domar las de hardmode, la Ferocidad, PRIMAL FORM, los látigos que curan y el nodo
+  Seasoned Pack (+50 % de experiencia). Cambia la regla 4 de D-053. Lo vigila `BeastTamingSourceSmokeTest`. *Por qué:* el dueño, con el Establo
+  delante y sin subclase aún: "veo que matan pero no veo que suban de nivel ni ganen experiencia"; y "haz todo" a la propuesta.
 - **D-099** · 2026-12-27 · **Las Terraspark Boots y cualquier par de alas, en un solo accesorio: las Winged Terraspark Boots.** Una sola pieza
   para todas las alas (de Terraria, de Eternia o de otro mod): guarda dentro el par con que se hizo y es el propio juego quien se pone las
   dos cosas desde ella, así que da lo mismo que por separado, ni más ni menos, y se ven tus alas (D-032). No se lleva junto a las Terraspark

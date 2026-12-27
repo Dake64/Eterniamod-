@@ -11,7 +11,6 @@ using Eternia.Content.Players;
 using Eternia.Content.Progression;
 using Eternia.Content.Projectiles.Mage;
 using Eternia.Content.Projectiles.Summoner.SummonMoves;
-using Eternia.Content.Souls;
 using Eternia.Content.UI;
 
 namespace Eternia.Content.Items.Weapons.Summoner
@@ -61,9 +60,7 @@ namespace Eternia.Content.Items.Weapons.Summoner
                 return false;
             }
 
-            var soul = player.GetModPlayer<EterniaPlayer>();
-
-            if (!soul.HasClassSoulNow || soul.ActiveSoul != SoulId.Summoner)
+            if (!player.GetModPlayer<BeastTamingPlayer>().IsSummoner())
             {
                 player.GetModPlayer<BeastTamingPlayer>().Hint(player.Hitbox, "only a Summoner is answered");
                 return false;

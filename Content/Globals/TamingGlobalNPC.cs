@@ -16,7 +16,6 @@ using Eternia.Content.NPCs;
 using Eternia.Content.NPCs.Mythic;
 using Eternia.Content.Players;
 using Eternia.Content.Projectiles.Summoner.WhipMoves;
-using Eternia.Content.Souls;
 using Eternia.Content.Taming;
 using Eternia.Content.UI;
 
@@ -139,9 +138,7 @@ namespace Eternia.Content.Globals
         // Beast Tamer's (D-014, D-053 rule 4).
         public static bool CanTame(Player player, TameSpecies species)
         {
-            var soul = player.GetModPlayer<EterniaPlayer>();
-
-            if (!soul.HasClassSoulNow || soul.ActiveSoul != SoulId.Summoner)
+            if (!player.GetModPlayer<BeastTamingPlayer>().IsSummoner())
             {
                 return false;
             }

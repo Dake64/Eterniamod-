@@ -17,6 +17,16 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-27 - Las criaturas suben de nivel con cualquier Invocador (D-100, después de subir la 0.12)
+
+- **Objetivo:** el dueño: "veo que matan pero no veo que suban de nivel ni ganen experiencia"; dijo que sí a que valga para cualquier Invocador.
+- **Cambios:** `BeastTamingPlayer.IsSummoner()`, la misma comprobación que ya usaban domar y el silbato (ahora los tres la llaman);
+  `GainExperience` la usa en vez de pedir la subclase; el texto del Establo; las guías del Beast Tamer (ES y EN) y `beast-tamer-taming.md`.
+- **Verificación:** compila y pasan las pruebas; en el motor, un Invocador sin subclase, un Beast Tamer, un Tech y un Advanced ven subir a las suyas;
+  un Guerrero no. `BeastTaming` cambió porque cambió la regla. El banco dice ahora qué aprendieron (`STABLE:`)
+  y el modo `tame` acepta subclase y distancia: con el Leather Whip y sin subclase, las 15 de antes del Muro caen al primer latigazo.
+- **Pendientes:** verlo en el juego.
+
 ## 2026-12-27 - Los jinetes por el suelo y las Terraspark con alas (D-098 y D-099, después de subir la 0.12)
 
 - **Objetivo:** el dueño, con una captura de diez Phantom Lancers en filas por el aire: "me gustaria que esos se movieran en el piso no uno

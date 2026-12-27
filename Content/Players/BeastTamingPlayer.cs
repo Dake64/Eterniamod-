@@ -15,6 +15,7 @@ using Eternia.Content.Globals;
 using ETERNIA;
 using Eternia.Content.Items.Weapons.Summoner;
 using Eternia.Content.Projectiles.Summoner;
+using Eternia.Content.Souls;
 using Eternia.Content.Taming;
 
 namespace Eternia.Content.Players
@@ -181,15 +182,21 @@ namespace Eternia.Content.Players
             return null;
         }
 
-        // LEVELS (D-053 rule 5): every point of damage a creature deals at a Beast Tamer's side is
-        // a point of experience, up to its species' ceiling. Its owner's client keeps the Stable,
+        // The Summoner's Soul, whatever its subclass or before it has one: whoever tames, calls them and sees them grow.
+        public bool IsSummoner()
+        {
+            var soul = Player.GetModPlayer<EterniaPlayer>();
+            return soul.HasClassSoulNow && soul.EffectiveSoul == SoulId.Summoner;
+        }
+
+        // LEVELS (D-053 rule 5; D-100: any Summoner's, until 2026-12-27 only a Beast Tamer's): every point of damage a
+        // creature deals at a Summoner's side is a point of experience, up to its species' ceiling. Its owner's client keeps the Stable,
         // so only it counts; the minion's damage is raised on the spot.
         public void GainExperience(TamedCreature creature, int amount)
         {
             TameSpecies species = creature.Entry;
 
-            if (Player.whoAmI != Main.myPlayer || amount <= 0 || creature.Level >= species.MaxLevel ||
-                !Player.GetModPlayer<BeastTamerPlayer>().IsActiveBeastTamer())
+            if (Player.whoAmI != Main.myPlayer || amount <= 0 || creature.Level >= species.MaxLevel || !IsSummoner())
             {
                 return;
             }

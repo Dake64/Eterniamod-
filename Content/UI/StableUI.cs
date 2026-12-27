@@ -228,7 +228,7 @@ namespace Eternia.Content.UI
             }
 
             var taming = player.GetModPlayer<BeastTamingPlayer>();
-            bool tamer = player.GetModPlayer<BeastTamerPlayer>().IsActiveBeastTamer();
+            bool summoner = taming.IsSummoner();
             SpriteBatch spriteBatch = Main.spriteBatch;
             Rectangle panel = GetPanelRect();
             Point mouse = Main.MouseScreen.ToPoint();
@@ -301,12 +301,12 @@ namespace Eternia.Content.UI
 
             y += 20;
 
-            string growth = tamer
+            string growth = summoner
                 ? "They gain levels from the damage they deal, up to their species' ceiling."
-                : "Only a Beast Tamer's creatures gain levels: until then they stay as you tamed them.";
+                : "They gain levels only at a Summoner's side: put on your Summoner Soul.";
 
             EterniaUI.DrawTrimmedText(spriteBatch, growth, new Vector2(x + 2, y), width - 4,
-                tamer ? EterniaUI.MutedText : new Color(255, 200, 120), 0.6f);
+                summoner ? EterniaUI.MutedText : new Color(255, 200, 120), 0.6f);
 
             y += 26;
 

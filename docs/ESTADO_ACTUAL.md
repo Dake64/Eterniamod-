@@ -2,7 +2,11 @@
 
 Última actualización: **2026-12-27**. Se reescribe al final de cada sesión.
 
-## Lo último: jinetes por el suelo y Terraspark con alas (D-098 y D-099) (2026-12-27)
+## Lo último: las criaturas suben de nivel con cualquier Invocador (D-100) (2026-12-27)
+
+Antes solo con un Beast Tamer. Compila, 245/245 pruebas y medido en el motor; guardado, **sin ver en el juego**.
+
+## Antes: jinetes por el suelo y Terraspark con alas (D-098 y D-099) (2026-12-27)
 
 Las invocaciones con patas (jinetes, soldados, constructos, gólems) te siguen en fila por el suelo y ya no en filas por el aire. Accesorio nuevo,
 **Winged Terraspark Boots**: las Terraspark y el par de alas que quieras en un hueco. Compila, 245/245 pruebas y medido en el motor real;

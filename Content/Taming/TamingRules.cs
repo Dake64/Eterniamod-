@@ -102,7 +102,7 @@ namespace Eternia.Content.Taming
         public const int StingTicks = 30;
 
         // LEVELS (D-053 rule 5, step 2): a creature grows by fighting -- every point of damage
-        // it deals is a point of experience -- but only at a Beast Tamer's side. From level L to
+        // it deals is a point of experience -- at any Summoner's side (D-100). From level L to
         // L+1 it needs 100 x L x L: a creature from before the Wall reaches its 10 after 28,500
         // damage. Provisional, as the rest (step 9).
         public static int ExperienceToNext(int level) => 100 * level * level;

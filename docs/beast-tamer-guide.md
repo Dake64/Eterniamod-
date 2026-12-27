@@ -37,7 +37,7 @@ cuáles salen. Tu identidad es: **domar → elegir tu manada → hacer sangrar �
 ## 2. Cómo te conviertes en Beast Tamer
 
 **Antes de hardmode NO eres Beast Tamer**: eres un Invocador base. **Pero ya puedes domar** las 15
-criaturas de antes del Muro y empezar tu colección (todavía no suben de nivel). Te conviertes al
+criaturas de antes del Muro y empezar tu colección, y **ya suben de nivel** peleando. Te conviertes al
 **matar el Muro de Carne con nivel 20**, y la subclase la decide tu **afinidad más alta** entre las
 del Invocador (**Beast**, **Fusion**, **Tech**).
 
@@ -109,8 +109,8 @@ desmayadas no salen.
 
 **El líder** es la primera que domas, hasta que eliges otra: es la que se transforma.
 
-**Los niveles:** cada punto de daño que hace una criatura es un punto de experiencia, **solo a tu
-lado siendo Beast Tamer** (muñecos, bichos y estatuas no cuentan). Del nivel L al L+1 hacen falta
+**Los niveles:** cada punto de daño que hace una criatura es un punto de experiencia, **con
+cualquier Invocador**, también antes de tener subclase (muñecos, bichos y estatuas no cuentan). Del nivel L al L+1 hacen falta
 100 × L × L. Cada especie tiene su **techo** (10 antes del Muro; 15, 20, 25 y 30 en hardmode) y en
 él pega **un 15 % más**, repartido por los niveles. Un murciélago nunca pegará como un grifo: sigue
 domando lo nuevo.
@@ -383,8 +383,8 @@ la barra de golpe. Con la WILD HUNT, la forma se repite una vez seguida.
   jefe.
 - ❌ **La Ferocidad no sube** → nada sangra por tu herida: tus criaturas no están mordiendo, o solo
   llevas un látigo de domador (no abre herida).
-- ❌ **Mis criaturas no suben de nivel** → solo suben a tu lado siendo Beast Tamer (antes de
-  promover, no); los muñecos y las estatuas no cuentan; o ya están en su techo.
+- ❌ **Mis criaturas no suben de nivel** → solo suben con tu Alma de Invocador puesta; los muñecos
+  y las estatuas no cuentan; o ya están en su techo.
 - ❌ **El silbato no la llama** → está desmayada (**FEED** en el Establo), descansando (ponla **IN
   PACK**) o no cabe en tus huecos (**PACK** en rojo).
 - ❌ **Busco mis seis bestias de antes** → se fueron en la 0.10: sus bastones son recuerdos y los

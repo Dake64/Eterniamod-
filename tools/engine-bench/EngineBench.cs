@@ -23,7 +23,7 @@
 //         how much of the time it does not move at all, how far from side to side and up and down it has been, for how long it lies
 //         over you, how many lie over each other. Every place it was in goes to %TEMP%\eternia_bench\track-<case>.txt
 //         (idlecave: the same in a tunnel six blocks high; put it last: the roof stays)
-//   tame  a whip at every creature that can be tamed, in the air and weak: does it fall, does it lie still, does the whip then
+//   tame  a whip at every creature that can be tamed, in the air and weak (tiles: how far, near the ground; 0, eleven, in the air): does it fall, does it lie still, does the whip then
 //         kill it (it must without its food in the bag: tame; it must not with it: tamefed)
 //   tamepack  your summons at every creature that can be tamed, no whip in your hand (HornetStaff|Beast Tamer|0|0|tamepack, or
 //         TamerWhistle|Beast Tamer|0|0|tamepack|0,1): does it fall or do they kill it, and once it gets up
@@ -536,14 +536,15 @@ namespace Eternia.Bench
         }
 
         // Every creature that can be tamed, eight tiles up and at 15% of its life, under the whip (D-089).
-        private static void Tame(string item, bool fed)
+        private static void Tame(string item, bool fed, string subclass, float tiles)
         {
             foreach (Content.Taming.TameSpecies species in Content.Taming.TameSpeciesRegistry.All)
             {
                 errors.Clear();
-                Set(item, "Beast Tamer", 6f);
+                Set(item, subclass, 6f);
                 foe.active = false;
-                foe = Main.npc[NPC.NewNPC(new EntitySource_Misc("bench"), (int)(floor.X + 80f), (int)floor.Y - 128, species.SourceNPCs[0])];
+                float x = tiles > 0f ? player.Center.X + tiles * 16f : floor.X + 80f;
+                foe = Main.npc[NPC.NewNPC(new EntitySource_Misc("bench"), (int)x, (int)floor.Y - (tiles > 0f ? 40 : 128), species.SourceNPCs[0])];
                 foe.lifeMax = 100000;
                 foe.life = 15000;
 
@@ -557,8 +558,9 @@ namespace Eternia.Bench
 
                 for (int t = 0; t < 600 && down < 0; t++)
                 {
+                    // (clicked, not held: most of the game's own whips do not swing again by themselves)
                     mouse = foe.Center;
-                    BenchPlayer.Left = true;
+                    BenchPlayer.Left = t % 50 is >= 5 and < 45;
                     Tick();
                     down = state.Subdued ? t : -1;
                 }
@@ -1058,7 +1060,7 @@ namespace Eternia.Bench
 
             if (mode is "tame" or "tamefed")
             {
-                Tame(a[0], mode == "tamefed");
+                Tame(a[0], mode == "tamefed", a[1], float.Parse(a[2]));
                 return;
             }
 
@@ -1261,6 +1263,12 @@ namespace Eternia.Bench
             Say($"{a[0]} [{a[1]}] {mode} at {tiles}{(a.Length > 5 ? " species " + a[5] : "")}: uses {uses}, dealt {dealt}, dps {dealt * 60f / ticks:0}, first hit {first}" +
                 (reach > 0f ? $", reach {reach / 16f:0.0}" : "") + $" | hits {List(BenchHits.Hits)} | spawned {List(BenchHits.Spawned)}" +
                 (alive.Any(x => !x.EndsWith(":")) ? " | out " + string.Join("  ", alive) : "") + (leaps.Count > 0 ? " | LEAPS " + List(leaps) : "") + (died ? " | IT KILLS THE PLAYER" : ""));
+
+            // (what the ones in the Stable learned from it, D-100)
+            if (a[0] == "TamerWhistle" && !mode.StartsWith("walk") && !mode.StartsWith("idle"))
+            {
+                Say("   STABLE: " + string.Join(", ", player.GetModPlayer<BeastTamingPlayer>().Stable.Select(c => $"{c.Name} level {c.Level} and {c.Experience} points")));
+            }
 
             track?.Dispose();
 
