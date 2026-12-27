@@ -17,7 +17,8 @@
 //         walk      the summons again, and you go 150 ticks one way, stop, go back through them, jump twice and stop: how far
 //         walkrun   behind you they are (every 30 ticks, nearest..farthest, less than 0: ahead of you), and for how long one lies over you
 //                   (walkrun: the same with boots on; walkhill: up a stair of seven blocks and down again, how often one is in the
-//                   ground; put it last: the stair stays)
+//                   ground; put it last: the stair stays; walkfly: over it in the air, 47 tiles up and down again; each says too how many lie over each other and how high the feet of
+//                   those that go on foot are over the floor, and writes a track like idle's)
 //   idle  the summons again (a vanilla staff goes too: HornetStaff|None|12|1500|idle), and you stand still: how fast each goes, for
 //         how much of the time it does not move at all, how far from side to side and up and down it has been, for how long it lies
 //         over you, how many lie over each other. Every place it was in goes to %TEMP%\eternia_bench\track-<case>.txt
@@ -31,8 +32,14 @@
 //         each of them, on a foe always whole, half dead, almost dead, and one that dies with another eight tiles behind. A summon's
 //         staff and a whip: HornetStaff+BeastWhip
 //   fly   wings (WoodenSword|Warrior|3|0|fly|DemonWings,IronfeatherWings): how long and how high, then down with Down held
+//   join  every pair of wings there is (or those named), made into the Winged Terraspark Boots by their recipe (WoodenSword|Warrior|0|0|join):
+//         everything the game keeps about you, wearing the piece and wearing the two apart, standing, running and flying; saved, sent,
+//         reforged; joined again with another pair; and what it can be worn beside
 //   hunt  the great beasts let loose on you (BeastWhip|Beast Tamer|0|1500|hunt|Griffin,Hydra; all five with no names): each act
 //         of theirs and how long it took, what they fired, how often they hit you, over a floor with a step and a wall
+//   boss  a Prototype from its entrance to its death (WoodenSword|Swordsman|0|2400|boss|Prototype02; the Soul worn picks the form
+//         of Prototype01): so many ticks in each phase, each action and how long it took, what it fired, how often it hit you
+//         while you run to and fro, how near it rests and with what defence, whether what the server sends is read whole
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -153,6 +160,7 @@ namespace Eternia.Bench
             On_CombatText.NewText_Rectangle_Color_string_bool_bool += (orig, where, color, text, dramatic, dot) => 0;
             On_PopupText.NewText_PopupTextContext_Item_int_bool_bool += (orig, context, item, stack, noStack, longText) => -1;
             Terraria.GameContent.Achievements.On_AchievementsHelper.HandleRunning += (orig, moved) => { };
+            Terraria.GameContent.Achievements.On_AchievementsHelper.HandleSpecialEvent += (orig, who, id) => { };
 
             // the player of the bench has no file to be saved in, which is what dying does; a weapon of another class kills
             // (the Soul's penalty), and that is said
@@ -377,7 +385,7 @@ namespace Eternia.Bench
                 "call" or "pack" => t < 4,
                 "packlong" => t < 4 || t is >= 200 and < 260,
                 "fleet" or "fleetR" => t < 260,
-                "rest" or "restturn" or "resthill" or "walk" or "walkrun" or "walkhill" or "idle" or "idlecave" => player.HeldItem.ModItem is Content.Items.Weapons.Summoner.TamerWhistle ? t < 4 : t < 260,
+                "rest" or "restturn" or "resthill" or "walk" or "walkrun" or "walkhill" or "walkfly" or "idle" or "idlecave" => player.HeldItem.ModItem is Content.Items.Weapons.Summoner.TamerWhistle ? t < 4 : t < 260,
                 "LthenR" => t < 300,
                 _ => false
             };
@@ -715,6 +723,160 @@ namespace Eternia.Bench
             }
         }
 
+        // What the game knows of you: every number and yes-or-no it keeps about a player, this mod's too.
+        private static Dictionary<string, string> Known()
+        {
+            var all = new Dictionary<string, string>();
+
+            void Add(string of, object from)
+            {
+                foreach (FieldInfo field in from.GetType().GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance))
+                {
+                    if (field.FieldType.IsPrimitive || field.FieldType == typeof(Vector2) || field.FieldType == typeof(Player.DefenseStat))
+                    {
+                        all[of + field.Name] = field.GetValue(from) is float f ? f.ToString("0.###") : field.GetValue(from)?.ToString();
+                    }
+                }
+            }
+
+            Add("", player);
+            Add("wings:", player.GetModPlayer<ClassWingPlayer>());
+            all["equippedWings"] = player.equippedWings?.Name ?? "none";
+            return all;
+        }
+
+        private static Dictionary<string, string>[] Wear(params Item[] pieces)
+        {
+            Set("WoodenSword", "Warrior", 60f);
+
+            for (int i = 0; i < 2; i++)
+            {
+                player.armor[5 + i] = i < pieces.Length ? pieces[i].Clone() : new Item();
+            }
+
+            var seen = new List<Dictionary<string, string>>();
+
+            for (int t = 0; t < 150; t++)
+            {
+                BenchPlayer.Go = t is >= 20 and < 120 ? 1 : 0;
+                BenchPlayer.Jump = t is >= 60 and < 110;
+                BenchPlayer.Down = t is >= 90;
+                Tick();
+
+                if (t is 10 or 58 or 75 or 100 or 149)
+                {
+                    seen.Add(Known());
+                }
+            }
+
+            return seen.ToArray();
+        }
+
+        private static Item Craft(params Item[] with)
+        {
+            for (int i = 0; i < 50; i++) player.inventory[i] = i < with.Length ? with[i] : new Item();
+            foreach (Item i in Main.item) i.active = false;
+            Main.mouseItem = new Item();
+            int type = Id("WingedTerrasparkBoots");
+            bool again = with.Any(i => i.type == type);
+            Recipe recipe = Main.recipe.First(r => r.createItem.type == type && r.requiredItem.Any(i => i.type == type) == again);
+            typeof(Main).GetMethod("CraftItem", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public).Invoke(null, new object[] { recipe });
+            return Main.mouseItem;
+        }
+
+        private static string Pair(Item joined) => joined.ModItem is Eternia.Content.Items.Accessories.Wings.WingedTerrasparkBoots boots ? $"{boots.Wings.Name}/{joined.wingSlot}/{joined.prefix}" : "NOT ONE";
+
+        private static void Join(int[] named)
+        {
+            errors.Clear();
+            int type = Id("WingedTerrasparkBoots");
+            int[] all = named ?? ContentSamples.ItemsByType.Values.Where(i => i.wingSlot > 0 && i.type != type).Select(i => i.type).ToArray();
+            Set("WoodenSword", "Warrior", 60f);
+            Item boots = new(ItemID.TerrasparkBoots);
+            Say($"JOIN {all.Length} pairs; the boots are rare {boots.rare}, worth {boots.value}, slot {boots.shoeSlot}; the group holds {RecipeGroup.recipeGroups[RecipeGroup.recipeGroupIDs["EterniaAnyWings"]].ValidItems.Count}");
+            int alike = 0;
+
+            // what differs from one time to the next by itself is not the piece's (nor what counts the slot it is worn in)
+            var once = Wear(boots, new Item(all[0]));
+            var twice = Wear(boots, new Item(all[0]));
+            var restless = once.Zip(twice).SelectMany(p => p.First.Where(k => p.Second[k.Key] != k.Value).Select(k => k.Key)).ToHashSet();
+            Say("   by itself: " + string.Join(", ", restless));
+
+            foreach (int pair in all)
+            {
+                Item wings = new(pair);
+                wings.Prefix(PrefixID.Warding);
+                Item made = Craft(new Item(ItemID.TerrasparkBoots), wings, new Item(ItemID.SoulofMight, 5), new Item(ItemID.SoulofSight, 5), new Item(ItemID.SoulofFright, 5));
+                string is_ = Pair(made), wrong = "";
+                int left = player.inventory.Take(50).Sum(i => i.stack);
+                wrong += made.type != type ? " NOT MADE" : "";
+                wrong += !is_.StartsWith(new Item(pair).Name + "/" + new Item(pair).wingSlot + "/") ? " CARRIES " + is_ : "";
+                wrong += left != 0 ? $" {left} left in the bag" : "";
+
+                if (wrong.Length == 0)
+                {
+                    Item saved = Terraria.ModLoader.IO.ItemIO.Load(Terraria.ModLoader.IO.ItemIO.Save(made)), reforged = made.Clone();
+                    using var stream = new MemoryStream();
+                    Terraria.ModLoader.IO.ItemIO.Send(made, new BinaryWriter(stream), true, true);
+                    stream.Position = 0;
+                    Item sent = Terraria.ModLoader.IO.ItemIO.Receive(new BinaryReader(stream), true, true);
+                    wrong += Pair(saved) != is_ ? " SAVED " + Pair(saved) : "";
+                    wrong += Pair(sent) != is_ || stream.Position != stream.Length ? " SENT " + Pair(sent) : "";
+                    reforged.ResetPrefix();
+                    reforged.Prefix(PrefixID.Menacing);
+                    wrong += Pair(reforged) != is_[..(is_.LastIndexOf('/') + 1)] + PrefixID.Menacing ? " REFORGED " + Pair(reforged) : "";
+
+                    // another pair on the same boots: the first comes back as it was
+                    Item second = Craft(reforged, new Item(pair == ItemID.FishronWings ? ItemID.BeetleWings : ItemID.FishronWings));
+                    Item back = Main.item.FirstOrDefault(i => i.active && i.wingSlot > 0);
+                    wrong += !Pair(second).EndsWith("/" + PrefixID.Menacing) || Pair(second).StartsWith(new Item(pair).Name) ? " SECOND " + Pair(second) : "";
+                    wrong += back == null || back.type != pair || back.prefix != PrefixID.Warding ? $" GAVE BACK {back?.Name} {back?.prefix}" : "";
+
+                    made.ResetPrefix();
+                    var apart = Wear(boots, new Item(pair));
+                    var joined = Wear(made);
+                    var off = apart.Zip(joined).SelectMany((p, i) => p.First.Where(k => !restless.Contains(k.Key) && k.Key is not ("wings:Joined" or "yoraiz0rEye") && p.Second[k.Key] != k.Value).Select(k => $"{k.Key}@{i} {k.Value}->{p.Second[k.Key]}")).ToList();
+                    wrong += off.Count > 0 ? $" {off.Count} THINGS DIFFER: " + string.Join(", ", off.Take(8)) : "";
+                }
+
+                alike += wrong.Length == 0 ? 1 : 0;
+
+                if (wrong.Length > 0)
+                {
+                    Say($"   {new Item(pair).Name}:{wrong}");
+                }
+            }
+
+            Say($"   {alike} of {all.Length} do the same joined as apart, and keep their pair saved, sent, reforged and joined again");
+
+            // beside what (a true from the game's own check is a no)
+            MethodInfo check = typeof(Terraria.UI.ItemSlot).GetMethods(BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public).First(m => m.Name == "AccCheck_ForPlayer");
+            Item one = Craft(new Item(ItemID.TerrasparkBoots), new Item(all[^1]), new Item(ItemID.SoulofMight, 5), new Item(ItemID.SoulofSight, 5), new Item(ItemID.SoulofFright, 5));
+
+            foreach (int beside in new[] { ItemID.TerrasparkBoots, ItemID.AngelWings, Id("FourfoldWings"), type, ItemID.WarriorEmblem, ItemID.FrostsparkBoots })
+            {
+                string Try(Item worn, Item put)
+                {
+                    for (int i = 0; i < player.armor.Length; i++) player.armor[i] = new Item();
+                    player.armor[4] = worn.Clone();
+                    return (bool)check.Invoke(null, new object[] { player, player.armor, put.Clone(), 6 }) ? "no" : "yes";
+                }
+
+                Say($"   beside {new Item(beside).Name}: {Try(one, new Item(beside))}, and the other way round {Try(new Item(beside), one)}");
+            }
+
+            var lines = new List<TooltipLine> { new(ModContent.GetInstance<ETERNIA.ETERNIA>(), "x", "x") };
+            typeof(TooltipLine).GetField("Mod", BindingFlags.Public | BindingFlags.Instance)?.SetValue(lines[0], "Terraria");
+            typeof(TooltipLine).GetField("Name", BindingFlags.Public | BindingFlags.Instance)?.SetValue(lines[0], "Tooltip0");
+            one.ModItem.ModifyTooltips(lines);
+            Say("   says: " + string.Join(" / ", lines.Skip(1).Select(l => l.Text)));
+
+            foreach (string e in errors)
+            {
+                Say("   ERROR " + e);
+            }
+        }
+
         // A great beast against you: whole, then at 40% of its life, then at 15%. You run ten tiles one way and ten the other.
         private static void Hunt(string only, int ticks)
         {
@@ -771,6 +933,88 @@ namespace Eternia.Bench
             }
         }
 
+        private static void Boss(string name, string item, string subclass, int ticks)
+        {
+            errors.Clear();
+            Set(item, subclass, 6f);
+            foe.active = false;
+            Main.hardMode = true;
+            BenchHits.Spawned.Clear();
+            foe = Main.npc[NPC.NewNPC(new EntitySource_Misc("bench"), (int)(floor.X + 320f), (int)floor.Y - 200, ModContent.Find<ModNPC>("ETERNIA", name).Type)];
+            var boss = (Content.NPCs.Bosses.PrototypeBoss)foe.ModNPC;
+            int fight = 0, gone = -1;
+            double worst = 0, all = 0;
+            var watch = new System.Diagnostics.Stopwatch();
+
+            foreach (float life in new[] { 1f, 0.69f, 0.34f, 0f })
+            {
+                BenchHits.Spawned.Clear();
+                BenchPlayer.Hurts = 0;
+                string acts = "";
+                int was = -1, since = 0, rest = 0, near = 0, bare = 0, unread = 0;
+                float under = 0f, far = 0f;
+
+                if (life > 0f && life < 1f)
+                {
+                    foe.life = (int)(foe.lifeMax * life);
+                }
+                else if (life == 0f)
+                {
+                    foe.life = 1;
+                    foe.SimpleStrikeNPC(9999, 1);
+                }
+
+                for (int t = 0; t < (life == 0f ? 600 : ticks) && foe.active; t++, fight++)
+                {
+                    if (boss.CurrentAction != was)
+                    {
+                        acts += was < 0 ? "" : $"{was}:{t - since} ";
+                        was = boss.CurrentAction;
+                        since = t;
+                    }
+
+                    player.position.X = floor.X + (float)Math.Sin(fight * 0.012f) * 160f;
+                    player.position.Y = floor.Y - player.height - Math.Max(0f, (float)Math.Sin(fight * 0.05f)) * 90f;
+                    player.velocity = Vector2.Zero;
+                    mouse = foe.Center;
+                    watch.Restart();
+                    Tick();
+                    double took = watch.Elapsed.TotalMilliseconds;
+                    all += took;
+                    worst = fight > 60 ? Math.Max(worst, took) : 0;
+                    gone = foe.active ? -1 : t;
+
+                    if (boss.CurrentAction == 199 && boss.ActionTimer > 50)
+                    {
+                        rest++;
+                        bare += foe.defense == 0 ? 1 : 0;
+                        near += Math.Abs(foe.Center.X - player.Center.X) < 300f ? 1 : 0;
+                    }
+
+                    under = Math.Max(under, foe.Bottom.Y - floor.Y);
+                    far = Math.Max(far, Vector2.Distance(foe.Center, player.Center));
+
+                    if (t % 7 == 0)
+                    {
+                        using var stream = new MemoryStream();
+                        boss.SendExtraAI(new BinaryWriter(stream));
+                        long wrote = stream.Position;
+                        stream.Position = 0;
+                        Safe("read", () => boss.ReceiveExtraAI(new BinaryReader(stream)));
+                        unread += stream.Position == wrote ? 0 : 1;
+                    }
+                }
+
+                Say($"{name} ({subclass}) at {life:0%}: {acts}{(gone >= 0 ? $"DEAD after {gone} " : "")}| fired {List(BenchHits.Spawned)} | hit you {BenchPlayer.Hurts} | rests {rest}, bare {bare}, near {near} | {under:0} px under the floor, {far / 16f:0} tiles at most | {unread} packets not read whole");
+                errors.ForEach(e => Say("   ERROR " + e));
+            }
+
+            Say($"   {all / Math.Max(1, fight):0.00} ms a tick, {worst:0.0} at worst, {fight} ticks");
+        }
+
+        private static string Line(int t, Projectile p) =>
+            FormattableString.Invariant($"{t} {p.whoAmI} {BenchHits.Name(p)} {p.frame} {p.Center.X - floor.X:0.0} {p.Center.Y - floor.Y:0.0} {p.spriteDirection} {p.rotation:0.000} {p.height}");
+
         private static void Case(string line)
         {
             string[] a = line.Split('|');
@@ -779,6 +1023,12 @@ namespace Eternia.Bench
             if (mode == "hunt")
             {
                 Hunt(a.Length > 5 ? a[5] : "", int.Parse(a[3]));
+                return;
+            }
+
+            if (mode == "boss")
+            {
+                Boss(a[5], a[0], a[1], int.Parse(a[3]));
                 return;
             }
 
@@ -800,6 +1050,12 @@ namespace Eternia.Bench
                 return;
             }
 
+            if (mode == "join")
+            {
+                Join(a.Length > 5 ? a[5].Split(',').Select(Id).ToArray() : null);
+                return;
+            }
+
             if (mode is "tame" or "tamefed")
             {
                 Tame(a[0], mode == "tamefed");
@@ -813,7 +1069,7 @@ namespace Eternia.Bench
             died = false;
             string[] kinds = a[0].Split('+');
             Set(kinds[0], a[1], tiles);
-            BenchPlayer.Slots = mode.StartsWith("fleet") || mode.StartsWith("pack") || mode.StartsWith("rest") || mode.StartsWith("walk") || mode.StartsWith("idle") ? 6 : 0;
+            BenchPlayer.Slots = mode.StartsWith("fleet") || mode.StartsWith("pack") || mode.StartsWith("rest") || mode.StartsWith("walk") || mode.StartsWith("idle") ? (a.Length > 5 && a[0] != "TamerWhistle" ? int.Parse(a[5]) : 6) : 0;
             var trail = new List<string>();
             int going = 1, sinceTurn = 0, ahead = 0, onYou = 0, steps = 0, buried = 0;
             float nearest = 9999f;
@@ -866,7 +1122,7 @@ namespace Eternia.Bench
                 }
             }
 
-            if (a.Length > 5)
+            if (a.Length > 5 && a[0] == "TamerWhistle")
             {
                 player.maxMinions = 6;
 
@@ -885,7 +1141,8 @@ namespace Eternia.Bench
             BenchHits.Spawned.Clear();
             int life = foe.life, first = -1, uses = 0, last = 0;
             var lives = new Dictionary<int, Life>();
-            StreamWriter track = mode.StartsWith("idle") ? new StreamWriter(Path.Combine(Main.SavePath, $"track-{++tracks}.txt")) : null;
+            float lifted = 0f;
+            StreamWriter track = mode.StartsWith("idle") || mode.StartsWith("walk") ? new StreamWriter(Path.Combine(Main.SavePath, $"track-{++tracks}.txt")) : null;
             int piled = 0;
             float reach = 0f;
             var leaps = new Dictionary<string, int>();
@@ -913,6 +1170,13 @@ namespace Eternia.Bench
                     BenchPlayer.Jump = walked is >= 380 and < 395 or >= 450 and < 465;
                 }
 
+                if (mode == "walkfly" && walked is >= 240 and < 520)
+                {
+                    player.position.Y = floor.Y - player.height - 760f * (float)Math.Sin(Math.PI * (walked - 240) / 280f);
+                    player.velocity.Y = 0f;
+                    player.fallStart = (int)(player.position.Y / 16f);
+                }
+
                 Tick();
 
                 if (mode.StartsWith("walk") && walked >= 0)
@@ -925,6 +1189,14 @@ namespace Eternia.Bench
                     ahead += sinceTurn > 60 ? behind.Count(b => b < 0f) : 0;
                     steps += all.Length;
                     buried += Resting().sunk;
+                    piled += Resting().over;
+                    lifted += all.Sum(p => (Content.Projectiles.Guardian.ShieldGround.Floor(p.Center.X, p.Center.Y, 0, 40) ?? p.Center.Y) - p.Center.Y - Drawn(p).Y / 2f);
+                    all.Where(_ => walked % 3 == 0).ToList().ForEach(p => track.WriteLine(Line(t, p)));
+
+                    if (walked % 3 == 0)
+                    {
+                        track.WriteLine(FormattableString.Invariant($"{t} 999 YOU 0 {player.Center.X - floor.X:0.0} {player.Center.Y - floor.Y:0.0} {player.direction} 0 {player.height}"));
+                    }
 
                     if (walked % 30 == 29)
                     {
@@ -947,7 +1219,7 @@ namespace Eternia.Bench
 
                         if (t % 3 == 0)
                         {
-                            track.WriteLine(FormattableString.Invariant($"{t} {p.whoAmI} {one.Name} {p.frame} {p.Center.X - floor.X:0.0} {p.Center.Y - floor.Y:0.0} {p.spriteDirection} {p.rotation:0.000} {p.height}"));
+                            track.WriteLine(Line(t, p));
                         }
                     }
                 }
@@ -1000,7 +1272,7 @@ namespace Eternia.Bench
 
             if (mode.StartsWith("walk"))
             {
-                Say($"   WALK over you {100f * onYou / Math.Max(1, steps):0}% of the time, ahead of you a second after you turned {100f * ahead / Math.Max(1, steps):0}%, in the ground {100f * buried / Math.Max(1, steps):0}% | {string.Join(" ", trail)}");
+                Say($"   WALK over you {100f * onYou / Math.Max(1, steps):0}% of the time, ahead of you a second after you turned {100f * ahead / Math.Max(1, steps):0}%, in the ground {100f * buried / Math.Max(1, steps):0}%, pairs over each other {piled / 600f:0.0}, feet {lifted / Math.Max(1, steps):0} px over the floor | {string.Join(" ", trail)}");
             }
 
             if (mode.StartsWith("rest") || mode.StartsWith("walk"))

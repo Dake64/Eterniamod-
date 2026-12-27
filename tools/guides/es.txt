@@ -326,6 +326,7 @@ KestrelWings | Para cualquier Ranger. Vuelo y caída lenta. Mantén Abajo mientr
 WindreaderWings | Para cualquier Ranger. Vuelo y caída lenta. Mantén Abajo mientras vuelas para quedarte quieto en el aire. +10% de crítico a distancia en el aire
 BroodmothWings | Para cualquier Invocador. Vuelo y caída lenta. Tu ejército te lleva: cada hueco de invocación usado es más vuelo, hasta 0,75 s
 SwarmqueenWings | Para cualquier Invocador. Vuelo y caída lenta. Tu ejército te lleva: cada hueco de invocación usado es más vuelo, hasta 1,25 s
+WingedTerrasparkBoots | Las Terraspark Boots y el par de alas que quieras (de Terraria, de Eternia o de otro mod) en un solo hueco: hacen todo lo de las dos y se ven tus alas. Júntalas con otro par para cambiarlas: te devuelven las que tenían
 FourfoldWings | Cuatro alas, una de cada Alma. Hacen lo de las cuatro: el picado (170 de daño en 11 casillas), 2 s más de vuelo con maná, quedarte quieto en el aire, +10% de crítico a distancia en el aire y más vuelo por cada hueco de invocación
 EternalCrown | La pieza final del Invocador: +14% de daño de invocación y +2 invocaciones. Beast Tamer: la Ferocidad sube un 30% más rápido y la PRIMAL FORM pega un 12% más. Tech Summoner: la chatarra llena la barra un 30% más rápido y las placas del traje son un 10% más gruesas. Advanced Summoner: el Mando sube un 30% más rápido y los ecos de la Ascensión llevan un 5% más del golpe
 AlphasFang | +5% de daño de invocación. Beast Tamer: la Ferocidad sube un 30% más rápido

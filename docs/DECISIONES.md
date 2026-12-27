@@ -340,7 +340,7 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   **Fase 3 (2026-12-11):** bajo el 35 % de vida, las cadenas **se rompen pero no desaparecen**.
   Cuelgan rotas de los grilletes y ya no tiene las estrellas de anclaje. El cráneo roto y el
   núcleo siguen igual.
-- **D-057** · 2026-12-11 · El Prototype 02 es **The Vessel Repaired**: el mismo cuerpo del 01
+- **D-057** · 2026-12-11 · *(Reemplazada por D-097 el 2026-12-27.)* El Prototype 02 es **The Vessel Repaired**: el mismo cuerpo del 01
   (D-056), **reconstruido y coronado**. Cambia así:
   - las grietas del 01 están **reparadas con oro**, en los mismos sitios;
   - una **corona de oro** donde se rompió la del 01, bajo un **halo entero** con rayos que giran;
@@ -741,6 +741,24 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   *Por qué:* lo publicado no se puede retirar del todo.
 - **D-046** · 2026-10-06 · Nada de enlaces a GitHub para los jugadores; la puerta es el Discord.
   *Por qué:* pedido del dueño, para que los jugadores entren a la comunidad.
+- **D-099** · 2026-12-27 · **Las Terraspark Boots y cualquier par de alas, en un solo accesorio: las Winged Terraspark Boots.** Una sola pieza
+  para todas las alas (de Terraria, de Eternia o de otro mod): guarda dentro el par con que se hizo y es el propio juego quien se pone las
+  dos cosas desde ella, así que da lo mismo que por separado, ni más ni menos, y se ven tus alas (D-032). No se lleva junto a las Terraspark
+  ni junto a otras alas. Unirla a otro par lo cambia gratis y devuelve el anterior. Receta: Terraspark, las alas y 5 Souls of Might, Sight y
+  Fright (lo del Avenger Emblem: un hueco libre vale tanto), en el Tinkerer's Workshop; no se deshace en el Shimmer, porque daría unas alas que
+  no eran tuyas. Lo vigila `WingedTerrasparkBootsSourceSmokeTest`. *Por qué:* el dueño: "despues de las terraspark las puedas juntar con alas
+  y crear un accesorio junto".
+- **D-098** · 2026-12-27 · **Lo que tiene patas va por el suelo.** Jinetes, soldados, constructos y gólems te siguen en una sola fila por el
+  suelo, más apretada cuantos más son, nunca en filas unas sobre otras; suben cuestas y escalones por donde pasaste tú y solo vuelan si te vas
+  muy arriba (26 casillas). Parado, pasean por el suelo a los dos lados y se hacen sitio entre ellos. Los que flotan siguen por el aire.
+  Quita la falange en bloque al caminar (el muro de escudos solo se forma peleando). Cambia D-091 y D-092 para ellos; lo vigila
+  `SummonCampSourceSmokeTest`. *Por qué:* el dueño: "me gustaria que esos se movieran en el piso no uno encima de otro se ve raro".
+- **D-097** · 2026-12-27 · **El Prototype 02 es el ser completo: las cuatro Almas en un cuerpo, con un par de brazos y un arma para cada una.**
+  Fase 1, un Alma a la vez; fase 2, dos; fase 3, tres, y la Concordia, las cuatro. Pelea con los ataques de las cuatro formas del 01, cada uno
+  en el color de su Alma, en series que cierran con un descanso sin defensa (D-079). Vida, defensa, daño por golpe y botín no cambian.
+  Reemplaza el aspecto y los ataques de D-057, y su "nunca violeta en el 02": el púrpura entra solo en lo del Invocador. Detalle en
+  `prototype02-design.md`; lo vigila `PrototypeWholeSourceSmokeTest`. *Por qué:* el dueño: "que el prototipo 2 tenga todas las variantes del
+  prototipo 1 [...] y le metieras mas brazos y se vea prestigioso como un ser completo".
 - **D-096** · 2026-12-27 · **Alas de clase: nueve pares, dos por clase y uno que son las cuatro.** Vuelan como las de vanilla de su etapa
   (100, 170 y 180 ticks; nunca más); lo propio es lo que hacen (`ClassWingPlayer`): el Guerrero cae en picado con Abajo y rompe el suelo; el
   Mago, sin vuelo, sigue volando con su maná; el Ranger se queda quieto en el aire y apunta mejor; al Invocador lo sube su ejército. Las

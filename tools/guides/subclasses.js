@@ -43,11 +43,11 @@ module.exports = {
         weapons: [...of("Weapons.Summoner", "DroneKit"), "TechWhip", "CircuitLash", "OmegaLash", ...whips], classSet: "Packmaster", sets: ["Salvager", "Exoframe", "Dreadnought"],
         accessories: ["CapacitorBank", "FusionCapacitor", "ReactivePlating", "AssemblyCore", "MachineCovenant"] },
     // for every subclass of the class: the first one, the prototype's (its form is yours), and the capstone; then the line of
-    // three that grows with you (D-095) and the wings (D-096)
+    // three that grows with you (D-095) and the wings (D-096), with the boots any pair is joined to (D-099)
     any: { Warrior: ["SoulOfSteel", "ChainboundPauldron", "EternalBulwark"], Mage: ["SoulOfEmber", "CrownShard", "EternalGrimoire"],
         Ranger: ["SoulOfTheHunt", "Chainstring", "EternalSight"], Summoner: ["SoulOfThePack", "Whipclaw", "EternalCrown"] },
     line: { Warrior: ["FirstBloodSpur", "HeadsmansBuckle", "GiantfallGorget"], Mage: ["InkwellOfStars", "LeylineLantern", "StarfallAstrolabe"],
         Ranger: ["FletchersSatchel", "LongshotMonocle", "RicochetCompass"], Summoner: ["ShepherdsBell", "MenagerieRing", "Choirstone"] },
-    wings: { Warrior: ["IronfeatherWings", "MeteorfallWings", "FourfoldWings"], Mage: ["VellumWings", "StarwrittenWings", "FourfoldWings"],
-        Ranger: ["KestrelWings", "WindreaderWings", "FourfoldWings"], Summoner: ["BroodmothWings", "SwarmqueenWings", "FourfoldWings"] }
+    wings: { Warrior: ["IronfeatherWings", "MeteorfallWings", "WingedTerrasparkBoots", "FourfoldWings"], Mage: ["VellumWings", "StarwrittenWings", "WingedTerrasparkBoots", "FourfoldWings"],
+        Ranger: ["KestrelWings", "WindreaderWings", "WingedTerrasparkBoots", "FourfoldWings"], Summoner: ["BroodmothWings", "SwarmqueenWings", "WingedTerrasparkBoots", "FourfoldWings"] }
 };

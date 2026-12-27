@@ -103,4 +103,29 @@ for (const name of [...Object.keys(SKINS), "FourfoldWings"]) {
   sprites.push({ path: DIR + name, W: 29, H: 23, frames: 4, ticks: 8, palette: S0.pal, dark: S0.dark, glow: LIT, draw: draw(29, 23, [15.6, 10.8], 0.48, BEAT) });
   sprites.push({ path: DIR + name + "_Wings", W: 61, H: 31, frames: 4, palette: S0.pal, dark: S0.dark, glow: LIT, lit: true, draw: draw(61, 31, [31, 10.5], 1, POSES) });
 }
+
+// the Winged Terraspark Boots (D-099): a boot of night blue leather with the storm laced up it, ice on its toe and embers under its
+// sole, as the four boots that went into it, and a pair of white wings at its heel, beating. (Only an icon: worn, they are the
+// game's own Terraspark Boots and the wings you joined to them.)
+const BOOT = { pal: { ...F.ramp("n", ["0C1836", "152A5A", "1F4688", "2C6CC0", "58A4EC", "B4E4FF"]), ...F.ramp("i", ["1C5A8C", "3C9CD0", "84D8F4", "D4F6FF", "FFFFFF"]), ...F.ramp("y", ["8A5A10", "E0A41C", "FFE050", "FFFBC0"]),
+  ...F.ramp("o", ["4A1020", "8E2020", "E04A1C", "FF9A38", "FFE48C"]), ...F.ramp("g", gold), ...F.ramp("w", ["5A6284", "8E9AB8", "C4CEE0", "EEF2F8", "FFFFFF", "FFFFFF"]) }, dark: "0A0E20" };
+// a heel's wing: five long quills, the highest in front, and the short ones that cover where they are hung. lift turns it up.
+const QUILLS = [[46, 6.6], [22, 9.4], [-2, 12], [-25, 13.4], [-48, 12.8]];
+const heel = (s, [x, y], size, lift, face) => {
+  const quill = ([a, l], w, tip, mat) => { const r = (a - lift) * RAD; s.plate(vane({ from: [x, y], dir: [Math.cos(r), Math.sin(r)], side: -1, long: l * size }, w * size, tip, 0.05), "w", { face: mat, bevel: 0.7, tones: [6, 5, 3, 2], ink: 2 }); };
+  for (const q of QUILLS) quill(q, 1.55, 0.45, face);
+  for (const q of [[20, 4.6], [-30, 5.8]]) quill(q, 1.4, 0.6, face + 1);
+};
+const BEATS = [0, 20, 6, -18];
+sprites.push({ path: DIR + "WingedTerrasparkBoots", W: 31, H: 25, frames: 4, ticks: 8, palette: BOOT.pal, dark: BOOT.dark, glow: ["y3", "y4", "o4", "o5"], draw(f) {
+  const s = F.flat(31, 25, BOOT.pal);
+  s.plate([[7.4, 6], [14.6, 6], [14.2, 11.5], [16, 15.6], [16, 20.4], [3.4, 20.4], [3.4, 18], [5.4, 15.8], [8, 14.4], [8.4, 11.4]], "n", { face: 3, bevel: 1.2, tones: [5, 4, 2, 1] });
+  s.plate([[3.4, 20.4], [3.4, 17.8], [5.2, 15.9], [7.6, 15], [8.8, 17.4], [8.2, 20.4]], "i", { face: 3, bevel: 0.9, tones: [5, 4, 2, 1] });
+  s.tube([[3.4, 21.6], [16, 21.6]], 1.2, "o"); for (let x = 4; x < 16; x += 3) s.dot(x + ((f * 2) % 3), 21.6, (x + f) % 2 ? "o5" : "o4");
+  s.plate([[6.6, 4.2], [15.4, 4.2], [14.8, 7.2], [11, 7.9], [7.3, 7.2]], "g", { face: 3, bevel: 1, tones: [5, 4, 2, 1] });
+  s.stroke([[12.2, 8.4], [10.2, 11], [12.6, 12.2], [10.6, 15.6]], (j, m) => (Math.floor((j / m) * 4) === f ? "y4" : "y3"));
+  heel(s, [15, 14], 1.02, BEATS[f], 4);
+  s.ball(14.8, 14, 1.5, "g");
+  return s.g;
+} });
 module.exports = { sprites };

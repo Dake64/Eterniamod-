@@ -340,6 +340,7 @@ Eternal Grimoire ─────────────────────
 | **Starfall Astrolabe** | Para cualquier Mago. +10% de daño y +6% de crítico mágico, +60 de maná. Lo mismo que la Lantern, y cada 120 de maná o de Energía Maldita que gastas cae una estrella sobre el último enemigo que tocaste, con el 12% de los hechizos que la alimentaron | **Leyline Lantern** + 6 Beetle Husk + 8 Ectoplasm |
 | **Vellum Wings** | Para cualquier Mago. Vuelo y caída lenta. Cuando se acaba el vuelo, sigue pulsando Saltar: beben tu maná 1 segundo más | 20 Soul of Flight + 1 Spell Tome + 10 Crystal Shard |
 | **Starwritten Wings** | Para cualquier Mago. Vuelo y caída lenta. Cuando se acaba el vuelo, sigue pulsando Saltar: beben tu maná 2 segundos más | **Vellum Wings** + 15 Fallen Star + 8 Ectoplasm |
+| **Winged Terraspark Boots** | Las Terraspark Boots y el par de alas que quieras (de Terraria, de Eternia o de otro mod) en un solo hueco: hacen todo lo de las dos y se ven tus alas. Júntalas con otro par para cambiarlas: te devuelven las que tenían | 1 Terraspark Boots + 1 any wings + 5 Soul of Might + 5 Soul of Sight + 5 Soul of Fright |
 | **Fourfold Wings** | Cuatro alas, una de cada Alma. Hacen lo de las cuatro: el picado (170 de daño en 11 casillas), 2 s más de vuelo con maná, quedarte quieto en el aire, +10% de crítico a distancia en el aire y más vuelo por cada hueco de invocación | **Meteorfall Wings** + 8 Refined Prototype Core + 10 Luminite Bar + 20 Soul of Flight |
 
   **Cada uno da Corrupción y una maldición, nada más** (desde el 30-09-2026; antes daban Energía,

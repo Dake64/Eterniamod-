@@ -221,7 +221,7 @@ function accessories(id) {
     let h = `<h3>YOUR FAMILY: THEY FUSE UNTIL THE WHOLE FAMILY FITS IN ONE SLOT</h3>${tiers.map(t => { const l = fam.filter(k => tier(k) === t); return `<div class="grid">${l.map(k => one(k, l.length === 1)).join("")}</div>` + (t && t !== tiers[tiers.length - 1] ? '<div class="down"></div>' : '<div style="height:9px"></div>'); }).join("")}`;
     h += `<h3>FOR ANY ${u.cls.toUpperCase()}</h3><div class="grid">${U.any[u.cls].map((k, i) => one(k, i === 2)).join("")}</div>`;
     h += `<h3>FOR ANY ${u.cls.toUpperCase()}: ONE THAT GROWS WITH YOU, EACH MADE FROM THE ONE BEFORE</h3><div class="grid">${U.line[u.cls].map(k => one(k, true)).join("")}</div>`;
-    h += `<h3>THE WINGS OF A ${u.cls.toUpperCase()}</h3><div class="grid">${U.wings[u.cls].map((k, i) => one(k, i === 2)).join("")}</div>`;
+    h += `<h3>THE WINGS OF A ${u.cls.toUpperCase()}</h3><div class="grid">${U.wings[u.cls].map((k, i) => one(k, i >= 2)).join("")}</div>`;
     return page(card, `${card.title}: ALL THE ACCESSORIES`, "What each one does, and what it is made from", h);
 }
 

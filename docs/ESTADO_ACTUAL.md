@@ -2,40 +2,43 @@
 
 Última actualización: **2026-12-27**. Se reescribe al final de cada sesión.
 
-## Lo último: accesorios de clase, alas y armas de Terraria en las recetas (D-094 a D-096) (2026-12-27)
+## Lo último: jinetes por el suelo y Terraspark con alas (D-098 y D-099) (2026-12-27)
+
+Las invocaciones con patas (jinetes, soldados, constructos, gólems) te siguen en fila por el suelo y ya no en filas por el aire. Accesorio nuevo,
+**Winged Terraspark Boots**: las Terraspark y el par de alas que quieras en un hueco. Compila, 245/245 pruebas y medido en el motor real;
+guardado (`6ef5e9c` y el commit siguiente), **sin ver en el juego ni en multijugador**. Detalle en `change-log.md`; qué mirar, en `PENDIENTES_Y_RIESGOS.md`.
+
+**Siguiente:** que el dueño lo juegue; si sale una **0.12.1** (la 0.12 subida lleva la cortina de los látigos); y la primera de las tres bestias grandes nuevas, el Ashfang Wyvern.
+
+## Antes: el Prototype-02 completo, en el juego (D-097) (2026-12-27)
+
+Ocho brazos, un par y un arma por Alma, corona y un halo con los cuatro fuegos; pelea con los ataques de las cuatro formas del 01: uno a la vez,
+luego dos, luego tres y cuatro. Entrada, cambio de fase, muerte, cabeza del mapa, Códice y botín nuevos. Compila, 244/244 pruebas y visto entero en
+el banco de jefes y peleado en el motor real; commit `d1856b4`, **sin ver en el juego ni en multijugador**. Hay que darle a "Compilar y recargar". Detalle en
+`prototype02-design.md` y `change-log.md`; qué mirar, en `PENDIENTES_Y_RIESGOS.md`.
+
+## Antes: accesorios de clase, alas y armas de Terraria en las recetas (D-094 a D-096) (2026-12-27)
 
 Doce accesorios nuevos (una línea de tres por clase), nueve alas (dos por clase y las Fourfold) y 59 armas de subclase que piden una de Terraria.
-Compila, 243/243 pruebas y medido en el motor real; **sin commit y sin ver en el juego ni en multijugador**. El `.tmod` del dueño (13:35) no lo
-lleva: hay que darle a "Compilar y recargar". Detalle en `change-log.md`; qué mirar, en `PENDIENTES_Y_RIESGOS.md`.
-
-El **Prototype-02 completo** (ocho brazos, un par por clase) es solo un boceto enviado al dueño: no está en el juego.
-
-**Siguiente:** el sí del dueño para guardar D-091 a D-096; su opinión del boceto del 02; y si sale una 0.12.1.
+Compila, 243/243 pruebas y medido en el motor real; commits `4ad1df5` y `00463ee`, **sin ver en el juego ni en multijugador**. Detalle en `change-log.md`; qué mirar, en `PENDIENTES_Y_RIESGOS.md`.
 
 ## Antes: tus invocaciones ya no matan lo que podrías domar (D-093) (2026-12-27)
 
 La criatura cae rendida si llevas su comida o si aún no tienes una de su especie; en el suelo no la tocan. Compila, 240/240 pruebas y medido en
-el motor real con las 23; **sin commit y sin ver en el juego ni en multijugador**. Detalle en `change-log.md`; qué mirar, en
+el motor real con las 23; commit `db2aa09` (con D-091 y D-092), **sin ver en el juego ni en multijugador**. Detalle en `change-log.md`; qué mirar, en
 `PENDIENTES_Y_RIESGOS.md`.
-
-**Siguiente:** el sí del dueño para guardar D-091, D-092 y D-093, y si sale una 0.12.1.
 
 ## Antes: las invocaciones tienen vida cuando no hay enemigos (D-092) (2026-12-27)
 
 Contigo parado dejan la fila y cada una pasea, se para, mira y hace algún gesto suyo; cuando te vas, te siguen. Compila, 240/240 pruebas y
-medido en el motor real junto a las de vanilla; **sin commit y sin ver en el juego ni en multijugador**. El dueño ya lo compiló (`.tmod` del 27 de
+medido en el motor real junto a las de vanilla; **sin ver en el juego ni en multijugador**. El dueño ya lo compiló (`.tmod` del 27 de
 diciembre, 13:35), sin D-093. Detalle en `change-log.md`; qué mirar, en `PENDIENTES_Y_RIESGOS.md`.
-
-**Siguiente:** el sí del dueño para guardar D-091 y D-092; lo demás, igual que en el apartado de abajo.
 
 ## Antes: las invocaciones te siguen y ocupan según su tamaño (D-091) (2026-12-27)
 
 Legión, drones, falange y bestias van en fila detrás de ti y esperan a que te alejes para moverse. Pequeñas ½ hueco, normales 1, grandes 2,
 de leyenda 3, con el daño en proporción; la PRIMAL FORM baja a x1,8 / x1,4 / x1,1. Compila, 240/240 pruebas y medido en el motor real;
-**sin commit y sin ver en el juego ni en multijugador**. Detalle en `change-log.md`; qué mirar, en `PENDIENTES_Y_RIESGOS.md`.
-
-**Siguiente:** el sí del dueño para guardarlo; si sale una 0.12.1 (la 0.12 subida lleva la cortina de los látigos; Steam seguía sin aprobarla el
-2026-12-27: 3,751 MB); y la primera de las tres bestias grandes nuevas, el Ashfang Wyvern.
+**sin ver en el juego ni en multijugador**. Detalle en `change-log.md`; qué mirar, en `PENDIENTES_Y_RIESGOS.md`.
 
 ## Antes: las cinco bestias grandes, en el juego (D-090) (2026-12-26, commit `c162986`)
 

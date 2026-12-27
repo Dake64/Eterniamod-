@@ -180,6 +180,7 @@ Eternal Crown ──────────────────────
 | **Choirstone** | Para cualquier Invocador. +10% de daño de invocación. Lo mismo que el Ring, y cada 25 golpes de tus invocaciones suenan a la vez: el 6% de lo que hicieron, a todo enemigo a 10 casillas del último | **Menagerie Ring** + 6 Beetle Husk + 8 Ectoplasm |
 | **Broodmoth Wings** | Para cualquier Invocador. Vuelo y caída lenta. Tu ejército te lleva: cada hueco de invocación usado es más vuelo, hasta 0,75 s | 20 Soul of Flight + 12 Spider Fang + 10 Soul of Night |
 | **Swarmqueen Wings** | Para cualquier Invocador. Vuelo y caída lenta. Tu ejército te lleva: cada hueco de invocación usado es más vuelo, hasta 1,25 s | **Broodmoth Wings** + 12 Bee Wax + 8 Ectoplasm |
+| **Winged Terraspark Boots** | Las Terraspark Boots y el par de alas que quieras (de Terraria, de Eternia o de otro mod) en un solo hueco: hacen todo lo de las dos y se ven tus alas. Júntalas con otro par para cambiarlas: te devuelven las que tenían | 1 Terraspark Boots + 1 any wings + 5 Soul of Might + 5 Soul of Sight + 5 Soul of Fright |
 | **Fourfold Wings** | Cuatro alas, una de cada Alma. Hacen lo de las cuatro: el picado (170 de daño en 11 casillas), 2 s más de vuelo con maná, quedarte quieto en el aire, +10% de crítico a distancia en el aire y más vuelo por cada hueco de invocación | **Meteorfall Wings** + 8 Refined Prototype Core + 10 Luminite Bar + 20 Soul of Flight |
 
 > El Legion Standard y el Herald's Horn se pueden llevar a la vez (dos huecos); el Warlord's Banner
@@ -195,7 +196,7 @@ Eternal Crown ──────────────────────
 **Los bastones.** El Wisp y el Spirit Soldier ocupan **medio hueco** (dos por hueco); las demás,
 que son de tu tamaño, **uno**. Todas **pegan más cuantas más haya vivas**: un **5 % por cada otra**, hasta **+30 %** (siete criaturas). Desde la 0.12 **cada una pelea
 a su manera**: los wisps llegan de todos lados, los soldados hacen un muro, el golem sujeta, el
-centinela tiende hilos. Sin enemigos cerca **te siguen** en fila, detrás de ti; si te paras, **cada una hace su vida** a tu alrededor. Por hueco, cada bastón pega entre **0,86× y 0,93×** la invocación de vanilla
+centinela tiende hilos. Sin enemigos cerca **te siguen** en fila, detrás de ti (las que tienen patas, por el suelo); si te paras, **cada una hace su vida** a tu alrededor. Por hueco, cada bastón pega entre **0,86× y 0,93×** la invocación de vanilla
 de su etapa (con la sinergia al máximo). Los fuertes **se funden** de los que ya tienes, que se
 gastan.
 

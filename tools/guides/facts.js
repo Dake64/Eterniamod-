@@ -64,7 +64,7 @@ const anyOf = { IronBar: "Iron/Lead Bar", SilverBar: "Silver/Tungsten Bar", Gold
     MythrilBar: "Mythril/Orichalcum Bar", AdamantiteBar: "Adamantite/Titanium Bar", Wood: "Wood", LightsBane: "Light's Bane/Blood Butcherer", IceBlade: "Ice Blade/Ice Boomerang", Spear: "Spear/Trident", MythrilHalberd: "Mythril/Orichalcum Halberd",
     WandofSparking: "Wand of Sparking/Frosting", FlowerofFire: "Flower of Fire/Flamelash", ThunderStaff: "Thunder Zapper/Nimbus Rod", SapphireStaff: "Sapphire/Emerald Staff", RubyStaff: "Ruby/Diamond Staff",
     Vilethorn: "Vilethorn/Crimson Rod", WaterBolt: "Water Bolt/Book of Skulls/Demon Scythe", CursedFlames: "Cursed Flames/Golden Shower", GoldBow: "Gold/Platinum Bow", MythrilRepeater: "Mythril/Orichalcum Repeater",
-    Musket: "Musket/The Undertaker", MeteorfallWings: "any class's second wings", CorruptHunter: "Corrupt/Crimson Hunter", CrimsonHunter: "Corrupt/Crimson Hunter" };
+    Musket: "Musket/The Undertaker", MeteorfallWings: "any class's second wings", DemonWings: "any wings", CorruptHunter: "Corrupt/Crimson Hunter", CrimsonHunter: "Corrupt/Crimson Hunter" };
 const gear = k => items[k] && /Weapons|Armor|Accessories/.test(items[k].ns);
 
 // how it is had: { from: [the pieces of the mod it eats], also: "8 Iron/Lead Bar, ...", drop: "Queen Bee (33%)", found: "..." }

@@ -2518,6 +2518,17 @@ Mods: {
 					+10% ranged critical strike chance while you are in the air
 					'''
 			}
+			WingedTerrasparkBoots: {
+				DisplayName: Winged Terraspark Boots
+				Joined: "Wings: {0}"
+				NoWings: "Wings: the pair you join to them (Angel Wings if they were made with none)"
+				Tooltip:
+					'''
+					Everything the Terraspark Boots do and everything your wings do, in one slot
+					Join them with another pair to change their wings: you get back the ones they had
+					'''
+			}
+
 			SoulOfEmber: {
 				DisplayName: Soul of Ember
 				Tooltip: For any Mage. +6% magic damage, +40 mana, faster mana regen.

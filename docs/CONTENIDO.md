@@ -6,7 +6,7 @@
 > generador la conserva fila por fila. Un objeto nuevo entra como `hecho`; márcalo `probado`
 > cuando lo hayas jugado.
 
-**526 objetos y 8 NPCs/jefes.** Uso = ticks por uso (60 = 1 segundo). Daño, uso y defensa son
+**527 objetos y 8 NPCs/jefes.** Uso = ticks por uso (60 = 1 segundo). Daño, uso y defensa son
 los de base: sin las bonificaciones de clase, árbol, stats ni munición. Una casilla vacía significa
 que el código no fija ese número de forma directa (por ejemplo un accesorio no tiene daño).
 
@@ -614,7 +614,7 @@ abre ese archivo para saber cuál de las dos.
 | `StarDragonDelicacy` | Star Dragon's Delicacy | MythicDelicacy |  |  |  | Red | 1 CookedFish, 5 FallenStar, 2 LunarBar @ CookingPots | Receta; vía TameFood | hecho |
 | `StarDragonScale` | Star Dragon Scale | MythicMaterial |  |  |  | Red |  | vía StarDragon | hecho |
 
-## Accessories\Wings (9)
+## Accessories\Wings (10)
 
 | Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
 |---|---|---|---|---|---|---|---|---|---|
@@ -627,6 +627,7 @@ abre ese archivo para saber cuál de las dos.
 | `SwarmqueenWings` | Swarmqueen Wings | EterniaWings |  |  |  | Yellow | 1 BroodmothWings, 12 BeeWax, 8 Ectoplasm @ MythrilAnvil | Receta; vía EterniaRecipeGroups | hecho |
 | `VellumWings` | Vellum Wings | EterniaWings |  |  |  | Pink | 20 SoulofFlight, 1 SpellTome, 10 CrystalShard @ MythrilAnvil | Receta | hecho |
 | `WindreaderWings` | Windreader Wings | EterniaWings |  |  |  | Yellow | 1 KestrelWings, 8 ShroomiteBar, 8 Ectoplasm @ MythrilAnvil | Receta; vía EterniaRecipeGroups | hecho |
+| `WingedTerrasparkBoots` | Winged Terraspark Boots | EterniaAccessory |  |  |  | Yellow | 1 TerrasparkBoots, 1 AnyWings (grupo), 5 SoulofMight, 5 SoulofSight, 5 SoulofFright @ TinkerersWorkbench (+1 receta(s) más) | Receta; vía EterniaRecipeGroups | hecho |
 
 ## Bosses\Loot (8)
 

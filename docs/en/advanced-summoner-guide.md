@@ -179,6 +179,7 @@ Eternal Crown ──────────────────────
 | **Choirstone** | For any Summoner. +10% summon damage. Keeps the Bell's mark and the Ring's bonus for a mixed herd. Every 25 blows of your summons ring out at once: 6% of what they dealt, to every foe within 10 tiles of the last | **Menagerie Ring** + 6 Beetle Husk + 8 Ectoplasm |
 | **Broodmoth Wings** | For any Summoner. Allows flight and slow fall. Your army lifts you: every minion slot in use is more flight time, up to 0.75 seconds | 20 Soul of Flight + 12 Spider Fang + 10 Soul of Night |
 | **Swarmqueen Wings** | For any Summoner. Allows flight and slow fall. Your army lifts you: every minion slot in use is more flight time, up to 1.25 seconds | **Broodmoth Wings** + 12 Bee Wax + 8 Ectoplasm |
+| **Winged Terraspark Boots** | Everything the Terraspark Boots do and everything your wings do, in one slot. Join them with another pair to change their wings: you get back the ones they had | 1 Terraspark Boots + 1 any wings + 5 Soul of Might + 5 Soul of Sight + 5 Soul of Fright |
 | **Fourfold Wings** | Four wings, one of each Soul. Allows flight and slow fall, and hovering with Down while flying. Hold Down without flying to dive: the ground breaks where you land, for 170 melee damage within 11 tiles. Out of flight, they drink your mana for 2 more seconds; every minion slot in use adds flight time, up to 1.25 seconds. +10% ranged critical strike chance while you are in the air | **Meteorfall Wings** + 8 Refined Prototype Core + 10 Luminite Bar + 20 Soul of Flight |
 
 > The Legion Standard and the Herald's Horn can be worn together (two slots); the Warlord's Banner
@@ -194,7 +195,7 @@ Eternal Crown ──────────────────────
 **The staves.** The Wisp and the Spirit Soldier take **half a slot** (two per slot); the others,
 which are your size, **one**. All of them **hit harder the more of them are alive**: **5% per other one**, up to **+30%** (seven creatures). Since 0.12 **each one
 fights in its own way**: the wisps come from every side, the soldiers make a wall, the golem holds,
-the sentinel strings threads. With no foe near they **follow you**, in file, behind you; stand still and **each goes about its own business** around you. Per slot, each staff hits between **0.86x and 0.93x** the vanilla
+the sentinel strings threads. With no foe near they **follow you**, in file, behind you (the ones with legs, on the ground); stand still and **each goes about its own business** around you. Per slot, each staff hits between **0.86x and 0.93x** the vanilla
 summon of its stage (with the synergy maxed). The strong ones **are fused** from the ones you
 already have, which are spent.
 

@@ -360,6 +360,7 @@ namespace Eternia.Content.Systems
             ("BroodmothWings", 4, 8),
             ("SwarmqueenWings", 4, 8),
             ("FourfoldWings", 4, 8),
+            ("WingedTerrasparkBoots", 4, 8),
         };
 
         public override void PostSetupContent()

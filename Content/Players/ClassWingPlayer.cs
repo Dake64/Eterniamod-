@@ -38,6 +38,9 @@ namespace Eternia.Content.Players
 
         public int Slam, Drink, Aim, Flock;
 
+        // The pair on the Winged Terraspark Boots it last wore, on its own client: when it changes, the others are told.
+        public int Joined;
+
         private int rest, drunk;
         private float falling, fell;                      // its fall a tick ago, and two: the last one is cut short by the ground
 

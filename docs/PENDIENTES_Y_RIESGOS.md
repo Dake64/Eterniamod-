@@ -8,6 +8,13 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P1 · Las invocaciones a pie (D-098) y las Winged Terraspark Boots (D-099), sin mirar en el juego (2026-12-27).** Mirar:
+  - con muchos Phantom Lancers: camina en llano (una fila por el suelo), sube una cuesta, salta un hueco, date la vuelta (te dejan pasar),
+    vuela muy alto (te siguen por el aire) y aterriza (vuelven al suelo); parado, pasean a los dos lados;
+  - en un túnel, sobre plataformas, sobre agua y en un puente con vacío debajo: que no se hundan ni tiemblen;
+  - que sigan peleando igual (jinetes, soldados y gólems golpean en el banco);
+  - las Terraspark con alas: hazlas con dos pares distintos (el primero vuelve a la bolsa); míralas puestas, en el hueco de vanidad y teñidas;
+    guarda, sal y vuelve a entrar. En dos jugadores, que el otro vea tus alas al cambiarlas.
 - **P1 · Doce accesorios, nueve alas y armas de Terraria en las recetas (D-094 a D-096), sin mirar en el juego (2026-12-27).** Mirar:
   - las alas puestas, de pie, volando, planeando y mirando a los dos lados, con y sin armadura; la luz de Meteorfall, Starwritten y Windreader;
   - Guerrero: en el aire, Abajo sin Saltar: cae rápido y al aterrizar rompe el suelo. Ranger: Saltar y Abajo a la vez: se queda quieto. Mago:
@@ -116,6 +123,17 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   - **Con tinte** en casco, peto y grebas. **En el inventario:** se reconoce cada casco a tamaño normal.
   - **Cara y pelo:** en los sombreros y diademas se ve el pelo del personaje y no lo tapa el ala.
   - Lo que diga "demasiado grande" o "no se entiende": decir el nombre del set y qué parte.
+- **P1 · El Prototype-02 completo (D-097), sin jugar (2026-12-27).** Un mundo en hardmode con el Awakened Soul Core y equipo de después de los
+  mecánicos:
+  - **La entrada:** cuatro fuegos caen y giran, se enciende el halo y el cuerpo se abre par por par. No hace daño.
+  - **Fase 1:** un Alma a la vez. ¿Se ve cuál ataca por el color y por el fuego de arriba del halo? ¿Los avisos dan tiempo?
+  - **Fase 2 (70 %):** dos a la vez. **Es el riesgo mayor:** pega lo mismo por golpe que antes, pero llegan dos cosas juntas. ¿Difícil o injusto?
+  - **Fase 3 (35 %):** la Concordia, con las cuatro. ¿Se puede salir vivo sin saberla de memoria?
+  - **El descanso:** baja cerca de ti con el halo apagado y sin defensa. ¿Llega una espada al cuerpo? ¿Dura bien?
+  - **Que quepa:** mide unos 600 px de alto; con el zoom y la resolución del dueño, ¿se ven a la vez él y tú?
+  - **La muerte, su cabeza en el mapa, el Códice** (se le ve la cara y la corona) **y el botín** con las cuatro gemas.
+  - **Tirones:** ocho brazos, cuatro telas y el látigo se calculan cada tick.
+  - **Con dos jugadores:** los dos ven el mismo ataque, la misma línea de aviso y el mismo golpe.
 - **P1 · Prototype-01, segunda vuelta (D-079), sin jugar (2026-12-25).** Un mundo con el Corrupted Soul Core; se usa una vez por
   cada Alma (Guerrero, Mago, Tirador, Invocador) y otra sin Alma. Mirar en cada una:
   - **El cuerpo:** se inclina y coge impulso con cada golpe, mira hacia ti al cambiar de lado, y ninguna pieza se separa. Su
@@ -1217,8 +1235,13 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 - ~~¿La corrección de las invocaciones va en la 0.11.2?~~ **NO: todo sale como 0.12 (2026-12-26)**, y la 0.11.2 ya no hace falta. La 0.11.2 preparada solo trae el icono del Eterno, y en la versión
   pública el Beast Tamer, el Advanced Summoner y el Tech Summoner no tienen invocaciones. Son 5 archivos y unas 10 líneas; ya
   probado en una copia. Recomendado: sí, antes de subirla.
-- **¿Le gusta el Prototype-02 completo? (2026-12-27.)** Boceto enviado: ocho brazos, un par por clase. Con su sí se hace en el juego (hojas,
-  aparejo, una partitura con los ataques de las cuatro formas, fase 3).
+- **¿Las criaturas suben de nivel con cualquier Invocador? (2026-12-27.)** Hoy solo ganan experiencia si eres Beast Tamer; el dueño vio que las suyas
+  matan y no suben (su personaje aún no tiene subclase). Propuesto: que ganen con cualquier Invocador. Espera su sí.
+- ~~**¿Le gusta el Prototype-02 completo? (2026-12-27.)**~~ **SÍ ("si hazlo", 2026-12-27):** en el juego, D-097.
+- **¿Se borran los ataques viejos de los Prototipos? (2026-12-27.)** *(Corregido el mismo día: no se puede borrar la lista entera.)* El 02 ya no usa la
+  lista compartida de `PrototypeBoss` (embestida, plasma, lanza, drones, latigazo), pero el **01 todavía dispara** varios (en el banco, el de Mago:
+  `PrototypePlasmaBolt`, `PrototypeClawSlash`, `PrototypeChainLash` y `PrototypeSoulWisp`). Lo que solo era del 02 habría que mirarlo uno a uno.
+  No estorban.
 - **¿Qué pasa con la rareza del arma que se gasta? (2026-12-26.)** Cada arma nueva saca la suya al azar, así que una Legendary gastada
   en la siguiente se pierde. Opciones: dejarlo así; o que la nueva herede la de la vieja con un escalón menos.
 - ~~¿Le entramos al **Energy Gunner** como siguiente subclase?~~ **SÍ (2026-12-05):** D-051.

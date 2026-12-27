@@ -1,3 +1,5 @@
+using System.Linq;
+
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -77,6 +79,12 @@ namespace Eternia.Content.Systems
             // Any class's second wings open the Fourfold ones (D-096).
             Either("EterniaSecondWings", "Meteorfall, Starwritten, Windreader or Swarmqueen Wings", ModContent.ItemType<MeteorfallWings>(),
                 ModContent.ItemType<StarwrittenWings>(), ModContent.ItemType<WindreaderWings>(), ModContent.ItemType<SwarmqueenWings>());
+
+            // Any pair of wings there is, the other mods' too, to join to the Terraspark Boots (D-099). (Not the piece they make: it has
+            // wings as well.)
+            Either(WingedTerrasparkBoots.AnyWings, "Any Wings", ContentSamples.ItemsByType.Values
+                .Where(item => item.wingSlot > 0 && item.accessory && item.type != ModContent.ItemType<WingedTerrasparkBoots>())
+                .Select(item => item.type).OrderBy(type => type).ToArray());
         }
 
         private static void Either(string name, string says, params int[] items) =>

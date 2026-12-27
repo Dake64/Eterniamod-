@@ -17,6 +17,42 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-27 - Los jinetes por el suelo y las Terraspark con alas (D-098 y D-099, después de subir la 0.12)
+
+- **Objetivo:** el dueño, con una captura de diez Phantom Lancers en filas por el aire: "me gustaria que esos se movieran en el piso no uno
+  encima de otro se ve raro"; y "despues de las terraspark las puedas juntar con alas y crear un accesorio junto".
+- **Los de a pie (D-098):** `SummonCampPlayer` tiene dos filas: la de los que flotan, como estaba, y la de los que andan (`Place(..., walks: true)`),
+  con un solo renglón de 620 píxeles que se aprieta. `March` los lleva y `Stand` les pone el suelo del camino que hiciste tú (cuestas y medios
+  bloques), `InStep` los ordena por donde están para que no se atraviesen al darte la vuelta y `Elbow` los separa. `LegionMinion` manda ahí a
+  todo el que tenga `OnFoot`. Medido con diez jinetes en el motor: pies a 6 píxeles del suelo (eran 56), nunca dentro de la tierra; parados,
+  2 parejas montadas (en marcha quedan 5 o 6: diez caballos de 72 píxeles en 620).
+- **Winged Terraspark Boots (D-099):** `Accessories/Wings/WingedTerrasparkBoots`, el grupo de recetas `EterniaAnyWings` (las 67 que hay y las de
+  otros mods) y su icono en `tools/trinkets/wings.js`.
+- **Verificación:** compila y 245/245 pruebas (nueva: `WingedTerrasparkBoots`; `SummonCamp` cambió porque cambió la regla). Banco: modos nuevos
+  `join` y `walkfly`. Con los 67 pares de alas, todos los números y banderas del personaje son iguales con la pieza que con las dos por separado, de
+  pie, corriendo y volando; y el par se conserva al guardar, al enviar por red, al reforjar y al cambiarlo por otro.
+- **Guías:** las tablas de las 24 y las 12 imágenes de accesorios; en el Discord siguen las de la 0.12.
+- **Pendientes:** verlo en el juego y en dos jugadores.
+
+## 2026-12-27 - El Prototype-02 completo: las cuatro Almas en un cuerpo (D-097, después de subir la 0.12)
+
+- **Objetivo:** el dueño: "que el prototipo 2 tenga todas las variantes del prototipo 1 [...] y le metieras mas brazos y se vea prestigioso
+  como un ser completo", y "si hazlo" al boceto.
+- **Archivos nuevos:** `PrototypeWholeForm`, `PrototypeWholeRig`, `PrototypeBody` y `PrototypeRope` (`Content/NPCs/Bosses`); `Prototype02Parts*.png`;
+  `PrototypeCleaveWaveEmber.png`; `tools/gen_prototype02.js` y `tools/prototype/whole.js`; `tests/PrototypeWholeSourceSmokeTest.ps1`.
+- **Cambios:** `Prototype02` pelea con una partitura (como el 01) y muere soltando los cuatro fuegos. `PrototypeForm.Skeleton` es ahora un
+  `PrototypeBody` (el esqueleto del 01 o el del 02). `PrototypeShotColors` lleva los colores de las cuatro Almas y `PrototypeCleaveWave` cambia de
+  dibujo con el del Guerrero (`ProjectileFx.Draw` acepta otra textura del mismo tamaño). Botín, cabeza del mapa, Códice y guías con la cara nueva.
+- **Cuidado:** `gen_bosses.ps1` ya no dibuja el 02 (queda `Draw02` como registro). La lista vieja de ataques de `PrototypeBoss` ya no la usa nadie.
+- **Visto en el banco de jefes** (el código real, dibujado): entrada, las 11 series de las tres fases, cambio de fase, descanso y muerte. Encontró y se
+  corrigió: el látigo en reposo parecía un aro; el arco quedaba detrás de la hombrera; las telas se doblaban como cuerdas (`fold`); la caída no llegaba
+  a su línea; la media luna salía violeta; en la fase 3 se veía demasiado oscuro; descansaba lejos de quien pelea cuerpo a cuerpo.
+- **En el motor real** (`tools/engine-bench.ps1`, modo nuevo `boss`): la entrada, las tres fases, los descansos sin defensa y la muerte van sin errores, a
+  0,5 ms por tick sin dibujar. Ahí salió un fallo que el banco no veía: sin jugador al que mirar (traído por un mod de trucos, no por su objeto) se
+  iba antes de llegar. Buscar a quien lo despierta pasa a `PrototypeBoss.FindSummoner`, para los dos Prototipos, y dos pruebas del 01 lo
+  buscan ahí. El Awakened Soul Core ya no se ve doble en la mano ni ruge encima del ritual, como el del 01.
+- **Verificación:** compila, 244/244 pruebas; la nueva caza los seis errores puestos a propósito. **Sin probar en el juego ni en multijugador.**
+
 ## 2026-12-27 - Doce accesorios de clase, nueve alas y armas de Terraria en las recetas (D-094, D-095, D-096, después de subir la 0.12)
 
 - **Objetivo:** el dueño: "si puedes meta mas accesorios y mete tambien alas de accesorios y tambien de las armas vanilla que sean receta para
