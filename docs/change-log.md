@@ -17,6 +17,17 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-28 - El medidor de daño del jefe, rehecho (D-102, después de subir la 0.12)
+
+- **Objetivo:** el dueño, con una captura del medidor: "me gustaria que mejoraras esto visualmente".
+- **Archivos principales:** `Content/UI/BossDamageMeterUI.cs` (el panel) y `Content/UI/DamagePulse.cs` (nuevo: la gráfica).
+- **Cambios:** cabecera con la cara del jefe, el nombre y el título en dos líneas y el color de su rareza; filas con la cabeza de cada jugador; la gráfica
+  del daño por segundo (los últimos segundos mientras peleas, la pelea entera al final, con tu media en puntos dorados); YOUR FIGHT en casillas; entra y
+  sale por el lado. Ancho de 262 a 300. Con cinco jugadores o más las filas se acortan. Un ordenador en español escribía "2,45k": ahora "2.45k".
+- **Verificación:** compila, 246/246 pruebas (la del medidor cambió dos comprobaciones de sitio y ganó siete) y visto pintado fuera del juego con el
+  código real y la letra del juego: solo, en grupo de cuatro y de ocho, y al terminar. Sin mirar dentro del juego; las cabezas de los jugadores son
+  lo único que ahí no se puede ver de verdad.
+
 ## 2026-12-27 - El comando de prueba del dueño: /eternia kit (D-101)
 
 - **Objetivo:** probar en minutos cualquier subclase contra cualquier jefe. El dueño: "si hazlo".

@@ -10,6 +10,9 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 **El atajo:** `/eternia kit <subclase> <jefe>` en un personaje y un mundo llamados "Kit" (`comando-de-prueba.md`, con una vuelta que cubre casi todo).
 
+- **P1 · El medidor de daño nuevo (D-102), sin mirar en el juego (2026-12-28).** Mirar: que salga la cara del jefe y la cabeza de tu personaje, que la
+  gráfica suba y baje con tus golpes, que entre y salga por el lado, y que no tape nada abajo a la derecha con tu escala de interfaz. En dos jugadores:
+  la corona, las barras y que las filas cambien de sitio al adelantarse.
 - **P2 · El comando de prueba (D-101), sin escribirlo en el juego (2026-12-27).** Mirar: que salga en el chat con un personaje "Kit", que con otro
   nombre solo avise, y que `/eternia jefe` traiga a Skeletron, la Queen Slime, Plantera y el Cultist. La copia del Workshop no debe tenerlo.
 

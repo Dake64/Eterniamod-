@@ -74,7 +74,7 @@ if ($ui -notmatch '"Eternia: Boss Damage Meter"') {
 if ($ui -notmatch 'rows\.Sort\(\(a, b\) => b\.damage\.CompareTo\(a\.damage\)\);') {
     throw "Rows must be ranked by damage, highest first."
 }
-if ($ui -notmatch '\(damage / top\)') {
+if ([regex]::Matches($ui, 'Bar\(spriteBatch, .+, damage / top, color\);').Count -ne 2) {
     throw "Each bar is scaled against the top damage dealer (the leader's bar is full)."
 }
 if ($ui -notmatch 'damage / total \* 100f:0\}%' -or $ui -notmatch 'Compact\(damage / seconds\)\}/s') {
@@ -83,7 +83,7 @@ if ($ui -notmatch 'damage / total \* 100f:0\}%' -or $ui -notmatch 'Compact\(dama
 if ($ui -notmatch 'private const int LingerTicks = 600;') {
     throw "The final tally should linger ten seconds so it can be read."
 }
-if ($ui -notmatch 'if \(player == local\.whoAmI\)') {
+if ($ui -notmatch 'DrawRow\(.+, player == local\.whoAmI\);' -or $ui -notmatch 'if \(you\)\s*\{\s*EterniaUI\.DrawChamferedBorder\(spriteBatch, row,') {
     throw "The local player's own row should be highlighted."
 }
 
@@ -151,6 +151,36 @@ if ($ui -notmatch 'fight\.GatesOpened > 0 \|\| local\.GetModPlayer<FighterPlayer
 }
 if ($ui -notmatch 'int height = HeaderHeight \+ 8 \+ rows\.Count \* RowHeight \+ 8 \+ reportHeight;') {
     throw "The panel grows by the card's height so the card stays inside it."
+}
+
+# --- 6. The look (D-102, 2026-12-28; owner: "me gustaria que mejoraras esto visualmente") ----------
+# The boss's face and the players', a bar only when there is someone to compare with, the damage per
+# second as it goes, and numbers written the game's way whatever the computer's language ("2,45k").
+
+$pulse = Read-File (Join-Path $repoRoot "Content\UI\DamagePulse.cs")
+
+$compact = [regex]::Match($ui, "public static string Compact\(float value\)(.*?)\n        \}", 'Singleline').Groups[1].Value
+if ([regex]::Matches($compact, 'CultureInfo\.InvariantCulture').Count -ne 3) {
+    throw "Compact writes its decimals with the invariant culture: a Spanish computer showed 2,45k among English text."
+}
+if ($ui -notmatch 'npc\.GetBossHeadTextureIndex\(\)' -or $ui -notmatch 'TextureAssets\.NpcHeadBoss\[bossHead\]') {
+    throw "The head shows the boss's own map face (a Prototype's is its form's)."
+}
+if ($ui -notmatch 'DrawPlayerHead\(Main\.Camera, who, .+Main\.GetPlayerHeadBordersColor\(who\)\);') {
+    throw "Each row shows its player's face, with vanilla's own border colour: the map shares that picture."
+}
+if ($ui -notmatch 'private static bool Alone => rows\.Count == 1;') {
+    throw "Alone there is nobody to compare with: no share and no bar that is always full."
+}
+$update = [regex]::Match($ui, "public override void UpdateUI\(GameTime gameTime\)(.*?)\n        \}", 'Singleline').Groups[1].Value
+if ($update -notmatch 'pulse\.Read\(Main\.myPlayer\)') {
+    throw "The pulse is read in UpdateUI, not while drawing: nothing is drawn while you are dead and those seconds would be lost."
+}
+if ($pulse -notmatch 'if \(BossDamageMeter\.SnapshotReceivedAt == lastReading\)\s*\{\s*return false;') {
+    throw "The pulse reads each snapshot once."
+}
+if ($pulse -notmatch 'bool fresh = elapsed < ticks\[Window\] \|\| total < totals\[Window\];' -or $pulse -notmatch 'if \(fresh\)\s*\{\s*Clear\(\);') {
+    throw "A new fight starts a new pulse."
 }
 
 Write-Host "Boss damage meter source smoke test passed."

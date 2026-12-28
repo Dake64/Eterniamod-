@@ -1,12 +1,20 @@
 # Estado actual
 
-Última actualización: **2026-12-27**. Se reescribe al final de cada sesión.
+Última actualización: **2026-12-28**. Se reescribe al final de cada sesión.
 
-## Lo último: un comando para probar cualquier subclase contra cualquier jefe (D-101) (2026-12-27)
+## Lo último: el medidor de daño del jefe, rehecho (D-102) (2026-12-28)
+
+La cara del jefe, tu cabeza, el color de su rareza y una gráfica viva de tu daño por segundo. Compila, 246/246 pruebas y visto pintado fuera del juego;
+guardado y subido a GitHub, **sin ver en el juego**. Hay que darle a "Compilar y recargar". Qué mirar, en `PENDIENTES_Y_RIESGOS.md`.
+
+**Siguiente:** que el dueño lo mire y siga con la vuelta de `comando-de-prueba.md`. La **0.12.1 está en pausa** hasta que él diga (2026-12-28: "todavia no
+prepares nada que todavia hay q checar cosas del mod").
+
+## Antes: un comando para probar cualquier subclase contra cualquier jefe (D-101) (2026-12-27)
 
 `/eternia kit swordsman plantera` te deja listo para ese jefe. Solo en este PC y solo con un personaje y un mundo llamados "Kit...". Cómo se usa y
 una vuelta para verlo todo: `comando-de-prueba.md`. Compila, 246/246 pruebas y los 228 kits medidos en el motor real; **sin escribirlo en el juego**.
-La rama está subida a GitHub hasta `9c67f65` (el repositorio es público).
+La rama está subida a GitHub, con el medidor de D-102 incluido (el repositorio es público).
 
 **Siguiente:** que el dueño dé la vuelta de `comando-de-prueba.md`; con lo que diga, la **0.12.1**.
 

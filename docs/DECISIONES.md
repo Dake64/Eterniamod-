@@ -749,6 +749,11 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   dicen las rutas de las guías. Dos seguros: solo se carga si existe `tools/kits.txt`, que nunca entra en el `.tmod` (ningún jugador lo tiene), y solo
   actúa en un jugador con un personaje Y un mundo cuyos nombres empiecen por "Kit". Lo vigila `TestKitSourceSmokeTest`; uso en `comando-de-prueba.md`.
   *Por qué:* hay unas 40 cosas sin jugar y llegar a cada una costaba horas; el dueño: "si hazlo".
+- **D-102** · 2026-12-28 · **El medidor de daño del jefe, rehecho:** la cara del jefe en un hueco de oro, su nombre y su título, el reloj, y todo del color de su
+  rareza; una fila por jugador con su cabeza, el total y el daño por segundo (el porcentaje, la barra y la corona solo si hay con quién comparar); una
+  gráfica de TU daño por segundo; y al terminar, tus datos en casillas con icono. Los números van siempre con punto ("2.45k"). Los datos son los de antes.
+  Lo vigila `BossDamageMeterSourceSmokeTest`. *Por qué:* el dueño: "me gustaria que mejoraras esto visualmente"; jugando solo, la barra siempre
+  estaba llena y no decía nada.
 - **D-099** · 2026-12-27 · **Las Terraspark Boots y cualquier par de alas, en un solo accesorio: las Winged Terraspark Boots.** Una sola pieza
   para todas las alas (de Terraria, de Eternia o de otro mod): guarda dentro el par con que se hizo y es el propio juego quien se pone las
   dos cosas desde ella, así que da lo mismo que por separado, ni más ni menos, y se ven tus alas (D-032). No se lleva junto a las Terraspark
