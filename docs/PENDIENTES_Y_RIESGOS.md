@@ -8,6 +8,11 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+**El atajo:** `/eternia kit <subclase> <jefe>` en un personaje y un mundo llamados "Kit" (`comando-de-prueba.md`, con una vuelta que cubre casi todo).
+
+- **P2 · El comando de prueba (D-101), sin escribirlo en el juego (2026-12-27).** Mirar: que salga en el chat con un personaje "Kit", que con otro
+  nombre solo avise, y que `/eternia jefe` traiga a Skeletron, la Queen Slime, Plantera y el Cultist. La copia del Workshop no debe tenerlo.
+
 - **P1 · Las criaturas suben de nivel con cualquier Invocador (D-100), sin mirar en el juego (2026-12-27).** Mirar: con un Invocador sin subclase,
   la barra del Establo sube al pelear y sale "Slime: level 2!"; con otra Alma no sube. Medido en el banco: tras 15 s contra un enemigo, las tres del nivel 1 al 2.
 - **P1 · Las invocaciones a pie (D-098) y las Winged Terraspark Boots (D-099), sin mirar en el juego (2026-12-27).** Mirar:

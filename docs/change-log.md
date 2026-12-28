@@ -17,6 +17,17 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-27 - El comando de prueba del dueño: /eternia kit (D-101)
+
+- **Objetivo:** probar en minutos cualquier subclase contra cualquier jefe. El dueño: "si hazlo".
+- **Archivos principales:** `Content/Testing/KitCommand.cs` (el comando y sus seguros), `Content/Testing/Kit.cs` (lo que da), `tools/gen_kits.js` y
+  `tools/kits.txt` (12 subclases por 19 jefes, desde las rutas de las guías), `docs/comando-de-prueba.md`.
+- **Cambios:** los jefes anteriores marcados como vencidos, el nivel que permite ese mundo, los puntos repartidos y las pasivas de la rama con las
+  reglas del propio mod (`ProgressionService`), el equipo, la vida, y el Establo del Beast Tamer. `BeastTamingPlayer.Enrol` sale de `ReceiveTame`
+  (mismo comportamiento) para meter criaturas sin llenar el chat. No cambia nada para los jugadores: no va en sus CHANGELOG.
+- **Verificación:** compila, 246/246 pruebas; en el motor real, los 228 kits dejan la subclase correcta, el nivel del mundo y todas las armas
+  funcionando, y con `prueba mele`, `invocador` u otro mundo no toca nada. Sin probar escrito en el chat del juego.
+
 ## 2026-12-27 - Las criaturas suben de nivel con cualquier Invocador (D-100, después de subir la 0.12)
 
 - **Objetivo:** el dueño: "veo que matan pero no veo que suban de nivel ni ganen experiencia"; dijo que sí a que valga para cualquier Invocador.

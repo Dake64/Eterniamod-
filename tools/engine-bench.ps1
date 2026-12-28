@@ -36,6 +36,8 @@ robocopy $repo $copy /MIR /COPY:D /DCOPY:D /XD .git .claude bin obj docs tools t
 if ($LASTEXITCODE -ge 8) { throw "The mod could not be copied to $copy." }
 Copy-Item (Join-Path $repo "..\tModLoader.targets") (Join-Path $work "ModSources") -Force
 Copy-Item (Join-Path $PSScriptRoot "engine-bench\*.cs") $copy -Force
+New-Item -ItemType Directory -Force "$copy\tools" | Out-Null
+Copy-Item (Join-Path $PSScriptRoot "kits.txt") "$copy\tools" -Force
 
 Push-Location $copy
 $built = & dotnet build ETERNIA.csproj -nologo -v:q "-p:ExtraBuildModFlags=-tmlsavedirectory $work"

@@ -745,6 +745,10 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   techo por especie. Lo del Beast Tamer sigue siendo suyo: domar las de hardmode, la Ferocidad, PRIMAL FORM, los látigos que curan y el nodo
   Seasoned Pack (+50 % de experiencia). Cambia la regla 4 de D-053. Lo vigila `BeastTamingSourceSmokeTest`. *Por qué:* el dueño, con el Establo
   delante y sin subclase aún: "veo que matan pero no veo que suban de nivel ni ganen experiencia"; y "haz todo" a la propuesta.
+- **D-101** · 2026-12-27 · **Un comando de prueba solo para el dueño:** `/eternia kit <subclase> <jefe>` deja el personaje listo para ese jefe con lo que
+  dicen las rutas de las guías. Dos seguros: solo se carga si existe `tools/kits.txt`, que nunca entra en el `.tmod` (ningún jugador lo tiene), y solo
+  actúa en un jugador con un personaje Y un mundo cuyos nombres empiecen por "Kit". Lo vigila `TestKitSourceSmokeTest`; uso en `comando-de-prueba.md`.
+  *Por qué:* hay unas 40 cosas sin jugar y llegar a cada una costaba horas; el dueño: "si hazlo".
 - **D-099** · 2026-12-27 · **Las Terraspark Boots y cualquier par de alas, en un solo accesorio: las Winged Terraspark Boots.** Una sola pieza
   para todas las alas (de Terraria, de Eternia o de otro mod): guarda dentro el par con que se hizo y es el propio juego quien se pone las
   dos cosas desde ella, así que da lo mismo que por separado, ni más ni menos, y se ven tus alas (D-032). No se lleva junto a las Terraspark

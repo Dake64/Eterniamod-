@@ -622,19 +622,10 @@ namespace Eternia.Content.Players
 
         // The server (or singleplayer) says the bar filled. Only the tamer's own client keeps a
         // Stable, so only it adds the creature.
-        public void ReceiveTame(int speciesIndex, int look, int quality, Vector2 where)
+        // Into the Stable, if it has room, without a word: ReceiveTame says it.
+        public TamedCreature Enrol(int speciesIndex, int look, int quality)
         {
             TameSpecies species = TameSpeciesRegistry.Get(speciesIndex);
-
-            if (Player.whoAmI != Main.myPlayer || species == null)
-            {
-                return;
-            }
-
-            if (!ContentSamples.NpcsByNetId.ContainsKey(look))
-            {
-                look = species.DefaultLook;
-            }
 
             var creature = new TamedCreature
             {
@@ -658,6 +649,25 @@ namespace Eternia.Content.Players
                     SetLeader(creature);
                 }
             }
+
+            return creature;
+        }
+
+        public void ReceiveTame(int speciesIndex, int look, int quality, Vector2 where)
+        {
+            TameSpecies species = TameSpeciesRegistry.Get(speciesIndex);
+
+            if (Player.whoAmI != Main.myPlayer || species == null)
+            {
+                return;
+            }
+
+            if (!ContentSamples.NpcsByNetId.ContainsKey(look))
+            {
+                look = species.DefaultLook;
+            }
+
+            TamedCreature creature = Enrol(speciesIndex, look, quality);
 
             // The whistle that calls them, once.
             int whistle = ModContent.ItemType<TamerWhistle>();

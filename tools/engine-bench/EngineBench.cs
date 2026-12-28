@@ -23,6 +23,8 @@
 //         how much of the time it does not move at all, how far from side to side and up and down it has been, for how long it lies
 //         over you, how many lie over each other. Every place it was in goes to %TEMP%\eternia_bench\track-<case>.txt
 //         (idlecave: the same in a tunnel six blocks high; put it last: the roof stays)
+//   kit   the owner's test command (D-101), as it is typed, for a subclass (or All) against every boss: is it that subclass, with
+//         the world's level, dressed and alive, and do its weapons work for so many ticks (WoodenSword|All|0|40|kit)
 //   tame  a whip at every creature that can be tamed, in the air and weak (tiles: how far, near the ground; 0, eleven, in the air): does it fall, does it lie still, does the whip then
 //         kill it (it must without its food in the bag: tame; it must not with it: tamefed)
 //   tamepack  your summons at every creature that can be tamed, no whip in your hand (HornetStaff|Beast Tamer|0|0|tamepack, or
@@ -536,6 +538,130 @@ namespace Eternia.Bench
         }
 
         // Every creature that can be tamed, eight tiles up and at 15% of its life, under the whip (D-089).
+        private class Caller : CommandCaller
+        {
+            public List<string> Said = new List<string>();
+            public CommandType CommandType => CommandType.Chat;
+            public Player Player => player;
+            public void Reply(string text, Color color = default) => Said.Add(text);
+        }
+
+        private static void Kits(string only, int ticks)
+        {
+            var command = new Content.Testing.KitCommand();
+            string world = Main.worldName;
+            int mode = Main.netMode, good = 0, bad = 0;
+            Main.netMode = NetmodeID.SinglePlayer;
+
+            List<string> Type(params string[] words)
+            {
+                var caller = new Caller();
+                command.Action(caller, "/eternia " + string.Join(" ", words), words);
+                return caller.Said;
+            }
+
+            // it must not touch any other character or world
+            foreach ((string who, string where) in new[] { ("prueba mele", "Kit"), ("Kit", "escudero"), ("invocador", "shibuya") })
+            {
+                Set("WoodenSword", "Warrior", 12f);
+                player.name = who;
+                Main.worldName = where;
+                bool hard = Main.hardMode;
+                string said = string.Join(" / ", Type("kit", "swordsman", "plantera"));
+                Say($"   {who} in {where}: {(player.HeldItem.type == ItemID.WoodenSword && Main.hardMode == hard && player.GetModPlayer<EterniaLevelPlayer>().level == 1 ? "left alone" : "TOUCHED")}; {said}");
+            }
+
+            foreach (Content.Testing.Kit.Path path in Content.Testing.Kit.Subclasses.Where(p => only == "All" || p.Name == only))
+            {
+                Set("WoodenSword", "Warrior", 12f);
+                player.name = "Kit";
+                Main.worldName = "Kit";
+
+                for (int stop = 0; stop < Content.Testing.Kit.Stops.Length; stop++)
+                {
+                    errors.Clear();
+                    died = false;
+                    var wrong = new List<string>();
+                    List<string> said = stop == 0 ? Type("kit", path.Alias[^1], Content.Testing.Kit.Stops[stop].Alias[^1]) : Type("siguiente");
+
+                    if (said.Count != 1 || !said[0].StartsWith(path.Name + ", contra "))
+                    {
+                        wrong.Add(string.Join(" / ", said));
+                    }
+
+                    foe.life = foe.lifeMax;
+                    foe.active = true;
+                    foe.Bottom = floor + new Vector2(12f * 16f, 0f);
+                    player.Bottom = floor;
+                    mouse = foe.Center;
+
+                    for (int t = 0; t < 12; t++)
+                    {
+                        Tick();
+                    }
+
+                    var level = player.GetModPlayer<EterniaLevelPlayer>();
+                    var stats = player.GetModPlayer<EterniaStatsPlayer>();
+                    var sub = player.GetModPlayer<SubclassPlayer>();
+                    string now = Main.hardMode ? sub.CurrentSubclass : sub.PredictedSubclass();
+                    if (now != path.Name) wrong.Add("it is a " + now);
+                    if (level.level != Content.Progression.LevelCaps.Current()) wrong.Add($"level {level.level} of {Content.Progression.LevelCaps.Current()}");
+                    if (stats.StatPoints != 0) wrong.Add(stats.StatPoints + " stat points left");
+                    if (Enumerable.Range(0, 8).Any(i => player.armor[i].IsAir)) wrong.Add("a slot is empty");
+                    if (player.miscEquips[4].IsAir) wrong.Add("no hook");
+
+                    int pets = 0;
+                    var did = new List<string>();
+
+                    for (int w = 0; w < 3 && player.inventory[w].damage + player.inventory[w].useAnimation > 0 && ticks > 0; w++)
+                    {
+                        // (the two or three weapons, and the whistle)
+                        if (player.inventory[w].wingSlot > 0 || player.inventory[w].accessory || player.inventory[w].pick > 0) break;
+
+                        // (the last swing over and an energy weapon cold: a change of weapon in the middle of one does nothing)
+                        for (int t = 0; t < 600 && (player.itemAnimation > 0 || player.GetModPlayer<EnergyShooterPlayer>().Overheated); t++)
+                        {
+                            Tick();
+                        }
+
+                        player.selectedItem = w;
+                        BenchHits.Spawned.Clear();
+                        int life = foe.life;
+
+                        for (int t = 0; t < ticks; t++)
+                        {
+                            mouse = foe.Center;
+                            BenchPlayer.Left = t > 2 && t % (ticks > 60 ? 80 : 20) < (ticks > 60 ? 72 : 17);
+                            Tick();
+                        }
+
+                        BenchPlayer.Left = false;
+                        if (BenchHits.Spawned.Count == 0 && foe.life == life) wrong.Add(player.inventory[w].Name + " did nothing");
+                        did.Add(player.inventory[w].Name + " " + (life - foe.life));
+                    }
+
+                    pets = Main.projectile.Count(p => p.active && p.minion);
+
+                    // the four it brings itself
+                    if (Content.Testing.Kit.Stops[stop].Id is "SKEL" or "QS" or "PLANT" or "CULT")
+                    {
+                        Type("jefe");
+                        NPC boss = Main.npc.FirstOrDefault(n => n.active && n.boss);
+                        if (boss == null) wrong.Add("no boss came"); else { did.Add(boss.TypeName + " comes"); boss.active = false; }
+                        foreach (NPC part in Main.npc.Where(n => n.active && n != foe)) part.active = false;
+                    }
+                    if (died || player.dead) wrong.Add("IT DIED");
+                    wrong.AddRange(errors);
+                    if (wrong.Count == 0) good++; else bad++;
+                    Say($"{(wrong.Count == 0 ? "ok " : "!! ")}{path.Name} {Content.Testing.Kit.Stops[stop].Id}: level {level.level}, {stats.UnlockedPassives.Count} passives, {level.passivePoints} points left, life {player.statLifeMax2}, mana {player.statManaMax2}, defence {player.statDefense}, slots {player.maxMinions}, out {pets} | {string.Join(", ", did)}{(wrong.Count > 0 ? " | " + string.Join("; ", wrong) : "")}");
+                }
+            }
+
+            Say($"KITS: {good} right, {bad} wrong");
+            Main.worldName = world;
+            Main.netMode = mode;
+        }
+
         private static void Tame(string item, bool fed, string subclass, float tiles)
         {
             foreach (Content.Taming.TameSpecies species in Content.Taming.TameSpeciesRegistry.All)
@@ -1055,6 +1181,12 @@ namespace Eternia.Bench
             if (mode == "join")
             {
                 Join(a.Length > 5 ? a[5].Split(',').Select(Id).ToArray() : null);
+                return;
+            }
+
+            if (mode == "kit")
+            {
+                Kits(a[1], int.Parse(a[3]));
                 return;
             }
 

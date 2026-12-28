@@ -2,7 +2,15 @@
 
 Última actualización: **2026-12-27**. Se reescribe al final de cada sesión.
 
-## Lo último: las criaturas suben de nivel con cualquier Invocador (D-100) (2026-12-27)
+## Lo último: un comando para probar cualquier subclase contra cualquier jefe (D-101) (2026-12-27)
+
+`/eternia kit swordsman plantera` te deja listo para ese jefe. Solo en este PC y solo con un personaje y un mundo llamados "Kit...". Cómo se usa y
+una vuelta para verlo todo: `comando-de-prueba.md`. Compila, 246/246 pruebas y los 228 kits medidos en el motor real; **sin escribirlo en el juego**.
+La rama está subida a GitHub hasta `9c67f65` (el repositorio es público).
+
+**Siguiente:** que el dueño dé la vuelta de `comando-de-prueba.md`; con lo que diga, la **0.12.1**.
+
+## Antes: las criaturas suben de nivel con cualquier Invocador (D-100) (2026-12-27)
 
 Antes solo con un Beast Tamer. Compila, 245/245 pruebas y medido en el motor; guardado, **sin ver en el juego**.
 
