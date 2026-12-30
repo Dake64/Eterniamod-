@@ -3903,6 +3903,34 @@ Mods: {
 			Hydra.DisplayName: Hydra
 			StarDragon.DisplayName: Star Dragon
 
+			BeastkeeperNPC: {
+				DisplayName: Beastkeeper
+				Census.SpawnCondition: Somebody in the world carries a Summoner Soul
+
+				Chat: {
+					NoSoul: A beast only follows a Summoner's Soul. The book is open to anyone, though: have a look.
+					Craving: The {0} would come running for the {1} in your bag. Open the guide and I'll show you where it lives.
+					First: Your first beast? Wear it down, lash it with a whip, and feed it while it lies there. The guide says who eats what.
+					Tip1: Never hit a beast while it eats. It loses its appetite, and it remembers.
+					Tip2: A golden critter is a feast: one bite fills any beast that eats its kind, and it grows up better for it.
+					Tip3: Knock on a tree with your axe before you buy fruit from me. It rains apples, and worse.
+					Tip4: Anything that eats meat will take a fish. Cheaper than a rabbit, and it doesn't look at you.
+					Tip5: Your summons know better than to kill what you could tame. Let them do the wearing down.
+					Tip6: Carry its food before you go looking for it. A beast that wakes up hungry gives nobody a second chance.
+				}
+
+				TownNPCMood: {
+					Content: The pot is warm and nobody has bitten me today.
+					NoHome: I can cook anywhere, but I'd rather not do it in the rain.
+					FarFromHome: I left something on the fire, a long way from here.
+					LoveSpace: Room for the pot, room for the beasts. This is how it should be.
+					DislikeCrowded: Too many people. The shy ones won't come near.
+					HateCrowded: No beast would set a paw in a crowd like this.
+					LikeNPC_Princess: "{NPCName} asked to stir the pot. I let her."
+					Princess_LovesNPC: "{NPCName} always saves me the first spoonful!"
+				}
+			}
+
 			EternalNPC: {
 				DisplayName: Eternal
 				Census.SpawnCondition: Always -- and arrives beside anyone who has no Soul yet
@@ -4086,6 +4114,79 @@ Mods: {
 		DropConditions.PrototypeSummonerForm: Summoned by a Summoner (its Summoner form)
 
 		BossRarity.Fact: Level {0}  -  1 boss in {1}
+
+		BeastGuide: {
+			Title: Field Guide
+			Subtitle: Every beast that can be tamed: where it lives, and what it will follow you for.
+			MetCount: MET {0}/{1}
+			TamedCount: TAMED {0}/{1}
+			GroupEarly: BEFORE THE WALL  -  any Summoner
+			GroupHardmode: HARDMODE  -  only the Beast Tamer
+			GroupLocked: HARDMODE  -  once the Wall of Flesh falls
+			KeyCarry: You carry its food
+			KeyTamed: You have tamed it
+			LockedTitle: A page still blank
+			LockedLine: The Wall of Flesh keeps this one from the world.
+			LivesIn: LIVES IN
+			Eats: Eats {0}
+			MealsNeeded: "{0} MEALS TO TAME"
+			Perfect: A PERFECT MEAL: one is enough
+			PerfectLine: "A perfect meal: it fills the bar alone, and makes a better beast."
+			SoldLine: The Beastkeeper sells it.
+			InBag: "In your bag: {0}"
+			NotInBag: None in your bag.
+			CookedFrom: Cooked in a pot from
+			CarryLine: You carry something it eats.
+			NoCarryLine: You carry nothing it eats.
+			StateTamed: IN YOUR STABLE
+			StateMet: MET
+			StateUnmet: NOT MET YET
+			StateTamedLine: One of them is in your Stable.
+			StateMetLine: You have met it.
+			StateUnmetLine: You have not met it yet.
+			SlotHalf: Takes half a minion slot
+			SlotOne: Takes 1 minion slot
+			Slots: Takes {0} minion slots
+			WhoSummoner: Follows any Summoner
+			WhoTamer: Follows only a Beast Tamer
+			Step1: Bring it under {0}% of its life. Your summons will not kill it.
+			Step2: Lash it with a whip: it falls and lies still.
+			Step3: With the food in your hand, click it until the bar fills.
+
+			Find: {
+				Meat: Catch small animals with a bug net, or bring any fish: it eats both.
+				Plants: Fruit falls when you hit a tree with an axe. Mushrooms grow on the grass, the glowing ones deep down.
+				Insects: Catch them with a bug net. Worms come out when it rains, fireflies at night.
+				Fish: Fish for it. Every water has its own, and all of them will do.
+				Delicacy: It eats nothing else. Stand by a cooking pot with these and cook it.
+			}
+
+			Habitat: {
+				Slime: The surface, by day. Slimes of any colour will do.
+				DemonEye: The surface, at night.
+				CaveBat: The caves, deep underground.
+				WallCreeper: Spider nests, down in the caves: the ones full of webs.
+				AntlionCharger: The underground desert.
+				Vulture: The desert, on the surface.
+				SnowFlinx: The ice caves, under the snow.
+				IceBat: The ice caves, under the snow.
+				Hornet: The underground jungle.
+				JungleBat: The jungle.
+				Shark: The ocean, in the deep water.
+				Crab: The ocean, on the beach and the sea floor.
+				EaterOfSouls: The Corruption.
+				Crimera: The Crimson.
+				Hellbat: The Underworld.
+				Unicorn: The Hallow, on the surface.
+				Pigron: Ice caves that the Corruption, the Crimson or the Hallow has reached. Not the plain ones.
+				Basilisk: The underground desert.
+				Griffin: The sky over the Hallow. Now and then it lands.
+				Manticore: The desert, above and below, once a mechanical boss has fallen.
+				Phoenix: The Underworld, once a mechanical boss has fallen.
+				Hydra: The jungle, once Plantera has fallen. Mostly below the ground.
+				StarDragon: Space, at the very top of the sky, once the Moon Lord has fallen.
+			}
+		}
 
 		BossChecklist: {
 			Prototype01.SpawnInfo: Use a [i:ETERNIA/CorruptedSoulCore] Corrupted Soul Core anywhere, day or night (one at a time). Built at an anvil from salvaged tech, or sold by the Eternal once you carry a class Soul. Fought between Skeletron and the Wall of Flesh.

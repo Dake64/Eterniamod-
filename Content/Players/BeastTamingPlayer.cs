@@ -75,6 +75,43 @@ namespace Eternia.Content.Players
             return false;
         }
 
+        // --- The Field Guide (D-103) -------------------------------------------------------------
+
+        // The tameable creatures this player has laid eyes on, by species id: the Beastkeeper's guide draws those, and only
+        // the shadow of the rest.
+        private readonly HashSet<string> met = new HashSet<string>();
+        private int lookAround;
+
+        public bool HasMet(TameSpecies species) => met.Contains(species.Id) || Has(species);
+
+        // Twice a second, what is on the screen and not behind a wall. The player's own client only.
+        private void LookAround()
+        {
+            if (Player.whoAmI != Main.myPlayer || ++lookAround < 30)
+            {
+                return;
+            }
+
+            lookAround = 0;
+            var screen = new Rectangle((int)Main.screenPosition.X, (int)Main.screenPosition.Y, Main.screenWidth, Main.screenHeight);
+
+            for (int i = 0; i < Main.maxNPCs; i++)
+            {
+                NPC npc = Main.npc[i];
+
+                if (npc.active && screen.Contains(npc.Center.ToPoint()))
+                {
+                    TameSpecies species = TameSpeciesRegistry.ByType(npc.type);
+
+                    if (species != null && !met.Contains(species.Id) &&
+                        Collision.CanHitLine(Player.Center, 1, 1, npc.Center, 1, 1))
+                    {
+                        met.Add(species.Id);
+                    }
+                }
+            }
+        }
+
         public TamedCreature FindCreature(int id)
         {
             foreach (TamedCreature creature in Stable)
@@ -383,6 +420,7 @@ namespace Eternia.Content.Players
             tag["Stable"] = list;
             tag["StableNextId"] = nextId;
             tag["StableLeader"] = LeaderId;
+            tag["MetBeasts"] = new List<string>(met);
         }
 
         public override void LoadData(TagCompound tag)
@@ -406,6 +444,15 @@ namespace Eternia.Content.Players
             if (tag.ContainsKey("StableNextId"))
             {
                 nextId = System.Math.Max(nextId, tag.GetInt("StableNextId"));
+            }
+
+            met.Clear();
+            met.UnionWith(tag.GetList<string>("MetBeasts"));
+
+            // Who it tamed before the guide existed (2026-12-30), it has met, even if it lets it go.
+            foreach (TamedCreature creature in Stable)
+            {
+                met.Add(creature.Entry.Id);
             }
 
             // A leader released or lost with its species is no leader.
@@ -438,6 +485,8 @@ namespace Eternia.Content.Players
             {
                 hintCooldown--;
             }
+
+            LookAround();
         }
 
         // A floating word over a creature, for the local player only, at most every 2 seconds.

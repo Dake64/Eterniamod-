@@ -1,8 +1,16 @@
 # Estado actual
 
-Última actualización: **2026-12-28**. Se reescribe al final de cada sesión.
+Última actualización: **2026-12-30**. Se reescribe al final de cada sesión.
 
-## Lo último: el medidor de daño del jefe, rehecho (D-102) (2026-12-28)
+## Lo último: el Beastkeeper, el cocinero de bestias, y su guía (D-103) (2026-12-30)
+
+Un NPC del pueblo que llega cuando alguien es Invocador, vende una red y cuatro comidas sencillas y te presta el Field Guide: las 23 criaturas, dónde viven
+y qué comen, con su dibujo en sombra hasta que las ves. Compila, 247/247 pruebas, medido en el motor real y visto pintado fuera del juego; **sin ver en el
+juego**. Hay que darle a "Compilar y recargar"; con el personaje Kit, `/eternia cocinero` lo trae. Qué mirar, en `PENDIENTES_Y_RIESGOS.md`.
+
+**Siguiente:** que el dueño lo mire, junto con el medidor (D-102) y la vuelta de `comando-de-prueba.md`. La **0.12.1 sigue en pausa** hasta que él diga.
+
+## Antes: el medidor de daño del jefe, rehecho (D-102) (2026-12-28)
 
 La cara del jefe, tu cabeza, el color de su rareza y una gráfica viva de tu daño por segundo. Compila, 246/246 pruebas y visto pintado fuera del juego;
 guardado y subido a GitHub, **sin ver en el juego**. Hay que darle a "Compilar y recargar". Qué mirar, en `PENDIENTES_Y_RIESGOS.md`.

@@ -63,6 +63,78 @@ namespace Eternia.Content.Taming
 
         private static HashSet<int> anyFood;
 
+        // What the BEASTKEEPER sells (D-103): one simple food of each kind, never a golden one.
+        public static readonly int[] Sold = { ItemID.Apple, ItemID.Worm, ItemID.Bass, ItemID.Bunny };
+
+        private static int[] meat;
+        private static int[] perfectMeat;
+
+        // Every normal meal of a diet, for the Field Guide (D-103). A mythic creature has one: its delicacy.
+        public static int[] Meals(TameDiet diet)
+        {
+            switch (diet)
+            {
+                case TameDiet.Meat:
+                    return meat ??= Join(Critters, Fish);
+                case TameDiet.Plants:
+                    return Plants;
+                case TameDiet.Insects:
+                    return Insects;
+                case TameDiet.Fish:
+                    return Fish;
+                default:
+                    return new[] { Delicacy(diet) };
+            }
+        }
+
+        // The meals that fill the bar alone. A delicacy never does.
+        public static int[] PerfectMeals(TameDiet diet)
+        {
+            switch (diet)
+            {
+                case TameDiet.Meat:
+                    return perfectMeat ??= Join(GoldCritters, PerfectFish);
+                case TameDiet.Plants:
+                    return PerfectPlants;
+                case TameDiet.Insects:
+                    return GoldInsects;
+                case TameDiet.Fish:
+                    return PerfectFish;
+                default:
+                    return System.Array.Empty<int>();
+            }
+        }
+
+        public static bool IsDelicacy(TameDiet diet) => Delicacy(diet) != ItemID.None;
+
+        private static int Delicacy(TameDiet diet)
+        {
+            switch (diet)
+            {
+                case TameDiet.GriffinDelicacy:
+                    return ModContent.ItemType<GriffinDelicacy>();
+                case TameDiet.ManticoreDelicacy:
+                    return ModContent.ItemType<ManticoreDelicacy>();
+                case TameDiet.PhoenixDelicacy:
+                    return ModContent.ItemType<PhoenixDelicacy>();
+                case TameDiet.HydraDelicacy:
+                    return ModContent.ItemType<HydraDelicacy>();
+                case TameDiet.StarDragonDelicacy:
+                    return ModContent.ItemType<StarDragonDelicacy>();
+                default:
+                    return ItemID.None;
+            }
+        }
+
+        private static int[] Join(int[] first, int[] second)
+        {
+            var all = new int[first.Length + second.Length];
+            first.CopyTo(all, 0);
+            second.CopyTo(all, first.Length);
+
+            return all;
+        }
+
         // Does this diet eat this item, and is it a perfect meal?
         public static bool Accepts(TameDiet diet, int itemType, out bool perfect)
         {

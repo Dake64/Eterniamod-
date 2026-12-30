@@ -83,6 +83,10 @@ La tecla **P** abre tu menú (Soul / Stats / Passives / Codex / **Stable** en pe
   (70), Perfect (90). Da hasta **+15 % de daño**.
 - **Los jefes nunca se doman.**
 
+**¿No sabes qué come?** Habla con el **Beastkeeper**, el cocinero de bestias: llega a una casa libre en cuanto alguien
+del mundo lleva el Alma de Invocador. Su **Field Guide** dice dónde vive cada criatura y todo lo que come (las que aún no
+has visto salen en sombra; las de hardmode, al caer el Muro). Vende una red y una comida sencilla de cada tipo.
+
 | Dieta | Comida |
 |---|---|
 | Carne | bichos atrapados con la red (Bunny, Bird, Squirrel, Frog, Mouse, Duck…) o pescado |
@@ -208,7 +212,7 @@ máximo. Las de antes del Muro las doma cualquier Invocador; las de hardmode, so
 | **Crimera** | Carmesí | vuela | carne | 1 | 15 | 10 | |
 | **Hellbat** | Inframundo | vuela | insectos (Lavafly) | ½ | 10 | 10 | quema |
 | **Unicorn** | el Hallow | camina | fruta o setas | 1 | 32 | 15 | galopa |
-| **Pigron** | cuevas de hielo | vuela | carne | 1 | 31 | 15 | |
+| **Pigron** | cuevas de hielo contagiadas (Corrupción, Carmesí o Sagrado) | vuela | carne | 1 | 31 | 15 | |
 | **Basilisk** | desierto subterráneo | camina | carne | 1 | 33 | 15 | |
 | **Griffin** (nuevo) | el cielo del Hallow | vuela | su manjar | 2 | 63 | 15 | forma: SKYFALL |
 | **Manticore** (nueva) | desierto, tras un jefe mecánico | camina | su manjar | 2 | 68 | 20 | púas que envenenan |

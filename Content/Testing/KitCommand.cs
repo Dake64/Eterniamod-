@@ -8,6 +8,8 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.NPCs;
+
 namespace Eternia.Content.Testing
 {
     // THE OWNER'S TEST COMMAND (D-101, 2026-12-27): a subclass ready to fight a boss, in one line of chat, to try in minutes
@@ -17,6 +19,7 @@ namespace Eternia.Content.Testing
     //   /eternia siguiente                  the same subclass against the next boss
     //   /eternia jefe                       brings the boss of the last kit, if nothing in the bag wakes it (Kit.Bring)
     //   /eternia noche   /eternia dia       many bosses only wake at night
+    //   /eternia cocinero                   the Beastkeeper beside you, without building them a house (D-103)
     //
     // Two locks. It LOADS only where the mod's source folder has tools\kits.txt, which never enters the .tmod: no player has the
     // command. And it only touches a character AND a world whose names begin with "Kit", because it replaces what they had:
@@ -36,7 +39,7 @@ namespace Eternia.Content.Testing
 
         public override string Command => "eternia";
 
-        public override string Usage => "/eternia kit <subclase> <jefe>  |  /eternia siguiente  |  /eternia jefe  |  /eternia noche  |  /eternia dia";
+        public override string Usage => "/eternia kit <subclase> <jefe>  |  /eternia siguiente  |  /eternia jefe  |  /eternia noche  |  /eternia dia  |  /eternia cocinero";
 
         public override string Description => "Prueba de Eternia: una subclase lista para un jefe (solo en personajes y mundos llamados Kit...)";
 
@@ -47,7 +50,7 @@ namespace Eternia.Content.Testing
         {
             string what = args.Length > 0 ? args[0] : "";
 
-            if (what is not ("kit" or "siguiente" or "jefe" or "noche" or "dia" or "día"))
+            if (what is not ("kit" or "siguiente" or "jefe" or "noche" or "dia" or "día" or "cocinero"))
             {
                 caller.Reply(Usage, Good);
                 caller.Reply("Subclases: " + string.Join(", ", Kit.Subclasses.Select(s => s.Alias[0])), Good);
@@ -73,6 +76,25 @@ namespace Eternia.Content.Testing
                 Main.dayTime = what != "noche";
                 Main.time = 0.0;
                 caller.Reply(Main.dayTime ? "Es de día." : "Es de noche.", Good);
+                return;
+            }
+
+            if (what == "cocinero")
+            {
+                int keeper = ModContent.NPCType<BeastkeeperNPC>();
+                int found = NPC.FindFirstNPC(keeper);
+                Vector2 beside = caller.Player.Bottom + new Vector2(64f * caller.Player.direction, 0f);
+
+                if (found < 0)
+                {
+                    NPC.NewNPC(caller.Player.GetSource_Misc("KitCommand"), (int)beside.X, (int)beside.Y, keeper);
+                }
+                else
+                {
+                    Main.npc[found].Bottom = beside;
+                }
+
+                caller.Reply("El cocinero de bestias está a tu lado: háblale.", Good);
                 return;
             }
 

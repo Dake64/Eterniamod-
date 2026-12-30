@@ -83,6 +83,10 @@ The **P** key opens your menu (Soul / Stats / Passives / Codex / **Stable** in t
   (70), Perfect (90). It gives up to **+15% damage**.
 - **Bosses are never tamed.**
 
+**Don't know what it eats?** Talk to the **Beastkeeper**: they move into a free house as soon as anybody in the world
+carries a Summoner Soul. Their **Field Guide** tells where every creature lives and everything it eats (the ones you
+haven't met are shadows; the hardmode ones appear once the Wall falls). They sell a bug net and one simple food of each kind.
+
 | Diet | Food |
 |---|---|
 | Meat | critters caught with the bug net (Bunny, Bird, Squirrel, Frog, Mouse, Duck…) or fish |
@@ -210,7 +214,7 @@ the Beast Tamer.
 | **Crimera** | Crimson | flies | meat | 1 | 15 | 10 | |
 | **Hellbat** | Underworld | flies | insects (Lavafly) | ½ | 10 | 10 | burns |
 | **Unicorn** | the Hallow | walks | fruit or mushrooms | 1 | 32 | 15 | gallops |
-| **Pigron** | ice caves | flies | meat | 1 | 31 | 15 | |
+| **Pigron** | ice caves reached by the Corruption, the Crimson or the Hallow | flies | meat | 1 | 31 | 15 | |
 | **Basilisk** | underground desert | walks | meat | 1 | 33 | 15 | |
 | **Griffin** (new) | the Hallow's sky | flies | its delicacy | 2 | 63 | 15 | form: SKYFALL |
 | **Manticore** (new) | desert, after a mechanical boss | walks | its delicacy | 2 | 68 | 20 | spines that poison |

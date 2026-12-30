@@ -37,6 +37,9 @@
 //   join  every pair of wings there is (or those named), made into the Winged Terraspark Boots by their recipe (WoodenSword|Warrior|0|0|join):
 //         everything the game keeps about you, wearing the piece and wearing the two apart, standing, running and flying; saved, sent,
 //         reforged; joined again with another pair; and what it can be worn beside
+//   keeper  the Beastkeeper and their Field Guide (WoodenSword|Summoner|0|0|keeper): who they come for, what they sell and for how
+//         much, what they say, what they throw at a zombie; that every food in the guide is one the creature takes, that every
+//         mythic meal has its recipe and every creature its home in words; and whom the player is said to have met
 //   hunt  the great beasts let loose on you (BeastWhip|Beast Tamer|0|1500|hunt|Griffin,Hydra; all five with no names): each act
 //         of theirs and how long it took, what they fired, how often they hit you, over a floor with a step and a wall
 //   boss  a Prototype from its entrance to its death (WoodenSword|Swordsman|0|2400|boss|Prototype02; the Soul worn picks the form
@@ -662,6 +665,83 @@ namespace Eternia.Bench
             Main.netMode = mode;
         }
 
+        private static void Keeper()
+        {
+            int type = ModContent.NPCType<Content.NPCs.BeastkeeperNPC>();
+
+            foreach (string soul in new[] { "Warrior", "Mage", "Ranger", "Summoner", "Beast Tamer" })
+            {
+                Set("WoodenSword", soul, 40f);
+                for (int t = 0; t < 5; t++) Tick();
+                Say($"   comes for the {soul}: {NPCLoader.GetNPC(type).CanTownNPCSpawn(5)}");
+            }
+
+            // the pantry
+            NPCShopDatabase.TryGetNPCShop(NPCShopDatabase.GetShopName(type, "Shop"), out AbstractNPCShop shop);
+            Say("   sells " + string.Join(", ", shop.ActiveEntries.Select(e => $"{e.Item.Name} {e.Item.shopCustomPrice ?? e.Item.value} copper")));
+
+            // what they say, with an empty bag, with food in it, and to one with no Summoner's Soul
+            foreach ((string soul, int food) in new[] { ("Warrior", 0), ("Summoner", 0), ("Summoner", ItemID.Apple), ("Beast Tamer", ItemID.Bass) })
+            {
+                Set("WoodenSword", soul, 40f);
+                if (food > 0) player.inventory[3] = new Item(food);
+                for (int t = 0; t < 5; t++) Tick();
+                var said = new SortedSet<string>();
+                for (int i = 0; i < 300; i++) said.Add(ModContent.GetInstance<Content.NPCs.BeastkeeperNPC>().GetChat());
+                Say($"   to the {soul} with {(food > 0 ? Lang.GetItemNameValue(food) : "nothing")}: {said.Count} lines{(said.Any(l => l.Contains("Mods.") || l.Contains("{")) ? " BROKEN" : "")}; {said.First()}");
+            }
+
+            // the guide
+            foreach (Content.Taming.TameSpecies species in Content.Taming.TameSpeciesRegistry.All)
+            {
+                int[] meals = Content.Taming.TameFood.Meals(species.Diet), best = Content.Taming.TameFood.PerfectMeals(species.Diet);
+                var wrong = meals.Where(m => !Content.Taming.TameFood.Accepts(species.Diet, m, out bool p) || p)
+                    .Concat(best.Where(m => !Content.Taming.TameFood.Accepts(species.Diet, m, out bool p) || !p)).ToList();
+                int known = Enumerable.Range(1, ItemLoader.ItemCount - 1).Count(i => Content.Taming.TameFood.Accepts(species.Diet, i));
+                string home = Terraria.Localization.Language.GetTextValue("Mods.ETERNIA.BeastGuide.Habitat." + species.Id);
+                Recipe cooked = Content.Taming.TameFood.IsDelicacy(species.Diet) ? Main.recipe.Take(Recipe.numRecipes).FirstOrDefault(r => r.createItem.type == meals[0]) : null;
+                NPC sample = ContentSamples.NpcsByNetId[species.DefaultLook];
+                Say($"   {species.Id} npc {sample.type} frames {Main.npcFrameCount[sample.type]} colour {sample.color.R},{sample.color.G},{sample.color.B}: {meals.Length}+{best.Length} of {known} foods" +
+                    $"{(wrong.Count > 0 || known != meals.Length + best.Length ? " WRONG" : "")}; {(home.StartsWith("Mods.") ? "NO HOME" : home)}" +
+                    (cooked != null ? " <- " + string.Join(", ", cooked.requiredItem.Select(i => i.stack + " " + i.Name)) : ""));
+            }
+
+            // whom you have met: one before your eyes, one behind a wall, and both after saving
+            Set("WoodenSword", "Summoner", 40f);
+            Main.screenPosition = floor - new Vector2(Main.screenWidth / 2f, Main.screenHeight / 2f);
+            foe.active = false;
+            NPC bat = foe = Main.npc[NPC.NewNPC(new EntitySource_Misc("bench"), (int)floor.X + 200, (int)floor.Y - 60, NPCID.CaveBat)];
+            NPC crab = other = Main.npc[NPC.NewNPC(new EntitySource_Misc("bench"), (int)floor.X + 200, (int)floor.Y + 200, NPCID.Crab)];
+            bat.aiStyle = crab.aiStyle = -1;
+            crab.noGravity = bat.noGravity = true;
+            string where = $"{Collision.CanHitLine(player.Center, 1, 1, bat.Center, 1, 1)} and {Collision.CanHitLine(player.Center, 1, 1, crab.Center, 1, 1)}";
+            for (int t = 0; t < 40; t++) Tick();
+            var taming = player.GetModPlayer<BeastTamingPlayer>();
+            string Met(BeastTamingPlayer p) => string.Join(", ", Content.Taming.TameSpeciesRegistry.All.Where(p.HasMet).Select(s => s.Id));
+            var tag = new Terraria.ModLoader.IO.TagCompound();
+            taming.SaveData(tag);
+            var bytes = new MemoryStream();
+            Terraria.ModLoader.IO.TagIO.ToStream(tag, bytes);
+            bytes.Position = 0;
+            Player again = new Player();
+            again.GetModPlayer<BeastTamingPlayer>().LoadData(Terraria.ModLoader.IO.TagIO.FromStream(bytes));
+            again.GetModPlayer<BeastTamingPlayer>().SaveData(new Terraria.ModLoader.IO.TagCompound());
+            var old = new Player();
+            old.GetModPlayer<BeastTamingPlayer>().LoadData(new Terraria.ModLoader.IO.TagCompound());
+            Say($"   a bat in the air and a crab under the floor (in sight: {where}), met: {Met(taming)}; saved and loaded: {Met(again.GetModPlayer<BeastTamingPlayer>())}; an old save: '{Met(old.GetModPlayer<BeastTamingPlayer>())}'");
+
+            // a zombie at the door
+            Set("WoodenSword", "Summoner", 10f);
+            player.Bottom = floor - new Vector2(480f, 0f);
+            foe.damage = 10;
+            BenchHits.Spawned.Clear();
+            BenchHits.Hits.Clear();
+            NPC keeper = other = Main.npc[NPC.NewNPC(new EntitySource_Misc("bench"), (int)floor.X, (int)floor.Y, type)];
+            for (int t = 0; t < 1200; t++) Tick();
+            Say($"   {keeper.GivenOrTypeName} against a zombie, 20 s: alive {keeper.active}, threw {string.Join(", ", BenchHits.Spawned.Select(p => p.Key + " x" + p.Value))}, hit {string.Join(", ", BenchHits.Hits.Select(p => p.Key + " x" + p.Value))}");
+            Say("   errors: " + (errors.Count == 0 ? "none" : string.Join(" / ", errors.Take(4))));
+        }
+
         private static void Tame(string item, bool fed, string subclass, float tiles)
         {
             foreach (Content.Taming.TameSpecies species in Content.Taming.TameSpeciesRegistry.All)
@@ -1181,6 +1261,12 @@ namespace Eternia.Bench
             if (mode == "join")
             {
                 Join(a.Length > 5 ? a[5].Split(',').Select(Id).ToArray() : null);
+                return;
+            }
+
+            if (mode == "keeper")
+            {
+                Keeper();
                 return;
             }
 

@@ -16,6 +16,7 @@ si eres Beast Tamer, sus criaturas. **Solo existe en este PC:** los jugadores no
 | `/eternia siguiente` | la misma subclase, contra el jefe que sigue |
 | `/eternia jefe` | trae a Skeletron, la Queen Slime, Plantera o el Lunatic Cultist (los demás se llaman con lo que llevas en la mochila) |
 | `/eternia noche`, `/eternia dia` | cambia la hora |
+| `/eternia cocinero` | trae al Beastkeeper a tu lado, sin tener que hacerle una casa (D-103) |
 
 **Subclases:** swordsman, fighter, guardian, infinity, cursed, elementalist, archer, gunslinger, energy, beast, advanced, tech (o en español:
 espadachin, peleador, escudero, infinito, maldito, elementalista, arquero, pistolero, energia, domador, legion, drones).
@@ -33,6 +34,7 @@ Cubre casi todo lo que está "sin jugar" en `PENDIENTES_Y_RIESGOS.md`.
 | Kit | Qué mirar |
 |---|---|
 | `beast eater`, con el silbato | las criaturas te siguen, pasean cuando paras y suben de nivel |
+| `beast eater` y luego `/eternia cocinero` | el Beastkeeper: háblale y abre "Field Guide" |
 | `beast prototipo2` | las bestias grandes; la pelea del 02 (ocho brazos, varios ataques a la vez) |
 | `advanced plantera` | las invocaciones en fila detrás de ti; los jinetes, por el suelo; el látigo sin la cortina |
 | `tech golem` | los drones y los constructos, y sus huecos |

@@ -16,6 +16,9 @@ namespace Eternia.Content.UI
             Stats,
             Passive,
             Bosses,
+
+            // The Beastkeeper's Field Guide (D-103): opened by talking to them, never a tab of the menu.
+            Guide,
             Stable
         }
 
@@ -316,6 +319,7 @@ namespace Eternia.Content.UI
                 StatsUI.Visible ||
                 PassiveUI.Visible ||
                 BossLogUI.Visible ||
+                BeastGuideUI.Visible ||
                 StableUI.Visible;
         }
 
@@ -479,6 +483,7 @@ namespace Eternia.Content.UI
             PassiveUI.Visible = false;
             BossLogUI.Visible = false;
             StableUI.Visible = false;
+            BeastGuideUI.Visible = false;
         }
 
         public static void CloseMajorPanelsExcept(
@@ -507,6 +512,11 @@ namespace Eternia.Content.UI
             if (panel != MajorPanel.Stable)
             {
                 StableUI.Visible = false;
+            }
+
+            if (panel != MajorPanel.Guide)
+            {
+                BeastGuideUI.Visible = false;
             }
         }
 

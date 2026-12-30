@@ -10,6 +10,11 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 **El atajo:** `/eternia kit <subclase> <jefe>` en un personaje y un mundo llamados "Kit" (`comando-de-prueba.md`, con una vuelta que cubre casi todo).
 
+- **P1 · El Beastkeeper y su Field Guide (D-103), sin mirar en el juego (2026-12-30).** Mirar: `/eternia cocinero` lo trae; que ande, hable y no se vea
+  cortado; su cabeza en el mapa y en el menú de casas; que "Field Guide" cierre la charla y abra el libro; que una sombra se vuelva dibujo al ver a esa
+  criatura; la tienda. Aparte, que llegue solo a una casa libre con un Invocador en el mundo. En dos jugadores: que llegue aunque el Invocador sea el otro.
+- **P3 · La hoja del Eterno llama "sentado" al cuadro 16 y "hablando" a los 17-20**, pero en Terraria son el 18 y el 19 (medido con el Mercader al dibujar al
+  Beastkeeper, 2026-12-30). Como no tiene cuerpo casi no se nota; arreglarlo si algún día se redibuja.
 - **P1 · El medidor de daño nuevo (D-102), sin mirar en el juego (2026-12-28).** Mirar: que salga la cara del jefe y la cabeza de tu personaje, que la
   gráfica suba y baje con tus golpes, que entre y salga por el lado, y que no tape nada abajo a la derecha con tu escala de interfaz. En dos jugadores:
   la corona, las barras y que las filas cambien de sitio al adelantarse.

@@ -101,7 +101,7 @@ Duraciones, cifras y descanso: los fija la simulación (paso 9).
 | Etapa | Criatura | De dónde | Lo suyo |
 |---|---|---|---|
 | Inicio | Unicornio | vanilla, el Hallow | carga |
-| Inicio | Pigron | vanilla, cuevas de hielo | vuela, muerde |
+| Inicio | Pigron | vanilla, cuevas de hielo contagiadas | vuela, muerde |
 | Inicio | Basilisco | vanilla, el desierto | carga |
 | Inicio | **Grifo** | **nuevo**, el cielo del Hallow | cae en picado |
 | Tras los mecánicos | **Mantícora** | **nueva**, el desierto | su cola dispara púas |

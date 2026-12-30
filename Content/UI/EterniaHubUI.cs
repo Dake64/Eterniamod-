@@ -129,7 +129,8 @@ namespace Eternia.Content.UI
 
         private bool Draw()
         {
-            if (!IsOpen || !EterniaUI.ShouldDrawPlayerUI(Main.LocalPlayer))
+            // The Beastkeeper's guide is a book they lend you, not a page of the menu: no tabs over it.
+            if (!IsOpen || BeastGuideUI.Visible || !EterniaUI.ShouldDrawPlayerUI(Main.LocalPlayer))
             {
                 return true;
             }

@@ -754,6 +754,13 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   gráfica de TU daño por segundo; y al terminar, tus datos en casillas con icono. Los números van siempre con punto ("2.45k"). Los datos son los de antes.
   Lo vigila `BossDamageMeterSourceSmokeTest`. *Por qué:* el dueño: "me gustaria que mejoraras esto visualmente"; jugando solo, la barra siempre
   estaba llena y no decía nada.
+- **D-103** · 2026-12-30 · **Un cocinero de bestias, el Beastkeeper, que te presta su Field Guide.** NPC del pueblo: un viajero con pieles y una olla enorme a
+  la espalda. Llega a una casa libre cuando alguien del mundo lleva el Alma de Invocador. Decidido por el dueño: **(1)** en la guía se dice SIEMPRE dónde
+  vive cada criatura y qué come, pero su dibujo es una sombra negra hasta que la has visto (se guarda con el personaje), y las ocho de hardmode no salen
+  hasta que cae el Muro; **(2)** vende una red y UNA comida sencilla de cada tipo (Apple a 50 de plata, Worm, Bass y Bunny a 25), nunca las doradas ni los
+  manjares; **(3)** su dibujo, visto y aprobado antes de entrar. Lo que come y los ingredientes se leen de las reglas y recetas de verdad; dónde vive, del
+  Bestiario del juego. Lo vigila `BeastkeeperSourceSmokeTest`. *Por qué:* el dueño: "estaria bueno meter un npc que te ayude a descubrir con que puedes
+  tamear a los animales"; hasta ahora el juego solo lo decía debajo de una criatura ya rendida.
 - **D-099** · 2026-12-27 · **Las Terraspark Boots y cualquier par de alas, en un solo accesorio: las Winged Terraspark Boots.** Una sola pieza
   para todas las alas (de Terraria, de Eternia o de otro mod): guarda dentro el par con que se hizo y es el propio juego quien se pone las
   dos cosas desde ella, así que da lo mismo que por separado, ni más ni menos, y se ven tus alas (D-032). No se lleva junto a las Terraspark

@@ -17,6 +17,22 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-30 - El Beastkeeper y su guía de criaturas (D-103, después de subir la 0.12)
+
+- **Objetivo:** el dueño: "estaria bueno meter un npc que te ayude a descubrir con que puedes tamear a los animales".
+- **Archivos principales:** `Content/NPCs/BeastkeeperNPC.cs` y sus dos PNG (`node tools/gen_beastkeeper.js`), `Content/UI/BeastGuideUI.cs` (la página),
+  `Content/Taming/BeastHabitat.cs` y `BeastHabitats.cs` (el paisaje de cada una), `TameFood.cs` (la lista pública de comidas), `BeastTamingPlayer.cs`
+  (las que has visto, clave `MetBeasts`), `EterniaUI.cs` y `EterniaHubUI.cs` (una página más, sin pestaña). Textos en `en-US.hjson`: `NPCs.BeastkeeperNPC` y
+  `BeastGuide`.
+- **Cambios:** el NPC (llega con un Invocador en el mundo, vende red y cuatro comidas, lanza huesos, ocho frases y una que mira tu mochila: "The Demon Eye
+  would come running for the Bass in your bag"). La guía: a la izquierda las 23 criaturas (borde verde si llevas su comida, huella si ya la tienes); a la
+  derecha la elegida en su paisaje, dónde vive, cada comida con su icono, la comida perfecta, los manjares con su receta y los tres pasos para domarla. Se abre por
+  la criatura que aún no tienes y puedes alimentar ya. En el comando de prueba, `/eternia cocinero` lo trae a tu lado.
+- **De paso:** las guías decían que el Pigron vive en "cuevas de hielo"; según el Bestiario solo en las contagiadas. Corregido.
+- **Verificación:** compila y 247/247 pruebas (una nueva). En el motor real (`engine-bench ... keeper`): solo llega con el Alma de Invocador, precios, frases, que
+  cada comida de la guía la acepta la criatura y no falta ninguna (23 de 23), recetas y hogares, que se guarda a quién has visto, y que sus huesos dan. La
+  página, pintada fuera del juego con el código real a 1366x768, 960x540 y 800x600. **Sin mirar dentro del juego.**
+
 ## 2026-12-28 - El medidor de daño del jefe, rehecho (D-102, después de subir la 0.12)
 
 - **Objetivo:** el dueño, con una captura del medidor: "me gustaria que mejoraras esto visualmente".
