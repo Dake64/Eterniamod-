@@ -443,8 +443,7 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   de hierro negro (remates en punta, el brazo del medio acaba en filo), con el Alma ardiendo por
   sus grietas, un aura violeta alrededor y humo de alma arriba; el cristal de alma de cuatro
   colores (el mismo del relicario de la interfaz, D-062) va engastado donde el brazo del medio sale
-  del lomo. Lo dibuja `tools/gen_icon.ps1` (80x80 y 30x30; esta versión de tModLoader no tiene
-  imagen aparte para el Workshop, así que `icon.png` es también la miniatura). Reemplaza al
+  del lomo. Lo dibuja `tools/gen_icon.ps1` (80x80 y 30x30). **Reemplazada por D-105 (2026-12-30).** Reemplaza al
   cristal plano de cuatro colores (2026-09-17). *Por qué:* el dueño: "haz que el logo se vea
   interesante al verlo y lleve una E de eternia"; de tres bocetos (E de oro, E de las cuatro
   clases, E de hierro) eligió la de hierro agrietado.
@@ -754,6 +753,14 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   gráfica de TU daño por segundo; y al terminar, tus datos en casillas con icono. Los números van siempre con punto ("2.45k"). Los datos son los de antes.
   Lo vigila `BossDamageMeterSourceSmokeTest`. *Por qué:* el dueño: "me gustaria que mejoraras esto visualmente"; jugando solo, la barra siempre
   estaba llena y no decía nada.
+- **D-105** · 2026-12-30 · **El logo es el cristal del Alma con sus cuatro fuegos, y la página de Steam lleva fotos.** El cristal de cuatro caras (rojo
+  Guerrero, azul Mago, verde Ranger, dorado Invocador) con un fuego del color de cada clase hacia cada esquina, marco de hierro con broches de oro y
+  ETERNIA en una placa. Elegido por el dueño entre tres bocetos (el Eterno con el Alma; una E dorada al rojo blanco; este). Lo dibuja
+  `node tools/gen_icon.js`: `icon.png`, `icon_small.png` (sin nombre: no cabe) e `icon_workshop.png`, el mismo dibujo en grande para Steam, que
+  no entra en el `.tmod`. Reemplaza a la E de hierro (D-064). Las fotos (`node tools/gen_gallery.js`, en `docs/steam`) son ocho carteles hechos con los
+  sprites de verdad; **una foto solo se sube cuando lo que enseña ya está en la versión pública**. Las sube el dueño a mano. *Por qué:* el dueño: "me gustaria
+  que cambiaras el logo de eternia del mod, inspirate en esos y haz algo asi pero para eternia, tambien me gustaria que agregaras fotos para cuando vean el mod
+  en steam no solo vean el logo si no vean q mas hay".
 - **D-104** · 2026-12-30 · **Para domar una criatura hay que aprenderla: cazas unas pocas y le llevas lo que sueltan al Beastkeeper.** Una vez por especie, en su página
   del Field Guide; se guarda con el personaje. Pide poco (de 2 a 5 piezas; de una a seis cacerías, medido con el botín real), porque son 23. **El Slime es
   gratis** (si no, sin casa para el NPC no se podría domar nada) y **lo que ya estaba en el Establo cuenta como aprendido**. 15 criaturas ya soltaban algo que

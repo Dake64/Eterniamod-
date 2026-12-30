@@ -61,7 +61,10 @@ entra: va a `PENDIENTES_Y_RIESGOS.md` como duda.
 - Escala de Terraria: **cada píxel del dibujo son 2x2 píxeles** en el PNG.
   `tests/PixelScaleSourceSmokeTest.ps1` lo exige a todo PNG de `Content/`.
 - Los PNG se generan con scripts de `tools/` (ítems: `gen_items.ps1` con `sprite-kit.ps1`;
-  icono del mod: `gen_icon.ps1`). Se cambia el script y se regenera; no se edita el PNG a mano.
+  logo del mod: `gen_icon.js`). Se cambia el script y se regenera; no se edita el PNG a mano.
+- **El logo de Steam va aparte:** al publicar, tModLoader manda `icon_workshop.png` de la carpeta del mod y, solo si no existe, `icon.png`
+  (`UIModSourceItem.PublishMod`, leído en el `tModLoader.dll` de esta versión el 2026-12-30). El juego usa `icon.png` (80x80) y `icon_small.png` (30x30).
+  Las demás fotos de la página no las manda tModLoader: se suben a mano en Steam.
 - **Revisar un sprite:** `tools\sprite_check.ps1 -Path <png o carpeta> -Vanilla <par>` mide
   contorno, contraste, luz, piezas sueltas y tamaño, y arma una hoja junto al ítem de vanilla
   (en `%TEMP%`). Reglas y límites: `.claude/skills/eternia-sprites/SKILL.md`.

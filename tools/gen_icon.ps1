@@ -1,7 +1,8 @@
 $ErrorActionPreference="Stop"
 Add-Type -AssemblyName System.Drawing
 
-# tools/gen_icon.ps1 -- the mod's own icon for the mod menu and the Workshop.
+# tools/gen_icon.ps1 -- the mod's OLD icon, the cracked iron E (D-064). DO NOT RUN IT: since 2026-12-30 the logo is
+# the crystal of the Soul and tools/gen_icon.js draws it (D-105); running this one would overwrite it.
 #
 # icon.png (80x80) and icon_small.png (30x30) were tModLoader's "MOD" placeholder logo and its
 # "M" until 2026-09-17, then an Empty Soul: a flat gem in the four class colours. Since 2026-12-13
@@ -14,8 +15,8 @@ Add-Type -AssemblyName System.Drawing
 #   - the Soul crystal set where the middle arm leaves the spine -- the four class colours
 #     (Warrior red, Mage blue, Ranger green, Summoner amber) round a white core, the same crystal
 #     the menu's reliquary frame wears (D-062).
-# Drawn at 40x40 / 15x15 art and written 2x2, like the mod's sprites. This version of tModLoader
-# has no separate Workshop image: icon.png is the Workshop thumbnail too.
+# Drawn at 40x40 / 15x15 art and written 2x2, like the mod's sprites. (It was
+# believed then that the Workshop had no image of its own: it does, icon_workshop.png.)
 #
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tools\gen_icon.ps1
 

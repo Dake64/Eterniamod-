@@ -108,8 +108,10 @@ foreach ($folder in @('tools', 'docs', 'tests')) {
 }
 
 # The mod icon was tModLoader's "MOD" placeholder logo (and its "M" for the small one) -- the
-# first thing anyone installing the mod saw. tools/gen_icon.ps1 draws the mod's own: the
-# Empty Soul lit in the four class colours. Pinned by size and by NOT being the placeholder.
+# first thing anyone installing the mod saw. tools/gen_icon.js draws the mod's own: the crystal
+# of the Soul with its four fires (D-105). Pinned by size and by NOT being the placeholder.
+# icon_workshop.png is what tModLoader sends to Steam (icon.png only if it is missing): the same
+# drawing, big, square and under Steam's 1 MB for a preview, and kept out of the .tmod.
 Add-Type -AssemblyName System.Drawing
 foreach ($pair in @(
     @{ File = "icon.png";       Size = 80; Placeholder = "73D5BFAC3CAEB689017238C2556BF42C" },
@@ -122,6 +124,12 @@ foreach ($pair in @(
         if ($img.Width -ne $pair.Size -or $img.Height -ne $pair.Size) { throw "$($pair.File) is $($img.Width)x$($img.Height); tModLoader requires $($pair.Size)x$($pair.Size)." }
     } finally { $img.Dispose() }
 }
+$steam = Join-Path $repoRoot "icon_workshop.png"
+if (-not (Test-Path $steam)) { throw "icon_workshop.png is missing; Steam would get the 80x80 icon blown up." }
+if ((Get-Item $steam).Length -ge 1MB) { throw "icon_workshop.png must stay under 1 MB, Steam's limit for a preview." }
+$img = [System.Drawing.Image]::FromFile($steam)
+try { if ($img.Width -ne $img.Height -or $img.Width -lt 512) { throw "icon_workshop.png is $($img.Width)x$($img.Height); it should be square and at least 512." } } finally { $img.Dispose() }
+if ($build -notmatch 'buildIgnore = .*icon_workshop\.png') { throw "build.txt buildIgnore should exclude icon_workshop.png from the .tmod: only the upload uses it." }
 
 # The community (owner, 2026-09-23: "en la descripcion puedes agregar este link que es el del
 # grupo del discord"): both descriptions carry the invite, so a player on the Workshop page and a

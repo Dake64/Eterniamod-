@@ -98,7 +98,8 @@ description: Reglas y flujo para crear, redibujar o revisar cualquier sprite de 
 | Menas, lingotes y sus bloques; Soul Alloy, Energy Crystal y Energetic Fragment | `node tools/gen_ores.js` (D-082; qué vecinos tiene cada celda del bloque: `tools/ore-frames.js`) |
 | Partículas | `gen_particles.ps1` |
 | Energía Maldita en el HUD | `gen_energy_hud.ps1` |
-| Icono del mod | `gen_icon.ps1` |
+| Logo del mod (menú, listas y Steam) | `node tools/gen_icon.js` (no correr el viejo `gen_icon.ps1`) |
+| Fotos de la página de Steam (`docs/steam`) | `node tools/gen_gallery.js` |
 
 La cabecera de cada script explica sus propias reglas: léela antes de tocarlo.
 

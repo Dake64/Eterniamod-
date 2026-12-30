@@ -17,6 +17,17 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-30 - Logo nuevo y fotos para la página de Steam (D-105, después de subir la 0.12)
+
+- **Objetivo:** el dueño quería otro logo, inspirado en los de otros dos mods, y fotos en la página de Steam para que se vea qué trae el mod.
+- **Archivos principales:** `tools/gen_icon.js` (nuevo) → `icon.png`, `icon_small.png` e `icon_workshop.png` (nuevo); `tools/gen_gallery.js` (nuevo) →
+  `docs/steam/*.png` y `docs/steam/como-subirlas.md`; `build.txt` (el logo de Steam no entra en el `.tmod`), `ModMetadataSourceSmokeTest`.
+- **Cambios:** el logo es el cristal del Alma con cuatro fuegos. Se comprobó en el `tModLoader.dll` que al publicar se manda `icon_workshop.png` si existe, así que
+  Steam recibe el dibujo en 640x640 y no el de 80 estirado. Ocho fotos de 1920x1080: portada, las 12 subclases, el Prototype-01, las 189 armas, las 48 armaduras,
+  el árbol y el Alma, las bestias y el Prototype-02. `gen_icon.ps1` se queda, marcado como viejo.
+- **Verificación:** logo y fotos vistos y aprobados por el dueño antes de entrar; que cada uno de los 48 sets tiene un bono distinto, comprobado en los datos.
+- **Pendientes/riesgos:** el logo llega a Steam con la próxima versión que se publique. Las fotos 7 y 8 enseñan cosas que la 0.12 pública no tiene.
+
 ## 2026-12-30 - Las lecciones del Beastkeeper: primero cazas, luego domas (D-104, después de subir la 0.12)
 
 - **Objetivo:** el dueño: "me gustaria que tengas q matar a los animales y llevarle al npc cierto material para que te lo desbloquie para tamear".

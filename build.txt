@@ -2,4 +2,4 @@ displayName = Eternia
 author = DAKE
 homepage = https://discord.gg/FSdekkxq6Y
 version = 0.12
-buildIgnore = tools\*, docs\*, tests\*, *.md
+buildIgnore = tools\*, docs\*, tests\*, *.md, icon_workshop.png

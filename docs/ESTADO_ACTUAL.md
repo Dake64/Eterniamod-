@@ -2,7 +2,13 @@
 
 Última actualización: **2026-12-30**. Se reescribe al final de cada sesión.
 
-## Lo último: primero cazas, luego domas: las lecciones del Beastkeeper (D-104) (2026-12-30)
+## Lo último: logo nuevo y fotos para Steam (D-105) (2026-12-30)
+
+El logo es el cristal del Alma con cuatro fuegos (`node tools/gen_icon.js`); se ve en el juego al compilar y en Steam con la próxima versión publicada. En
+`docs/steam` hay ocho fotos para la página y cómo subirlas: **de la 1 a la 6 valen para la 0.12; la 7 y la 8, cuando salga la siguiente**. Las sube el dueño a
+mano. Steam ya aprobó la 0.12.
+
+## Antes: primero cazas, luego domas: las lecciones del Beastkeeper (D-104) (2026-12-30, commit `e6cfdcb`)
 
 Para domar una especie hay que llevarle al Beastkeeper unas piezas de lo que suelta (una vez por especie, en su página de la guía). El Slime es gratis y lo que
 ya estaba en el Establo cuenta. Ocho piezas nuevas. Compila, 248/248 pruebas y las 23 lecciones medidas en el motor real; **sin ver en el juego ni en dos
