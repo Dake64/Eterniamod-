@@ -38,6 +38,9 @@ namespace Eternia.Content.Globals
     // (LetGo) can be killed. A wound that goes on bleeding is theirs too: the strike leaves a CLAIM on the creature, and for
     // a few seconds whatever takes it under the line makes it fall.
     //
+    // YOU TAME WHAT YOU HAVE BEEN TAUGHT (D-104, 2026-12-30): a creature whose lesson you have not learned from the Beastkeeper is
+    // prey like any other to your whip and your summons, and that is how you get what the lesson costs (BeastLessons).
+    //
     // Multiplayer (D-037): the SERVER writes all of this. The tamer's client asks with a packet
     // (TameSubdue, TameFeed); the state rides SendExtraAI; the server tells the tamer the result
     // (TameResult). Every client runs the same fall and digestion between syncs.
@@ -182,7 +185,7 @@ namespace Eternia.Content.Globals
         }
 
         // Would this strike of the local player's subdue it? A Summoner's whip, or what a whip sends; and
-        // your summons', if they spare it (D-093).
+        // your summons', if they spare it (D-093). Nothing subdues what you have not been taught (D-104).
         private bool StrikeCanSubdue(NPC npc, Projectile projectile, out TameSpecies species, out bool whip)
         {
             species = null;
@@ -201,13 +204,14 @@ namespace Eternia.Content.Globals
                 return false;
             }
 
-            if (ProjectileID.Sets.IsAWhip[projectile.type] || projectile.ModProjectile is WhipSpell or HeldWhip)
+            whip = ProjectileID.Sets.IsAWhip[projectile.type] || projectile.ModProjectile is WhipSpell or HeldWhip;
+
+            if (!player.GetModPlayer<BeastTamingPlayer>().Knows(species))
             {
-                whip = true;
-                return true;
+                return false;
             }
 
-            return AdvancedSummonerPlayer.IsSummonHit(projectile) && Spares(npc, player, species);
+            return whip || AdvancedSummonerPlayer.IsSummonHit(projectile) && Spares(npc, player, species);
         }
 
         // Once it is down your summons, and anyone's, leave it alone: those already on top of it do it no harm.
@@ -235,6 +239,12 @@ namespace Eternia.Content.Globals
         {
             if (!StrikeCanSubdue(npc, projectile, out TameSpecies species, out bool whip) || npc.life <= 0)
             {
+                // It will not fall, and whoever lashes it with its food in the bag means it to.
+                if (whip)
+                {
+                    Main.player[projectile.owner].GetModPlayer<BeastTamingPlayer>().SayUntaught(npc, species);
+                }
+
                 return;
             }
 

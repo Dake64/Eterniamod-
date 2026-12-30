@@ -12,6 +12,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
 
+using Eternia.Content.Globals;
 using Eternia.Content.NPCs.Mythic;
 using Eternia.Content.Players;
 using Eternia.Content.Taming;
@@ -25,7 +26,10 @@ namespace Eternia.Content.UI
     // What the owner decided: where it lives and what it eats are ALWAYS told; the creature itself is a black shadow until
     // you have met it (BeastTamingPlayer.HasMet), and the hardmode ones wait for the Wall of Flesh to fall.
     //
-    // Everything here is the local player's own; nothing goes over the network. The words are in en-US.hjson, BeastGuide.
+    // And it is where a LESSON is paid (D-104): until you have learned a creature, the foot of its page says what the
+    // Beastkeeper takes for teaching it and has the button to hand it over; afterwards, the three steps to tame it.
+    //
+    // Everything here is the local player's own; what goes over the network is BeastTamingPlayer's. The words are in en-US.hjson, BeastGuide.
     public class BeastGuideUI : ModSystem
     {
         public static bool Visible;
@@ -57,11 +61,13 @@ namespace Eternia.Content.UI
             Choose(BestPage(Main.LocalPlayer));
         }
 
-        // It opens where it helps most: a creature you do not have and could feed right now, or the first you do not have.
+        // It opens where it helps most: a lesson you can pay for right now; if none, a creature you have learned, do not have and
+        // could feed; if none, the first you do not have.
         private static int BestPage(Player player)
         {
             var taming = player.GetModPlayer<BeastTamingPlayer>();
             int first = -1;
+            int feedable = -1;
 
             for (int i = 0; i < TameSpeciesRegistry.All.Length; i++)
             {
@@ -72,9 +78,14 @@ namespace Eternia.Content.UI
                     continue;
                 }
 
-                if (TameFood.Carries(player, species.Diet))
+                if (taming.CanLearn(species))
                 {
                     return i;
+                }
+
+                if (feedable < 0 && taming.Knows(species) && TameFood.Carries(player, species.Diet))
+                {
+                    feedable = i;
                 }
 
                 if (first < 0)
@@ -83,7 +94,7 @@ namespace Eternia.Content.UI
                 }
             }
 
-            return Math.Max(0, first);
+            return feedable >= 0 ? feedable : Math.Max(0, first);
         }
 
         private static void Choose(int index)
@@ -173,19 +184,19 @@ namespace Eternia.Content.UI
         private static void DrawCreatures(SpriteBatch spriteBatch, Rectangle area, int tile, Player player,
             BeastTamingPlayer taming, Point mouse)
         {
-            int tamed = 0, met = 0;
+            int tamed = 0, learned = 0;
 
             foreach (TameSpecies species in TameSpeciesRegistry.All)
             {
                 tamed += taming.Has(species) ? 1 : 0;
-                met += taming.HasMet(species) ? 1 : 0;
+                learned += taming.Knows(species) ? 1 : 0;
             }
 
             int half = (area.Width - 8) / 2;
             int total = TameSpeciesRegistry.All.Length;
 
-            EterniaUI.DrawIconPill(spriteBatch, new Rectangle(area.X, area.Y, half, 28), EterniaIcons.Icon.Crosshair,
-                Say("MetCount", met, total), Accent);
+            EterniaUI.DrawIconPill(spriteBatch, new Rectangle(area.X, area.Y, half, 28), EterniaIcons.Icon.Star,
+                Say("LearnedCount", learned, total), Accent);
             EterniaUI.DrawIconPill(spriteBatch, new Rectangle(area.X + half + 8, area.Y, half, 28), EterniaIcons.Icon.Stable,
                 Say("TamedCount", tamed, total), EterniaUI.Gold);
 
@@ -193,15 +204,19 @@ namespace Eternia.Content.UI
             y = DrawGroup(spriteBatch, area, y, tile, false, player, taming, mouse);
             y = DrawGroup(spriteBatch, area, y + 8, tile, true, player, taming, mouse);
 
-            // The key: what the edge and the paw say.
+            // The key: what the marks and the edge say.
             y = Math.Min(y + 6, area.Bottom - 26);
-            var key = new Rectangle(area.X + 4, y + 5, 16, 16);
+            int third = area.Width / 3;
+            EterniaIcons.Draw(spriteBatch, EterniaIcons.Icon.Lock, new Vector2(area.X, y));
+            EterniaUI.DrawTrimmedText(spriteBatch, Say("KeyLesson"), new Vector2(area.X + 25, y + 5),
+                third - 26, EterniaUI.MutedText, 0.56f);
+            var key = new Rectangle(area.X + third + 5, y + 5, 15, 15);
             EterniaUI.DrawChamferedBorder(spriteBatch, key, CarryGreen, 3, 2);
-            EterniaUI.DrawTrimmedText(spriteBatch, Say("KeyCarry"), new Vector2(key.Right + 8, y + 5),
-                half - 24, EterniaUI.MutedText, 0.6f);
-            EterniaIcons.Draw(spriteBatch, EterniaIcons.Icon.Stable, new Vector2(area.X + half + 12, y));
-            EterniaUI.DrawTrimmedText(spriteBatch, Say("KeyTamed"), new Vector2(area.X + half + 42, y + 5),
-                half - 36, EterniaUI.MutedText, 0.6f);
+            EterniaUI.DrawTrimmedText(spriteBatch, Say("KeyCarry"), new Vector2(key.Right + 6, y + 5),
+                third - 27, EterniaUI.MutedText, 0.56f);
+            EterniaIcons.Draw(spriteBatch, EterniaIcons.Icon.Stable, new Vector2(area.X + third * 2 + 8, y));
+            EterniaUI.DrawTrimmedText(spriteBatch, Say("KeyTamed"), new Vector2(area.X + third * 2 + 36, y + 5),
+                third - 36, EterniaUI.MutedText, 0.56f);
         }
 
         // One heading and its tiles. Returns where the next thing goes.
@@ -254,7 +269,9 @@ namespace Eternia.Content.UI
             bool met = taming.HasMet(species);
             bool chosen = index == selected;
             bool hover = box.Contains(mouse);
-            bool carries = TameFood.Carries(player, species.Diet);
+            bool knows = taming.Knows(species);
+            bool payable = !knows && taming.CanLearn(species);
+            bool carries = knows && TameFood.Carries(player, species.Diet);
 
             // A shadow needs something lighter behind it.
             Color face = met
@@ -268,12 +285,18 @@ namespace Eternia.Content.UI
             var inner = new Rectangle(box.X + 5, box.Y + 5, box.Width - 10, box.Height - 10);
             DrawBeast(spriteBatch, species, inner, inner, !met, small: true, moving: chosen || hover);
 
-            EterniaUI.DrawChamferedBorder(spriteBatch, box,
-                chosen ? EterniaUI.GoldLight : carries ? CarryGreen : EterniaUI.Border, 4, 2);
+            // A lesson that can be paid for right now calls: its edge breathes gold, and its lock is a star.
+            float call = 0.55f + 0.45f * (float)Math.Sin(Main.GlobalTimeWrappedHourly * 4f);
 
-            if (taming.Has(species))
+            EterniaUI.DrawChamferedBorder(spriteBatch, box,
+                chosen ? EterniaUI.GoldLight : payable ? Color.Lerp(EterniaUI.Border, EterniaUI.Gold, call) :
+                carries ? CarryGreen : EterniaUI.Border, 4, 2);
+
+            if (taming.Has(species) || !knows)
             {
-                EterniaIcons.Draw(spriteBatch, EterniaIcons.Icon.Stable, new Vector2(box.Right - 24, box.Bottom - 24));
+                EterniaIcons.Draw(spriteBatch,
+                    knows ? EterniaIcons.Icon.Stable : payable ? EterniaIcons.Icon.Star : EterniaIcons.Icon.Lock,
+                    new Vector2(box.Right - 22, box.Bottom - 22), 1, knows || payable || hover ? 1f : 0.7f);
             }
 
             if (!hover)
@@ -281,12 +304,16 @@ namespace Eternia.Content.UI
                 return;
             }
 
+            BeastLesson lesson = BeastLessons.Of(species);
+
             EterniaUI.QueueTooltip(species.DisplayName, new[]
             {
-                Say("Eats", TameFood.DietName(species.Diet)),
-                Say(taming.Has(species) ? "StateTamedLine" : met ? "StateMetLine" : "StateUnmetLine"),
-                carries ? Say("CarryLine") : Say("NoCarryLine")
-            }, Accent);
+                Say(taming.Has(species) ? "StateTamedLine" : knows ? "StateLearnedLine" : met ? "StateMetLine" : "StateUnmetLine"),
+                knows ? Say("Eats", TameFood.DietName(species.Diet))
+                    : Say("LessonLine", lesson.Count, Lang.GetItemNameValue(lesson.Item)),
+                Say(payable ? "LessonReady" : knows ? carries ? "CarryLine" : "NoCarryLine" : "LessonOwed",
+                    player.CountItem(lesson.Item, 999))
+            }, payable ? EterniaUI.Gold : Accent);
 
             if (Main.mouseLeft && Main.mouseLeftRelease)
             {
@@ -306,7 +333,8 @@ namespace Eternia.Content.UI
             const int StepsHeight = 74;
 
             var scene = new Rectangle(area.X, area.Y, area.Width, Math.Clamp(area.Height - 356, 96, 190));
-            DrawScene(spriteBatch, scene, species, met, has);
+            bool knows = taming.Knows(species);
+            DrawScene(spriteBatch, scene, species, met, knows, has);
 
             int y = scene.Bottom + 10;
 
@@ -346,11 +374,54 @@ namespace Eternia.Content.UI
             EterniaUI.DrawWrappedText(spriteBatch, Say("Find." + (delicacy ? "Delicacy" : species.Diet.ToString())),
                 new Rectangle(area.X + 2, y + 2, area.Width - 4, 34), EterniaUI.MutedText, 0.62f, 16);
 
-            DrawSteps(spriteBatch, new Rectangle(area.X, area.Bottom - StepsHeight, area.Width, StepsHeight), species);
+            var foot = new Rectangle(area.X, area.Bottom - StepsHeight, area.Width, StepsHeight);
+
+            if (knows)
+            {
+                DrawSteps(spriteBatch, foot, species);
+            }
+            else
+            {
+                DrawLesson(spriteBatch, foot, species, player, taming, mouse);
+            }
+        }
+
+        // What the Beastkeeper takes for teaching it, how much of it you carry, and the button to hand it over.
+        private static void DrawLesson(SpriteBatch spriteBatch, Rectangle area, TameSpecies species, Player player,
+            BeastTamingPlayer taming, Point mouse)
+        {
+            BeastLesson lesson = BeastLessons.Of(species);
+            bool ready = taming.CanLearn(species);
+            bool mine = TamingGlobalNPC.CanTame(player, species);
+            int carried = Math.Min(player.CountItem(lesson.Item, lesson.Count), lesson.Count);
+
+            EterniaUI.DrawInsetPlate(spriteBatch, area, EterniaUI.Gold, EterniaUI.PanelSurfaceAlt, false);
+
+            var cell = new Rectangle(area.X + 14, area.Y + (area.Height - 46) / 2, 46, 46);
+            DrawFood(spriteBatch, cell, lesson.Item, lesson.Count, false, player, mouse);
+
+            var button = new Rectangle(area.Right - 126, area.Y + (area.Height - 34) / 2, 114, 34);
+            int x = cell.Right + 12;
+            int width = button.X - x - 10;
+
+            EterniaUI.DrawTrimmedText(spriteBatch, Say("LessonTitle"), new Vector2(x, area.Y + 9), width, EterniaUI.GoldLight, 0.62f);
+            EterniaUI.DrawTrimmedText(spriteBatch, Say("LessonBring", lesson.Count, Lang.GetItemNameValue(lesson.Item)),
+                new Vector2(x, area.Y + 27), width, EterniaUI.TitleText, 0.7f);
+            EterniaUI.DrawTrimmedText(spriteBatch,
+                mine ? Say("LessonHunt", species.DisplayName) : Say(species.TamerOnly ? "LessonTamer" : "LessonSummoner"),
+                new Vector2(x, area.Y + 48), width, mine ? EterniaUI.MutedText : EterniaUI.GoldLight, 0.58f);
+
+            if (EterniaUI.DrawButton(spriteBatch, button, ready ? Say("LessonGive") : $"{carried}/{lesson.Count}",
+                ready ? CarryGreen : EterniaUI.Border, ready) && ready && taming.Learn(species))
+            {
+                // It comes in again, now that it is yours to tame.
+                Choose(selected);
+            }
         }
 
         // The creature in its land.
-        private static void DrawScene(SpriteBatch spriteBatch, Rectangle frame, TameSpecies species, bool met, bool has)
+        private static void DrawScene(SpriteBatch spriteBatch, Rectangle frame, TameSpecies species, bool met, bool knows,
+            bool has)
         {
             BeastHabitat home = BeastHabitats.Of(species);
             Texture2D pixel = TextureAssets.MagicPixel.Value;
@@ -404,8 +475,8 @@ namespace Eternia.Content.UI
             EterniaUI.DrawTrimmedText(spriteBatch, species.DisplayName, new Vector2(area.X + 14, area.Y + 12), wordsWidth,
                 Color.Lerp(species.AuraColor, Color.White, 0.35f), 1.05f);
 
-            string state = Say(has ? "StateTamed" : met ? "StateMet" : "StateUnmet");
-            Color stateColor = has ? EterniaUI.Gold : met ? CarryGreen : EterniaUI.MutedText;
+            string state = Say(has ? "StateTamed" : !met ? "StateUnmet" : knows ? "StateLearned" : "StateMet");
+            Color stateColor = has ? EterniaUI.Gold : !met ? EterniaUI.MutedText : knows ? CarryGreen : EterniaUI.TitleText;
             EterniaUI.DrawPill(spriteBatch, new Rectangle(area.X + 14, area.Y + 44, 128, 24), state, stateColor, 0.58f);
 
             if (area.Height >= 130)

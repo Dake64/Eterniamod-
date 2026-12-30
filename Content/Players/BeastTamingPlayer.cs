@@ -7,6 +7,7 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameInput;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
@@ -111,6 +112,103 @@ namespace Eternia.Content.Players
                 }
             }
         }
+
+        // --- The lessons (D-104) -----------------------------------------------------------------
+
+        // The creatures this player can tame, a bit for each (BeastLessons.Bit). The server and the other clients hold a copy:
+        // what a lesson costs falls only for who still has it to learn (LessonDropCondition).
+        private long lessons;
+
+        // Those it has been told this session that it cannot tame yet.
+        private long toldUntaught;
+
+        // Whoever has one in the Stable knows its kind: nobody loses what they tamed before there were lessons.
+        public bool Knows(TameSpecies species) =>
+            BeastLessons.Of(species).Free || (lessons & BeastLessons.Bit(species)) != 0;
+
+        // What the lesson costs is in the bag, and it is this player's to learn.
+        public bool CanLearn(TameSpecies species)
+        {
+            BeastLesson lesson = BeastLessons.Of(species);
+
+            return !Knows(species) && TamingGlobalNPC.CanTame(Player, species) &&
+                Player.CountItem(lesson.Item, lesson.Count) >= lesson.Count;
+        }
+
+        // Handed over to the Beastkeeper (BeastGuideUI). The player's own client: the bag is told to the server by the game, the
+        // lesson by SendClientChanges.
+        public bool Learn(TameSpecies species)
+        {
+            if (Player.whoAmI != Main.myPlayer || !CanLearn(species))
+            {
+                return false;
+            }
+
+            BeastLesson lesson = BeastLessons.Of(species);
+            int owed = lesson.Count;
+
+            for (int i = 0; i < 58 && owed > 0; i++)
+            {
+                Item item = Player.inventory[i];
+
+                if (item.IsAir || item.type != lesson.Item)
+                {
+                    continue;
+                }
+
+                int paid = System.Math.Min(owed, item.stack);
+                owed -= paid;
+                item.stack -= paid;
+
+                if (item.stack <= 0)
+                {
+                    item.TurnToAir();
+                }
+            }
+
+            lessons |= BeastLessons.Bit(species);
+
+            SoundEngine.PlaySound(SoundID.Item4 with { Pitch = 0.2f, Volume = 0.8f });
+            Main.NewText(Language.GetTextValue("Mods.ETERNIA.BeastGuide.LearnedNews", species.DisplayName), new Color(255, 200, 120));
+            return true;
+        }
+
+        // Only the owner's test kit starts the lessons over.
+        public void ForgetLessons() => lessons = 0;
+
+        // Why it did not fall: once for each kind, and only to who carries its food.
+        public void SayUntaught(NPC npc, TameSpecies species)
+        {
+            if (species == null || Knows(species) || (toldUntaught & BeastLessons.Bit(species)) != 0 ||
+                !TameFood.Carries(Player, species.Diet))
+            {
+                return;
+            }
+
+            toldUntaught |= BeastLessons.Bit(species);
+            Hint(npc, "ask the Beastkeeper how to tame it");
+        }
+
+        public override void SyncPlayer(int toWho, int fromWho, bool newPlayer)
+        {
+            ModPacket packet = Mod.GetPacket();
+            packet.Write((byte)EterniaMessageType.BeastLessons);
+            packet.Write((byte)Player.whoAmI);
+            packet.Write(lessons);
+            packet.Send(toWho, fromWho);
+        }
+
+        public override void CopyClientState(ModPlayer targetCopy) => ((BeastTamingPlayer)targetCopy).lessons = lessons;
+
+        public override void SendClientChanges(ModPlayer clientPlayer)
+        {
+            if (((BeastTamingPlayer)clientPlayer).lessons != lessons)
+            {
+                SyncPlayer(toWho: -1, fromWho: Main.myPlayer, newPlayer: false);
+            }
+        }
+
+        public void ReceiveLessons(long known) => lessons = known;
 
         public TamedCreature FindCreature(int id)
         {
@@ -421,6 +519,18 @@ namespace Eternia.Content.Players
             tag["StableNextId"] = nextId;
             tag["StableLeader"] = LeaderId;
             tag["MetBeasts"] = new List<string>(met);
+
+            var learned = new List<string>();
+
+            foreach (TameSpecies species in TameSpeciesRegistry.All)
+            {
+                if ((lessons & BeastLessons.Bit(species)) != 0)
+                {
+                    learned.Add(species.Id);
+                }
+            }
+
+            tag["LearnedBeasts"] = learned;
         }
 
         public override void LoadData(TagCompound tag)
@@ -449,10 +559,23 @@ namespace Eternia.Content.Players
             met.Clear();
             met.UnionWith(tag.GetList<string>("MetBeasts"));
 
-            // Who it tamed before the guide existed (2026-12-30), it has met, even if it lets it go.
+            lessons = 0;
+
+            foreach (string id in tag.GetList<string>("LearnedBeasts"))
+            {
+                int index = TameSpeciesRegistry.IndexOf(id);
+
+                if (index >= 0)
+                {
+                    lessons |= 1L << index;
+                }
+            }
+
+            // Who it tamed before the guide and the lessons existed (2026-12-30), it has met and knows, even if it lets it go.
             foreach (TamedCreature creature in Stable)
             {
                 met.Add(creature.Entry.Id);
+                lessons |= BeastLessons.Bit(creature.Entry);
             }
 
             // A leader released or lost with its species is no leader.
@@ -474,8 +597,8 @@ namespace Eternia.Content.Players
             {
                 oldBeastsReleased = false;
                 Main.NewText(
-                    "Your old beasts went back to the wild. Tame creatures now: weaken one, carry its " +
-                    "food, lash it with a whip and feed it.", new Color(255, 190, 110));
+                    "Your old beasts went back to the wild. Tame creatures now: learn how from the Beastkeeper, " +
+                    "weaken one, carry its food, lash it with a whip and feed it.", new Color(255, 190, 110));
             }
         }
 
@@ -687,6 +810,8 @@ namespace Eternia.Content.Players
                 // It joins the pack while the pack still fits your minion slots.
                 InPack = PackSlots + species.Slots <= Player.maxMinions + 0.01f
             };
+
+            lessons |= BeastLessons.Bit(species);
 
             if (!StableFull)
             {

@@ -2,13 +2,19 @@
 
 Última actualización: **2026-12-30**. Se reescribe al final de cada sesión.
 
-## Lo último: el Beastkeeper, el cocinero de bestias, y su guía (D-103) (2026-12-30)
+## Lo último: primero cazas, luego domas: las lecciones del Beastkeeper (D-104) (2026-12-30)
+
+Para domar una especie hay que llevarle al Beastkeeper unas piezas de lo que suelta (una vez por especie, en su página de la guía). El Slime es gratis y lo que
+ya estaba en el Establo cuenta. Ocho piezas nuevas. Compila, 248/248 pruebas y las 23 lecciones medidas en el motor real; **sin ver en el juego ni en dos
+jugadores**. Con el personaje Kit: `/eternia cocinero todo`. Qué mirar, en `PENDIENTES_Y_RIESGOS.md`.
+
+**Siguiente:** que el dueño lo mire, junto con el medidor (D-102) y la vuelta de `comando-de-prueba.md`. La **0.12.1 sigue en pausa** hasta que él diga.
+
+## Antes: el Beastkeeper, el cocinero de bestias, y su guía (D-103) (2026-12-30, commit `7ac1c5b`)
 
 Un NPC del pueblo que llega cuando alguien es Invocador, vende una red y cuatro comidas sencillas y te presta el Field Guide: las 23 criaturas, dónde viven
 y qué comen, con su dibujo en sombra hasta que las ves. Compila, 247/247 pruebas, medido en el motor real y visto pintado fuera del juego; **sin ver en el
 juego**. Hay que darle a "Compilar y recargar"; con el personaje Kit, `/eternia cocinero` lo trae. Qué mirar, en `PENDIENTES_Y_RIESGOS.md`.
-
-**Siguiente:** que el dueño lo mire, junto con el medidor (D-102) y la vuelta de `comando-de-prueba.md`. La **0.12.1 sigue en pausa** hasta que él diga.
 
 ## Antes: el medidor de daño del jefe, rehecho (D-102) (2026-12-28)
 

@@ -51,6 +51,12 @@ namespace Eternia.Content.Globals
                 return;
             }
 
+            // Nor is it told "lash this now" to who has not been taught to tame it (D-104).
+            if (!player.GetModPlayer<BeastTamingPlayer>().Knows(species))
+            {
+                return;
+            }
+
             if (Main.rand.NextBool(4))
             {
                 Dust d = Dust.NewDustDirect(

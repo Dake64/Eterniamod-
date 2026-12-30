@@ -8,7 +8,10 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Globals;
 using Eternia.Content.NPCs;
+using Eternia.Content.Players;
+using Eternia.Content.Taming;
 
 namespace Eternia.Content.Testing
 {
@@ -20,6 +23,7 @@ namespace Eternia.Content.Testing
     //   /eternia jefe                       brings the boss of the last kit, if nothing in the bag wakes it (Kit.Bring)
     //   /eternia noche   /eternia dia       many bosses only wake at night
     //   /eternia cocinero                   the Beastkeeper beside you, without building them a house (D-103)
+    //   /eternia cocinero todo              and in your bag, what every lesson you have still to learn costs (D-104)
     //
     // Two locks. It LOADS only where the mod's source folder has tools\kits.txt, which never enters the .tmod: no player has the
     // command. And it only touches a character AND a world whose names begin with "Kit", because it replaces what they had:
@@ -39,7 +43,7 @@ namespace Eternia.Content.Testing
 
         public override string Command => "eternia";
 
-        public override string Usage => "/eternia kit <subclase> <jefe>  |  /eternia siguiente  |  /eternia jefe  |  /eternia noche  |  /eternia dia  |  /eternia cocinero";
+        public override string Usage => "/eternia kit <subclase> <jefe>  |  /eternia siguiente  |  /eternia jefe  |  /eternia noche  |  /eternia dia  |  /eternia cocinero [todo]";
 
         public override string Description => "Prueba de Eternia: una subclase lista para un jefe (solo en personajes y mundos llamados Kit...)";
 
@@ -92,6 +96,17 @@ namespace Eternia.Content.Testing
                 else
                 {
                     Main.npc[found].Bottom = beside;
+                }
+
+                if (args.Length > 1 && args[1] == "todo")
+                {
+                    var taming = caller.Player.GetModPlayer<BeastTamingPlayer>();
+
+                    foreach (TameSpecies species in TameSpeciesRegistry.All.Where(s => !taming.Knows(s) && TamingGlobalNPC.CanTame(caller.Player, s)))
+                    {
+                        BeastLesson lesson = BeastLessons.Of(species);
+                        caller.Player.QuickSpawnItem(caller.Player.GetSource_Misc("KitCommand"), lesson.Item, lesson.Count);
+                    }
                 }
 
                 caller.Reply("El cocinero de bestias está a tu lado: háblale.", Good);

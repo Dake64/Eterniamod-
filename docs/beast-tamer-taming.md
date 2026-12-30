@@ -1,5 +1,8 @@
 # Beast Tamer: el domado (diseño, 2026-12-07)
 
+> **Desde el 2026-12-30 (D-104), antes de domar hay que aprender:** el Beastkeeper enseña cada especie a cambio de lo que suelta (`Content/Taming/BeastLessons.cs`);
+> el Slime es gratis y lo que ya estaba en un Establo cuenta como aprendido. Hasta aprenderla, nada la rinde.
+
 Diseñado con el dueño en cuatro rondas de `/grill-me` (2026-12-06 y 07). Decisión: **D-053**.
 La idea es suya: "que el beast tamer tenga que tamear sus invocaciones ... y haya ciertos
 animales o enemigos que se puedan tamear, tipo ARK". Se inspira en esa idea (domar criaturas

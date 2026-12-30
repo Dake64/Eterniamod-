@@ -59,6 +59,11 @@ La tecla **P** abre tu menú (Soul / Stats / Passives / Codex / **Stable** en pe
 
 ## 4. Domar
 
+**Antes de nada: apréndela.** Solo puedes domar lo que el **Beastkeeper** te ha enseñado. Caza unas pocas de esa criatura, llévale lo que
+sueltan (de 2 a 5 piezas; la lista, en §10), abre su **Field Guide** y pulsa **HAND OVER** en su página. Es una vez por especie y se guarda
+con tu personaje. El **Slime** es gratis, y las que ya tenías en el Establo cuentan como aprendidas. Mientras no la hayas aprendido es una
+presa como otra cualquiera: ni tu látigo ni tus invocaciones la rinden.
+
 **Los cinco pasos:**
 
 1. **Lleva su comida** en la bolsa (la dieta de cada una, en §10). Con ella, tu látigo y tus
@@ -83,7 +88,7 @@ La tecla **P** abre tu menú (Soul / Stats / Passives / Codex / **Stable** en pe
   (70), Perfect (90). Da hasta **+15 % de daño**.
 - **Los jefes nunca se doman.**
 
-**¿No sabes qué come?** Habla con el **Beastkeeper**, el cocinero de bestias: llega a una casa libre en cuanto alguien
+**¿No sabes qué come?** También te lo dice el **Beastkeeper**, el cocinero de bestias: llega a una casa libre en cuanto alguien
 del mundo lleva el Alma de Invocador. Su **Field Guide** dice dónde vive cada criatura y todo lo que come (las que aún no
 has visto salen en sombra; las de hardmode, al caer el Muro). Vende una red y una comida sencilla de cada tipo.
 
@@ -192,33 +197,34 @@ Con la barra llena, pulsa la Q:
 ## 10. Las criaturas
 
 **Daño**: el de una recién domada, antes de su calidad, su nivel y tus bonos. **Techo**: su nivel
-máximo. Las de antes del Muro las doma cualquier Invocador; las de hardmode, solo el Beast Tamer.
+máximo. Las de antes del Muro las doma cualquier Invocador; las de hardmode, solo el Beast Tamer. **Lección**: lo que pide el
+Beastkeeper por enseñártela (de una a seis cacerías).
 
-| Criatura | Dónde | Familia | Come | Huecos | Daño | Techo | Lo suyo |
-|---|---|---|---|---|---|---|---|
-| **Slime** | superficie | camina (salta) | fruta o setas | ½ | 4 | 10 | conserva su color |
-| **Demon Eye** | superficie, de noche | vuela | carne | ½ | 4 | 10 | |
-| **Cave Bat** | cuevas | vuela | insectos | ½ | 4 | 10 | rapidísimo |
-| **Vulture** | desierto | vuela | carne | 1 | 9 | 10 | |
-| **Crab** | océano | camina | pescado | 1 | 9 | 10 | |
-| **Wall Creeper** | nidos de araña | camina | insectos | 1 | 15 | 10 | envenena |
-| **Antlion Charger** | desierto | camina | insectos | 1 | 15 | 10 | |
-| **Snow Flinx** | nieve | camina | fruta o setas | ½ | 7 | 10 | |
-| **Ice Bat** | cuevas de hielo | vuela | insectos | ½ | 7 | 10 | enfría |
-| **Hornet** | jungla | dispara | fruta o setas | 1 | 21 | 10 | aguijones que envenenan |
-| **Jungle Bat** | jungla | vuela | insectos | ½ | 7 | 10 | |
-| **Shark** | océano | nada | pescado | 2 | 30 | 10 | +25 % en el agua; fuera, más lento |
-| **Eater of Souls** | Corrupción | vuela | carne | 1 | 15 | 10 | |
-| **Crimera** | Carmesí | vuela | carne | 1 | 15 | 10 | |
-| **Hellbat** | Inframundo | vuela | insectos (Lavafly) | ½ | 10 | 10 | quema |
-| **Unicorn** | el Hallow | camina | fruta o setas | 1 | 32 | 15 | galopa |
-| **Pigron** | cuevas de hielo contagiadas (Corrupción, Carmesí o Sagrado) | vuela | carne | 1 | 31 | 15 | |
-| **Basilisk** | desierto subterráneo | camina | carne | 1 | 33 | 15 | |
-| **Griffin** (nuevo) | el cielo del Hallow | vuela | su manjar | 2 | 63 | 15 | forma: SKYFALL |
-| **Manticore** (nueva) | desierto, tras un jefe mecánico | camina | su manjar | 2 | 68 | 20 | púas que envenenan |
-| **Phoenix** (nuevo) | Inframundo, tras un jefe mecánico | vuela | su manjar | 2 | 77 | 20 | quema; renace una vez cada vez que la llamas |
-| **Hydra** (nueva, mini-jefe) | jungla, tras Plantera | camina | su manjar | 3 | 245 | 25 | escupe veneno |
-| **Star Dragon** (nuevo) | el espacio, tras Moon Lord | vuela | su manjar | 3 | 300 | 30 | aliento de estrellas |
+| Criatura | Dónde | Familia | Come | Huecos | Daño | Techo | Lo suyo | Lección |
+|---|---|---|---|---|---|---|---|---|
+| **Slime** | superficie | camina (salta) | fruta o setas | ½ | 4 | 10 | conserva su color | gratis |
+| **Demon Eye** | superficie, de noche | vuela | carne | ½ | 4 | 10 | | 2 Lens |
+| **Cave Bat** | cuevas | vuela | insectos | ½ | 4 | 10 | rapidísimo | 3 Cave Bat Wing |
+| **Vulture** | desierto | vuela | carne | 1 | 9 | 10 | | 2 Vulture Feather |
+| **Crab** | océano | camina | pescado | 1 | 9 | 10 | | 2 Crab Claw |
+| **Wall Creeper** | nidos de araña | camina | insectos | 1 | 15 | 10 | envenena | 2 Wall Creeper Leg |
+| **Antlion Charger** | desierto | camina | insectos | 1 | 15 | 10 | | 2 Antlion Mandible |
+| **Snow Flinx** | nieve | camina | fruta o setas | ½ | 7 | 10 | | 4 Flinx Fur |
+| **Ice Bat** | cuevas de hielo | vuela | insectos | ½ | 7 | 10 | enfría | 3 Ice Bat Fang |
+| **Hornet** | jungla | dispara | fruta o setas | 1 | 21 | 10 | aguijones que envenenan | 3 Stinger |
+| **Jungle Bat** | jungla | vuela | insectos | ½ | 7 | 10 | | 3 Jungle Bat Ear |
+| **Shark** | océano | nada | pescado | 2 | 30 | 10 | +25 % en el agua; fuera, más lento | 3 Shark Fin |
+| **Eater of Souls** | Corrupción | vuela | carne | 1 | 15 | 10 | | 2 Rotten Chunk |
+| **Crimera** | Carmesí | vuela | carne | 1 | 15 | 10 | | 2 Vertebra |
+| **Hellbat** | Inframundo | vuela | insectos (Lavafly) | ½ | 10 | 10 | quema | 3 Hellbat Claw |
+| **Unicorn** | el Hallow | camina | fruta o setas | 1 | 32 | 15 | galopa | 3 Unicorn Horn |
+| **Pigron** | cuevas de hielo contagiadas (Corrupción, Carmesí o Sagrado) | vuela | carne | 1 | 31 | 15 | | 2 Pigron Snout |
+| **Basilisk** | desierto subterráneo | camina | carne | 1 | 33 | 15 | | 5 Sturdy Fossil |
+| **Griffin** (nuevo) | el cielo del Hallow | vuela | su manjar | 2 | 63 | 15 | forma: SKYFALL | 3 Griffin Feather |
+| **Manticore** (nueva) | desierto, tras un jefe mecánico | camina | su manjar | 2 | 68 | 20 | púas que envenenan | 3 Manticore Spine |
+| **Phoenix** (nuevo) | Inframundo, tras un jefe mecánico | vuela | su manjar | 2 | 77 | 20 | quema; renace una vez cada vez que la llamas | 3 Phoenix Ember |
+| **Hydra** (nueva, mini-jefe) | jungla, tras Plantera | camina | su manjar | 3 | 245 | 25 | escupe veneno | 3 Hydra Scale |
+| **Star Dragon** (nuevo) | el espacio, tras Moon Lord | vuela | su manjar | 3 | 300 | 30 | aliento de estrellas | 3 Star Dragon Scale |
 
 **Los manjares** se hacen en la olla (Cooking Pot): **Griffin's** (pescado cocinado, 6 polvo de
 hada, 2 almas de vuelo), **Manticore's** (pescado, 4 mandíbulas de hormiga león, un alma de poder),

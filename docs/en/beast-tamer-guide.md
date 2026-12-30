@@ -59,6 +59,11 @@ The **P** key opens your menu (Soul / Stats / Passives / Codex / **Stable** in t
 
 ## 4. Taming
 
+**First of all: learn it.** You can only tame what the **Beastkeeper** has taught you. Hunt a few of that creature, bring them what it drops
+(2 to 5 pieces; the list is in §10), open their **Field Guide** and press **HAND OVER** on its page. It's once per kind and stays with your
+character. The **Slime** is free, and the ones you already had in the Stable count as learned. Until you have learned it, it's prey like any
+other: neither your whip nor your summons subdue it.
+
 **The five steps:**
 
 1. **Carry its food** in your inventory (each one's diet is in §10). With it, your whip and your
@@ -83,7 +88,7 @@ The **P** key opens your menu (Soul / Stats / Passives / Codex / **Stable** in t
   (70), Perfect (90). It gives up to **+15% damage**.
 - **Bosses are never tamed.**
 
-**Don't know what it eats?** Talk to the **Beastkeeper**: they move into a free house as soon as anybody in the world
+**Don't know what it eats?** The **Beastkeeper** tells you that too: they move into a free house as soon as anybody in the world
 carries a Summoner Soul. Their **Field Guide** tells where every creature lives and everything it eats (the ones you
 haven't met are shadows; the hardmode ones appear once the Wall falls). They sell a bug net and one simple food of each kind.
 
@@ -194,33 +199,33 @@ With the bar full, press the key:
 
 **Damage**: a freshly tamed one's, before its quality, its level and your bonuses. **Ceiling**: its
 max level. The ones from before the Wall can be tamed by any Summoner; the hardmode ones, only by
-the Beast Tamer.
+the Beast Tamer. **Lesson**: what the Beastkeeper takes for teaching it to you (one to six hunts).
 
-| Creature | Where | Family | Eats | Slots | Damage | Ceiling | Its own |
-|---|---|---|---|---|---|---|---|
-| **Slime** | surface | walks (hops) | fruit or mushrooms | ½ | 4 | 10 | keeps its colour |
-| **Demon Eye** | surface, at night | flies | meat | ½ | 4 | 10 | |
-| **Cave Bat** | caves | flies | insects | ½ | 4 | 10 | very fast |
-| **Vulture** | desert | flies | meat | 1 | 9 | 10 | |
-| **Crab** | ocean | walks | fish | 1 | 9 | 10 | |
-| **Wall Creeper** | spider nests | walks | insects | 1 | 15 | 10 | poisons |
-| **Antlion Charger** | desert | walks | insects | 1 | 15 | 10 | |
-| **Snow Flinx** | snow | walks | fruit or mushrooms | ½ | 7 | 10 | |
-| **Ice Bat** | ice caves | flies | insects | ½ | 7 | 10 | chills |
-| **Hornet** | jungle | shoots | fruit or mushrooms | 1 | 21 | 10 | stingers that poison |
-| **Jungle Bat** | jungle | flies | insects | ½ | 7 | 10 | |
-| **Shark** | ocean | swims | fish | 2 | 30 | 10 | +25% in water; slower out of it |
-| **Eater of Souls** | Corruption | flies | meat | 1 | 15 | 10 | |
-| **Crimera** | Crimson | flies | meat | 1 | 15 | 10 | |
-| **Hellbat** | Underworld | flies | insects (Lavafly) | ½ | 10 | 10 | burns |
-| **Unicorn** | the Hallow | walks | fruit or mushrooms | 1 | 32 | 15 | gallops |
-| **Pigron** | ice caves reached by the Corruption, the Crimson or the Hallow | flies | meat | 1 | 31 | 15 | |
-| **Basilisk** | underground desert | walks | meat | 1 | 33 | 15 | |
-| **Griffin** (new) | the Hallow's sky | flies | its delicacy | 2 | 63 | 15 | form: SKYFALL |
-| **Manticore** (new) | desert, after a mechanical boss | walks | its delicacy | 2 | 68 | 20 | spines that poison |
-| **Phoenix** (new) | Underworld, after a mechanical boss | flies | its delicacy | 2 | 77 | 20 | burns; reborn once every time you call it |
-| **Hydra** (new, mini-boss) | jungle, after Plantera | walks | its delicacy | 3 | 245 | 25 | spits venom |
-| **Star Dragon** (new) | space, after the Moon Lord | flies | its delicacy | 3 | 300 | 30 | star breath |
+| Creature | Where | Family | Eats | Slots | Damage | Ceiling | Its own | Lesson |
+|---|---|---|---|---|---|---|---|---|
+| **Slime** | surface | walks (hops) | fruit or mushrooms | ½ | 4 | 10 | keeps its colour | free |
+| **Demon Eye** | surface, at night | flies | meat | ½ | 4 | 10 | | 2 Lens |
+| **Cave Bat** | caves | flies | insects | ½ | 4 | 10 | very fast | 3 Cave Bat Wing |
+| **Vulture** | desert | flies | meat | 1 | 9 | 10 | | 2 Vulture Feather |
+| **Crab** | ocean | walks | fish | 1 | 9 | 10 | | 2 Crab Claw |
+| **Wall Creeper** | spider nests | walks | insects | 1 | 15 | 10 | poisons | 2 Wall Creeper Leg |
+| **Antlion Charger** | desert | walks | insects | 1 | 15 | 10 | | 2 Antlion Mandible |
+| **Snow Flinx** | snow | walks | fruit or mushrooms | ½ | 7 | 10 | | 4 Flinx Fur |
+| **Ice Bat** | ice caves | flies | insects | ½ | 7 | 10 | chills | 3 Ice Bat Fang |
+| **Hornet** | jungle | shoots | fruit or mushrooms | 1 | 21 | 10 | stingers that poison | 3 Stinger |
+| **Jungle Bat** | jungle | flies | insects | ½ | 7 | 10 | | 3 Jungle Bat Ear |
+| **Shark** | ocean | swims | fish | 2 | 30 | 10 | +25% in water; slower out of it | 3 Shark Fin |
+| **Eater of Souls** | Corruption | flies | meat | 1 | 15 | 10 | | 2 Rotten Chunk |
+| **Crimera** | Crimson | flies | meat | 1 | 15 | 10 | | 2 Vertebra |
+| **Hellbat** | Underworld | flies | insects (Lavafly) | ½ | 10 | 10 | burns | 3 Hellbat Claw |
+| **Unicorn** | the Hallow | walks | fruit or mushrooms | 1 | 32 | 15 | gallops | 3 Unicorn Horn |
+| **Pigron** | ice caves reached by the Corruption, the Crimson or the Hallow | flies | meat | 1 | 31 | 15 | | 2 Pigron Snout |
+| **Basilisk** | underground desert | walks | meat | 1 | 33 | 15 | | 5 Sturdy Fossil |
+| **Griffin** (new) | the Hallow's sky | flies | its delicacy | 2 | 63 | 15 | form: SKYFALL | 3 Griffin Feather |
+| **Manticore** (new) | desert, after a mechanical boss | walks | its delicacy | 2 | 68 | 20 | spines that poison | 3 Manticore Spine |
+| **Phoenix** (new) | Underworld, after a mechanical boss | flies | its delicacy | 2 | 77 | 20 | burns; reborn once every time you call it | 3 Phoenix Ember |
+| **Hydra** (new, mini-boss) | jungle, after Plantera | walks | its delicacy | 3 | 245 | 25 | spits venom | 3 Hydra Scale |
+| **Star Dragon** (new) | space, after the Moon Lord | flies | its delicacy | 3 | 300 | 30 | star breath | 3 Star Dragon Scale |
 
 **The delicacies** are cooked at the Cooking Pot: **Griffin's** (cooked fish, 6 pixie dust, 2
 souls of flight), **Manticore's** (fish, 4 antlion mandibles, a soul of might), **Phoenix's** (3

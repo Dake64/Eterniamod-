@@ -334,6 +334,9 @@ namespace Eternia.Content.Testing
                 taming.Release(old);
             }
 
+            // (what it brings it knows; the other lessons are to learn, D-104)
+            taming.ForgetLessons();
+
             foreach (string name in creatures.Reverse())
             {
                 int index = TameSpeciesRegistry.All.ToList().FindIndex(s => s.Id == name);

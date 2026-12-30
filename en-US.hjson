@@ -1976,7 +1976,7 @@ Mods: {
 					Right-click: the Stable, where you choose the pack, its leader and their names
 					Small creatures take half a slot; large ones two, the greatest three
 					A fainted creature stays in the Stable until you feed it there
-					To tame: weaken a creature and lash it with a whip: it falls. Then click it with its food in your hand
+					To tame: once the Beastkeeper has taught you a creature, weaken it and lash it with a whip: it falls. Then click it with its food in your hand
 					'''
 			}
 
@@ -2029,6 +2029,46 @@ Mods: {
 					A tamer whip: the lash heals your creatures it passes over, {0}% of their life
 					A living vine: a light tag, softer than the Savage Lash
 					'''
+			}
+
+			CaveBatWing: {
+				DisplayName: Cave Bat Wing
+				Tooltip: Dropped by the Cave Bat, down in the caves.
+			}
+
+			IceBatFang: {
+				DisplayName: Ice Bat Fang
+				Tooltip: Dropped by the Ice Bat, in the ice caves.
+			}
+
+			JungleBatEar: {
+				DisplayName: Jungle Bat Ear
+				Tooltip: Dropped by the Jungle Bat, in the jungle.
+			}
+
+			HellbatClaw: {
+				DisplayName: Hellbat Claw
+				Tooltip: Dropped by the Hellbat, in the Underworld.
+			}
+
+			WallCreeperLeg: {
+				DisplayName: Wall Creeper Leg
+				Tooltip: Dropped by the Wall Creeper, in the spider nests.
+			}
+
+			VultureFeather: {
+				DisplayName: Vulture Feather
+				Tooltip: Dropped by the Vulture, in the desert.
+			}
+
+			CrabClaw: {
+				DisplayName: Crab Claw
+				Tooltip: Dropped by the Crab, by the ocean.
+			}
+
+			PigronSnout: {
+				DisplayName: Pigron Snout
+				Tooltip: Dropped by the Pigron, in the infected ice caves.
 			}
 
 			GriffinFeather: {
@@ -3910,12 +3950,14 @@ Mods: {
 				Chat: {
 					NoSoul: A beast only follows a Summoner's Soul. The book is open to anyone, though: have a look.
 					Craving: The {0} would come running for the {1} in your bag. Open the guide and I'll show you where it lives.
-					First: Your first beast? Wear it down, lash it with a whip, and feed it while it lies there. The guide says who eats what.
+					First: Your first beast? Start with a slime, anybody can. The rest you hunt first. Bring me a piece and I'll teach you.
+					Payment: Is that a {0} I smell? Open the guide and hand it over. By supper you'll know how to tame the {1}.
+					Errand: You want the {0} to follow you? Hunt it first. Bring me this much and I'll teach you: {1} {2}.
 					Tip1: Never hit a beast while it eats. It loses its appetite, and it remembers.
 					Tip2: A golden critter is a feast: one bite fills any beast that eats its kind, and it grows up better for it.
 					Tip3: Knock on a tree with your axe before you buy fruit from me. It rains apples, and worse.
 					Tip4: Anything that eats meat will take a fish. Cheaper than a rabbit, and it doesn't look at you.
-					Tip5: Your summons know better than to kill what you could tame. Let them do the wearing down.
+					Tip5: Once I teach you a beast, your summons know better than to kill it. Let them do the wearing down.
 					Tip6: Carry its food before you go looking for it. A beast that wakes up hungry gives nobody a second chance.
 				}
 
@@ -4118,13 +4160,14 @@ Mods: {
 		BeastGuide: {
 			Title: Field Guide
 			Subtitle: Every beast that can be tamed: where it lives, and what it will follow you for.
-			MetCount: MET {0}/{1}
+			LearnedCount: LEARNED {0}/{1}
 			TamedCount: TAMED {0}/{1}
 			GroupEarly: BEFORE THE WALL  -  any Summoner
 			GroupHardmode: HARDMODE  -  only the Beast Tamer
 			GroupLocked: HARDMODE  -  once the Wall of Flesh falls
-			KeyCarry: You carry its food
-			KeyTamed: You have tamed it
+			KeyLesson: To learn
+			KeyCarry: Food in bag
+			KeyTamed: Tamed
 			LockedTitle: A page still blank
 			LockedLine: The Wall of Flesh keeps this one from the world.
 			LivesIn: LIVES IN
@@ -4140,15 +4183,29 @@ Mods: {
 			NoCarryLine: You carry nothing it eats.
 			StateTamed: IN YOUR STABLE
 			StateMet: MET
+			StateLearned: LEARNED
 			StateUnmet: NOT MET YET
 			StateTamedLine: One of them is in your Stable.
-			StateMetLine: You have met it.
+			StateMetLine: You have met it, but not learned to tame it.
+			StateLearnedLine: You know how to tame it.
 			StateUnmetLine: You have not met it yet.
 			SlotHalf: Takes half a minion slot
 			SlotOne: Takes 1 minion slot
 			Slots: Takes {0} minion slots
 			WhoSummoner: Follows any Summoner
 			WhoTamer: Follows only a Beast Tamer
+			LessonTitle: LEARN IT FIRST
+			LessonBring: "Bring {0} {1}"
+			LessonHunt: Hunt it: the {0} drops them.
+			LessonTamer: Only a Beast Tamer can learn this one.
+			LessonSummoner: Only a Summoner can learn it.
+			LessonGive: HAND OVER
+			LessonLine: "The lesson costs {0} {1}"
+			LessonOwed: "In your bag: {0}"
+			LessonReady: You carry enough: hand it over.
+			LearnedNews: The Beastkeeper taught you to tame the {0}!
+			ItemLine: "The Beastkeeper takes {0} of these to teach you to tame the {1}"
+			DropCondition: Drops while a Summoner has yet to learn to tame it
 			Step1: Bring it under {0}% of its life. Your summons will not kill it.
 			Step2: Lash it with a whip: it falls and lies still.
 			Step3: With the food in your hand, click it until the bar fills.

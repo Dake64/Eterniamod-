@@ -17,6 +17,22 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-30 - Las lecciones del Beastkeeper: primero cazas, luego domas (D-104, después de subir la 0.12)
+
+- **Objetivo:** el dueño: "me gustaria que tengas q matar a los animales y llevarle al npc cierto material para que te lo desbloquie para tamear".
+- **Archivos principales:** `Content/Taming/BeastLesson.cs` y `BeastLessons.cs` (qué pide cada una), `LessonDropCondition.cs` y `Content/Globals/BeastLessonGlobalNPC.cs`
+  (las ocho piezas nuevas), `BeastLessonGlobalItem.cs` (el aviso en el objeto), `Content/Items/Taming/BeastPart.cs` y sus ocho piezas (`node tools/gen_beast_parts.js`),
+  `BeastTamingPlayer.cs` (lo aprendido, clave `LearnedBeasts`), `TamingGlobalNPC.cs` (sin lección, nada la rinde), `BeastGuideUI.cs`, `BeastkeeperNPC.cs` y un
+  mensaje de red nuevo, `BeastLessons`, al final de la lista.
+- **Cambios:** al pie de cada página de la guía, lo que cuesta la lección, cuánto llevas y el botón HAND OVER; al aprenderla, los tres pasos. En la rejilla, un
+  candado (por aprender), una estrella (ya la puedes pagar) y la huella (domada); el contador de arriba pasa de MET a LEARNED. El NPC avisa si llevas el pago y
+  hace encargos. Un Lens, un Stinger o cualquier pieza dice quién lo quiere mientras te falte esa lección. Quien da un latigazo a una sin aprender llevando su comida
+  ve "ask the Beastkeeper how to tame it", una vez por especie. En el comando de prueba, `/eternia cocinero todo` te da lo que piden todas.
+- **Verificación:** compila y 248/248 pruebas (una nueva). En el motor real (`engine-bench "BeastWhip|Beast Tamer|0|0|lesson"`), las 23: sin aprender muere, con una pieza de
+  menos no se puede pagar, pagada en dos montones cobra lo justo, aprendida cae, y su pieza deja de salir; a un Guerrero no le cae ninguna; se guarda, una partida
+  de antes conserva lo suyo y el mensaje de red se lee bien. Repasadas las reglas de antes (látigo e invocaciones: 23 de 23 caen). La página, pintada fuera del juego
+  en tres tamaños. **Sin mirar dentro del juego ni en dos jugadores.**
+
 ## 2026-12-30 - El Beastkeeper y su guía de criaturas (D-103, después de subir la 0.12)
 
 - **Objetivo:** el dueño: "estaria bueno meter un npc que te ayude a descubrir con que puedes tamear a los animales".

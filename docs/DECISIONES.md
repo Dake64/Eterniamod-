@@ -754,6 +754,13 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   gráfica de TU daño por segundo; y al terminar, tus datos en casillas con icono. Los números van siempre con punto ("2.45k"). Los datos son los de antes.
   Lo vigila `BossDamageMeterSourceSmokeTest`. *Por qué:* el dueño: "me gustaria que mejoraras esto visualmente"; jugando solo, la barra siempre
   estaba llena y no decía nada.
+- **D-104** · 2026-12-30 · **Para domar una criatura hay que aprenderla: cazas unas pocas y le llevas lo que sueltan al Beastkeeper.** Una vez por especie, en su página
+  del Field Guide; se guarda con el personaje. Pide poco (de 2 a 5 piezas; de una a seis cacerías, medido con el botín real), porque son 23. **El Slime es
+  gratis** (si no, sin casa para el NPC no se podría domar nada) y **lo que ya estaba en el Establo cuenta como aprendido**. 15 criaturas ya soltaban algo que
+  sirve; las otras 8 tienen una pieza propia (Cave Bat Wing, Ice Bat Fang, Jungle Bat Ear, Hellbat Claw, Wall Creeper Leg, Vulture Feather, Crab Claw, Pigron Snout;
+  dibujos aprobados antes de entrar) que solo cae a un Invocador al que le falte esa lección. **Hasta aprenderla nada la rinde**, ni el látigo ni las
+  invocaciones: limita D-089 y D-093 a lo aprendido. La guía sigue diciendo siempre dónde vive y qué come (D-103). Lo vigila `BeastLessonSourceSmokeTest`.
+  *Por qué:* el dueño: "me gustaria que tengas q matar a los animales y llevarle al npc cierto material para que te lo desbloquie para tamear"; y "si hazlo".
 - **D-103** · 2026-12-30 · **Un cocinero de bestias, el Beastkeeper, que te presta su Field Guide.** NPC del pueblo: un viajero con pieles y una olla enorme a
   la espalda. Llega a una casa libre cuando alguien del mundo lleva el Alma de Invocador. Decidido por el dueño: **(1)** en la guía se dice SIEMPRE dónde
   vive cada criatura y qué come, pero su dibujo es una sombra negra hasta que la has visto (se guarda con el personaje), y las ocho de hardmode no salen

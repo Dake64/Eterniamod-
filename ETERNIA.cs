@@ -90,7 +90,11 @@ namespace ETERNIA
 
         // A prey died bleeding from a Beast Tamer's wound (server -> that tamer only): where it
         // fell. The tamer's client feeds its Ferocity (BeastTamerPlayer.PreyFell, D-053 step 4).
-        BeastPrey
+        BeastPrey,
+
+        // The creatures a player has learned to tame (client -> server -> every other client), on join and when one is
+        // learned: the server drops a lesson's part only to who still needs it (D-104, LessonDropCondition).
+        BeastLessons
     }
 
     public class ETERNIA : Mod
@@ -273,6 +277,33 @@ namespace ETERNIA
                     if (Main.netMode == NetmodeID.Server)
                     {
                         Eternia.Content.Items.Weapons.Fighter.FistEffects.Receive(target, buff, ticks);
+                    }
+
+                    break;
+                }
+
+                case EterniaMessageType.BeastLessons:
+                {
+                    int who = reader.ReadByte();
+                    long known = reader.ReadInt64();
+
+                    // The sender IS the player.
+                    if (Main.netMode == NetmodeID.Server)
+                    {
+                        who = whoAmI;
+                    }
+
+                    if (who < 0 || who >= Main.maxPlayers)
+                    {
+                        break;
+                    }
+
+                    var taming = Main.player[who].GetModPlayer<BeastTamingPlayer>();
+                    taming.ReceiveLessons(known);
+
+                    if (Main.netMode == NetmodeID.Server)
+                    {
+                        taming.SyncPlayer(toWho: -1, fromWho: whoAmI, newPlayer: false);
                     }
 
                     break;

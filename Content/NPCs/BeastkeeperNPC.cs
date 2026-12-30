@@ -5,6 +5,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
+using Eternia.Content.Globals;
 using Eternia.Content.Players;
 using Eternia.Content.Souls;
 using Eternia.Content.Taming;
@@ -14,8 +15,8 @@ namespace Eternia.Content.NPCs
 {
     // THE BEASTKEEPER (D-103, 2026-12-30): a traveller in furs with a great pot on their back, who cooks for wild beasts.
     // The owner: "estaria bueno meter un npc que te ayude a descubrir con que puedes tamear a los animales". They do two
-    // things: lend you the FIELD GUIDE (Content/UI/BeastGuideUI.cs), and sell a net and ONE simple food of each kind
-    // (TameFood.Sold). The golden foods and the mythic delicacies are for you to find and cook (the owner's choice).
+    // things: lend you the FIELD GUIDE (Content/UI/BeastGuideUI.cs), where they also teach you to tame each creature for a
+    // piece of what it drops (D-104, BeastLessons), and sell a net and ONE simple food of each kind (TameFood.Sold). The golden foods and the mythic delicacies are for you to find and cook (the owner's choice).
     //
     // They come to a free house once anybody in the world carries a Summoner's Soul. The sheet, head included, is drawn by
     // tools/gen_beastkeeper.js on the Merchant's own 25 frames: 0 standing, 1 falling, 2-15 walking, 16-17 the hands,
@@ -131,15 +132,50 @@ namespace Eternia.Content.NPCs
                 return Line("NoSoul");
             }
 
+            // What a lesson costs, in your bag: that is always the talk.
+            if (Lesson(taming, true, out TameSpecies lesson))
+            {
+                return Line("Payment", Lang.GetItemNameValue(BeastLessons.Of(lesson).Item), lesson.DisplayName);
+            }
+
             // Something in the bag that a creature you do not have would come for: half the time, that is the talk.
             if (Main.rand.NextBool() && Craving(player, taming, out TameSpecies species, out Item food))
             {
                 return Line("Craving", species.DisplayName, food.Name);
             }
 
-            return taming.StableCount == 0 && Main.rand.NextBool()
-                ? Line("First")
-                : Line("Tip" + Main.rand.Next(1, 7));
+            if (taming.StableCount == 0 && Main.rand.NextBool())
+            {
+                return Line("First");
+            }
+
+            if (Main.rand.NextBool(3) && Lesson(taming, false, out lesson))
+            {
+                BeastLesson cost = BeastLessons.Of(lesson);
+                return Line("Errand", lesson.DisplayName, cost.Count, Lang.GetItemNameValue(cost.Item));
+            }
+
+            return Line("Tip" + Main.rand.Next(1, 7));
+        }
+
+        // A creature you have still to learn, any of them: one you can pay for, or one you cannot yet.
+        private static bool Lesson(BeastTamingPlayer taming, bool payable, out TameSpecies species)
+        {
+            int start = Main.rand.Next(TameSpeciesRegistry.All.Length);
+
+            for (int n = 0; n < TameSpeciesRegistry.All.Length; n++)
+            {
+                species = TameSpeciesRegistry.All[(start + n) % TameSpeciesRegistry.All.Length];
+
+                if (!taming.Knows(species) && TamingGlobalNPC.CanTame(taming.Player, species) &&
+                    (!species.TamerOnly || Main.hardMode) && taming.CanLearn(species) == payable)
+                {
+                    return true;
+                }
+            }
+
+            species = null;
+            return false;
         }
 
         private string Line(string key, params object[] args) => this.GetLocalization("Chat." + key).Format(args);
@@ -152,7 +188,7 @@ namespace Eternia.Content.NPCs
             {
                 species = TameSpeciesRegistry.All[(start + n) % TameSpeciesRegistry.All.Length];
 
-                if (taming.Has(species) || (species.TamerOnly && !Main.hardMode))
+                if (taming.Has(species) || !taming.Knows(species) || (species.TamerOnly && !Main.hardMode))
                 {
                     continue;
                 }

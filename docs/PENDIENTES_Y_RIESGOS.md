@@ -10,6 +10,10 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 **El atajo:** `/eternia kit <subclase> <jefe>` en un personaje y un mundo llamados "Kit" (`comando-de-prueba.md`, con una vuelta que cubre casi todo).
 
+- **P1 · Las lecciones del Beastkeeper (D-104), sin mirar en el juego (2026-12-30).** Mirar: un Demon Eye sin aprender muere aunque lleves su comida; 2 Lens encienden
+  HAND OVER en su página, se gastan y salen los tres pasos; el siguiente Demon Eye cae rendido; un personaje con criaturas en el Establo las tiene aprendidas; las piezas
+  nuevas caen y se ven bien en la bolsa y en el suelo; y si se hace pesado (las cantidades están en `BeastLessons.cs`). En dos jugadores: que la pieza le caiga al
+  Invocador que la necesita aunque el golpe final sea del otro.
 - **P1 · El Beastkeeper y su Field Guide (D-103), sin mirar en el juego (2026-12-30).** Mirar: `/eternia cocinero` lo trae; que ande, hable y no se vea
   cortado; su cabeza en el mapa y en el menú de casas; que "Field Guide" cierre la charla y abra el libro; que una sombra se vuelva dibujo al ver a esa
   criatura; la tienda. Aparte, que llegue solo a una casa libre con un Invocador en el mundo. En dos jugadores: que llegue aunque el Invocador sea el otro.

@@ -6,7 +6,7 @@
 > generador la conserva fila por fila. Un objeto nuevo entra como `hecho`; márcalo `probado`
 > cuando lo hayas jugado.
 
-**527 objetos y 8 NPCs/jefes.** Uso = ticks por uso (60 = 1 segundo). Daño, uso y defensa son
+**535 objetos y 9 NPCs/jefes.** Uso = ticks por uso (60 = 1 segundo). Daño, uso y defensa son
 los de base: sin las bonificaciones de clase, árbol, stats ni munición. Una casilla vacía significa
 que el código no fija ese número de forma directa (por ejemplo un accesorio no tiene daño).
 
@@ -573,12 +573,12 @@ abre ese archivo para saber cuál de las dos.
 | `EmptySoul` | Empty Soul | ModItem |  |  |  | Gray |  | vía EternalNPC; vía SoulInventory | hecho |
 | `EyeOfCthulhuSoul` | Eye of Cthulhu Soul | EnemySoul |  |  |  | LightPurple |  | vía GrimoireRegistry | hecho |
 | `KingSlimeSoul` | King Slime Soul | EnemySoul |  |  |  | LightPurple |  | vía GrimoireRegistry | hecho |
-| `MageSoul` | Mage Soul | ClassSoulItem |  |  |  |  |  | vía SoulInventory | hecho |
-| `RangerSoul` | Ranger Soul | ClassSoulItem |  |  |  |  |  | vía SoulInventory | hecho |
+| `MageSoul` | Mage Soul | ClassSoulItem |  |  |  |  |  | vía SoulInventory; vía Kit | hecho |
+| `RangerSoul` | Ranger Soul | ClassSoulItem |  |  |  |  |  | vía SoulInventory; vía Kit | hecho |
 | `SoulAscension` | Soul Ascension | ModItem |  | 45 |  | Pink | 3 SoulAlloy, 2 PrototypeCore, 8 EterniaGold (grupo) @ DemonAltar | Receta | hecho |
 | `SoulReforge` | Soul Reforge | ModItem |  | 45 |  | Yellow | 1 EmptySoul, 30 SoulofLight, 30 SoulofNight, 20 EterniaGold (grupo) @ DemonAltar | Receta; vía EternalNPC | hecho |
-| `SummonerSoul` | Summoner Soul | ClassSoulItem |  |  |  |  |  | vía SoulInventory | hecho |
-| `WarriorSoul` | Warrior Soul | ClassSoulItem |  |  |  |  |  | vía SoulInventory | hecho |
+| `SummonerSoul` | Summoner Soul | ClassSoulItem |  |  |  |  |  | vía SoulInventory; vía Kit | hecho |
+| `WarriorSoul` | Warrior Soul | ClassSoulItem |  |  |  |  |  | vía SoulInventory; vía Kit | hecho |
 | `ZombieSoul` | Zombie Soul | EnemySoul |  |  |  |  |  | vía GrimoireRegistry | hecho |
 
 ## Invocadores de jefe (2)
@@ -599,20 +599,28 @@ abre ese archivo para saber cuál de las dos.
 | `SoulstoneOre` | Soulstone | EterniaOreItem |  |  |  |  |  | vía SoulstoneOreTile | hecho |
 | `WraithiteOre` | Wraithite | EterniaOreItem |  |  |  |  |  | vía WraithiteOreTile | hecho |
 
-## Domado (lo que sueltan las criaturas míticas y sus manjares) (10)
+## Domado (lo que sueltan las criaturas míticas y sus manjares) (18)
 
 | Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
 |---|---|---|---|---|---|---|---|---|---|
+| `CaveBatWing` | Cave Bat Wing | BeastPart |  |  |  |  |  | vía BeastLessons | hecho |
+| `CrabClaw` | Crab Claw | BeastPart |  |  |  |  |  | vía BeastLessons | hecho |
 | `GriffinDelicacy` | Griffin's Delicacy | MythicDelicacy |  |  |  | LightRed | 1 CookedFish, 6 PixieDust, 2 SoulofFlight @ CookingPots | Receta; vía TameFood | hecho |
-| `GriffinFeather` | Griffin Feather | MythicMaterial |  |  |  | LightRed |  | vía Griffin | hecho |
+| `GriffinFeather` | Griffin Feather | MythicMaterial |  |  |  | LightRed |  | vía Griffin; vía BeastLessons | hecho |
+| `HellbatClaw` | Hellbat Claw | BeastPart |  |  |  | Blue |  | vía BeastLessons | hecho |
 | `HydraDelicacy` | Hydra's Delicacy | MythicDelicacy |  |  |  | Lime | 2 CookedFish, 2 ChlorophyteBar, 5 JungleSpores @ CookingPots | Receta; vía TameFood | hecho |
-| `HydraScale` | Hydra Scale | MythicMaterial |  |  |  | Lime |  | vía Hydra | hecho |
+| `HydraScale` | Hydra Scale | MythicMaterial |  |  |  | Lime |  | vía Hydra; vía BeastLessons | hecho |
+| `IceBatFang` | Ice Bat Fang | BeastPart |  |  |  |  |  | vía BeastLessons | hecho |
+| `JungleBatEar` | Jungle Bat Ear | BeastPart |  |  |  |  |  | vía BeastLessons | hecho |
 | `ManticoreDelicacy` | Manticore's Delicacy | MythicDelicacy |  |  |  | Pink | 1 CookedFish, 4 AntlionMandible, 1 SoulofMight @ CookingPots | Receta; vía TameFood | hecho |
-| `ManticoreSpine` | Manticore Spine | MythicMaterial |  |  |  | Pink |  | vía Manticore | hecho |
+| `ManticoreSpine` | Manticore Spine | MythicMaterial |  |  |  | Pink |  | vía Manticore; vía BeastLessons | hecho |
 | `PhoenixDelicacy` | Phoenix's Delicacy | MythicDelicacy |  |  |  | Pink | 3 Fireblossom, 2 HellstoneBar, 1 SoulofFright @ CookingPots | Receta; vía TameFood | hecho |
-| `PhoenixEmber` | Phoenix Ember | MythicMaterial |  |  |  | Pink |  | vía Phoenix | hecho |
+| `PhoenixEmber` | Phoenix Ember | MythicMaterial |  |  |  | Pink |  | vía Phoenix; vía BeastLessons | hecho |
+| `PigronSnout` | Pigron Snout | BeastPart |  |  |  | LightRed |  | vía BeastLessons | hecho |
 | `StarDragonDelicacy` | Star Dragon's Delicacy | MythicDelicacy |  |  |  | Red | 1 CookedFish, 5 FallenStar, 2 LunarBar @ CookingPots | Receta; vía TameFood | hecho |
-| `StarDragonScale` | Star Dragon Scale | MythicMaterial |  |  |  | Red |  | vía StarDragon | hecho |
+| `StarDragonScale` | Star Dragon Scale | MythicMaterial |  |  |  | Red |  | vía StarDragon; vía BeastLessons | hecho |
+| `VultureFeather` | Vulture Feather | BeastPart |  |  |  |  |  | vía BeastLessons | hecho |
+| `WallCreeperLeg` | Wall Creeper Leg | BeastPart |  |  |  |  |  | vía BeastLessons | hecho |
 
 ## Accessories\Wings (10)
 
@@ -642,10 +650,11 @@ abre ese archivo para saber cuál de las dos.
 | `Prototype02Relic` | Prototype-02 Relic | PrototypeRelicItem |  |  |  |  |  | vía Prototype02 | hecho |
 | `Prototype02Trophy` | Prototype-02 Trophy | PrototypeTrophyItem |  |  |  |  |  | vía Prototype02 | hecho |
 
-## NPCs y jefes (8)
+## NPCs y jefes (9)
 
 | Clase (código) | Nombre visible | Tipo | Vida | Daño | Defensa | Cómo aparece | Estado |
 |---|---|---|---|---|---|---|---|
+| `BeastkeeperNPC` | Beastkeeper | NPC del pueblo | 250 | 10 | 15 | vía KitCommand | hecho |
 | `EternalNPC` | Eternal | NPC del pueblo | 250 | 10 | 30 |  | hecho |
 | `Griffin` | Griffin | NPC | 1200 | 55 | 20 | vía TameSpeciesRegistry | hecho |
 | `Hydra` | Hydra | NPC | 9000 | 95 | 40 | vía TameSpeciesRegistry | hecho |

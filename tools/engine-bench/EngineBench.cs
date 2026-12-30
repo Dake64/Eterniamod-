@@ -40,6 +40,8 @@
 //   keeper  the Beastkeeper and their Field Guide (WoodenSword|Summoner|0|0|keeper): who they come for, what they sell and for how
 //         much, what they say, what they throw at a zombie; that every food in the guide is one the creature takes, that every
 //         mythic meal has its recipe and every creature its home in words; and whom the player is said to have met
+//   lesson  the Beastkeeper's lessons (BeastWhip|Beast Tamer|0|0|lesson): how many hunts each takes in a normal and an expert
+//         world, that untaught it dies and taught it falls, how it is paid, who gets the parts, and that it is kept
 //   hunt  the great beasts let loose on you (BeastWhip|Beast Tamer|0|1500|hunt|Griffin,Hydra; all five with no names): each act
 //         of theirs and how long it took, what they fired, how often they hit you, over a floor with a step and a wall
 //   boss  a Prototype from its entrance to its death (WoodenSword|Swordsman|0|2400|boss|Prototype02; the Soul worn picks the form
@@ -458,6 +460,7 @@ namespace Eternia.Bench
                 foe.active = false;
                 mouse = player.Center + new Vector2(60f, -40f);
                 var stable = player.GetModPlayer<BeastTamingPlayer>();
+                stable.ReceiveLessons(-1L);
                 stable.Stable.Clear();
                 BenchPlayer.Slots = 6;
 
@@ -681,10 +684,10 @@ namespace Eternia.Bench
             Say("   sells " + string.Join(", ", shop.ActiveEntries.Select(e => $"{e.Item.Name} {e.Item.shopCustomPrice ?? e.Item.value} copper")));
 
             // what they say, with an empty bag, with food in it, and to one with no Summoner's Soul
-            foreach ((string soul, int food) in new[] { ("Warrior", 0), ("Summoner", 0), ("Summoner", ItemID.Apple), ("Beast Tamer", ItemID.Bass) })
+            foreach ((string soul, int food) in new[] { ("Warrior", 0), ("Summoner", 0), ("Summoner", ItemID.Apple), ("Summoner", ItemID.Lens), ("Beast Tamer", ItemID.Bass) })
             {
                 Set("WoodenSword", soul, 40f);
-                if (food > 0) player.inventory[3] = new Item(food);
+                if (food > 0) player.inventory[3] = new Item(food, 5);
                 for (int t = 0; t < 5; t++) Tick();
                 var said = new SortedSet<string>();
                 for (int i = 0; i < 300; i++) said.Add(ModContent.GetInstance<Content.NPCs.BeastkeeperNPC>().GetChat());
@@ -742,12 +745,163 @@ namespace Eternia.Bench
             Say("   errors: " + (errors.Count == 0 ? "none" : string.Join(" / ", errors.Take(4))));
         }
 
+        // The Beastkeeper's lessons (D-104).
+        private static void Lessons(string whip)
+        {
+            errors.Clear();
+            BeastTamingPlayer Me() => player.GetModPlayer<BeastTamingPlayer>();
+            int had = Main.GameMode;
+
+            // one hunted for good: what of this it leaves for the player
+            int Loot(int npcType, int wanted)
+            {
+                foreach (Item i in Main.item) i.active = false;
+                NPC prey = Main.npc[NPC.NewNPC(new EntitySource_Misc("bench"), (int)floor.X + 200, (int)floor.Y - 60, npcType)];
+                prey.playerInteraction[0] = true;
+                Main.ItemDropSolver.TryDropping(new Terraria.GameContent.ItemDropRules.DropAttemptInfo
+                    { player = player, npc = prey, IsExpertMode = Main.expertMode, IsMasterMode = Main.masterMode, IsInSimulation = false, rng = Main.rand });
+                prey.active = false;
+                return Main.item.Where(i => i.active && i.type == wanted).Sum(i => i.stack);
+            }
+
+            // lashed at 6% of its life, with its food in the bag: does it fall or die
+            string Lash(Content.Taming.TameSpecies species)
+            {
+                foreach (Projectile p in Main.projectile) p.active = false;
+                player.Bottom = floor;
+                player.inventory[1] = new Item(Enumerable.Range(1, ItemLoader.ItemCount - 1).First(i => Content.Taming.TameFood.Accepts(species.Diet, i)));
+                foe = Main.npc[NPC.NewNPC(new EntitySource_Misc("bench"), (int)floor.X + 80, (int)floor.Y - 40, species.SourceNPCs[0])];
+                foe.lifeMax = 1000;
+                foe.life = 60;
+                string end = "NOTHING";
+
+                for (int t = 0; t < 700 && end == "NOTHING"; t++)
+                {
+                    // (it does not get to fly off)
+                    if (Vector2.Distance(foe.Center, player.Center) > 140f)
+                    {
+                        foe.Center = player.Center + new Vector2(90f, -20f);
+                        foe.velocity = Vector2.Zero;
+                    }
+
+                    mouse = foe.Center;
+                    BenchPlayer.Left = t % 50 is >= 5 and < 45;
+                    Tick();
+                    end = !foe.active || foe.life <= 0 ? "dies" : Content.Globals.TamingGlobalNPC.Of(foe).Subdued ? "falls" : end;
+                }
+
+                BenchPlayer.Left = false;
+                foe.active = false;
+                return end;
+            }
+
+            foreach (Content.Taming.TameSpecies species in Content.Taming.TameSpeciesRegistry.All)
+            {
+                Content.Taming.BeastLesson lesson = Content.Taming.BeastLessons.Of(species);
+                Set(whip, "Beast Tamer", 6f);
+                foe.active = false;
+                for (int t = 0; t < 5; t++) Tick();
+
+                if (lesson.Free)
+                {
+                    Say($"   {species.Id}: free; lashed it {Lash(species)}");
+                    continue;
+                }
+
+                // how many hunts it takes, in a normal world and in an expert one
+                var hunts = new List<string>();
+
+                foreach (int world in new[] { 0, 1 })
+                {
+                    Main.GameMode = world;
+                    int kills = 0;
+
+                    for (int round = 0; round < 60; round++)
+                    {
+                        for (int got = 0, n = 0; got < lesson.Count && n < 100; n++)
+                        {
+                            got += Loot(species.SourceNPCs[round % species.SourceNPCs.Length], lesson.Item);
+                            kills++;
+                        }
+                    }
+
+                    hunts.Add((kills / 60f).ToString("0.0"));
+                }
+
+                Main.GameMode = had;
+
+                // untaught, short of one, paid in two piles, taught
+                string before = Lash(species);
+                player.inventory[20] = new Item(lesson.Item, 1);
+                if (lesson.Count > 2) player.inventory[30] = new Item(lesson.Item, lesson.Count - 2);
+                bool early = Me().Learn(species);
+                player.inventory[40] = new Item(lesson.Item, 4);
+                bool learned = Me().Learn(species), twice = Me().Learn(species);
+                int left = player.CountItem(lesson.Item, 999);
+                string after = Lash(species);
+                int more = lesson.DropsOneIn > 0 ? Enumerable.Range(0, 30).Sum(_ => Loot(species.SourceNPCs[0], lesson.Item)) : 0;
+                bool right = before == "dies" && !early && learned && !twice && left == (lesson.Count > 1 ? 3 : 4) && after == "falls" && more == 0;
+
+                Say($"   {species.Id}: {lesson.Count} {Lang.GetItemNameValue(lesson.Item)}, {string.Join(" hunts, expert ", hunts)}; untaught it {before}, one short {early}, paid {learned}, again {twice}, left {left}, taught it {after}" +
+                    $"{(lesson.DropsOneIn > 0 ? $", in 30 more it leaves {more}" : "")}{(right ? "" : "  WRONG")}");
+            }
+
+            // who gets the parts
+            foreach (string soul in new[] { "Warrior", "Summoner", "Beast Tamer" })
+            {
+                Set(whip, soul, 40f);
+                foe.active = false;
+                for (int t = 0; t < 5; t++) Tick();
+                Say($"   60 Cave Bats and 60 Pigrons leave the {soul}: {Enumerable.Range(0, 60).Sum(_ => Loot(NPCID.CaveBat, ModContent.ItemType<Content.Items.Taming.CaveBatWing>()))} wings, " +
+                    $"{Enumerable.Range(0, 60).Sum(_ => Loot(NPCID.PigronHallow, ModContent.ItemType<Content.Items.Taming.PigronSnout>()))} snouts");
+            }
+
+            // kept: saved and loaded, from before the lessons, and told to another machine
+            string Known(BeastTamingPlayer p) => string.Join(", ", Content.Taming.TameSpeciesRegistry.All.Where(p.Knows).Select(s => s.Id));
+            BeastTamingPlayer Reload(Terraria.ModLoader.IO.TagCompound tag)
+            {
+                var bytes = new MemoryStream();
+                Terraria.ModLoader.IO.TagIO.ToStream(tag, bytes);
+                bytes.Position = 0;
+                var again = new Player().GetModPlayer<BeastTamingPlayer>();
+                again.LoadData(Terraria.ModLoader.IO.TagIO.FromStream(bytes));
+                return again;
+            }
+
+            Set(whip, "Beast Tamer", 40f);
+            player.inventory[20] = new Item(ItemID.Lens, 2);
+            for (int t = 0; t < 5; t++) Tick();
+            Me().Learn(Content.Taming.TameSpeciesRegistry.ByType(NPCID.DemonEye));
+            var saved = new Terraria.ModLoader.IO.TagCompound();
+            Me().SaveData(saved);
+            Say($"   saved and loaded: {Known(Reload(saved))}");
+            Me().Enrol(Content.Taming.TameSpeciesRegistry.IndexOf("Hornet"), NPCID.Hornet, 50);
+            var old = new Terraria.ModLoader.IO.TagCompound();
+            Me().SaveData(old);
+            old.Remove("LearnedBeasts");
+            Say($"   a save from before, with a Hornet in the Stable: {Known(Reload(old))}");
+
+            int net = Main.netMode;
+            Main.netMode = NetmodeID.MultiplayerClient;
+            var wire = new MemoryStream();
+            var writer = new BinaryWriter(wire);
+            writer.Write((byte)global::ETERNIA.EterniaMessageType.BeastLessons);
+            writer.Write((byte)0);
+            writer.Write(Content.Taming.BeastLessons.Bit(Content.Taming.TameSpeciesRegistry.ByType(NPCID.Shark)));
+            wire.Position = 0;
+            ModContent.GetInstance<global::ETERNIA.ETERNIA>().HandlePacket(new BinaryReader(wire), 0);
+            Main.netMode = net;
+            Say($"   told by the network: {Known(Me())}");
+            Say("   errors: " + (errors.Count == 0 ? "none" : string.Join(" / ", errors.Take(4))));
+        }
+
         private static void Tame(string item, bool fed, string subclass, float tiles)
         {
             foreach (Content.Taming.TameSpecies species in Content.Taming.TameSpeciesRegistry.All)
             {
                 errors.Clear();
                 Set(item, subclass, 6f);
+                player.GetModPlayer<BeastTamingPlayer>().ReceiveLessons(-1L);
                 foe.active = false;
                 float x = tiles > 0f ? player.Center.X + tiles * 16f : floor.X + 80f;
                 foe = Main.npc[NPC.NewNPC(new EntitySource_Misc("bench"), (int)x, (int)floor.Y - (tiles > 0f ? 40 : 128), species.SourceNPCs[0])];
@@ -1267,6 +1421,12 @@ namespace Eternia.Bench
             if (mode == "keeper")
             {
                 Keeper();
+                return;
+            }
+
+            if (mode == "lesson")
+            {
+                Lessons(a[0]);
                 return;
             }
 
